@@ -186,7 +186,7 @@ export interface State {
   /** A machine's own weight stack per exercise, in the unit it was typed in (lib/dumbbells.ts stackOf). */
   stackWeights?: Record<string, { unit?: string; weights?: unknown; _ts?: number }>
   /** Exercises merged into another (lib/exercise-merge.js): by id, where each went. */
-  exMerged?: Record<string, { into?: string; [key: string]: unknown } | null>
+  exMerged?: Record<string, { into?: string | null; [key: string]: unknown } | null>
   /** The streak celebration already shown (lib/streak.ts streakCelebration). */
   streakSeen?: { badge?: number; wk?: ISODate | null } | null
   /** The confirmed working weight per exercise id, the fallback with no session to read (lib/history/build-sets.ts). */

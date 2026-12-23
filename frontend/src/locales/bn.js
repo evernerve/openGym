@@ -1,5 +1,27 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "আমদানি করা ব্যায়াম গুছিয়ে নিন",
+  "{0} exercise without a picture": "ছবি ছাড়া {0}টি ব্যায়াম",
+  "{0} exercises without a picture": "ছবি ছাড়া {0}টি ব্যায়াম",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "প্রতিটি একটি বিল্ট-ইন ব্যায়ামের সাথে মেলানো হয়েছে। বদলাতে সারিতে ট্যাপ করুন। প্রয়োগ না করা পর্যন্ত কিছুই বদলাবে না।",
+  "Check these": "এগুলো দেখে নিন",
+  "Keep separate": "আলাদা রাখুন",
+  "Leave without a picture": "ছবি ছাড়াই রাখুন",
+  "Pictures of “{0}”": "“{0}”-এর ছবি",
+  "Borrow pictures from another exercise…": "অন্য ব্যায়ামের ছবি ব্যবহার করুন…",
+  "Keep my names": "আমার নাম রাখুন",
+  "Merged exercises go on showing your name.": "একত্র করা ব্যায়াম আপনার নামেই দেখা যাবে।",
+  "Save a backup and apply": "ব্যাকআপ রেখে প্রয়োগ করুন",
+  "The backup could not be saved, so nothing was changed.": "ব্যাকআপ সংরক্ষণ করা যায়নি, তাই কিছুই বদলানো হয়নি।",
+  "Backup saved: {0}": "ব্যাকআপ সংরক্ষিত: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0}টি একত্র, {1}টি আলাদা, {2}টি মুছে ফেলা হয়েছে।",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}”-এ আগে থেকেই {1} আছে। একত্র করলে ওজন মিশে যাবে।",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}”-ও সেখানে যাচ্ছে। দুটো একত্র করলে ওজন মিশে যাবে।",
+  "{0} logged set. It stays in your history.": "{0}টি লগ করা সেট। এটি ইতিহাসে থাকবে।",
+  "{0} logged sets. They stay in your history.": "{0}টি লগ করা সেট। এগুলো ইতিহাসে থাকবে।",
+  "{0} exercise is still marked to check. It is done as shown.": "{0}টি ব্যায়াম এখনও দেখা বাকি। যেমন দেখানো হয়েছে তেমনই হবে।",
+  "{0} exercises are still marked to check. They are done as shown.": "{0}টি ব্যায়াম এখনও দেখা বাকি। সবগুলো যেমন দেখানো হয়েছে তেমনই হবে।",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "কপি হয়েছে। এখন Claude-এর সঙ্গে চ্যাটে পেস্ট করুন।",
   "Copy for Claude": "Claude-এর জন্য কপি করুন",

@@ -1,5 +1,27 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "ترتيب التمارين المستوردة",
+  "{0} exercise without a picture": "تمارين بلا صورة: {0}",
+  "{0} exercises without a picture": "تمارين بلا صورة: {0}",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "كل تمرين مطابق لتمرين مدمج. اضغط على صف لتغييره. لن يحدث شيء حتى تطبّق.",
+  "Check these": "راجع هذه",
+  "Keep separate": "إبقاؤه منفصلًا",
+  "Leave without a picture": "تركه بلا صورة",
+  "Pictures of “{0}”": "صور «{0}»",
+  "Borrow pictures from another exercise…": "استخدام صور تمرين آخر…",
+  "Keep my names": "الاحتفاظ بأسمائي",
+  "Merged exercises go on showing your name.": "تبقى التمارين المدمجة ظاهرة باسمك.",
+  "Save a backup and apply": "حفظ نسخة احتياطية والتطبيق",
+  "The backup could not be saved, so nothing was changed.": "تعذّر حفظ النسخة الاحتياطية، لذلك لم يتغيّر شيء.",
+  "Backup saved: {0}": "تم حفظ النسخة الاحتياطية: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "دُمج: {0}، منفصل: {1}، حُذف: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "يحتوي «{0}» بالفعل على {1}. الدمج سيخلط الأوزان.",
+  "“{0}” goes there too. Merging both would mix the weights.": "«{0}» يذهب إلى هناك أيضًا. دمج الاثنين سيخلط الأوزان.",
+  "{0} logged set. It stays in your history.": "المجموعات المسجّلة: {0}. تبقى في سجلّك.",
+  "{0} logged sets. They stay in your history.": "المجموعات المسجّلة: {0}. تبقى في سجلّك.",
+  "{0} exercise is still marked to check. It is done as shown.": "بانتظار المراجعة: {0}. سيُنفَّذ كما هو معروض.",
+  "{0} exercises are still marked to check. They are done as shown.": "بانتظار المراجعة: {0}. سيُنفَّذ كما هو معروض.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "تم النسخ. الصقه الآن في محادثتك مع Claude.",
   "Copy for Claude": "نسخ لـ Claude",

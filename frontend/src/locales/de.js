@@ -1,5 +1,27 @@
 // German UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Importierte Übungen aufräumen",
+  "{0} exercise without a picture": "{0} Übung ohne Bild",
+  "{0} exercises without a picture": "{0} Übungen ohne Bild",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Jede ist einer eingebauten Übung zugeordnet. Tippe auf eine Zeile, um das zu ändern. Vor dem Anwenden passiert nichts.",
+  "Check these": "Bitte prüfen",
+  "Keep separate": "Getrennt behalten",
+  "Leave without a picture": "Ohne Bild lassen",
+  "Pictures of “{0}”": "Bilder von „{0}“",
+  "Borrow pictures from another exercise…": "Bilder einer anderen Übung verwenden…",
+  "Keep my names": "Meine Namen behalten",
+  "Merged exercises go on showing your name.": "Zusammengeführte Übungen zeigen weiter deinen Namen.",
+  "Save a backup and apply": "Sicherung speichern und anwenden",
+  "The backup could not be saved, so nothing was changed.": "Die Sicherung konnte nicht gespeichert werden, deshalb wurde nichts geändert.",
+  "Backup saved: {0}": "Sicherung gespeichert: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} zusammengeführt, {1} getrennt behalten, {2} gelöscht.",
+  "“{0}” already has {1}. Merging would mix the weights.": "„{0}“ hat schon {1}. Beim Zusammenführen würden sich die Gewichte vermischen.",
+  "“{0}” goes there too. Merging both would mix the weights.": "„{0}“ kommt auch dorthin. Dabei würden sich die Gewichte vermischen.",
+  "{0} logged set. It stays in your history.": "{0} geloggter Satz. Er bleibt in deinem Verlauf.",
+  "{0} logged sets. They stay in your history.": "{0} geloggte Sätze. Sie bleiben in deinem Verlauf.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} Übung ist noch zu prüfen. Sie wird wie angezeigt übernommen.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} Übungen sind noch zu prüfen. Sie werden wie angezeigt übernommen.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Kopiert. Füg es jetzt in deinen Chat mit Claude ein.",
   "Copy for Claude": "Für Claude kopieren",

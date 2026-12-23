@@ -1,5 +1,27 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Uklidit importované cviky",
+  "{0} exercise without a picture": "Cviky bez obrázku: {0}",
+  "{0} exercises without a picture": "Cviky bez obrázku: {0}",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Každý je přiřazen k vestavěnému cviku. Klepnutím na řádek to změníš. Dokud to nepoužiješ, nic se nestane.",
+  "Check these": "Zkontroluj tyto",
+  "Keep separate": "Nechat zvlášť",
+  "Leave without a picture": "Nechat bez obrázku",
+  "Pictures of “{0}”": "Obrázky z „{0}“",
+  "Borrow pictures from another exercise…": "Použít obrázky jiného cviku…",
+  "Keep my names": "Ponechat moje názvy",
+  "Merged exercises go on showing your name.": "Sloučené cviky dál ukazují tvůj název.",
+  "Save a backup and apply": "Uložit zálohu a použít",
+  "The backup could not be saved, so nothing was changed.": "Zálohu se nepodařilo uložit, takže se nic nezměnilo.",
+  "Backup saved: {0}": "Záloha uložena: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "Sloučeno: {0}, zvlášť: {1}, smazáno: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "„{0}“ už má {1}. Sloučením by se smíchaly váhy.",
+  "“{0}” goes there too. Merging both would mix the weights.": "„{0}“ jde také tam. Sloučením obou by se smíchaly váhy.",
+  "{0} logged set. It stays in your history.": "Zapsané série: {0}. Zůstanou v historii.",
+  "{0} logged sets. They stay in your history.": "Zapsané série: {0}. Zůstanou v historii.",
+  "{0} exercise is still marked to check. It is done as shown.": "Ještě ke kontrole: {0}. Provede se to tak, jak je zobrazeno.",
+  "{0} exercises are still marked to check. They are done as shown.": "Ještě ke kontrole: {0}. Provede se to tak, jak je zobrazeno.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Zkopírováno. Teď to vlož do chatu s Claudem.",
   "Copy for Claude": "Kopírovat pro Claude",

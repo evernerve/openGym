@@ -1,5 +1,27 @@
 // Polish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Uporządkuj zaimportowane ćwiczenia",
+  "{0} exercise without a picture": "Ćwiczenia bez obrazka: {0}",
+  "{0} exercises without a picture": { one: "{0} ćwiczenie bez obrazka", few: "{0} ćwiczenia bez obrazka", many: "{0} ćwiczeń bez obrazka" },
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Każde jest dopasowane do wbudowanego ćwiczenia. Dotknij wiersza, aby to zmienić. Nic się nie stanie, dopóki nie zastosujesz.",
+  "Check these": "Sprawdź te",
+  "Keep separate": "Zachowaj osobno",
+  "Leave without a picture": "Zostaw bez obrazka",
+  "Pictures of “{0}”": "Obrazki z „{0}”",
+  "Borrow pictures from another exercise…": "Użyj obrazków innego ćwiczenia…",
+  "Keep my names": "Zachowaj moje nazwy",
+  "Merged exercises go on showing your name.": "Scalone ćwiczenia nadal pokazują twoją nazwę.",
+  "Save a backup and apply": "Zapisz kopię i zastosuj",
+  "The backup could not be saved, so nothing was changed.": "Nie udało się zapisać kopii zapasowej, więc nic nie zmieniono.",
+  "Backup saved: {0}": "Kopia zapisana: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "Scalone: {0}, osobno: {1}, usunięte: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "„{0}” ma już {1}. Scalenie wymieszałoby ciężary.",
+  "“{0}” goes there too. Merging both would mix the weights.": "„{0}” też tam trafia. Scalenie obu wymieszałoby ciężary.",
+  "{0} logged set. It stays in your history.": "Zapisane serie: {0}. Zostają w historii.",
+  "{0} logged sets. They stay in your history.": { one: "{0} zapisana seria. Zostaje w historii.", few: "{0} zapisane serie. Zostają w historii.", many: "{0} zapisanych serii. Zostają w historii." },
+  "{0} exercise is still marked to check. It is done as shown.": "Wciąż do sprawdzenia: {0}. Zostanie zrobione tak, jak pokazano.",
+  "{0} exercises are still marked to check. They are done as shown.": { one: "{0} ćwiczenie wciąż do sprawdzenia. Zostanie zrobione tak, jak pokazano.", few: "{0} ćwiczenia wciąż do sprawdzenia. Zostaną zrobione tak, jak pokazano.", many: "{0} ćwiczeń wciąż do sprawdzenia. Zostaną zrobione tak, jak pokazano." },
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Skopiowano. Teraz wklej to do czatu z Claude.",
   "Copy for Claude": "Kopiuj dla Claude",

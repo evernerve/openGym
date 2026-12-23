@@ -1,6 +1,28 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Ryd op i importerede øvelser",
+  "{0} exercise without a picture": "{0} øvelse uden billede",
+  "{0} exercises without a picture": "{0} øvelser uden billede",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Hver enkelt er matchet med en indbygget øvelse. Tryk på en række for at ændre den. Der sker intet, før du anvender det.",
+  "Check these": "Tjek disse",
+  "Keep separate": "Behold separat",
+  "Leave without a picture": "Lad være uden billede",
+  "Pictures of “{0}”": "Billeder fra “{0}”",
+  "Borrow pictures from another exercise…": "Lån billeder fra en anden øvelse…",
+  "Keep my names": "Behold mine navne",
+  "Merged exercises go on showing your name.": "Flettede øvelser viser fortsat dit navn.",
+  "Save a backup and apply": "Gem en sikkerhedskopi og anvend",
+  "The backup could not be saved, so nothing was changed.": "Sikkerhedskopien kunne ikke gemmes, så intet blev ændret.",
+  "Backup saved: {0}": "Sikkerhedskopi gemt: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} flettet, {1} separate, {2} slettet.",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}” har allerede {1}. Fletning ville blande vægtene.",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}” ender også der. At flette begge ville blande vægtene.",
+  "{0} logged set. It stays in your history.": "{0} logget sæt. Det bliver i din historik.",
+  "{0} logged sets. They stay in your history.": "{0} loggede sæt. De bliver i din historik.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} øvelse mangler at blive tjekket. Den gøres som vist.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} øvelser mangler at blive tjekket. De gøres som vist.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Kopieret. Indsæt det nu i din chat med Claude.",
   "Copy for Claude": "Kopiér til Claude",

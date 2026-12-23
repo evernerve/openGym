@@ -1,5 +1,27 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "가져온 운동 정리",
+  "{0} exercise without a picture": "사진 없는 운동 {0}개",
+  "{0} exercises without a picture": "사진 없는 운동 {0}개",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "각 운동을 기본 운동과 짝지었어요. 바꾸려면 줄을 누르세요. 적용하기 전에는 아무것도 바뀌지 않아요.",
+  "Check these": "확인해 주세요",
+  "Keep separate": "따로 두기",
+  "Leave without a picture": "사진 없이 두기",
+  "Pictures of “{0}”": "“{0}” 사진",
+  "Borrow pictures from another exercise…": "다른 운동의 사진 쓰기…",
+  "Keep my names": "내 이름 유지",
+  "Merged exercises go on showing your name.": "합친 운동도 계속 내가 쓰던 이름으로 보여요.",
+  "Save a backup and apply": "백업 저장 후 적용",
+  "The backup could not be saved, so nothing was changed.": "백업을 저장하지 못해 아무것도 바꾸지 않았어요.",
+  "Backup saved: {0}": "백업 저장됨: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "합침 {0}, 따로 {1}, 삭제 {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}”에 이미 {1}이 있어요. 합치면 중량이 섞여요.",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}”도 그리로 가요. 둘 다 합치면 중량이 섞여요.",
+  "{0} logged set. It stays in your history.": "기록된 세트 {0}개. 기록에 남아요.",
+  "{0} logged sets. They stay in your history.": "기록된 세트 {0}개. 모두 기록에 남아요.",
+  "{0} exercise is still marked to check. It is done as shown.": "아직 확인할 운동이 {0}개 있어요. 보이는 대로 처리돼요.",
+  "{0} exercises are still marked to check. They are done as shown.": "아직 확인할 운동이 {0}개 있어요. 모두 보이는 대로 처리돼요.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "복사했습니다. 이제 Claude와의 채팅에 붙여넣으세요.",
   "Copy for Claude": "Claude용으로 복사",

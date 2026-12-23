@@ -1,5 +1,27 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Rapikan latihan yang diimpor",
+  "{0} exercise without a picture": "{0} latihan tanpa gambar",
+  "{0} exercises without a picture": "{0} latihan tanpa gambar",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Masing-masing dicocokkan dengan latihan bawaan. Ketuk baris untuk mengubahnya. Tidak ada yang terjadi sampai kamu menerapkannya.",
+  "Check these": "Periksa ini",
+  "Keep separate": "Tetap terpisah",
+  "Leave without a picture": "Biarkan tanpa gambar",
+  "Pictures of “{0}”": "Gambar dari “{0}”",
+  "Borrow pictures from another exercise…": "Pakai gambar latihan lain…",
+  "Keep my names": "Pertahankan nama saya",
+  "Merged exercises go on showing your name.": "Latihan yang digabung tetap menampilkan namamu.",
+  "Save a backup and apply": "Simpan cadangan dan terapkan",
+  "The backup could not be saved, so nothing was changed.": "Cadangan tidak bisa disimpan, jadi tidak ada yang diubah.",
+  "Backup saved: {0}": "Cadangan disimpan: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} digabung, {1} terpisah, {2} dihapus.",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}” sudah punya {1}. Menggabungkan akan mencampur bebannya.",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}” juga ke sana. Menggabungkan keduanya akan mencampur bebannya.",
+  "{0} logged set. It stays in your history.": "{0} set tercatat. Tetap ada di riwayatmu.",
+  "{0} logged sets. They stay in your history.": "{0} set tercatat. Semuanya tetap ada di riwayatmu.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} latihan masih perlu diperiksa. Akan dilakukan seperti yang ditampilkan.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} latihan masih perlu diperiksa. Semuanya dilakukan seperti yang ditampilkan.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Tersalin. Sekarang tempelkan di obrolanmu dengan Claude.",
   "Copy for Claude": "Salin untuk Claude",

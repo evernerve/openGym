@@ -1,5 +1,27 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Importált gyakorlatok rendezése",
+  "{0} exercise without a picture": "{0} gyakorlat kép nélkül",
+  "{0} exercises without a picture": "{0} gyakorlat kép nélkül",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Mindegyikhez tartozik egy beépített gyakorlat. Koppints egy sorra a módosításhoz. Semmi sem történik, amíg nem alkalmazod.",
+  "Check these": "Ellenőrizd ezeket",
+  "Keep separate": "Maradjon külön",
+  "Leave without a picture": "Maradjon kép nélkül",
+  "Pictures of “{0}”": "„{0}” képei",
+  "Borrow pictures from another exercise…": "Másik gyakorlat képeinek használata…",
+  "Keep my names": "Saját nevek megtartása",
+  "Merged exercises go on showing your name.": "Az összevont gyakorlatok továbbra is a te nevedet mutatják.",
+  "Save a backup and apply": "Biztonsági mentés és alkalmazás",
+  "The backup could not be saved, so nothing was changed.": "A biztonsági mentés nem sikerült, ezért semmi sem változott.",
+  "Backup saved: {0}": "Mentés elkészült: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} összevonva, {1} külön, {2} törölve.",
+  "“{0}” already has {1}. Merging would mix the weights.": "„{0}” már tartalmaz: {1}. Az összevonás összekeverné a súlyokat.",
+  "“{0}” goes there too. Merging both would mix the weights.": "„{0}” is oda kerül. A kettő összevonása összekeverné a súlyokat.",
+  "{0} logged set. It stays in your history.": "{0} naplózott sorozat. Megmarad az előzményekben.",
+  "{0} logged sets. They stay in your history.": "{0} naplózott sorozat. Megmaradnak az előzményekben.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} gyakorlat még ellenőrzésre vár. A látható módon kerül feldolgozásra.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} gyakorlat még ellenőrzésre vár. A látható módon kerülnek feldolgozásra.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Kimásolva. Most illeszd be a Claude-dal folytatott csevegésbe.",
   "Copy for Claude": "Másolás Claude-nak",

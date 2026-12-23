@@ -1,5 +1,27 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Упорядкувати імпортовані вправи",
+  "{0} exercise without a picture": "Вправ без зображення: {0}",
+  "{0} exercises without a picture": { one: "{0} вправа без зображення", few: "{0} вправи без зображення", many: "{0} вправ без зображення" },
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Кожній підібрано вбудовану вправу. Торкнися рядка, щоб змінити. Нічого не станеться, доки ти не застосуєш.",
+  "Check these": "Перевір ці",
+  "Keep separate": "Залишити окремо",
+  "Leave without a picture": "Залишити без зображення",
+  "Pictures of “{0}”": "Зображення з «{0}»",
+  "Borrow pictures from another exercise…": "Взяти зображення іншої вправи…",
+  "Keep my names": "Залишити мої назви",
+  "Merged exercises go on showing your name.": "Об’єднані вправи й далі показують твою назву.",
+  "Save a backup and apply": "Зберегти копію та застосувати",
+  "The backup could not be saved, so nothing was changed.": "Не вдалося зберегти резервну копію, тому нічого не змінено.",
+  "Backup saved: {0}": "Копію збережено: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "Об’єднано: {0}, окремо: {1}, видалено: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "«{0}» уже має {1}. Після об’єднання ваги змішаються.",
+  "“{0}” goes there too. Merging both would mix the weights.": "«{0}» теж потрапить туди. Після об’єднання обох ваги змішаються.",
+  "{0} logged set. It stays in your history.": "Записано підходів: {0}. Вони залишаться в історії.",
+  "{0} logged sets. They stay in your history.": { one: "{0} записаний підхід. Він залишиться в історії.", few: "{0} записані підходи. Вони залишаться в історії.", many: "{0} записаних підходів. Вони залишаться в історії." },
+  "{0} exercise is still marked to check. It is done as shown.": "Ще не перевірено: {0}. Буде зроблено так, як показано.",
+  "{0} exercises are still marked to check. They are done as shown.": { one: "{0} вправу ще не перевірено. Буде зроблено так, як показано.", few: "{0} вправи ще не перевірено. Буде зроблено так, як показано.", many: "{0} вправ ще не перевірено. Буде зроблено так, як показано." },
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Скопійовано. Тепер встав це в чат із Claude.",
   "Copy for Claude": "Скопіювати для Claude",

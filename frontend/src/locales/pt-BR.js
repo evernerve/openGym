@@ -4,6 +4,23 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Organizar exercícios importados",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Cada um está associado a um exercício incluído. Toque em uma linha para mudar. Nada acontece até você aplicar.",
+  "Check these": "Confira estes",
+  "Pictures of “{0}”": "Imagens de “{0}”",
+  "Keep my names": "Manter meus nomes",
+  "Merged exercises go on showing your name.": "Os exercícios juntados continuam mostrando o seu nome.",
+  "Save a backup and apply": "Salvar um backup e aplicar",
+  "The backup could not be saved, so nothing was changed.": "Não foi possível salvar o backup, então nada mudou.",
+  "Backup saved: {0}": "Backup salvo: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} juntados, {1} separados, {2} excluídos.",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}” já tem {1}. Juntar misturaria os pesos.",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}” também vai para lá. Juntar os dois misturaria os pesos.",
+  "{0} logged set. It stays in your history.": "{0} série registrada. Ela fica no seu histórico.",
+  "{0} logged sets. They stay in your history.": "{0} séries registradas. Elas ficam no seu histórico.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} exercício ainda precisa ser conferido. Ele fica como mostrado.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} exercícios ainda precisam ser conferidos. Eles ficam como mostrado.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Copiado. Agora cole na sua conversa com o Claude.",
   "Copy for Claude": "Copiar para o Claude",

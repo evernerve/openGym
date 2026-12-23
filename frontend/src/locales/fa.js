@@ -1,5 +1,27 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "مرتب کردن تمرین‌های واردشده",
+  "{0} exercise without a picture": "{0} تمرین بدون تصویر",
+  "{0} exercises without a picture": "{0} تمرین بدون تصویر",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "هر کدام با یک تمرین داخلی جور شده است. برای تغییر روی ردیف بزن. تا اعمال نکنی هیچ اتفاقی نمی‌افتد.",
+  "Check these": "این‌ها را بررسی کن",
+  "Keep separate": "جدا نگه دار",
+  "Leave without a picture": "بدون تصویر بماند",
+  "Pictures of “{0}”": "تصویرهای «{0}»",
+  "Borrow pictures from another exercise…": "استفاده از تصویرهای تمرینی دیگر…",
+  "Keep my names": "نام‌های من بماند",
+  "Merged exercises go on showing your name.": "تمرین‌های ادغام‌شده همچنان با نام تو نشان داده می‌شوند.",
+  "Save a backup and apply": "ذخیرهٔ پشتیبان و اعمال",
+  "The backup could not be saved, so nothing was changed.": "پشتیبان ذخیره نشد، پس چیزی تغییر نکرد.",
+  "Backup saved: {0}": "پشتیبان ذخیره شد: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} ادغام شد، {1} جدا ماند، {2} حذف شد.",
+  "“{0}” already has {1}. Merging would mix the weights.": "«{0}» از قبل {1} دارد. ادغام وزنه‌ها را قاطی می‌کند.",
+  "“{0}” goes there too. Merging both would mix the weights.": "«{0}» هم به آنجا می‌رود. ادغام هر دو وزنه‌ها را قاطی می‌کند.",
+  "{0} logged set. It stays in your history.": "{0} ست ثبت‌شده. در تاریخچه می‌ماند.",
+  "{0} logged sets. They stay in your history.": "{0} ست ثبت‌شده. همه در تاریخچه می‌مانند.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} تمرین هنوز باید بررسی شود. همان‌طور که نشان داده شده انجام می‌شود.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} تمرین هنوز باید بررسی شوند. همان‌طور که نشان داده شده انجام می‌شوند.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "کپی شد. حالا در گفتگویت با Claude جای‌گذاری کن.",
   "Copy for Claude": "کپی برای Claude",

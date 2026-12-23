@@ -135,6 +135,14 @@ A pick is remembered as another name of that exercise (Edit → Other names), so
 the same name lands there too, and you can take it back there. Names you gave an exercise yourself
 steer an import the same way. An openGym export names exercises by id, so it has nothing to check.
 
+## Tidy up afterwards
+
+Names the import did not recognise sit in Exercises as your own, without a picture. While there are
+any, **Tidy up imported exercises** at the top of the list proposes what to do with each: merge a
+repeat into the built-in exercise (its history moves there), keep a variation separate with its own
+weights and a similar exercise's pictures, leave it, or delete it. Tap a row to change it. Nothing
+happens until you apply; a backup is saved first, and Undo on the last screen puts everything back.
+
 ## Body weight from Apple Health
 
 In the Health app on your iPhone, tap your profile picture, then **Export All Health Data**. Unzip

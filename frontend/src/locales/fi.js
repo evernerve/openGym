@@ -1,5 +1,27 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Siisti tuodut liikkeet",
+  "{0} exercise without a picture": "{0} liike ilman kuvaa",
+  "{0} exercises without a picture": "{0} liikettä ilman kuvaa",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Jokaiselle on ehdotettu valmista liikettä. Muuta napauttamalla riviä. Mitään ei tapahdu ennen kuin otat muutokset käyttöön.",
+  "Check these": "Tarkista nämä",
+  "Keep separate": "Pidä erillään",
+  "Leave without a picture": "Jätä ilman kuvaa",
+  "Pictures of “{0}”": "Kuvat liikkeestä ”{0}”",
+  "Borrow pictures from another exercise…": "Lainaa kuvat toisesta liikkeestä…",
+  "Keep my names": "Säilytä omat nimeni",
+  "Merged exercises go on showing your name.": "Yhdistetyt liikkeet näkyvät edelleen omalla nimelläsi.",
+  "Save a backup and apply": "Tallenna varmuuskopio ja ota käyttöön",
+  "The backup could not be saved, so nothing was changed.": "Varmuuskopiota ei voitu tallentaa, joten mitään ei muutettu.",
+  "Backup saved: {0}": "Varmuuskopio tallennettu: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} yhdistetty, {1} erillään, {2} poistettu.",
+  "“{0}” already has {1}. Merging would mix the weights.": "Liikkeellä ”{0}” on jo {1}. Yhdistäminen sekoittaisi painot.",
+  "“{0}” goes there too. Merging both would mix the weights.": "Myös ”{0}” menee sinne. Molempien yhdistäminen sekoittaisi painot.",
+  "{0} logged set. It stays in your history.": "{0} kirjattu sarja. Se säilyy historiassasi.",
+  "{0} logged sets. They stay in your history.": "{0} kirjattua sarjaa. Ne säilyvät historiassasi.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} liike on vielä tarkistamatta. Se tehdään kuten näkyy.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} liikettä on vielä tarkistamatta. Ne tehdään kuten näkyy.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Kopioitu. Liitä se nyt keskusteluusi Clauden kanssa.",
   "Copy for Claude": "Kopioi Claudelle",

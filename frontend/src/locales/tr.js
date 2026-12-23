@@ -1,5 +1,27 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "İçe aktarılan egzersizleri düzenle",
+  "{0} exercise without a picture": "Resmi olmayan {0} egzersiz",
+  "{0} exercises without a picture": "Resmi olmayan {0} egzersiz",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Her biri hazır bir egzersizle eşleştirildi. Değiştirmek için satıra dokun. Sen uygulayana kadar hiçbir şey olmaz.",
+  "Check these": "Bunları kontrol et",
+  "Keep separate": "Ayrı tut",
+  "Leave without a picture": "Resimsiz bırak",
+  "Pictures of “{0}”": "“{0}” resimleri",
+  "Borrow pictures from another exercise…": "Başka bir egzersizin resimlerini kullan…",
+  "Keep my names": "Benim adlarımı koru",
+  "Merged exercises go on showing your name.": "Birleştirilen egzersizler senin verdiğin adı göstermeye devam eder.",
+  "Save a backup and apply": "Yedek kaydet ve uygula",
+  "The backup could not be saved, so nothing was changed.": "Yedek kaydedilemedi, bu yüzden hiçbir şey değişmedi.",
+  "Backup saved: {0}": "Yedek kaydedildi: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} birleştirildi, {1} ayrı tutuldu, {2} silindi.",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}” içinde zaten {1} var. Birleştirmek ağırlıkları karıştırır.",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}” da oraya gidiyor. İkisini birleştirmek ağırlıkları karıştırır.",
+  "{0} logged set. It stays in your history.": "{0} kayıtlı set. Geçmişinde kalır.",
+  "{0} logged sets. They stay in your history.": "{0} kayıtlı set. Geçmişinde kalırlar.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} egzersiz hâlâ kontrol edilecek. Gösterildiği gibi yapılır.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} egzersiz hâlâ kontrol edilecek. Gösterildiği gibi yapılırlar.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Kopyalandı. Şimdi Claude ile sohbetine yapıştır.",
   "Copy for Claude": "Claude için kopyala",

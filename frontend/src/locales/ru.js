@@ -1,5 +1,27 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Навести порядок в импортированных упражнениях",
+  "{0} exercise without a picture": "Упражнений без картинки: {0}",
+  "{0} exercises without a picture": { one: "{0} упражнение без картинки", few: "{0} упражнения без картинки", many: "{0} упражнений без картинки" },
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Каждому подобрано встроенное упражнение. Нажми на строку, чтобы изменить. Ничего не произойдёт, пока ты не применишь.",
+  "Check these": "Проверь эти",
+  "Keep separate": "Оставить отдельно",
+  "Leave without a picture": "Оставить без картинки",
+  "Pictures of “{0}”": "Картинки из «{0}»",
+  "Borrow pictures from another exercise…": "Взять картинки другого упражнения…",
+  "Keep my names": "Оставить мои названия",
+  "Merged exercises go on showing your name.": "Объединённые упражнения по-прежнему показывают твоё название.",
+  "Save a backup and apply": "Сохранить копию и применить",
+  "The backup could not be saved, so nothing was changed.": "Не удалось сохранить резервную копию, поэтому ничего не изменилось.",
+  "Backup saved: {0}": "Копия сохранена: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "Объединено: {0}, отдельно: {1}, удалено: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "У «{0}» уже есть {1}. При объединении веса смешаются.",
+  "“{0}” goes there too. Merging both would mix the weights.": "«{0}» тоже попадёт туда. При объединении обоих веса смешаются.",
+  "{0} logged set. It stays in your history.": "Записано подходов: {0}. Они останутся в истории.",
+  "{0} logged sets. They stay in your history.": { one: "{0} записанный подход. Он останется в истории.", few: "{0} записанных подхода. Они останутся в истории.", many: "{0} записанных подходов. Они останутся в истории." },
+  "{0} exercise is still marked to check. It is done as shown.": "Ещё не проверено: {0}. Будет сделано так, как показано.",
+  "{0} exercises are still marked to check. They are done as shown.": { one: "{0} упражнение ещё не проверено. Будет сделано так, как показано.", few: "{0} упражнения ещё не проверены. Будет сделано так, как показано.", many: "{0} упражнений ещё не проверены. Будет сделано так, как показано." },
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Скопировано. Теперь вставьте в чат с Claude.",
   "Copy for Claude": "Скопировать для Claude",

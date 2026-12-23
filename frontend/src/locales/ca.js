@@ -1,5 +1,27 @@
 // Catalan UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Endreça els exercicis importats",
+  "{0} exercise without a picture": "{0} exercici sense imatge",
+  "{0} exercises without a picture": "{0} exercicis sense imatge",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Cadascun està aparellat amb un exercici inclòs. Toca una fila per canviar-la. No passa res fins que ho apliquis.",
+  "Check these": "Revisa aquests",
+  "Keep separate": "Mantén a part",
+  "Leave without a picture": "Deixa sense imatge",
+  "Pictures of “{0}”": "Imatges de «{0}»",
+  "Borrow pictures from another exercise…": "Fes servir les imatges d’un altre exercici…",
+  "Keep my names": "Mantén els meus noms",
+  "Merged exercises go on showing your name.": "Els exercicis fusionats continuen mostrant el teu nom.",
+  "Save a backup and apply": "Desa una còpia i aplica",
+  "The backup could not be saved, so nothing was changed.": "No s’ha pogut desar la còpia de seguretat, així que no ha canviat res.",
+  "Backup saved: {0}": "Còpia desada: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} fusionats, {1} a part, {2} suprimits.",
+  "“{0}” already has {1}. Merging would mix the weights.": "«{0}» ja té {1}. Fusionar barrejaria els pesos.",
+  "“{0}” goes there too. Merging both would mix the weights.": "«{0}» també hi va. Fusionar tots dos barrejaria els pesos.",
+  "{0} logged set. It stays in your history.": "{0} sèrie registrada. Es queda a l’historial.",
+  "{0} logged sets. They stay in your history.": "{0} sèries registrades. Es queden a l’historial.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} exercici encara s’ha de revisar. Es farà tal com es mostra.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} exercicis encara s’han de revisar. Es faran tal com es mostra.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Copiat. Ara enganxa-ho al teu xat amb Claude.",
   "Copy for Claude": "Copia per a Claude",

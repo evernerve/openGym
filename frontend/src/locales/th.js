@@ -1,5 +1,27 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "จัดระเบียบท่าที่นำเข้า",
+  "{0} exercise without a picture": "{0} ท่าที่ไม่มีรูป",
+  "{0} exercises without a picture": "{0} ท่าที่ไม่มีรูป",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "แต่ละท่าจับคู่กับท่าในแอปแล้ว แตะแถวเพื่อเปลี่ยน จะยังไม่มีอะไรเกิดขึ้นจนกว่าคุณจะกดใช้",
+  "Check these": "ตรวจสอบท่าเหล่านี้",
+  "Keep separate": "แยกไว้ต่างหาก",
+  "Leave without a picture": "ปล่อยไว้โดยไม่มีรูป",
+  "Pictures of “{0}”": "รูปของ “{0}”",
+  "Borrow pictures from another exercise…": "ใช้รูปจากท่าอื่น…",
+  "Keep my names": "ใช้ชื่อของฉันต่อไป",
+  "Merged exercises go on showing your name.": "ท่าที่รวมแล้วยังแสดงชื่อของคุณ",
+  "Save a backup and apply": "บันทึกข้อมูลสำรองแล้วใช้",
+  "The backup could not be saved, so nothing was changed.": "บันทึกข้อมูลสำรองไม่ได้ จึงไม่มีอะไรเปลี่ยน",
+  "Backup saved: {0}": "บันทึกข้อมูลสำรองแล้ว: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "รวม {0} แยกไว้ {1} ลบ {2}",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}” มี {1} อยู่แล้ว ถ้ารวมกันน้ำหนักจะปนกัน",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}” ก็ไปที่นั่นด้วย ถ้ารวมทั้งคู่น้ำหนักจะปนกัน",
+  "{0} logged set. It stays in your history.": "บันทึกไว้ {0} เซ็ต จะยังอยู่ในประวัติ",
+  "{0} logged sets. They stay in your history.": "บันทึกไว้ {0} เซ็ต ทั้งหมดจะยังอยู่ในประวัติ",
+  "{0} exercise is still marked to check. It is done as shown.": "ยังมี {0} ท่าที่ต้องตรวจสอบ จะทำตามที่แสดง",
+  "{0} exercises are still marked to check. They are done as shown.": "ยังมี {0} ท่าที่ต้องตรวจสอบ ทั้งหมดจะทำตามที่แสดง",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "คัดลอกแล้ว วางลงในแชตของคุณกับ Claude ได้เลย",
   "Copy for Claude": "คัดลอกให้ Claude",

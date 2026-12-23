@@ -35,8 +35,8 @@ const clone = v => (v === undefined ? v : JSON.parse(JSON.stringify(v)))
 
 // Per-exercise settings maps: the target keeps its own, the source's moves only where it has none.
 const MOVE_MAPS = ['barWeights', 'loadKind', 'dbLoad', 'stackWeights', 'exUnit']
-// What an Undo puts back whole.
-const RESTORE = ['routines', 'programmes', 'customEx', 'exWeights', 'exNotes', 'exAliases', 'exShownName', 'favEx', 'keyLifts', 'balanceOverrides', ...MOVE_MAPS]
+// What an Undo puts back whole (lib/tidy-imports.ts too).
+export const MERGE_FIELDS = ['routines', 'programmes', 'customEx', 'exWeights', 'exNotes', 'exAliases', 'exShownName', 'favEx', 'keyLifts', 'balanceOverrides', ...MOVE_MAPS]
 
 /** Where `id` went, following merges of merges; `id` itself when it was never merged. */
 export function mergedInto(S, id) {
@@ -171,7 +171,7 @@ export function mergeExercise(S, fromId, toId, { now = Date.now(), names = [] } 
   if (blocked) throw new Error(blocked)
   const fromEx = exOf(S, fromId), toEx = exOf(S, toId)
   const before = {}
-  for (const f of RESTORE) before[f] = clone(S[f])
+  for (const f of MERGE_FIELDS) before[f] = clone(S[f])
   before.workouts = clone(list(S.workouts).filter(w => entryHas(w, fromId)))
   before.exMerged = clone(S.exMerged?.[fromId] || null)
 
@@ -239,7 +239,7 @@ export function mergeExercise(S, fromId, toId, { now = Date.now(), names = [] } 
 export function undoMerge(S, undo, { now = Date.now() } = {}) {
   if (!undo?.before) return
   const { before, fromId } = undo
-  for (const f of RESTORE) {
+  for (const f of MERGE_FIELDS) {
     if (before[f] === undefined) delete S[f]
     else S[f] = clone(before[f])
   }

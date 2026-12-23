@@ -1,5 +1,27 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "整理导入的动作",
+  "{0} exercise without a picture": "{0} 个动作没有图片",
+  "{0} exercises without a picture": "{0} 个动作没有图片",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "每个动作都已对应到一个内置动作。点一行即可更改。应用之前不会有任何变化。",
+  "Check these": "请检查这些",
+  "Keep separate": "单独保留",
+  "Leave without a picture": "保持无图片",
+  "Pictures of “{0}”": "“{0}”的图片",
+  "Borrow pictures from another exercise…": "使用其他动作的图片…",
+  "Keep my names": "保留我的名称",
+  "Merged exercises go on showing your name.": "合并后的动作仍显示你的名称。",
+  "Save a backup and apply": "保存备份并应用",
+  "The backup could not be saved, so nothing was changed.": "无法保存备份，因此没有做任何更改。",
+  "Backup saved: {0}": "备份已保存：{0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "已合并 {0} 个，单独保留 {1} 个，已删除 {2} 个。",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}”已有{1}。合并会混淆重量。",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}”也会并到那里。两个都合并会混淆重量。",
+  "{0} logged set. It stays in your history.": "已记录 {0} 组。会保留在历史中。",
+  "{0} logged sets. They stay in your history.": "已记录 {0} 组。都会保留在历史中。",
+  "{0} exercise is still marked to check. It is done as shown.": "还有 {0} 个动作待检查。将按显示的方式处理。",
+  "{0} exercises are still marked to check. They are done as shown.": "还有 {0} 个动作待检查。都将按显示的方式处理。",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "已复制。现在粘贴到你与 Claude 的对话中。",
   "Copy for Claude": "复制给 Claude",

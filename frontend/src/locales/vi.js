@@ -1,5 +1,27 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Sắp xếp bài tập đã nhập",
+  "{0} exercise without a picture": "{0} bài tập không có hình",
+  "{0} exercises without a picture": "{0} bài tập không có hình",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Mỗi bài được ghép với một bài tập có sẵn. Chạm vào một dòng để đổi. Chưa có gì thay đổi cho đến khi bạn áp dụng.",
+  "Check these": "Kiểm tra các bài này",
+  "Keep separate": "Giữ riêng",
+  "Leave without a picture": "Để không có hình",
+  "Pictures of “{0}”": "Hình của “{0}”",
+  "Borrow pictures from another exercise…": "Dùng hình của bài tập khác…",
+  "Keep my names": "Giữ tên của tôi",
+  "Merged exercises go on showing your name.": "Bài tập đã gộp vẫn hiện tên của bạn.",
+  "Save a backup and apply": "Lưu bản sao lưu và áp dụng",
+  "The backup could not be saved, so nothing was changed.": "Không lưu được bản sao lưu nên chưa có gì thay đổi.",
+  "Backup saved: {0}": "Đã lưu bản sao lưu: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "Đã gộp {0}, giữ riêng {1}, đã xóa {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "“{0}” đã có {1}. Gộp lại sẽ làm lẫn mức tạ.",
+  "“{0}” goes there too. Merging both would mix the weights.": "“{0}” cũng vào đó. Gộp cả hai sẽ làm lẫn mức tạ.",
+  "{0} logged set. It stays in your history.": "{0} hiệp đã ghi. Hiệp này vẫn ở trong lịch sử.",
+  "{0} logged sets. They stay in your history.": "{0} hiệp đã ghi. Các hiệp này vẫn ở trong lịch sử.",
+  "{0} exercise is still marked to check. It is done as shown.": "Còn {0} bài cần kiểm tra. Bài này được xử lý như đang hiện.",
+  "{0} exercises are still marked to check. They are done as shown.": "Còn {0} bài cần kiểm tra. Các bài này được xử lý như đang hiện.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Đã sao chép. Giờ hãy dán vào cuộc trò chuyện với Claude.",
   "Copy for Claude": "Sao chép cho Claude",

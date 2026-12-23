@@ -1,5 +1,27 @@
 // Hebrew UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "סידור תרגילים מיובאים",
+  "{0} exercise without a picture": "תרגילים בלי תמונה: {0}",
+  "{0} exercises without a picture": "תרגילים בלי תמונה: {0}",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "לכל אחד הותאם תרגיל מובנה. אפשר להקיש על שורה כדי לשנות. שום דבר לא קורה עד להחלה.",
+  "Check these": "כדאי לבדוק את אלה",
+  "Keep separate": "להשאיר בנפרד",
+  "Leave without a picture": "להשאיר בלי תמונה",
+  "Pictures of “{0}”": "תמונות של “{0}”",
+  "Borrow pictures from another exercise…": "שימוש בתמונות של תרגיל אחר…",
+  "Keep my names": "לשמור על השמות שלי",
+  "Merged exercises go on showing your name.": "תרגילים שמוזגו ממשיכים להופיע בשם שלך.",
+  "Save a backup and apply": "שמירת גיבוי והחלה",
+  "The backup could not be saved, so nothing was changed.": "לא ניתן היה לשמור את הגיבוי, ולכן שום דבר לא השתנה.",
+  "Backup saved: {0}": "הגיבוי נשמר: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "מוזגו: {0}, בנפרד: {1}, נמחקו: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "ל“{0}” כבר יש {1}. מיזוג יערבב את המשקלים.",
+  "“{0}” goes there too. Merging both would mix the weights.": "גם “{0}” מגיע לשם. מיזוג של שניהם יערבב את המשקלים.",
+  "{0} logged set. It stays in your history.": "סטים רשומים: {0}. הם נשארים בהיסטוריה.",
+  "{0} logged sets. They stay in your history.": "סטים רשומים: {0}. הם נשארים בהיסטוריה.",
+  "{0} exercise is still marked to check. It is done as shown.": "עוד לבדיקה: {0}. יבוצע כפי שמוצג.",
+  "{0} exercises are still marked to check. They are done as shown.": "עוד לבדיקה: {0}. יבוצע כפי שמוצג.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "הועתק. עכשיו הדביקו בצ׳אט עם Claude.",
   "Copy for Claude": "העתקה ל-Claude",

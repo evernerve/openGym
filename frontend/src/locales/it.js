@@ -2,6 +2,28 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Riordina gli esercizi importati",
+  "{0} exercise without a picture": "{0} esercizio senza immagine",
+  "{0} exercises without a picture": "{0} esercizi senza immagine",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Ognuno è abbinato a un esercizio integrato. Tocca una riga per cambiarla. Non succede nulla finché non applichi.",
+  "Check these": "Da controllare",
+  "Keep separate": "Tieni separato",
+  "Leave without a picture": "Lascia senza immagine",
+  "Pictures of “{0}”": "Immagini di «{0}»",
+  "Borrow pictures from another exercise…": "Usa le immagini di un altro esercizio…",
+  "Keep my names": "Mantieni i miei nomi",
+  "Merged exercises go on showing your name.": "Gli esercizi uniti continuano a mostrare il tuo nome.",
+  "Save a backup and apply": "Salva un backup e applica",
+  "The backup could not be saved, so nothing was changed.": "Non è stato possibile salvare il backup, quindi non è cambiato nulla.",
+  "Backup saved: {0}": "Backup salvato: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} uniti, {1} separati, {2} eliminati.",
+  "“{0}” already has {1}. Merging would mix the weights.": "«{0}» ha già {1}. Unendo si mescolerebbero i pesi.",
+  "“{0}” goes there too. Merging both would mix the weights.": "Anche «{0}» va lì. Unendoli si mescolerebbero i pesi.",
+  "{0} logged set. It stays in your history.": "{0} serie registrata. Resta nella cronologia.",
+  "{0} logged sets. They stay in your history.": "{0} serie registrate. Restano nella cronologia.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} esercizio è ancora da controllare. Verrà gestito come mostrato.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} esercizi sono ancora da controllare. Verranno gestiti come mostrato.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Copiato. Ora incollalo nella tua chat con Claude.",
   "Copy for Claude": "Copia per Claude",

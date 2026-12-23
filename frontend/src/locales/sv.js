@@ -1,5 +1,27 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Städa importerade övningar",
+  "{0} exercise without a picture": "{0} övning utan bild",
+  "{0} exercises without a picture": "{0} övningar utan bild",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Var och en är matchad med en inbyggd övning. Tryck på en rad för att ändra den. Inget händer förrän du verkställer.",
+  "Check these": "Kontrollera dessa",
+  "Keep separate": "Behåll separat",
+  "Leave without a picture": "Lämna utan bild",
+  "Pictures of “{0}”": "Bilder från ”{0}”",
+  "Borrow pictures from another exercise…": "Låna bilder från en annan övning…",
+  "Keep my names": "Behåll mina namn",
+  "Merged exercises go on showing your name.": "Sammanslagna övningar fortsätter visa ditt namn.",
+  "Save a backup and apply": "Spara en säkerhetskopia och verkställ",
+  "The backup could not be saved, so nothing was changed.": "Säkerhetskopian kunde inte sparas, så inget ändrades.",
+  "Backup saved: {0}": "Säkerhetskopia sparad: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} sammanslagna, {1} separata, {2} borttagna.",
+  "“{0}” already has {1}. Merging would mix the weights.": "”{0}” har redan {1}. En sammanslagning skulle blanda vikterna.",
+  "“{0}” goes there too. Merging both would mix the weights.": "”{0}” hamnar också där. Att slå ihop båda skulle blanda vikterna.",
+  "{0} logged set. It stays in your history.": "{0} loggat set. Det stannar i din historik.",
+  "{0} logged sets. They stay in your history.": "{0} loggade set. De stannar i din historik.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} övning är kvar att kontrollera. Den görs som den visas.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} övningar är kvar att kontrollera. De görs som de visas.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Kopierat. Klistra nu in det i din chatt med Claude.",
   "Copy for Claude": "Kopiera till Claude",

@@ -438,6 +438,17 @@ export async function writeAutoBackup(state) {
   await pruneAutoBackups(fs, name)
 }
 
+/**
+ * One copy of the profile beside the daily ones, before a change the person may want back whole
+ * (components/TidyImports.jsx). Its name is not a daily copy's, so pruning never takes it. Returns
+ * where it went, or throws.
+ */
+export async function writeBackupNow(json, name) {
+  const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
+  await Filesystem.writeFile({ path: `${AUTO_BACKUP_DIR}/${name}`, directory: Directory.Documents, data: json, encoding: Encoding.UTF8, recursive: true })
+  return `Documents/${AUTO_BACKUP_DIR}/${name}`
+}
+
 async function pruneAutoBackups({ Filesystem, Directory }, written) {
   let files
   try { files = (await Filesystem.readdir({ path: AUTO_BACKUP_DIR, directory: Directory.Documents })).files || [] } catch (e) { return }

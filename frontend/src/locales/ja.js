@@ -1,5 +1,27 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "取り込んだ種目を整理",
+  "{0} exercise without a picture": "画像のない種目 {0} 件",
+  "{0} exercises without a picture": "画像のない種目 {0} 件",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "それぞれ内蔵の種目と対応付けてあります。変えるには行をタップ。適用するまで何も変わりません。",
+  "Check these": "確認してください",
+  "Keep separate": "別々のままにする",
+  "Leave without a picture": "画像なしのままにする",
+  "Pictures of “{0}”": "「{0}」の画像",
+  "Borrow pictures from another exercise…": "ほかの種目の画像を使う…",
+  "Keep my names": "自分の名前を残す",
+  "Merged exercises go on showing your name.": "統合した種目は、これまでの名前で表示されます。",
+  "Save a backup and apply": "バックアップを保存して適用",
+  "The backup could not be saved, so nothing was changed.": "バックアップを保存できなかったため、何も変更していません。",
+  "Backup saved: {0}": "バックアップを保存しました: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "統合 {0}、別々 {1}、削除 {2}。",
+  "“{0}” already has {1}. Merging would mix the weights.": "「{0}」にはすでに{1}があります。統合すると重量が混ざります。",
+  "“{0}” goes there too. Merging both would mix the weights.": "「{0}」も同じ種目に入ります。両方を統合すると重量が混ざります。",
+  "{0} logged set. It stays in your history.": "記録済み {0} セット。履歴に残ります。",
+  "{0} logged sets. They stay in your history.": "記録済み {0} セット。すべて履歴に残ります。",
+  "{0} exercise is still marked to check. It is done as shown.": "未確認の種目が {0} 件あります。表示どおりに処理されます。",
+  "{0} exercises are still marked to check. They are done as shown.": "未確認の種目が {0} 件あります。すべて表示どおりに処理されます。",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "コピーしました。Claudeとのチャットに貼り付けてください。",
   "Copy for Claude": "Claude用にコピー",

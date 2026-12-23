@@ -1,0 +1,78 @@
+// @vitest-environment happy-dom
+// Tidy up imported exercises: proposals, a changed row, the backup before anything, one Undo.
+import React, { act } from 'react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { createRoot } from 'react-dom/client'
+import { registerCustom } from '../lib/exercises.ts'
+import { DEF, useStore } from '../store/useStore.js'
+import { useUI } from '../store/useUI.js'
+import { _setLangState } from '../lib/i18n-core.ts'
+import { bindUI } from './ui.jsx'
+import { tidyImportsSheet } from './TidyImports.jsx'
+
+bindUI(useUI)
+const mounted = []
+const S = () => useStore.getState().S
+const renderTop = () => {
+  const sheet = useUI.getState().sheets.at(-1)
+  const host = document.createElement('div')
+  document.body.appendChild(host)
+  const root = createRoot(host)
+  mounted.push(root)
+  act(() => root.render(sheet.render(() => useUI.getState().closeSheet(sheet.id))))
+  return host
+}
+const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text)
+const own = (id, n) => ({ id, n, custom: true, eq: 'custom', tg: '', desc: '', bp: null })
+const customEx = [own('m', 'hack squat'), own('b', 'butterfly (lower grip)'), own('g', 'wrist curl')]
+const workouts = [{ id: 'w1', d: '2026-09-01', start: 1, name: 'Legs', prs: [], entries: [{ id: 'm', target: { mode: 'reps' }, sets: [{ w: 70, r: 8, done: true }] }] }]
+let saved
+
+beforeEach(() => {
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true
+  useUI.setState({ sheets: [], toastMsg: '', toastAction: null })
+  useStore.setState({ S: { ...structuredClone(DEF), customEx: structuredClone(customEx), workouts: structuredClone(workouts) }, user: null })
+  registerCustom(customEx)
+  _setLangState('en', null, null, null)
+  document.body.innerHTML = ''
+  saved = null
+  vi.spyOn(URL, 'createObjectURL').mockImplementation(b => { saved = b; return 'blob:x' })
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+})
+afterEach(() => { act(() => { mounted.splice(0).forEach(r => r.unmount()) }); registerCustom([]); vi.restoreAllMocks() })
+
+describe('Tidy up imported exercises', () => {
+  it('shows the proposals, takes a change, saves a backup, applies, and undoes it all', async () => {
+    tidyImportsSheet()
+    const host = renderTop()
+    expect(host.textContent).toContain('Check these (1)')
+    expect(host.querySelector('[data-tidy=m]').textContent).toContain('Merge: Sled Hack Squat')
+    expect(host.querySelector('[data-tidy=b]').textContent).toContain('Pictures of “Lever Seated Fly”')
+    // the guess: delete it instead, and it is no longer under Check these
+    act(() => host.querySelector('[data-tidy=g]').click())
+    const menu = renderTop()
+    act(() => [...menu.querySelectorAll('.menu-item')].find(e => e.textContent === 'Delete').click())
+    expect(host.textContent).not.toContain('Check these')
+
+    await act(async () => { button(host, 'Save a backup and apply').click() })
+    expect(JSON.parse(await saved.text()).customEx.map(c => c.id)).toEqual(['m', 'b', 'g'])
+    expect(host.textContent).toContain('1 merged, 1 kept separate, 1 deleted.')
+    expect(S().workouts[0].entries[0].id).toBe('0743')
+    expect(S().customEx.map(c => c.mediaFrom)).toEqual(['0596'])
+
+    act(() => button(host, 'Undo').click())
+    expect(S().workouts[0].entries[0].id).toBe('m')
+    expect(S().customEx.map(c => c.n)).toEqual(customEx.map(c => c.n))
+  })
+  it('changes nothing when the backup cannot be saved', async () => {
+    URL.createObjectURL.mockImplementation(() => { throw new Error('full') })
+    tidyImportsSheet()
+    const host = renderTop()
+    act(() => button(host, 'Save a backup and apply').click())
+    const confirm = renderTop()
+    expect(confirm.textContent).toContain('1 exercise is still marked to check.')
+    await act(async () => { button(confirm, 'Save a backup and apply').click() })
+    expect(useUI.getState().toastMsg).toContain('nothing was changed')
+    expect(S().customEx.map(c => c.id)).toEqual(['m', 'b', 'g'])
+  })
+})

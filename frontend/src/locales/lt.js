@@ -1,5 +1,27 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Sutvarkyti importuotus pratimus",
+  "{0} exercise without a picture": "Pratimai be paveikslėlio: {0}",
+  "{0} exercises without a picture": "Pratimai be paveikslėlio: {0}",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Kiekvienas susietas su integruotu pratimu. Paliesk eilutę, jei nori pakeisti. Niekas neįvyks, kol nepritaikysi.",
+  "Check these": "Patikrink šiuos",
+  "Keep separate": "Laikyti atskirai",
+  "Leave without a picture": "Palikti be paveikslėlio",
+  "Pictures of “{0}”": "„{0}“ paveikslėliai",
+  "Borrow pictures from another exercise…": "Naudoti kito pratimo paveikslėlius…",
+  "Keep my names": "Palikti mano pavadinimus",
+  "Merged exercises go on showing your name.": "Sujungti pratimai ir toliau rodomi tavo pavadinimu.",
+  "Save a backup and apply": "Išsaugoti kopiją ir pritaikyti",
+  "The backup could not be saved, so nothing was changed.": "Atsarginės kopijos išsaugoti nepavyko, todėl niekas nepakeista.",
+  "Backup saved: {0}": "Kopija išsaugota: {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "Sujungta: {0}, atskirai: {1}, ištrinta: {2}.",
+  "“{0}” already has {1}. Merging would mix the weights.": "„{0}“ jau turi: {1}. Sujungus susimaišytų svoriai.",
+  "“{0}” goes there too. Merging both would mix the weights.": "„{0}“ taip pat keliauja ten. Sujungus abu susimaišytų svoriai.",
+  "{0} logged set. It stays in your history.": "Įrašytos serijos: {0}. Jos lieka istorijoje.",
+  "{0} logged sets. They stay in your history.": "Įrašytos serijos: {0}. Jos lieka istorijoje.",
+  "{0} exercise is still marked to check. It is done as shown.": "Dar nepatikrinta: {0}. Bus atlikta taip, kaip rodoma.",
+  "{0} exercises are still marked to check. They are done as shown.": "Dar nepatikrinta: {0}. Bus atlikta taip, kaip rodoma.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Nukopijuota. Dabar įklijuok į pokalbį su Claude.",
   "Copy for Claude": "Kopijuoti Claude",

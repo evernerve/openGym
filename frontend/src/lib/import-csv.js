@@ -36,6 +36,7 @@ import { isWarmupRow, completedVolumeOf, syncSideAggregate } from './workout-mod
 import { HEVY_TITLE_MAP } from './hevy-id-map.js'
 import { clampIncline, inclineFrom, clampLevel, levelFrom } from './incline.js'
 import { NOTE_MAX } from './history.ts'
+import { mergedInto } from './exercise-merge.js'
 import { pickFor, inRange } from './import-choices.js'
 import { SET_TAGS } from './set-tags.js'
 import { SET_NOTE_MAX } from './set-notes.js'
@@ -1439,6 +1440,9 @@ export function mergeImport(S, parsed) {
   S.customEx = S.customEx || []
   const exIdMap = {}
   parsed.customEx.forEach(c => {
+    // One you merged into another since the last import (lib/exercise-merge.js) follows it there.
+    const into = mergedInto(S, c.id)
+    if (into !== c.id) { exIdMap[c.id] = into; return }
     const same = S.customEx.find(x => x.id !== c.id && nameKey(x.n) === nameKey(c.n))
     if (same) exIdMap[c.id] = same.id
   })

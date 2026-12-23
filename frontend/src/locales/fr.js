@@ -1,5 +1,27 @@
 // French UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Tidy up imported exercises (components/TidyImports.jsx) ---
+  "Tidy up imported exercises": "Ranger les exercices importés",
+  "{0} exercise without a picture": "{0} exercice sans image",
+  "{0} exercises without a picture": "{0} exercices sans image",
+  "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Chacun est associé à un exercice intégré. Touche une ligne pour la changer. Rien ne se passe avant que tu appliques.",
+  "Check these": "À vérifier",
+  "Keep separate": "Garder à part",
+  "Leave without a picture": "Laisser sans image",
+  "Pictures of “{0}”": "Images de « {0} »",
+  "Borrow pictures from another exercise…": "Prendre les images d’un autre exercice…",
+  "Keep my names": "Garder mes noms",
+  "Merged exercises go on showing your name.": "Les exercices fusionnés continuent d’afficher ton nom.",
+  "Save a backup and apply": "Sauvegarder et appliquer",
+  "The backup could not be saved, so nothing was changed.": "La sauvegarde n’a pas pu être enregistrée, donc rien n’a changé.",
+  "Backup saved: {0}": "Sauvegarde enregistrée : {0}",
+  "{0} merged, {1} kept separate, {2} deleted.": "{0} fusionnés, {1} gardés à part, {2} supprimés.",
+  "“{0}” already has {1}. Merging would mix the weights.": "« {0} » a déjà {1}. Fusionner mélangerait les poids.",
+  "“{0}” goes there too. Merging both would mix the weights.": "« {0} » y va aussi. Fusionner les deux mélangerait les poids.",
+  "{0} logged set. It stays in your history.": "{0} série enregistrée. Elle reste dans ton historique.",
+  "{0} logged sets. They stay in your history.": "{0} séries enregistrées. Elles restent dans ton historique.",
+  "{0} exercise is still marked to check. It is done as shown.": "{0} exercice est encore à vérifier. Il sera traité comme affiché.",
+  "{0} exercises are still marked to check. They are done as shown.": "{0} exercices sont encore à vérifier. Ils seront traités comme affiché.",
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Copié. Colle-le maintenant dans ta discussion avec Claude.",
   "Copy for Claude": "Copier pour Claude",
