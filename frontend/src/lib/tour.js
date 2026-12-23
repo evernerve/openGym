@@ -56,12 +56,11 @@ export const STEPS = [
   { id: 'swipe', route: '/workout', anchor: 'swipe', sandbox: 'practice', when: c => c.swipe, optional: true },
   { id: 'more', route: '/workout', anchor: 'workout-more', sandbox: 'practice' },
   { id: 'finish', route: '/workout', anchor: 'finish', sandbox: 'practice' },
-  { id: 'go-profile', route: '/home', anchor: 'tab-profile', go: '/profile' },
-  { id: 'go-stats', route: '/profile', anchor: 'profile-stats', go: '/stats' },
+  { id: 'go-stats', route: '/home', anchor: 'tab-stats', go: '/stats' },
   { id: 'stats', route: '/stats', anchor: 'stats-tiles' },
   { id: 'stats-body', route: '/stats', anchor: 'stats-body', when: c => c.balance, optional: true },
   { id: 'stats-records', route: '/stats', anchor: 'stats-records', when: c => c.workouts, optional: true },
-  { id: 'go-back', route: '/stats', anchor: 'stats-back', go: '/profile' },
+  { id: 'go-profile', route: '/stats', anchor: 'tab-profile', go: '/profile' },
   { id: 'go-settings', route: '/profile', anchor: 'settings-gear', go: '/settings' },
   // Top to bottom, as the Settings screen lists them (#1105).
   { id: 'units', route: '/settings', anchor: 'settings-units' },
@@ -115,9 +114,9 @@ const CUSTOM = [
 // weigh-in, so poking at them changes nothing of the user's.
 const EDIT = [
   { id: 'e-intro', route: null, anchor: null, sandbox: 'edit' },
-  { id: 'e-go-measure', route: null, anchor: 'tab-measure', go: '/measure', sandbox: 'edit', when: c => c.body },
-  { id: 'e-weighins', route: '/measure', anchor: 'home-weighins', when: c => c.body, open: true, sandbox: 'edit', optional: true, until: c => c.sheets > 0 },
-  { id: 'e-weighin', route: '/measure', anchor: 'weighin-del', when: c => c.body, sheet: true, sandbox: 'edit', optional: true },
+  { id: 'e-go-measure', route: null, anchor: 'tab-stats', go: '/stats', sandbox: 'edit', when: c => c.body },
+  { id: 'e-weighins', route: '/stats', anchor: 'home-weighins', when: c => c.body, open: true, sandbox: 'edit', optional: true, until: c => c.sheets > 0 },
+  { id: 'e-weighin', route: '/stats', anchor: 'weighin-del', when: c => c.body, sheet: true, sandbox: 'edit', optional: true },
   { id: 'e-go-history', route: null, anchor: 'tab-history', go: '/history', sandbox: 'edit' },
   { id: 'e-past', route: '/history', anchor: 'history-add', sandbox: 'edit' },
   { id: 'e-row', route: '/history', anchor: 'history-row', open: true, sandbox: 'edit', until: c => c.sheets > 0 },
@@ -125,8 +124,8 @@ const EDIT = [
   { id: 'e-note', route: '/history', anchor: 'wd-note', sheet: true, sandbox: 'edit', optional: true, lost: c => !c.sheets, back: 'e-row' },
   // Date & time, duration, sharing and Delete sit behind one row since v1.4.4 (was: e-date on its own button).
   { id: 'e-options', route: '/history', anchor: 'wd-options', sheet: true, sandbox: 'edit', lost: c => !c.sheets, back: 'e-row' },
-  { id: 'e-go-photos', route: null, anchor: 'tab-measure', go: '/measure', sandbox: 'edit', when: c => c.body },
-  { id: 'e-measure', route: '/measure', anchor: 'measure-links', sandbox: 'edit', when: c => c.body },
+  { id: 'e-go-photos', route: null, anchor: 'tab-stats', go: '/stats', sandbox: 'edit', when: c => c.body },
+  { id: 'e-measure', route: '/stats', anchor: 'measure-links', sandbox: 'edit', when: c => c.body },
   { id: 'e-routines', route: null, anchor: 'tab-workout', sandbox: 'edit' },
   { id: 'e-cant', route: null, anchor: null, sandbox: 'edit' },
   { id: 'e-done', route: null, anchor: null },

@@ -6129,4 +6129,10 @@ export default {
   "Hold each rep (s)": "نگه‌داشتن هر تکرار (ث)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "هر تکرار: به وضعیت برو، {0} ث نگه دار، به حالت استراحت برگرد. در تمرین، راهنما برایت می‌شمارد.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "برای توانبخشی و حرکت کنترل‌شده: در هر تکرار در وضعیت بمان. 0 یعنی خاموش.",
+  'Start an empty workout': 'شروع تمرین خالی',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'تمرینی خالی شروع می‌کند و حرکت‌ها را در حین کار اضافه می‌کنی. برای امتحان بزن.',
+  'Muscles this week': 'عضلات این هفته',
+  'Nothing trained yet this week.': 'این هفته هنوز چیزی تمرین نشده.',
+  'Tip of the day': 'نکتهٔ روز',
+  'Quote of the day': 'جملهٔ روز',
 }

@@ -6159,4 +6159,10 @@ export default {
   "Hold each rep (s)": "Išlaikymas kiekviename pakartojime (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Kiekvienas pakartojimas: į padėtį, išlaikyk {0} s, atgal į ramybę. Treniruotėje vedlys skaičiuoja už tave.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Reabilitacijai ir kontroliuojamam darbui: kiekviename pakartojime sustok padėtyje. 0 išjungta.",
+  'Start an empty workout': 'Pradėti tuščią treniruotę',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Pradeda tuščią treniruotę, o pratimus pridedi eigoje. Paliesk ir išbandyk.',
+  'Muscles this week': 'Raumenys šią savaitę',
+  'Nothing trained yet this week.': 'Šią savaitę dar nieko netreniruota.',
+  'Tip of the day': 'Dienos patarimas',
+  'Quote of the day': 'Dienos citata',
 }

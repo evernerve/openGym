@@ -6192,4 +6192,10 @@ export default {
   "Hold each rep (s)": "Mantenir cada repetició (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Cada repetició: a la posició, mantén {0} s, torna al repòs. Durant l’entrenament, una guia ho compta per tu.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Per a rehabilitació i treball controlat: queda’t a la posició a cada repetició. 0 és desactivat.",
+  'Start an empty workout': 'Comença un entrenament buit',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Comença un entrenament buit i hi vas afegint exercicis. Toca’l per fer una prova.',
+  'Muscles this week': 'Músculs aquesta setmana',
+  'Nothing trained yet this week.': 'Encara no has entrenat res aquesta setmana.',
+  'Tip of the day': 'Consell del dia',
+  'Quote of the day': 'Frase del dia',
 }

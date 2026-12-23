@@ -15,7 +15,7 @@ import { regionLevel } from '../lib/body-geometry-level.js'
 let CACHE = null                                  // shared across every mounted map
 let PENDING = null
 
-function useBodyPaths() {
+export function useBodyPaths() {
   const [paths, setPaths] = useState(CACHE)
   useEffect(() => {
     if (CACHE) return

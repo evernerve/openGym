@@ -1,0 +1,56 @@
+// A workout in History: its name and day, how long, how much and how many records, then every
+// exercise with its sets and the best one.
+import { memo, useMemo } from 'react'
+import { useStore } from '../store/useStore.js'
+import { cardLines } from '../lib/history-cards.ts'
+import { setLabel, sessionVolume, workoutDuration } from '../lib/history.ts'
+import { viewEntry, exUnitOf } from '../lib/ex-unit.js'
+import { speedUnitOf } from '../lib/speed.js'
+import { exOr } from '../lib/exercises.ts'
+import { exerciseNameFor, exerciseNameClass, dateLocale, t, tn } from '../lib/i18n.js'
+import { fmtDate, fmtDur, fmtVol } from '../lib/format.ts'
+import { workoutMediaCount } from './WorkoutMedia.jsx'
+import { workoutGymLabel } from '../lib/gym-inventory.ts'
+import { tappable } from '../lib/use-sheet-keyboard.js'
+import Icon from './Icon.jsx'
+
+function HistoryCard({ w, onOpen, tour }) {
+  const S = useStore(s => s.S)
+  const lines = useMemo(() => cardLines(w), [w])
+  const ms = workoutDuration(w), vol = sessionVolume(w, S)
+  const prs = Array.isArray(w.prs) ? w.prs.length : 0
+  const media = workoutMediaCount(w), gym = workoutGymLabel(S, w)
+  // The set as its exercise shows it: a lift kept in lb reads in lb (lib/ex-unit.js).
+  const best = l => {
+    if (!l.best) return ''
+    const e = viewEntry(S, { ...l.entry, sets: [l.best] })
+    return setLabel(l.id, { ...e.sets[0], rir: undefined, rpe: undefined }, e.target, speedUnitOf(S), exUnitOf(S, l.id))
+  }
+  return <div className="card hcard" data-tour={tour} {...tappable(() => onOpen(w))}>
+    <div className="hcard-t">{w.name || t('Workout')}</div>
+    <div className="hcard-d">{fmtDate(w.d, true)}{gym && <> · {gym}</>}</div>
+    <div className="hcard-n">
+      {ms >= 60000 && <span><Icon name="clock" />{fmtDur(ms)}</span>}
+      {vol > 0 && <span><Icon name="barbell" />{fmtVol(vol, S.unit)}</span>}
+      <span className={prs ? 'on' : ''}><Icon name="trophy" />{prs} PR</span>
+      {media > 0 && <span aria-label={tn('{0} photo or video', '{0} photos or videos', media)}><Icon name="image" />{media}</span>}
+    </div>
+    {lines.length > 0 && <div className="hcard-x">
+      <span className="hcard-h">{t('Exercise')}</span><span className="hcard-h end">{t('Best set')}</span>
+      {lines.map((l, i) => <HistoryLine key={i} l={l} ex={exOr(l.id)} best={best(l)} />)}
+    </div>}
+  </div>
+}
+
+const HistoryLine = ({ l, ex, best }) => <>
+  <span className="hcard-e">{l.sets} × <span className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</span></span>
+  <span className="hcard-b end">{l.pr && <Icon name="trophy" />}{best}</span>
+</>
+
+export default memo(HistoryCard)
+
+/** "December 2026" */
+export const monthName = month => {
+  const s = new Date(month + '-15T12:00:00').toLocaleDateString(dateLocale(), { month: 'long', year: 'numeric' })
+  return s.charAt(0).toLocaleUpperCase() + s.slice(1)
+}

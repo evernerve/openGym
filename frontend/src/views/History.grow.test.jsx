@@ -35,7 +35,7 @@ function mount(History) {
   act(() => root.render(<MemoryRouter><History /></MemoryRouter>))
   return host
 }
-const rows = host => host.querySelectorAll('.list .item').length
+const rows = host => host.querySelectorAll('.list .hcard').length
 
 describe('History grows as it is scrolled', () => {
   let History, PAGE
@@ -57,14 +57,14 @@ describe('History grows as it is scrolled', () => {
     install(150)
     const host = mount(History)
     expect(rows(host)).toBe(PAGE)
-    expect(host.querySelector('.list .item .tt').textContent).toBe('Push 149')
+    expect(host.querySelector('.list .hcard .hcard-t').textContent).toBe('Push 149')
     reachEnd()
     expect(rows(host)).toBe(2 * PAGE)
-    reachEnd()
+    reachEnd(); reachEnd(); reachEnd()
     expect(rows(host)).toBe(150)
     // all there: nothing left to observe
     expect(observers).toHaveLength(0)
-    expect(host.querySelector('.list .item:last-child .tt').textContent).toBe('Push 0')
+    expect(host.querySelector('.hmonth:last-of-type .hcard:last-child .hcard-t').textContent).toBe('Push 0')
   })
 
   it('coming back renders as many rows as before (so the scroll position can be restored)', async () => {

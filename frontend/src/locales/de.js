@@ -6183,4 +6183,10 @@ export default {
   "Hold each rep (s)": "Jede Wdh. halten (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Jede Wiederholung: in Position, {0} s halten, zurück in die Ruhe. Im Training zählt eine Anleitung für dich mit.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Für Reha und kontrollierte Übungen: bei jeder Wiederholung in der Position bleiben. 0 ist aus.",
+  'Start an empty workout': 'Leeres Training starten',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Startet ein leeres Training, Übungen fügst du unterwegs hinzu. Tippe für einen Probelauf darauf.',
+  'Muscles this week': 'Muskeln diese Woche',
+  'Nothing trained yet this week.': 'Diese Woche noch nichts trainiert.',
+  'Tip of the day': 'Tipp des Tages',
+  'Quote of the day': 'Spruch des Tages',
 }

@@ -77,7 +77,6 @@ import MobileOnboarding from './views/MobileOnboarding.jsx'
 import PermissionSteps from './views/PermissionSteps.jsx'
 import Home from './views/Home.jsx'
 import Profile from './views/Profile.jsx'
-import Measure from './views/Measure.jsx'
 import { tintCss } from './lib/streak-icons.js'
 import Plan from './views/Plan.jsx'
 import Workout from './views/Workout.jsx'
@@ -406,7 +405,6 @@ function Shell() {
     <Routes location={l}>
       <Route path="/home" element={<Home />} />
       <Route path="/profile" element={<Profile />} />
-      {isOn(S, 'body') && <Route path="/measure" element={<Measure />} />}
       {/* A module switched off (Settings → Modules, lib/modules.js) takes its screens with it: the
           route falls through to the catch-all redirect below. The data stays where it is. */}
       {isOn(S, 'checkin') && <Route path="/checkin" element={<CheckIn />} />}

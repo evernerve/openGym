@@ -6070,4 +6070,10 @@ export default {
   "Hold each rep (s)": "החזקה בכל חזרה (ש׳)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "כל חזרה: לתנוחה, החזק {0} ש׳, חזרה למנוחה. באימון מדריך סופר בשבילך.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "לשיקום ולעבודה מבוקרת: עצור בתנוחה בכל חזרה. 0 זה כבוי.",
+  'Start an empty workout': 'התחלת אימון ריק',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'מתחיל אימון ריק, ומוסיפים תרגילים תוך כדי. הקש לניסיון.',
+  'Muscles this week': 'שרירים השבוע',
+  'Nothing trained yet this week.': 'עדיין לא אומן כלום השבוע.',
+  'Tip of the day': 'הטיפ היומי',
+  'Quote of the day': 'הציטוט היומי',
 }

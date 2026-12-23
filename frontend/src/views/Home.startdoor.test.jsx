@@ -1,15 +1,12 @@
 // @vitest-environment happy-dom
-// The Workout tab's Start button and its today row both go straight
-// into today's planned session the moment there is one, and only fall through to the Start
-// screen when nothing is planned. So on any day with a routine, a freestyle session and the
-// "Other routines" list are unreachable — the only other way in, "Choose a different workout"
-// on the weigh-in sheet, does not exist with the weigh-in switched off. Home carries that door.
+// The Workout tab's Start button starts an empty workout whatever the day holds; today's planned
+// session is the row above it, and its templates are the list below.
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { useStore } from '../store/useStore.js'
 import { startFlow, dayOverrideSheet } from '../sheets.jsx'
-import { startPickerSheet, startOrPreview } from '../components/StartSheets.jsx'
+import { startOrPreview } from '../components/StartSheets.jsx'
 import Home from './Home.jsx'
 import { todayISO } from '../lib/format.ts'
 
@@ -44,32 +41,8 @@ const setS = (over = {}) => useStore.setState(s => ({
   user: null,
 }))
 const mount = () => act(() => root.render(<Home />))
-const door = () => [...host.querySelectorAll('button')].find(b => b.textContent.includes('Choose a different workout'))
 
-describe('Home — the way to the Start screen when a plan already owns today', () => {
-  it('offers the door on a planned day, where the Start button would start the plan', () => {
-    setS(); mount()
-    expect(door()).toBeTruthy()
-  })
-
-  it('opens the start picker (#930) without starting anything', () => {
-    setS(); mount()
-    act(() => { door().dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    expect(startPickerSheet).toHaveBeenCalled()
-    expect(startFlow).not.toHaveBeenCalled()
-  })
-
-  it('is still there on a rest day, where freestyle is the only thing left to start', () => {
-    setS({ week: {} }); mount()
-    expect(door()).toBeTruthy()
-  })
-
-  it('goes away once a session is running — that screen resumes it, it does not choose', () => {
-    setS({ active: { id: 'a', name: 'Push', start: Date.now(), cur: 0, entries: [] } })
-    mount()
-    expect(door()).toBeFalsy()
-  })
-
+describe('Home, the row of today', () => {
   it('reads an open editor on a saved workout as an edit, not as a session in progress', () => {
     setS({ active: { id: 'w', name: 'Push', start: 1000, cur: 0, entries: [], editingWorkoutId: 'w' } })
     mount()
@@ -89,23 +62,23 @@ describe('Home — the way to the Start screen when a plan already owns today', 
   })
 })
 
-// Today's plan in one tap; the picker once it is done (Discord, 12-2026), on a day without one, or
-// every time with Settings → Workout → Start button on "Let me pick" (#930).
 describe('the Start button', () => {
-  const start = () => { startPickerSheet.mockClear(); startOrPreview.mockClear(); act(() => host.querySelector('[data-tour="start"]').click()) }
-  it('starts today’s routine while it is still to do', () => {
-    setS(); mount(); start()
-    expect(startOrPreview).toHaveBeenCalledWith(['r1'])
-    expect(startPickerSheet).not.toHaveBeenCalled()
-  })
   it.each([
-    ['today is done', { workouts: [{ id: 'w1', d: todayISO(), routineIds: ['r1'], routineId: 'r1', entries: [] }] }],
-    ['nothing is planned', { week: {} }],
-    ['it is set to ask', { startPick: 'ask' }],
-  ])('opens the picker when %s', (_, over) => {
-    setS(over); mount(); start()
-    expect(startPickerSheet).toHaveBeenCalledTimes(1)
+    ['with today’s plan still to do', {}],
+    ['once today is done', { workouts: [{ id: 'w1', d: todayISO(), routineIds: ['r1'], routineId: 'r1', entries: [] }] }],
+    ['on a day off', { week: {} }],
+  ])('starts an empty workout %s', (_, over) => {
+    setS(over); mount()
+    startOrPreview.mockClear()
+    act(() => host.querySelector('[data-tour="start"]').click())
+    expect(startFlow).toHaveBeenCalledWith([])
     expect(startOrPreview).not.toHaveBeenCalled()
+  })
+  it('leaves today’s plan one tap away, on its row', () => {
+    setS(); mount()
+    startOrPreview.mockClear()
+    act(() => host.querySelector('.today-row').click())
+    expect(startOrPreview).toHaveBeenCalledWith(['r1'])
   })
   it('is gone while a workout runs', () => {
     setS({ active: { id: 'a', name: 'Push', start: Date.now(), cur: 0, entries: [] } }); mount()

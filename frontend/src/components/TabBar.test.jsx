@@ -86,13 +86,13 @@ describe('the tab icons and labels', () => {
   const label = el => el.querySelector('span:last-child').textContent
   it('labels every tab and uses one icon per concept', () => {
     act(() => { root.render(<TabBar />) })
-    expect(tabs().map(icon)).toEqual(['person', 'history', 'plus', 'dumbbell', 'ruler'])
-    expect(tabs().map(label)).toEqual(['Profile', 'History', 'Workout', 'Exercises', 'Measure'])
+    expect(tabs().map(icon)).toEqual(['person', 'history', 'plus', 'dumbbell', 'chart'])
+    expect(tabs().map(label)).toEqual(['Profile', 'History', 'Workout', 'Exercises', 'Stats'])
   })
-  it('has no Measure tab with the Body module off', () => {
+  it('keeps Stats with the Body module off', () => {
     act(() => { useStore.getState().update(s => { s.modules = { ...s.modules, body: false } }, false) })
     act(() => { root.render(<TabBar />) })
-    expect(tabs().map(label)).toEqual(['Profile', 'History', 'Workout', 'Exercises'])
+    expect(tabs().map(label)).toEqual(['Profile', 'History', 'Workout', 'Exercises', 'Stats'])
   })
 })
 
@@ -101,17 +101,17 @@ describe('the tab a screen without its own lights', () => {
   const lit = () => tabs().filter(b => b.classList.contains('on')).map(b => b.textContent)
   it.each([
     ['/home', 'Workout'], ['/plan', 'Workout'], ['/plan/r/one', 'Workout'], ['/journal', 'History'],
-    ['/progress-photos', 'Measure'], ['/measurements', 'Measure'], ['/muscles', 'Exercises'],
-    ['/stats', 'Profile'], ['/structural-balance', 'Profile'], ['/tools', 'Profile'], ['/settings', 'Profile'], ['/settings/units', 'Profile'], ['/checkin', 'Profile'],
+    ['/progress-photos', 'Stats'], ['/measurements', 'Stats'], ['/muscles', 'Exercises'],
+    ['/stats', 'Stats'], ['/structural-balance', 'Stats'], ['/tools', 'Profile'], ['/settings', 'Profile'], ['/settings/units', 'Profile'], ['/checkin', 'Profile'],
   ])('%s lights %s', (pathname, tab) => {
     where.loc = { pathname }
     act(() => { root.render(<TabBar />) })
     expect(lit()).toEqual([tab])
   })
 
-  it('Muscles opened from Stats lights Profile, the way its back button goes', () => {
+  it('Muscles opened from Stats lights Stats, the way its back button goes', () => {
     where.loc = { pathname: '/muscles', state: { from: '/stats' } }
     act(() => { root.render(<TabBar />) })
-    expect(lit()).toEqual(['Profile'])
+    expect(lit()).toEqual(['Stats'])
   })
 })

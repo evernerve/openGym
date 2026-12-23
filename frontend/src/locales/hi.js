@@ -6163,4 +6163,10 @@ export default {
   "Hold each rep (s)": "हर रेप में होल्ड (सेकंड)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "हर रेप: पोज़िशन में जाएँ, {0} सेकंड होल्ड करें, फिर आराम पर लौटें। वर्कआउट में गाइड आपके लिए गिनती करता है।",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "रीहैब और नियंत्रित एक्सरसाइज़ के लिए: हर रेप में पोज़िशन में रुकें। 0 का मतलब बंद।",
+  'Start an empty workout': 'खाली वर्कआउट शुरू करें',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'खाली वर्कआउट शुरू होता है, और आप चलते-चलते एक्सरसाइज़ जोड़ते हैं। आज़माने के लिए टैप करें।',
+  'Muscles this week': 'इस हफ़्ते की मांसपेशियाँ',
+  'Nothing trained yet this week.': 'इस हफ़्ते अभी कुछ ट्रेन नहीं हुआ।',
+  'Tip of the day': 'आज की टिप',
+  'Quote of the day': 'आज का विचार',
 }

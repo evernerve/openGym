@@ -29,8 +29,8 @@ import Tour, { _setAnchorWait } from './Tour.jsx'
 
 const clone = o => JSON.parse(JSON.stringify(o))
 const ANCHORS = ['today', 'start', 'plan-mode', 'home-routines', 'home-schedule', 'plan-menu', 'lib-search', 'lib-filters', 'set', 'tick', 'swipe', 'workout-more', 'finish', 'stats-tiles',
-  'settings-look', 'settings-units', 'settings-data', 'tab-profile', 'tab-history', 'tab-workout', 'tab-library', 'tab-measure', 'profile-stats', 'stats-back', 'settings-gear']
-const TABS = { 'tab-profile': '/profile', 'tab-history': '/history', 'tab-workout': '/home', 'tab-library': '/library', 'tab-measure': '/measure', 'home-schedule': '/plan', 'profile-stats': '/stats', 'stats-back': '/profile', 'settings-gear': '/settings' }
+  'settings-look', 'settings-units', 'settings-data', 'tab-profile', 'tab-history', 'tab-workout', 'tab-library', 'tab-stats', 'settings-gear']
+const TABS = { 'tab-profile': '/profile', 'tab-history': '/history', 'tab-workout': '/home', 'tab-library': '/library', 'tab-stats': '/stats', 'home-schedule': '/plan', 'settings-gear': '/settings' }
 let root, host, where, tapped, made
 function Screens({ skip = [] }) {
   const nav = useNavigate()
@@ -249,7 +249,7 @@ describe('the ways between screens', () => {
   it('Show me taps it for you', async () => {
     await run('go-stats')
     await click(btn('Show me'))
-    expect(tapped).toBe('profile-stats')
+    expect(tapped).toBe('tab-stats')
     expect(where).toBe('/stats')
     expect(step()).toBe('stats')
   })
@@ -257,8 +257,8 @@ describe('the ways between screens', () => {
     await run('stats', null, '/stats')
     await click(btn('Next'))
     await settle(300)
-    expect(step()).toBe('go-back')
-    await click(anchor('stats-back'))
+    expect(step()).toBe('go-profile')
+    await click(anchor('tab-profile'))
     expect(step()).toBe('go-settings')
     await click(anchor('settings-gear'))
     expect(where).toBe('/settings')
@@ -356,10 +356,10 @@ describe('the practice workout', () => {
     expect(useStore.getState().S.active).toBeFalsy()
     expect(where).toBe('/home')
   })
-  it('the practice is over before the way to Profile, on Workout', async () => {
+  it('the practice is over before the way to Stats, on Workout', async () => {
     await run('finish')
     await click(btn('Next'))
-    expect(step()).toBe('go-profile')
+    expect(step()).toBe('go-stats')
     expect(useStore.getState().tourSandbox).toBe(false)
     expect(where).toBe('/home')
   })
@@ -461,7 +461,7 @@ describe('Edit your data', () => {
     // poking at the copy
     await act(async () => { useStore.getState().update(s => { s.workouts = [] }) })
     await click(btn('Next'))
-    await click(anchor('tab-measure'))
+    await click(anchor('tab-stats'))
     // no weigh-in card in this stand-in: on to History (polled: the skip past a
     // missing anchor takes longer than 400 ms on a slow CI runner)
     await vi.waitFor(async () => { await settle(50); expect(step()).toBe('e-go-history') }, { timeout: 5000 })

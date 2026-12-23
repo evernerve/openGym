@@ -6163,4 +6163,10 @@ export default {
   "Hold each rep (s)": "每次保持（秒）",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "每一次：到位，保持 {0} 秒，回到放松。训练中会有引导帮你计数。",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "适合康复和控制训练：每一次都在该姿势停住。0 为关闭。",
+  'Start an empty workout': '开始空白训练',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': '开始一次空白训练，边练边添加动作。点一下试试。',
+  'Muscles this week': '本周肌肉',
+  'Nothing trained yet this week.': '本周还没有训练。',
+  'Tip of the day': '今日提示',
+  'Quote of the day': '今日一句',
 }

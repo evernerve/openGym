@@ -6163,4 +6163,10 @@ export default {
   "Hold each rep (s)": "매 반복 유지 (초)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "매 반복: 자세를 잡고 {0}초 유지한 뒤 휴식 자세로. 운동 중에는 가이드가 대신 세어 줘요.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "재활과 통제된 운동용: 매 반복마다 그 자세에서 멈춰요. 0이면 꺼짐.",
+  'Start an empty workout': '빈 운동 시작',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': '빈 운동을 시작하고, 하면서 운동을 추가해요. 눌러서 연습해 보세요.',
+  'Muscles this week': '이번 주 근육',
+  'Nothing trained yet this week.': '이번 주에는 아직 훈련한 부위가 없어요.',
+  'Tip of the day': '오늘의 팁',
+  'Quote of the day': '오늘의 한마디',
 }

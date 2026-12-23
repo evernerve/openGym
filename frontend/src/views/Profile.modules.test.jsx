@@ -42,12 +42,12 @@ describe('Profile follows the modules', () => {
     expect(heads().some(h => /week streak/.test(h))).toBe(true)
   })
 
-  it('Just training: none of them, and the ways to Stats, Tools and Settings stay', () => {
+  it('Just training: none of them, and your numbers and the way to Settings stay', () => {
     mountWith(presetModules('training'))
     expect(heads()).not.toContain('Body weight')
     expect(heads()).not.toContain('Check in')
     expect(heads().some(h => /week streak/.test(h))).toBe(false)
-    expect(host.querySelector('[data-tour="profile-stats"]')).toBeTruthy()
+    expect(host.querySelector('[data-profile-numbers]')).toBeTruthy()
     expect(host.querySelector('[data-tour="settings-gear"]')).toBeTruthy()
   })
 

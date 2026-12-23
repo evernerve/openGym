@@ -6242,4 +6242,10 @@ export default {
   "Hold each rep (s)": "প্রতি রেপে ধরে রাখা (সেকেন্ড)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "প্রতি রেপ: পজিশনে যান, {0} সেকেন্ড ধরে রাখুন, তারপর বিশ্রামে ফিরুন। ওয়ার্কআউটে গাইড আপনার হয়ে গুনে দেয়।",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "রিহ্যাব ও নিয়ন্ত্রিত ব্যায়ামের জন্য: প্রতি রেপে পজিশনে থামুন। 0 মানে বন্ধ।",
+  'Start an empty workout': 'খালি ওয়ার্কআউট শুরু করুন',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'খালি ওয়ার্কআউট শুরু হয়, আর আপনি করতে করতে ব্যায়াম যোগ করেন। চেষ্টা করতে ট্যাপ করুন।',
+  'Muscles this week': 'এই সপ্তাহের পেশি',
+  'Nothing trained yet this week.': 'এই সপ্তাহে এখনও কিছু ট্রেন করা হয়নি।',
+  'Tip of the day': 'আজকের পরামর্শ',
+  'Quote of the day': 'আজকের উক্তি',
 }

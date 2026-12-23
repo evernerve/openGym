@@ -6128,4 +6128,10 @@ export default {
   "Hold each rep (s)": "Tahan tiap repetisi (dtk)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Tiap repetisi: ke posisi, tahan {0} dtk, kembali istirahat. Saat latihan, panduan menghitungnya untukmu.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Untuk rehabilitasi dan gerakan terkontrol: diam di posisi pada tiap repetisi. 0 berarti mati.",
+  'Start an empty workout': 'Mulai latihan kosong',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Memulai latihan kosong, dan kamu menambah latihan sambil jalan. Ketuk untuk mencoba.',
+  'Muscles this week': 'Otot minggu ini',
+  'Nothing trained yet this week.': 'Belum ada yang dilatih minggu ini.',
+  'Tip of the day': 'Tips hari ini',
+  'Quote of the day': 'Kutipan hari ini',
 };

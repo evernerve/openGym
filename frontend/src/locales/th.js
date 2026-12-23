@@ -6174,4 +6174,10 @@ export default {
   "Hold each rep (s)": "ค้างทุกครั้ง (วิ)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "ทุกครั้ง: เข้าท่า ค้าง {0} วิ แล้วกลับไปพัก ระหว่างเวิร์กเอาต์มีตัวช่วยนับให้",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "สำหรับกายภาพบำบัดและการฝึกแบบควบคุม: ค้างในท่าทุกครั้ง 0 คือปิด",
+  'Start an empty workout': 'เริ่มการฝึกเปล่า',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'เริ่มการฝึกเปล่า แล้วเพิ่มท่าไปเรื่อย ๆ แตะเพื่อลองดู',
+  'Muscles this week': 'กล้ามเนื้อสัปดาห์นี้',
+  'Nothing trained yet this week.': 'สัปดาห์นี้ยังไม่ได้ฝึกอะไร',
+  'Tip of the day': 'เคล็ดลับประจำวัน',
+  'Quote of the day': 'คำคมประจำวัน',
 }

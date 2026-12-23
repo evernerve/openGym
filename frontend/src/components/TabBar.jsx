@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { t } from '../lib/i18n.js'
-import { isOn } from '../lib/modules.js'
 import Icon from './Icon.jsx'
 import { useConnectionTrouble } from './SyncBanner.jsx'
 import { retapTab } from '../lib/scroll-top.js'
@@ -25,11 +24,11 @@ export const START_HOLD_MS = 450
 // A screen without a tab of its own lights the tab it is opened from (Muscles from both).
 const PARENT = {
   plan: 'home', workout: 'home', journal: 'history',
-  measurements: 'measure', 'progress-photos': 'measure', muscles: 'library', community: 'library',
-  stats: 'profile', 'structural-balance': 'profile', tools: 'profile', settings: 'profile', checkin: 'profile', trainer: 'profile', assistants: 'profile',
+  measurements: 'stats', 'progress-photos': 'stats', 'structural-balance': 'stats', muscles: 'library', community: 'library',
+  tools: 'profile', settings: 'profile', checkin: 'profile', trainer: 'profile', assistants: 'profile',
 }
 
-/** Five tabs: Profile, History, Workout, Exercises, Measure. Workout is /home, where the app opens. */
+/** Five tabs: Profile, History, Workout, Exercises, Stats. Workout is /home, where the app opens. */
 export default function TabBar({ onPick }) {
   const nav = useNavigate()
   const hold = useRef(null)
@@ -42,7 +41,7 @@ export default function TabBar({ onPick }) {
   const trouble = useConnectionTrouble()
   if (!user && !isGuest) return null
   const cur = loc.pathname.split('/')[1] || 'home'
-  const parent = cur === 'muscles' && loc.state?.from === '/stats' ? 'profile' : PARENT[cur]
+  const parent = cur === 'muscles' && loc.state?.from === '/stats' ? 'stats' : PARENT[cur]
   const on = k => cur === k || parent === k
 
   // Root tabs are peers, not another level to unwind with Android Back. The tab you are already
@@ -76,8 +75,7 @@ export default function TabBar({ onPick }) {
         onPointerDown={holdStart} onPointerUp={holdEnd} onPointerLeave={holdEnd} onPointerCancel={holdEnd}
         onContextMenu={e => { if (!S.active && onPick) e.preventDefault() }} />
       <Tab active={on('library')} icon="dumbbell" label={t('Exercises')} onClick={() => switchTab('/library')} tour="tab-library" />
-      {/* Settings → Modules → Body off: nothing to measure, so no tab for it. */}
-      {isOn(S, 'body') && <Tab active={on('measure')} icon="ruler" label={t('Measure')} onClick={() => switchTab('/measure')} tour="tab-measure" />}
+      <Tab active={on('stats')} icon="chart" label={t('Stats')} onClick={() => switchTab('/stats')} tour="tab-stats" />
     </nav>
   )
 }

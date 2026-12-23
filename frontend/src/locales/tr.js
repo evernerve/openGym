@@ -6163,4 +6163,10 @@ export default {
   "Hold each rep (s)": "Her tekrarda tutma (sn)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Her tekrar: pozisyona gel, {0} sn tut, dinlenmeye dön. Antrenmanda bir rehber senin için sayar.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Rehabilitasyon ve kontrollü çalışma için: her tekrarda pozisyonda kal. 0 kapalı demek.",
+  'Start an empty workout': 'Boş antrenman başlat',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Boş bir antrenman başlatır, egzersizleri ilerledikçe eklersin. Denemek için dokun.',
+  'Muscles this week': 'Bu haftaki kaslar',
+  'Nothing trained yet this week.': 'Bu hafta henüz hiçbir şey çalışılmadı.',
+  'Tip of the day': 'Günün ipucu',
+  'Quote of the day': 'Günün sözü',
 }
