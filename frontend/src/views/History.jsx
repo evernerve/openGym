@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { t, tn } from '../lib/i18n.js'
-import { DayNoteRow, workoutDetailSheet, logPastWorkoutSheet, calendarSheet, menuSheet } from '../sheets.jsx'
+import { DayNoteRow, workoutDetailSheet, workoutOptionsSheet, logPastWorkoutSheet, calendarSheet, menuSheet } from '../sheets.jsx'
 import { Button } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import EmptyState from '../components/EmptyState.jsx'
@@ -33,6 +33,7 @@ export function historyRows(S) {
 // open. How far it had grown is kept for the session, so coming back (the back button, the edge
 // swipe) renders the same rows and the page lands where it was scrolled to.
 export const HISTORY_PAGE = 30
+const openCardMenu = w => workoutOptionsSheet(w, { card: true })
 let grownTo = HISTORY_PAGE
 
 export default function History() {
@@ -77,7 +78,7 @@ export default function History() {
     {rows.length ? <>{byMonth(more ? rows.slice(0, shown) : rows).map(g => <section key={g.month} className="hmonth">
       <div className="hmonth-h"><h2>{monthName(g.month)}</h2>{perMonth.get(g.month) > 0 && <span>{tn('{0} workout', '{0} workouts', perMonth.get(g.month))}</span>}</div>
       <div className="list">{g.rows.map(r => r.w
-        ? <HistoryCard key={r.w.id} w={r.w} tour={r.w === first ? 'history-row' : undefined} onOpen={workoutDetailSheet} />
+        ? <HistoryCard key={r.w.id} w={r.w} tour={r.w === first ? 'history-row' : undefined} onOpen={workoutDetailSheet} onMenu={openCardMenu} />
         : r.rec ? <RecoveryRow key={'rec-' + r.rec.id} r={r.rec} />
         : r.act ? <ActivityRow key={'act-' + r.act.id} a={r.act} />
         : <DayNoteRow key={'note-' + r.d} iso={r.d} note={r.note} />)}</div>

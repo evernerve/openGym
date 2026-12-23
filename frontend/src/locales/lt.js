@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Išsaugoti kaip kitą treniruotę",
   "Saved. It’s ready on the Workout tab.": "Išsaugota. Ji laukia skirtuke Treniruotė.",
   "Buttons for Claude": "Claude mygtukai",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopijavimas ir įklijavimas treniruotės skirtuke. Treniruotės failas atsidaro bet kuriuo atveju.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Kopijavimas treniruotės meniu, įklijavimas šalia pradžios mygtuko. Treniruotės failas atsidaro bet kuriuo atveju.",
   "Saved for {0}.": "Išsaugota datai: {0}.",
   "This file could not be opened.": "Šio failo atidaryti nepavyko.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

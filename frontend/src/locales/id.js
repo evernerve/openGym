@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Simpan sebagai latihan berikutnya",
   "Saved. It’s ready on the Workout tab.": "Tersimpan. Sudah siap di tab Latihan.",
   "Buttons for Claude": "Tombol untuk Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Salin dan tempel di tab Latihan. File latihan tetap bisa dibuka.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Salin di menu latihan, tempel di samping tombol Mulai. File latihan tetap bisa dibuka.",
   "Saved for {0}.": "Disimpan untuk {0}.",
   "This file could not be opened.": "File ini tidak bisa dibuka.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

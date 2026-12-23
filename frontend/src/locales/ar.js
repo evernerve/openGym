@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "حفظ كتمرين تالٍ",
   "Saved. It’s ready on the Workout tab.": "تم الحفظ. ستجده جاهزًا في تبويب التمرين.",
   "Buttons for Claude": "أزرار Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "النسخ واللصق في تبويب التمرين. ملف التمرين يُفتح في كل الأحوال.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "النسخ في قائمة التمرين، واللصق بجانب زر البدء. ملف التمرين يُفتح في كل الأحوال.",
   "Saved for {0}.": "تم الحفظ ليوم {0}.",
   "This file could not be opened.": "تعذّر فتح هذا الملف.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

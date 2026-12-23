@@ -18,7 +18,7 @@ import { queueOf, queueView } from '../lib/queue.ts'
 import { workoutsLeft } from '../lib/week-left.js'
 import { scheduleModeOf } from '../lib/rotation.js'
 import { Button } from '../components/ui.jsx'
-import { ClaudeRow } from '../components/ClaudeShare.jsx'
+import { PasteButton } from '../components/ClaudeShare.jsx'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { newRoutine, PlanMenuButton, RoutineList } from './Plan.jsx'
 import { glyphOf } from '../lib/glyphs.js'
@@ -213,7 +213,10 @@ export default function Home() {
       </div>}
       {/* openNutrition's fasting window (lib/sister-nutrition.js), when this device is linked. */}
       <FastingLine />
-      {!S.active && <Button variant="primary" className="home-start" icon="plus" data-tour="start" onClick={onStart}>{t('Start an empty workout')}</Button>}
+      {!S.active && <div className="home-start">
+        <Button variant="primary" icon="plus" data-tour="start" onClick={onStart}>{t('Start an empty workout')}</Button>
+        <PasteButton />
+      </div>}
       {/* Rotation mode has no week strip, and the today row starts what is planned, so a day
           changed for today had no way back to its day sheet (#1974). This is that way. */}
       {!S.active && rotating && todayOvr && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
@@ -221,8 +224,6 @@ export default function Home() {
       </div>}
       <SeasonDeco spot="home-hero" />
     </div>
-
-    <ClaudeRow />
 
     {/* Christmas (lib/seasonal.js): the advent calendar's card, 1 to 24 December, from the theme's chunk. */}
     <SeasonDeco spot="home-advent" />

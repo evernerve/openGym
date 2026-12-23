@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "ذخیره به‌عنوان تمرین بعدی",
   "Saved. It’s ready on the Workout tab.": "ذخیره شد. در زبانهٔ تمرین آماده است.",
   "Buttons for Claude": "دکمه‌های Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "کپی و چسباندن در زبانهٔ تمرین. فایل تمرین در هر حال باز می‌شود.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "کپی در منوی تمرین و چسباندن کنار دکمهٔ شروع. فایل تمرین در هر حال باز می‌شود.",
   "Saved for {0}.": "برای {0} ذخیره شد.",
   "This file could not be opened.": "این فایل باز نشد.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

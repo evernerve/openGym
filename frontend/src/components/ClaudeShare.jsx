@@ -1,7 +1,7 @@
-// Copy for Claude, paste from Claude (lib/claude-share.ts, docs/CLAUDE_SHARE.md): two buttons on the
-// Workout tab. Copy puts the last workout, its history and the routines on the clipboard as text in
-// one tap; Paste opens a box that takes Claude's answer, shows the workout in it, and saves it as the
-// next one only when the user says so. Nothing is sent anywhere by the app.
+// Workouts from Claude (lib/claude-share.ts, docs/CLAUDE_SHARE.md): a .colossus file opened with the app
+// starts at once, and the paste button beside Start takes the answer as text, shows the workout in it
+// and saves it only when the user says so. Copy for Claude is in a workout's menu (sheets.jsx
+// workoutOptionsSheet). Nothing is sent anywhere by the app.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -9,7 +9,7 @@ import { t } from '../lib/i18n.js'
 import { copyText } from '../lib/clipboard.js'
 import { exerciseNameText, fmtDate, fmtNum, todayISO } from '../lib/format.ts'
 import { exOr } from '../lib/exercises.ts'
-import { applyClaudePlan, isRunning, problemsText, readClaudeAnswer, textForClaude } from '../lib/claude-share.ts'
+import { applyClaudePlan, isRunning, problemsText, readClaudeAnswer } from '../lib/claude-share.ts'
 import { onWorkoutFile } from '../lib/workout-file.js'
 import { beginWorkout } from '../sheets.jsx'
 import { startOrPreview } from './StartSheets.jsx'
@@ -70,7 +70,8 @@ function PasteFromClaude({ close, given = '' }) {
     <h3>{t('Paste from Claude')}</h3>
     <textarea className="input" rows={plan ? 2 : 5} autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text}
       onChange={e => setText(e.target.value)} aria-label={t('Paste from Claude')} placeholder={t('Copy Claude’s answer and paste it here.')} style={{ marginBottom: 12 }} />
-    {!plan && <><input ref={file} type="file" accept=".json,.txt,.md,application/json,text/plain" hidden onChange={onFile} />
+    {!plan && <>{/* No accept list: Android greys out a file type it does not know. */}
+      <input ref={file} type="file" hidden onChange={onFile} />
       <Button icon="folder" onClick={() => file.current?.click()}>{t('Pick a file')}</Button><div style={{ height: 12 }} /></>}
     {text.trim() && !plan && <div className="small" role="alert" style={{ color: 'var(--gold-ink)', lineHeight: 1.4 }}>{t('There is no workout in this text. Copy Claude’s whole answer.')}</div>}
     {result?.problems && <>
@@ -132,14 +133,10 @@ export function useWorkoutFiles(ready) {
   }, [ready])
 }
 
-/** The Workout tab's row: copy in one tap, paste in a sheet. */
-export function ClaudeRow() {
-  // Settings → Workout: both can be put away; a file still opens.
+/** The small paste button beside Start on the Workout tab. */
+export function PasteButton() {
+  // Settings → Workout: it can be put away, with Copy for Claude in a workout's menu; a file still opens.
   const shown = useStore(s => s.S.claudeButtons !== false)
   if (!shown) return null
-  const copyLog = () => copy(textForClaude(useStore.getState().S), t('Copied. Now paste it in your chat with Claude.'))
-  return <div className="row" style={{ gap: 8, margin: '0 0 14px' }}>
-    <Button size="sm" variant="tinted" icon="copy" style={{ flex: 1 }} onClick={copyLog}>{t('Copy for Claude')}</Button>
-    <Button size="sm" variant="tinted" icon="clipboard" style={{ flex: 1 }} onClick={() => pasteFromClaudeSheet()}>{t('Paste from Claude')}</Button>
-  </div>
+  return <Button variant="tinted" className="home-paste" icon="clipboard" aria-label={t('Paste from Claude')} title={t('Paste from Claude')} onClick={() => pasteFromClaudeSheet()} />
 }

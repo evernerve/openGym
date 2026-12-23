@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "บันทึกเป็นการฝึกครั้งถัดไป",
   "Saved. It’s ready on the Workout tab.": "บันทึกแล้ว พร้อมอยู่ในแท็บการฝึก",
   "Buttons for Claude": "ปุ่มสำหรับ Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "คัดลอกและวางในแท็บออกกำลังกาย ไฟล์การออกกำลังกายเปิดได้เสมอ",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "คัดลอกในเมนูของการออกกำลังกาย วางข้างปุ่มเริ่ม ไฟล์การออกกำลังกายเปิดได้เสมอ",
   "Saved for {0}.": "บันทึกไว้สำหรับ {0} แล้ว",
   "This file could not be opened.": "เปิดไฟล์นี้ไม่ได้",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

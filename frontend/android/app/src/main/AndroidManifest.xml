@@ -74,6 +74,22 @@
                 <data android:mimeType="text/plain" />
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
+            <!-- Its own ending, whatever type the other app gives it, where the address shows the
+                 file's name. Often it does not (Downloads gives a number): then the filter above
+                 takes it, as Android knows no type for .colossus and calls it octet-stream. The
+                 pattern stops at the first dot, hence one line per dot before the ending. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.colossus" />
+                <data android:pathPattern=".*\\..*\\.colossus" />
+                <data android:pathPattern=".*\\..*\\..*\\.colossus" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.colossus" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

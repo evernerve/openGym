@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Enregistrer comme prochaine séance",
   "Saved. It’s ready on the Workout tab.": "Enregistré. Elle t’attend dans l’onglet Séance.",
   "Buttons for Claude": "Boutons pour Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Copier et coller dans l’onglet Séance. Un fichier de séance s’ouvre dans tous les cas.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Copier dans le menu d’une séance, coller à côté de Démarrer. Un fichier de séance s’ouvre dans tous les cas.",
   "Saved for {0}.": "Enregistré pour le {0}.",
   "This file could not be opened.": "Impossible d’ouvrir ce fichier.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

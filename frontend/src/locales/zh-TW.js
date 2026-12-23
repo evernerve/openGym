@@ -10,7 +10,7 @@ export default {
   "Save as next workout": "存為下次訓練",
   "Saved. It’s ready on the Workout tab.": "已儲存。已在「訓練」分頁準備好。",
   "Buttons for Claude": "Claude 按鈕",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "「訓練」分頁上的複製與貼上。無論開關，訓練檔案都能開啟。",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "複製在訓練的選單裡，貼上在開始按鈕旁。無論開關，訓練檔案都能開啟。",
   "Saved for {0}.": "已儲存到 {0}。",
   "This file could not be opened.": "無法開啟這個檔案。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

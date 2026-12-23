@@ -136,6 +136,7 @@ import { stampWorkout } from './lib/sync-merge.ts'
 import { hrLabel } from './lib/heart-rate.js'
 import { weeklyWeights } from './lib/bodyweight.js'
 import { workoutText } from './lib/workout-text.js'
+import { textForClaude } from './lib/claude-share.ts'
 import ShareWorkout from './components/ShareWorkout.jsx'
 import { streakInfo } from './lib/streak.ts'
 import { streakWeeks } from './lib/streak-explain.js'
@@ -4051,25 +4052,6 @@ function WorkoutDetail({ w, close, again }) {
       {unit.map(i => entryRow(w.entries[i], i))}
     </div>
   })
-  // Copied with the note as it stands in the box, which may not be saved yet.
-  const copyAsText = async () => {
-    const rec = { ...(st.workouts.find(x => sameWorkout(x, w)) || w), note: note.trim() }
-    toast(await copyText(workoutText(rec, { unit: st.unit, nameOf, speedUnit: speedUnitOf(st), warmups: countsWarmups(st), state: st })) ? t('Copied') : t('Could not copy'))
-  }
-  // A Garmin .fit activity (#447) of the saved record, for Garmin Connect's Import Data.
-  const exportFit = () => {
-    const rec = st.workouts.find(x => sameWorkout(x, w)) || w
-    let bytes
-    try { bytes = workoutFit(rec, { unit: st.unit, version: __APP_VERSION__ }) }
-    catch (e) { toast(t('Could not create the file')); return }
-    saveFitFile(new Blob([bytes], { type: 'application/vnd.ant.fit' }), fitFileName(rec))
-  }
-  const saveAsPdf = () => {
-    saveNote()
-    const rec = { ...(st.workouts.find(x => sameWorkout(x, w)) || w), note: note.trim() }
-    printWorkout(st, rec, { owner: useStore.getState().user?.name || '' })
-  }
-  const shareAsImage = () => shareWorkoutSheet(st.workouts.find(x => sameWorkout(x, w)) || w)
   // A combined session's entries carry a `rid`; group them into per-routine sections in merge
   // order, with each section's supersets paired inside it (sessionSections, which "Copy as text"
   // reads the workout through too). A legacy single-routine workout (one routineIds, or no rid
@@ -4081,56 +4063,7 @@ function WorkoutDetail({ w, close, again }) {
     saveNote()
     initial.current = latest.current.trim().slice(0, NOTE_MAX)
   }
-  const saveAsRoutine = () => confirmSheet({
-    title: t('Save as routine?'),
-    message: t('Create an independent routine from these exercise targets. Your workout history is kept.'),
-    confirmText: t('Save'),
-    onConfirm: () => {
-      let id
-      try { update(s => { id = saveSessionAsRoutine(s, w, w.name) }) }
-      catch (e) { toast(t(e.message)); return }
-      close()
-      nav('/plan/r/' + id)
-    }
-  })
-  // "Do the workout I just did": the session as a routine (the one Save as routine makes, never
-  // saved here) behind a link (components/RoutineShare.jsx).
-  const shareWithFriend = () => {
-    let routine
-    try { routine = routineFromSession(w, w.name, st.routines) } catch { toast(t('Nothing to share in this one.')); return }
-    shareRoutineSheet(routine)
-  }
-  // Matched the way the edits above are, not by id: a workout from before ids has none, and
-  // filtering on `x.id !== undefined` took every other one of them with it.
-  const deleteWorkout = () => confirmSheet({ title: t('Delete workout?'), message: t('This removes it from your history for good.') + mediaGoesToo(S().workouts.find(x => sameWorkout(x, w))), confirmText: t('Delete'), danger: true, onConfirm: () => { update(s => { s.workouts = s.workouts.filter(x => !sameWorkout(x, w)) }); close(); toast(t('Workout deleted')) } })
-  // The once-in-a-while things, in one menu over this sheet: when it happened, keeping it as a
-  // routine, getting it out of the app (on paper: the browser's print dialog or the phone's
-  // print sheet; .fit for Garmin Connect), and Delete on its own at the end.
-  const openOptions = () => {
-    flushNote()
-    menuSheet({
-      title: w.name,
-      sections: [
-        { items: [
-          { icon: 'calendar', label: t('Change date & time'), onClick: () => workoutDateSheet(w, close) },
-          { icon: 'stopwatch', label: t('Change duration'), onClick: () => workoutDurationSheet(w, close) },
-          { icon: 'plus', label: t('Save as routine'), onClick: saveAsRoutine },
-        ] },
-        { title: t('Share'), items: [
-          { icon: 'person', label: t('Share with a friend'), sub: t('As a routine they can do too'), onClick: shareWithFriend },
-          // A picture of the workout is a way to share it like the others, not Motivation's
-          // (Discord): it stays with the module off, only its streak line goes (ShareWorkout).
-          { icon: 'share', label: t('Share as image'), onClick: shareAsImage },
-          { icon: 'copy', label: t('Copy as text'), onClick: copyAsText },
-          { icon: 'note', label: t('Save as PDF'), onClick: saveAsPdf },
-          { icon: 'download', label: t('Export as .fit file'), onClick: exportFit },
-        ] },
-        { items: [
-          { icon: 'trash', label: t('Delete workout'), danger: true, onClick: deleteWorkout },
-        ] },
-      ],
-    })
-  }
+  const openOptions = () => { flushNote(); workoutOptionsSheet(w, { close }) }
   const groups = sessionSections(w.entries)
   const grouped = groups.length > 1 || (groups[0] && groups[0].rid && (w.routineIds || []).length > 1)
   const kcal = workoutKcal(st, w)
@@ -4197,6 +4130,83 @@ function WorkoutDetail({ w, close, again }) {
       </div>
     </div>
   </>
+}
+/**
+ * Everything a past workout can do once in a while, from its sheet and from the "..." on its card in
+ * History (`card`). `close` closes the workout's own sheet when it is open below. The record is read
+ * when an option is tapped, so a note just saved is in it.
+ */
+export function workoutOptionsSheet(w, { close = () => {}, card = false } = {}) {
+  const saved = () => S().workouts.find(x => sameWorkout(x, w)) || w
+  const nameOf = e => (EXIDX[e.id] ? exerciseNameFor(EXIDX[e.id]) : (e.n || e.id))
+  const copyAsText = async () => toast(await copyText(workoutText(saved(), { unit: S().unit, nameOf, speedUnit: speedUnitOf(S()), warmups: countsWarmups(S()), state: S() })) ? t('Copied') : t('Could not copy'))
+  // A Garmin .fit activity (#447) of the saved record, for Garmin Connect's Import Data.
+  const exportFit = () => {
+    let bytes
+    try { bytes = workoutFit(saved(), { unit: S().unit, version: __APP_VERSION__ }) }
+    catch (e) { toast(t('Could not create the file')); return }
+    saveFitFile(new Blob([bytes], { type: 'application/vnd.ant.fit' }), fitFileName(saved()))
+  }
+  const saveAsPdf = () => printWorkout(S(), saved(), { owner: useStore.getState().user?.name || '' })
+  const shareAsImage = () => shareWorkoutSheet(saved())
+  const saveAsRoutine = () => confirmSheet({
+    title: t('Save as routine?'),
+    message: t('Create an independent routine from these exercise targets. Your workout history is kept.'),
+    confirmText: t('Save'),
+    onConfirm: () => {
+      let id
+      try { useStore.getState().update(s => { id = saveSessionAsRoutine(s, w, w.name) }) }
+      catch (e) { toast(t(e.message)); return }
+      close()
+      nav('/plan/r/' + id)
+    }
+  })
+  // "Do the workout I just did": the session as a routine (the one Save as routine makes, never
+  // saved here) behind a link (components/RoutineShare.jsx).
+  const shareWithFriend = () => {
+    let routine
+    try { routine = routineFromSession(w, w.name, S().routines) } catch { toast(t('Nothing to share in this one.')); return }
+    shareRoutineSheet(routine)
+  }
+  // Matched the way the edits above are, not by id: a workout from before ids has none, and
+  // filtering on `x.id !== undefined` took every other one of them with it.
+  const deleteWorkout = () => confirmSheet({ title: t('Delete workout?'), message: t('This removes it from your history for good.') + mediaGoesToo(S().workouts.find(x => sameWorkout(x, w))), confirmText: t('Delete'), danger: true, onConfirm: () => { useStore.getState().update(s => { s.workouts = s.workouts.filter(x => !sameWorkout(x, w)) }); close(); toast(t('Workout deleted')) } })
+  const copyForClaude = async () => toast(await copyText(textForClaude(S(), saved())) ? t('Copied. Now paste it in your chat with Claude.') : t('Could not copy'))
+  const editWorkout = () => {
+    try { useStore.getState().update(s => { editCompletedSession(s, saved()) }); nav('/workout') }
+    catch (e) { toast(t(e.message)) }
+  }
+  const busy = !!S().active
+  // When it happened, keeping it as a routine, getting it out of the app (on paper: the browser's
+  // print dialog or the phone's print sheet; .fit for Garmin Connect), and Delete on its own at the end.
+  menuSheet({
+    title: w.name || t('Workout'),
+    sections: [
+      { items: [
+        ...(S().claudeButtons !== false ? [{ icon: 'copy', label: t('Copy for Claude'), onClick: copyForClaude }] : []),
+        // The workout's own sheet has these two as buttons.
+        ...(card ? [
+          { icon: 'pencil', label: t('Edit workout'), disabled: busy, onClick: editWorkout },
+          { icon: 'reset', label: t('Repeat today'), disabled: busy, onClick: () => repeatWorkout(saved(), close) },
+        ] : []),
+        { icon: 'calendar', label: t('Change date & time'), onClick: () => workoutDateSheet(w, close) },
+        { icon: 'stopwatch', label: t('Change duration'), onClick: () => workoutDurationSheet(w, close) },
+        { icon: 'plus', label: t('Save as routine'), onClick: saveAsRoutine },
+      ] },
+      { title: t('Share'), items: [
+        { icon: 'person', label: t('Share with a friend'), sub: t('As a routine they can do too'), onClick: shareWithFriend },
+        // A picture of the workout is a way to share it like the others, not Motivation's
+        // (Discord): it stays with the module off, only its streak line goes (ShareWorkout).
+        { icon: 'share', label: t('Share as image'), onClick: shareAsImage },
+        { icon: 'copy', label: t('Copy as text'), onClick: copyAsText },
+        { icon: 'note', label: t('Save as PDF'), onClick: saveAsPdf },
+        { icon: 'download', label: t('Export as .fit file'), onClick: exportFit },
+      ] },
+      { items: [
+        { icon: 'trash', label: t('Delete workout'), danger: true, onClick: deleteWorkout },
+      ] },
+    ],
+  })
 }
 // The workout as a picture (#453, redone in 1.4.5): "Share" on the finish summary and "Share as
 // image" in a past workout's options open components/ShareWorkout.jsx: four templates, your own

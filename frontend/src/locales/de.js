@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Als nächstes Training speichern",
   "Saved. It’s ready on the Workout tab.": "Gespeichert. Es liegt im Tab Training bereit.",
   "Buttons for Claude": "Knöpfe für Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopieren und Einfügen im Tab Training. Eine Trainingsdatei öffnet sich so oder so.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Kopieren im Menü eines Trainings, Einfügen neben Start. Eine Trainingsdatei öffnet sich so oder so.",
   "Saved for {0}.": "Gespeichert für {0}.",
   "This file could not be opened.": "Diese Datei ließ sich nicht öffnen.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

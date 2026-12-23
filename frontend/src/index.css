@@ -798,7 +798,9 @@ body.no-tabbar{--resume-h:0px}
 .resume-bar .icn{flex:none;color:var(--acc-ink)}
 .resume-bar .grow{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .resume-bar .resume-t{flex:none;color:var(--acc-ink);font-weight:600;font-variant-numeric:tabular-nums}
-.home-start{width:100%;margin-top:12px}
+.home-start{display:flex;gap:8px;margin-top:12px}
+.home-start .btn{flex:1;min-width:0}
+.home-start .home-paste{flex:none;width:52px;padding-inline:0}
 .home-routines-h{margin-top:24px}
 
 /* NOTE on every backdrop-filter pair in this file: the -webkit- line comes first and the
@@ -1609,6 +1611,9 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .hmonth-h span{flex:none;font-size:var(--fs-footnote);color:var(--label-2)}
 .hcard{margin:0;padding:14px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 190px}
 .hcard:active{background:var(--press-fill)}
+.hcard-top{display:flex;align-items:flex-start;gap:8px}
+.hcard-top>div{flex:1;min-width:0}
+.hcard-top .iconbtn{margin-top:-4px;margin-inline-end:-4px;background:none;color:var(--label-2)}
 .hcard-t{font-size:var(--fs-body);font-weight:600;overflow-wrap:anywhere}
 .hcard-d{margin-top:1px;font-size:var(--fs-footnote);color:var(--label-2)}
 .hcard-n{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:var(--fs-subhead);font-variant-numeric:tabular-nums}

@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
-// The two Claude buttons on the Workout tab: copy in one tap, and an answer pasted back, shown,
-// and saved as today's workout, where the tab's own row picks it up.
+// Claude's buttons: copy in a workout's menu, and an answer pasted on the Workout tab, shown, and saved as today's workout, where the tab's own row picks it up.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router-dom'
@@ -14,6 +13,7 @@ vi.mock('../lib/clipboard.js', () => ({ copyText: async v => { m.copied.push(v);
 vi.mock('./StartSheets.jsx', () => ({ startOrPreview: ids => m.started.push(ids), startPickerSheet: () => {}, previewSheet: () => {} }))
 
 import Home from '../views/Home.jsx'
+import History from '../views/History.jsx'
 import { openWorkoutText, pasteFromClaudeSheet, useWorkoutFiles } from './ClaudeShare.jsx'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -40,11 +40,27 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove() })
 
 describe('Claude on the Workout tab', () => {
-  it('copies in one tap', async () => {
+  it('has a small paste button beside Start, and nothing to copy', async () => {
     await show(<Home />)
-    await click(button('Copy for Claude'))
-    expect(m.copied[0]).toContain('Push [r1]')
-    expect(toasts[0]).toContain('Copied')
+    const start = host.querySelector('.home-start')
+    expect([...start.querySelectorAll('button')].map(b => b.getAttribute('aria-label') || b.textContent)).toEqual(['Start an empty workout', 'Paste from Claude'])
+    expect(button('Copy for Claude')).toBeUndefined()
+  })
+
+  it('copies one workout from the "..." on its card in History, without opening the card', async () => {
+    const sheets = []
+    useUI.setState({ openSheet: render => { sheets.push(render); return { close } } })
+    const w = { id: 'w1', d: '2026-12-22', name: 'Push', prs: [], entries: [{ id: '0025', sets: [{ w: 60, r: 8, done: true }] }] }
+    useStore.getState().update(s => { s.workouts = [w, { ...w, id: 'w0', d: '2026-12-20', name: 'Legs' }] })
+    await show(<History />)
+    await click(host.querySelector('.hcard [aria-label="Workout options"]'))
+    expect(sheets).toHaveLength(1)
+    await show(sheets[0](close))
+    const items = [...host.querySelectorAll('.menu-item')]
+    expect(items.map(x => x.textContent)).toEqual(expect.arrayContaining(['Edit workout', 'Repeat today', 'Delete workout']))
+    await click(items.find(x => x.textContent.includes('Copy for Claude')))
+    expect(m.copied).toHaveLength(1)
+    expect(m.copied[0]).toMatch(/^Colossus workout: Push, 2026-12-22, kg\n.*\[0025\]: 60x8$/)
   })
 
   it('shows a pasted workout, saves it, and the tab offers it today', async () => {
@@ -76,11 +92,10 @@ describe('Claude on the Workout tab', () => {
     expect(useStore.getState().S.queue).toBeNull()
   })
 
-  it('hides both buttons when the setting is off', async () => {
+  it('hides the paste button when the setting is off', async () => {
     useStore.getState().update(s => { s.claudeButtons = false })
     await show(<Home />)
-    expect(button('Copy for Claude')).toBeUndefined()
-    expect(button('Paste from Claude')).toBeUndefined()
+    expect(host.querySelector('[aria-label="Paste from Claude"]')).toBeNull()
   })
 
   it('starts a workout opened from a file', () => {

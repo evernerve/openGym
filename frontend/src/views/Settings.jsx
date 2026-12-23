@@ -720,9 +720,9 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Switch aria-label={t('Preview before starting')} checked={S.previewStart === true}
             onChange={v => update(s => { if (v) s.previewStart = true; else delete s.previewStart })} />
         </Row>
-        {/* The Copy and Paste buttons on the Workout tab (components/ClaudeShare.jsx). */}
+        {/* Copy for Claude in a workout's menu and Paste beside Start (components/ClaudeShare.jsx). */}
         <Row icon="copy" iconTint="var(--blue)" title={t('Buttons for Claude')}
-          subtitle={t('Copy and paste on the Workout tab. A workout file opens either way.')}>
+          subtitle={t('Copy in a workout’s menu, paste beside Start. A workout file opens either way.')}>
           <Switch aria-label={t('Buttons for Claude')} checked={S.claudeButtons !== false}
             onChange={v => update(s => { if (v) delete s.claudeButtons; else s.claudeButtons = false })} />
         </Row>

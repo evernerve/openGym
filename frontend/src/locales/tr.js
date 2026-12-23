@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Sonraki antrenman olarak kaydet",
   "Saved. It’s ready on the Workout tab.": "Kaydedildi. Antrenman sekmesinde hazır.",
   "Buttons for Claude": "Claude düğmeleri",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Antrenman sekmesinde kopyala ve yapıştır. Antrenman dosyası her durumda açılır.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Kopyalama antrenmanın menüsünde, yapıştırma Başlat’ın yanında. Antrenman dosyası her durumda açılır.",
   "Saved for {0}.": "{0} için kaydedildi.",
   "This file could not be opened.": "Bu dosya açılamadı.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

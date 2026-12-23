@@ -1,29 +1,24 @@
 // Copy for Claude, paste from Claude (docs/CLAUDE_SHARE.md). The phone is the only place the
-// training log lives: one tap copies what an analysis needs as text, the user pastes it in their
-// chat with Claude, and pastes the answer back here.
+// training log lives: a workout's menu in History copies it as text for a chat with Claude, and the
+// answer comes back as a .colossus file, or pasted.
 //
-//   textForClaude(S)            the last workout set by set, earlier sessions of the exercises in
-//                               the templates, the templates, body weight, and how to answer
+//   textForClaude(S, w)         one workout set by set, short: nothing else is in it
 //   readClaudeAnswer(text)      finds the plan block in an answer → plan, or null
 //   applyClaudePlan(S, plan)    that plan as the next workout (next-workout.ts), S mutated only
 //                               when all of it fits → { routine, target } or { problems }
 //
 // The text and the problems are for Claude, so they are English on purpose and never go through t().
-import { effectiveRoutines, modeOf, nextTrainingDay, isPerSide } from './history.ts'
+import { modeOf, isPerSide } from './history.ts'
 import { exOr } from './exercises.ts'
 import { isFailureSet, isWarmupRow } from './workout-model.ts'
 import { createRoutine } from './routine-write.ts'
 import { resolveExercise } from './log-workout.ts'
 import { planNextWorkout } from './next-workout.ts'
-import { isoOf, todayISO } from './format.ts'
+import { isoOf } from './format.ts'
 import type { NextProblem, NextSet, NextTarget } from './next-workout.ts'
 import type { Entry, Routine, RoutineSlot, SetRow, State, Workout } from '../types/model.ts'
 
 export const PLAN_VERSION = 1
-/** Long enough for a good look back, short enough to paste into a chat from a phone. */
-export const MAX_CHARS = 14000
-const LOOK_BACK = [5, 4, 3, 2, 1]
-const MAX_TEMPLATES = 10
 const MAX_ANSWER = 100000
 
 const num = (v: unknown): string => String(Math.round((Number(v) || 0) * 100) / 100)
@@ -53,10 +48,9 @@ function setText(s: SetRow): string {
   const kind = s.type && !['straight', 'dropset', 'warmup'].includes(String(s.type)) ? ` ${s.type}` : ''
   return [sides + drops + (isWarmupRow(s) ? 'w' : '') + kind, ...extra].join(' ')
 }
-const doneSets = (e: Entry): SetRow[] => (e.sets || []).filter(s => s && s.done)
-const setsText = (e: Entry, warmups: boolean): string => doneSets(e).filter(s => warmups || !isWarmupRow(s)).map(setText).join(', ')
+const setsText = (e: Entry): string => (e.sets || []).filter(s => s && s.done).map(setText).join(', ')
 
-/** What the template asks for: "3x8-10 at 60, rest 120s". */
+/** What was planned: "3x8-10 at 60". */
 function slotText(c: RoutineSlot | Record<string, unknown>, id: string): string {
   const cfg = { ...c, id } as RoutineSlot & Record<string, unknown>
   const mode = modeOf(cfg)
@@ -64,70 +58,27 @@ function slotText(c: RoutineSlot | Record<string, unknown>, id: string): string 
   return [
     `${num(cfg.sets || 1)}x${mode === 'cardio' ? num(cfg.min) + 'min' : mode === 'time' ? num(cfg.sec) + 's' : reps}`
       + (mode !== 'cardio' && Number(cfg.weight) ? ` at ${num(cfg.weight)}` : ''),
-    ...(isPerSide(cfg) ? ['per side (reps count both sides)'] : []),
-    ...(cfg.restSec ? [`rest ${num(cfg.restSec)}s`] : []),
-    ...(cfg.prog ? [`rule ${cfg.prog}`] : []),
-    ...(oneLine(cfg.note) ? [`note: ${oneLine(cfg.note)}`] : []),
+    ...(isPerSide(cfg) ? ['per side'] : []),
   ].join(', ')
 }
 
-const byDate = (a: Workout, b: Workout): number => String(b.d).localeCompare(String(a.d)) || (b.start || 0) - (a.start || 0)
-const routineIds = (w: Workout): string[] => (Array.isArray(w.routineIds) ? w.routineIds : w.routineId ? [w.routineId] : [])
-
-const howToAnswer = (unit: string): string => `HOW TO ANSWER
-Look at the last workout against the earlier sessions and the template. Say briefly what went well, what stalled and what you change, with the numbers behind it. Then suggest the next workout and end with ONE code block in exactly this form. I copy your answer and paste it into the app.
-{"gymplan":${PLAN_VERSION},"template":"<template id>","unit":"${unit}","note":"<why, one or two sentences>","exercises":[{"id":"<exercise id>","rest":120,"sets":["40x5w","60x8","60x8"]}]}
-- A set is weightxreps ("60x8"), "bwx10" for bodyweight, "30s" or "10x30s" for a hold. A trailing w is a warm-up. Warm-ups go first, and only the ones you list are done.
-- "rest" is seconds and optional. Exercises you leave out open as the template has them.
-- Only exercises of that template. Leave out cardio and "per side" exercises: the block cannot set them.
-- For other exercises, use "new":"<name>" instead of "template". That makes a new template, and there "id" can also be an exercise's plain name.
-- Add "date":"YYYY-MM-DD" only if I ask for a certain day. Otherwise it waits until I train.`
-
-/** The whole text. Shortened by looking back fewer sessions when it would be long to paste. */
-export function textForClaude(S: State, today: string = todayISO()): string {
-  const unit = S.unit === 'lb' ? 'lb' : 'kg'
-  const log = [...(S.workouts || [])].filter(w => w && String(w.d) <= today).sort(byDate)
-  const last = log[0]
-  const routines = S.routines || []
-  const lastUse = (r: Routine): string => log.find(w => routineIds(w).includes(r.id))?.d || ''
-  const next = effectiveRoutines(S, today)[0] || nextTrainingDay(S, today)?.routine
-  const shown = [...routines].sort((a, b) => Number(b.id === next?.id) - Number(a.id === next?.id) || lastUse(b).localeCompare(lastUse(a))).slice(0, MAX_TEMPLATES)
-
-  const head = [
-    `GYM LOG for Claude, ${today}. All weights in ${unit}.`,
-    'Sets are weight x reps. bw = bodyweight, w = warm-up, F = to failure, RIR/RPE = effort, > = drop set. [..] is the exercise id.',
-  ].join('\n')
-  const lastText = !last ? 'LAST WORKOUT\nNone logged yet.' : [
-    `LAST WORKOUT: ${oneLine(last.name, 80) || 'Workout'}, ${last.d}${last.start && last.end && last.end > last.start ? `, ${Math.round((last.end - last.start) / 60000)} min` : ''}${last.bw ? `, body weight ${num(last.bw)}` : ''}`,
-    ...(oneLine(last.note) ? [`Note: ${oneLine(last.note, 500)}`] : []),
-    ...(last.entries || []).map(e => {
+/**
+ * One workout, as short as it can be and still be judged: its sets, what was planned, records and
+ * notes. Nothing about other days and no instructions: the chat it is pasted in keeps those.
+ */
+export function textForClaude(S: State, w: Workout): string {
+  const min = w.start && w.end && w.end > w.start ? Math.round((w.end - w.start) / 60000) : 0
+  return [
+    ['Colossus workout: ' + (oneLine(w.name, 80) || 'Workout'), w.d, ...(min ? [`${min} min`] : []), S.unit === 'lb' ? 'lb' : 'kg', ...(w.bw ? [`body weight ${num(w.bw)}`] : [])].join(', '),
+    ...(oneLine(w.note) ? [`Note: ${oneLine(w.note, 500)}`] : []),
+    ...(w.entries || []).map(e => {
       const planned = e.planned || e.target
-      return `- ${nameOf(e.id)} [${e.id}]: ${setsText(e, true) || 'skipped'}`
-        + (planned && (planned.sets || planned.reps) ? ` | plan ${slotText({ ...planned, note: undefined, prog: undefined }, e.id)}` : '')
-        + ((last.prs || []).includes(e.id) ? ' | record' : '')
+      return `${nameOf(e.id)} [${e.id}]: ${setsText(e) || 'skipped'}`
+        + (planned && (planned.sets || planned.reps) ? ` | plan ${slotText(planned, e.id)}` : '')
+        + ((w.prs || []).includes(e.id) ? ' | record' : '')
         + (oneLine(e.note) ? ` | note: ${oneLine(e.note)}` : '')
     }),
   ].join('\n')
-  const templates = shown.length ? ['TEMPLATES', ...shown.map(r => [
-    `${oneLine(r.name, 80)} [${r.id}]${r.id === next?.id ? ' (planned next)' : ''}${lastUse(r) ? `, last done ${lastUse(r)}` : ''}`,
-    ...(r.ex || []).map(c => `- ${nameOf(c.id)} [${c.id}]: ${slotText(c, c.id)}`),
-  ].join('\n'))].join('\n') : 'TEMPLATES\nNone yet. Answer with "new".'
-  const weighIns = (S.bodyweight || []).filter(b => b && b.w && String(b.d) <= today).slice(-6)
-  const weight = weighIns.length ? `BODY WEIGHT\n${weighIns.map(b => `${b.d}: ${num(b.w)}`).join(', ')}` : ''
-  const recent = log.length > 1 ? `RECENT WORKOUTS\n${log.slice(0, 10).map(w => `${w.d} ${oneLine(w.name, 60) || 'Workout'}`).join(', ')}` : ''
-
-  const ids = [...new Set([...(last?.entries || []).map(e => e.id), ...shown.flatMap(r => (r.ex || []).map(c => c.id))])]
-  const history = (n: number): string => {
-    const lines = ids.flatMap(id => {
-      const past = log.slice(1).flatMap(w => (w.entries || []).filter(e => e.id === id && setsText(e, false)).map(e => `${w.d}: ${setsText(e, false)}${oneLine(e.note) ? ` (${oneLine(e.note, 120)})` : ''}`)).slice(0, n)
-      return past.length ? [`- ${nameOf(id)} [${id}]: ${past.join(' ; ')}`] : []
-    })
-    return lines.length ? ['EARLIER SESSIONS (newest first, work sets)', ...lines].join('\n') : ''
-  }
-  const build = (n: number): string => [head, lastText, history(n), templates, recent, weight, howToAnswer(unit)].filter(Boolean).join('\n\n')
-  let text = ''
-  for (const n of LOOK_BACK) { text = build(n); if (text.length <= MAX_CHARS) break }
-  return text
 }
 
 export interface ClaudePlan { template?: string; new?: string; unit?: string; note?: string; date?: string; exercises: { id: string; rest?: number; sets: string[] }[] }
@@ -248,8 +199,12 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
     if (made.problems) return { problems: made.problems }
     routineId = made.routine.id
   }
-  const routine = (draft.routines || []).find(r => r.id === routineId)
-  if (!routine) return { problems: [{ field: 'template', problem: `there is no template with the id "${oneLine(routineId, 60)}"` }] }
+  // By id, or by name: a copied workout names its template and carries no id.
+  const all = draft.routines || []
+  const named = all.filter(r => String(r.name || '').trim().toLowerCase() === routineId.trim().toLowerCase())
+  const routine = all.find(r => r.id === routineId) || (named.length === 1 ? named[0] : undefined)
+  if (!routine) return { problems: [{ field: 'template', problem: named.length ? `more than one template is called "${oneLine(routineId, 60)}"` : `there is no template "${oneLine(routineId, 60)}". There are: ${all.slice(0, 30).map(r => oneLine(r.name, 60)).join(', ') || 'none'}` }] }
+  routineId = routine.id
   const planned = planNextWorkout(draft, {
     routine_id: routineId, unit: p.unit as 'kg' | 'lb',
     ...(p.note ? { note: String(p.note) } : {}), ...(p.date ? { date: String(p.date) } : {}),
@@ -260,7 +215,11 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
       return { exercise: making ? routine.ex![i]!.id : e.id, sets: e.sets, ...(position ? { position } : {}) }
     }),
   }, now)
-  if (planned.problems) return { problems: planned.problems }
+  if (planned.problems) {
+    // Claude may never have seen the template, so a wrong exercise is answered with the right ones.
+    const holds = planned.problems.some(x => x.problem.includes(' is not in ')) ? [{ field: 'template', problem: `"${oneLine(routine.name, 60)}" holds: ${(routine.ex || []).map(c => `${nameOf(c.id)} [${c.id}]`).join(', ')}` }] : []
+    return { problems: [...planned.problems, ...holds] }
+  }
   Object.assign(S, draft)
   return { routine, target: planned.target, created: making }
 }

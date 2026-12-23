@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Spara som nästa pass",
   "Saved. It’s ready on the Workout tab.": "Sparat. Det ligger redo på fliken Pass.",
   "Buttons for Claude": "Knappar för Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopiera och klistra in på fliken Träning. En träningsfil öppnas ändå.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Kopiera i ett träningspass meny, klistra in bredvid Starta. En träningsfil öppnas ändå.",
   "Saved for {0}.": "Sparat för {0}.",
   "This file could not be opened.": "Filen kunde inte öppnas.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "次のトレーニングとして保存",
   "Saved. It’s ready on the Workout tab.": "保存しました。トレーニングタブに用意できています。",
   "Buttons for Claude": "Claude用ボタン",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "ワークアウトタブのコピーと貼り付け。ワークアウトファイルはどちらでも開けます。",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "コピーはワークアウトのメニュー、貼り付けは開始ボタンの横。ワークアウトファイルはどちらでも開けます。",
   "Saved for {0}.": "{0}の分として保存しました。",
   "This file could not be opened.": "このファイルを開けませんでした。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "अगले वर्कआउट के रूप में सहेजें",
   "Saved. It’s ready on the Workout tab.": "सहेजा गया। यह वर्कआउट टैब में तैयार है।",
   "Buttons for Claude": "Claude के बटन",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "वर्कआउट टैब पर कॉपी और पेस्ट। वर्कआउट फ़ाइल हर हाल में खुलती है।",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "वर्कआउट के मेनू में कॉपी, शुरू बटन के पास पेस्ट। वर्कआउट फ़ाइल हर हाल में खुलती है।",
   "Saved for {0}.": "{0} के लिए सहेजा गया।",
   "This file could not be opened.": "यह फ़ाइल नहीं खुल सकी।",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

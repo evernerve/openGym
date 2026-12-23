@@ -11,7 +11,7 @@ export default {
   "Save as next workout": "Uložit jako další trénink",
   "Saved. It’s ready on the Workout tab.": "Uloženo. Čeká na kartě Trénink.",
   "Buttons for Claude": "Tlačítka pro Claude",
-  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopírování a vložení na kartě Trénink. Soubor s tréninkem se otevře vždy.",
+  "Copy in a workout’s menu, paste beside Start. A workout file opens either way.": "Kopírování v nabídce tréninku, vložení vedle tlačítka Start. Soubor s tréninkem se otevře vždy.",
   "Saved for {0}.": "Uloženo na {0}.",
   "This file could not be opened.": "Tento soubor se nepodařilo otevřít.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---

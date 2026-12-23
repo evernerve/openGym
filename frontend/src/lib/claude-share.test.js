@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { applyClaudePlan, MAX_CHARS, parseSet, problemsText, readClaudeAnswer, textForClaude } from './claude-share.ts'
+import { applyClaudePlan, parseSet, problemsText, readClaudeAnswer, textForClaude } from './claude-share.ts'
 import { buildSessionEntries } from './session-start.js'
 import { effectiveRoutineIds } from './history.ts'
 
@@ -22,30 +22,18 @@ const answer = (block, before = 'Bench moved well.\n```json\n', after = '\n```\n
 const PLAN = { gymplan: 1, template: 'r1', unit: 'kg', note: 'Both sets near 8', exercises: [{ id: '0025', rest: 150, sets: ['40x5w', '62.5x8', '62.5x8'] }] }
 
 describe('textForClaude', () => {
-  it('has the last workout set by set, what came before, the templates and how to answer', () => {
-    const text = textForClaude(state(), TODAY)
-    expect(text).toContain('LAST WORKOUT: Push, 2026-12-22, 62 min')
+  it('has the one workout, set by set, and nothing else', () => {
+    const S = state()
+    const text = textForClaude(S, S.workouts[1])
+    expect(text.split('\n')).toHaveLength(3)
+    expect(text).toContain('Colossus workout: Push, 2026-12-22, 62 min, kg\nNote: Slept badly\n')
     expect(text).toContain('[0025]: 40x5w, 60x8 RIR2, 60x7 F | plan 2x8 at 60 | record | note: grip slipped')
-    expect(text).toContain('Note: Slept badly')
-    expect(text).toContain('[0025]: 2026-12-15: 57.5x8, 57.5x7 F')
-    expect(text).toContain('Push [r1], last done 2026-12-22')
-    expect(text).toContain('[0025]: 3x8-10 at 60, rest 120s, rule double')
-    expect(text).toContain('Legs [r2]')
-    expect(text).toContain('2026-12-20: 80.4')
-    expect(text).toContain('"gymplan":1')
+    expect(text).not.toMatch(/2026-12-15|Legs|gymplan/)
   })
-  it('writes holds, cardio, drops, bodyweight and both sides', () => {
+  it('writes holds, cardio, drops, bodyweight and both sides, and an empty workout', () => {
     const entries = [{ id: 'a', sets: [{ sec: 45, w: 0, done: true }, { min: 20, speed: 10, incline: 2, done: true }, set(20, 8, { type: 'dropset', drops: [{ w: 15, r: 6 }] }), set(0, 12), { done: true, sides: { L: { w: 10, r: 8 }, R: { w: 10, r: 7 } } }] }]
-    expect(textForClaude(state({ workouts: [workout(TODAY, 60, { entries })] }), TODAY)).toContain('45s, 20min 10km/h 2%, 20x8>15x6, bwx12, L10x8/R10x7')
-  })
-  it('works with an empty app, and stays short with years of history', () => {
-    expect(textForClaude(state({ routines: [], workouts: [], bodyweight: [] }), TODAY)).toContain('None logged yet')
-    const ids = ['0025', '0098', '0043', '0294', '0032', '0085', '0047', '0314']
-    const routines = Array.from({ length: 8 }, (_, i) => ({ id: 'r' + i, name: 'Day ' + i, ex: ids.map(id => ({ id, sets: 4, reps: 10, weight: 50 })) }))
-    const workouts = Array.from({ length: 300 }, (_, i) => workout(new Date(Date.UTC(2026, 11, 23 - i)).toISOString().slice(0, 10), 60, { entries: ids.map(id => ({ id, sets: Array.from({ length: 5 }, () => set(102.5, 10, { rir: 1 })) })) }))
-    const text = textForClaude(state({ routines, workouts }), TODAY)
-    expect(text.length).toBeLessThanOrEqual(MAX_CHARS)
-    expect(text).toContain('EARLIER SESSIONS')
+    expect(textForClaude(state(), workout(TODAY, 60, { entries }))).toContain('45s, 20min 10km/h 2%, 20x8>15x6, bwx12, L10x8/R10x7')
+    expect(textForClaude(state({ unit: 'lb' }), { id: 'x', d: TODAY, name: '', entries: [] })).toBe('Colossus workout: Workout, 2026-12-23, lb')
   })
 })
 
@@ -53,7 +41,7 @@ describe('reading the answer', () => {
   it('finds the block in a whole answer, with curly quotes too, and nothing in other text', () => {
     expect(readClaudeAnswer(answer(PLAN))).toEqual(PLAN)
     expect(readClaudeAnswer(answer(PLAN, 'A {brace} first. ').replace(/"/g, '”'))).toEqual(PLAN)
-    for (const x of ['', null, 'nothing here', '{"a":1}', '{"gymplan":1', textForClaude(state(), TODAY).split('HOW TO ANSWER')[0]]) expect(readClaudeAnswer(x)).toBeNull()
+    for (const x of ['', null, 'nothing here', '{"a":1}', '{"gymplan":1', textForClaude(state(), state().workouts[1])]) expect(readClaudeAnswer(x)).toBeNull()
   })
   it('reads sets strictly', () => {
     expect(parseSet('60x8')).toEqual({ weight: 60, reps: 8 })
@@ -83,6 +71,14 @@ describe('applyClaudePlan', () => {
     expect(S.routines).toHaveLength(3)
     const [e] = buildSessionEntries({ ...S, active: { d: TODAY } }, S.routines[2])
     expect(e.sets.map(s => Math.round(s.w))).toEqual([20, 45, 45])
+  })
+  it('takes a template by its name, and says what there is when it does not know one', () => {
+    const S = state()
+    expect(applyClaudePlan(S, { ...PLAN, template: ' push ' }, NOW).routine.id).toBe('r1')
+    expect(problemsText(applyClaudePlan(state(), { ...PLAN, template: 'Pull' }, NOW).problems)).toContain('There are: Push, Legs')
+    expect(problemsText(applyClaudePlan(state(), { ...PLAN, exercises: [{ id: '0043', sets: ['80x5'] }] }, NOW).problems)).toMatch(/"Push" holds: .*\[0025\]/)
+    const twice = state(); twice.routines[1].name = 'Push'
+    expect(applyClaudePlan(twice, { ...PLAN, template: 'Push' }, NOW).problems[0].problem).toContain('more than one')
   })
   it('uses the template a new one made before, and refuses the name with other exercises', () => {
     const S = state()

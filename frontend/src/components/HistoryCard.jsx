@@ -14,7 +14,7 @@ import { workoutGymLabel } from '../lib/gym-inventory.ts'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import Icon from './Icon.jsx'
 
-function HistoryCard({ w, onOpen, tour }) {
+function HistoryCard({ w, onOpen, onMenu, tour }) {
   const S = useStore(s => s.S)
   const lines = useMemo(() => cardLines(w), [w])
   const ms = workoutDuration(w), vol = sessionVolume(w, S)
@@ -27,8 +27,14 @@ function HistoryCard({ w, onOpen, tour }) {
     return setLabel(l.id, { ...e.sets[0], rir: undefined, rpe: undefined }, e.target, speedUnitOf(S), exUnitOf(S, l.id))
   }
   return <div className="card hcard" data-tour={tour} {...tappable(() => onOpen(w))}>
-    <div className="hcard-t">{w.name || t('Workout')}</div>
-    <div className="hcard-d">{fmtDate(w.d, true)}{gym && <> · {gym}</>}</div>
+    <div className="hcard-top">
+      <div>
+        <div className="hcard-t">{w.name || t('Workout')}</div>
+        <div className="hcard-d">{fmtDate(w.d, true)}{gym && <> · {gym}</>}</div>
+      </div>
+      {onMenu && <button type="button" className="iconbtn" aria-haspopup="dialog" aria-label={t('Workout options')} title={t('Workout options')}
+        onClick={e => { e.stopPropagation(); onMenu(w) }}><Icon name="more" /></button>}
+    </div>
     <div className="hcard-n">
       {ms >= 60000 && <span><Icon name="clock" />{fmtDur(ms)}</span>}
       {vol > 0 && <span><Icon name="barbell" />{fmtVol(vol, S.unit)}</span>}
