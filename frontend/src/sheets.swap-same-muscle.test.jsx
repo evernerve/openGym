@@ -23,7 +23,7 @@ function renderTop() {
   act(() => root.render(sheet.render(() => useUI.getState().closeSheet(sheet.id))))
   return host
 }
-const chips = host => [...host.querySelectorAll('.chips .chip')]
+const chips = host => { if (!document.querySelector('.lib-fsheet')) { act(() => host.querySelector('[data-list-filter]').click()); renderTop() } return [...document.querySelectorAll('.lib-fsheet .chip')] }
 const chipByText = (host, text) => chips(host).find(b => b.textContent.trim() === text)
 const sameChip = host => chips(host).find(b => b.textContent.trim().startsWith('Same muscle'))
 const isOn = el => el.className.split(/\s+/).includes('on')

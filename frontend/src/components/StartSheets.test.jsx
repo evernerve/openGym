@@ -45,7 +45,7 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove() })
 const renderTop = () => { const sh = useUI.getState().sheets.at(-1); act(() => root.render(sh.render(() => useUI.getState().closeSheet(sh.id)))) }
 const rowTitles = sel => [...host.querySelectorAll(sel + ' .lrow-t')].map(e => e.textContent)
-const click = text => act(() => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text || b.querySelector('.lrow-t')?.textContent === text).click())
+const click = text => act(() => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text || b.getAttribute('aria-label') === text || b.querySelector('.lrow-t')?.textContent === text).click())
 
 describe('the start picker (#930)', () => {
   it('has today first, then every other routine (unscheduled ones too), then freestyle', () => {
@@ -149,7 +149,7 @@ describe('the preview (#976)', () => {
     click('Edit')
     expect(navs).toEqual(['/plan/r/push'])
     previewSheet(['push', 'pull']); renderTop()
-    expect([...host.querySelectorAll('button')].some(b => b.textContent === 'Edit')).toBe(false)
+    expect([...host.querySelectorAll('button')].some(b => b.getAttribute('aria-label') === 'Edit')).toBe(false)
   })
   it('can swap to another workout from the preview', () => {
     previewSheet(['pull']); renderTop()

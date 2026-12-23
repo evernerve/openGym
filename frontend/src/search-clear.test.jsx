@@ -30,7 +30,13 @@ function type(el, value) {
   Object.getOwnPropertyDescriptor(el.constructor.prototype, 'value').set.call(el, value)
   el.dispatchEvent(new Event('input', { bubbles: true }))
 }
-const chip = (host, text) => [...host.querySelectorAll('.chips .chip')].find(b => b.textContent.trim() === text)
+// The Library has its body parts on the page; the picker has them in its Filters sheet.
+const chip = (host, text) => {
+  const find = () => [...host.querySelectorAll('.lib-filters .chip'), ...document.querySelectorAll('.lib-fsheet .chip')].find(b => b.textContent.trim() === text)
+  const icon = host.querySelector('[data-list-filter]')
+  if (icon && !document.querySelector('.lib-fsheet')) { act(() => icon.click()); renderTopSheet() }
+  return find()
+}
 const clear = host => host.querySelector('.search .clear')
 const count = host => host.querySelector('.search .search-count')
 
@@ -62,7 +68,7 @@ describe('exercise search clear button', () => {
 
     it(`${where}: clears only the text; a body-part filter keeps its count`, () => {
       const host = open()
-      act(() => chip(host, 'Neck').click())
+      { const c = chip(host, 'Neck'); act(() => c.click()) }
       act(() => type(host.querySelector('.search input'), 'stretch'))
       act(() => clear(host).click())
       expect(host.querySelector('.search input').value).toBe('')

@@ -9,7 +9,7 @@ import { exView, exUnitPin, exUnitOf, exUnitTag, withExUnit, profileUnit, viewTa
 import { useUI } from './store/useUI.js'
 import { weighInOff } from './lib/weigh-in-check.js'
 import { searchWithBrands } from './lib/brand-search.js'
-import { EXDB, EXIDX, BODYPARTS, isCardio, isBodyweightEq, allExercises, byCategories, byEquipment, togglePick, smOf, warmSearch, similarExercises, exOr, isAssisted, betterWeight, beatsWeight, isCustomEx } from './lib/exercises.ts'
+import { EXDB, EXIDX, BODYPARTS, isCardio, isBodyweightEq, allExercises, byCategories, byEquipment, smOf, warmSearch, similarExercises, exOr, isAssisted, betterWeight, beatsWeight, isCustomEx } from './lib/exercises.ts'
 import { exerciseCopy } from './lib/exercise-copy.ts'
 import { activeProfile, exAvailable, ALL_EQUIPMENT, newProfile, profileEquipment, ACC_V, kitOf, knownKit } from './lib/equipment.js'
 import { MACHINE_EQ, profileMachines, machinesOf, machineFields, machinesSummary } from './lib/machine-kinds.js'
@@ -64,7 +64,6 @@ import { glyphOf, GLYPH_GROUPS, DEFAULT_GLYPH } from './lib/glyphs.js'
 import BodyMap from './components/BodyMap.jsx'
 import MuscleExplorer from './components/MuscleExplorer.jsx'
 import GymHiddenLine from './components/GymHiddenLine.jsx'
-import ExerciseViewToggle from './components/ExerciseViewToggle.jsx'
 import { sameMuscleFirst, swapMuscleOf } from './lib/similar-exercises.js'
 import { suggestedSubstitutes, relatedSubstitutes } from './lib/exercise-substitutes.js'
 import { backupSuggestions } from './lib/backup-suggestions.js'
@@ -121,9 +120,11 @@ import { repeatSessionEntries } from './lib/session-repeat.js'
 import { swapActiveExercise } from './lib/active-exercise-swap.js'
 import WarmupConfig from './components/WarmupConfig.jsx'
 import { warmupModeOf, ownRowsOf } from './lib/warmup-ramp.js'
-import { useSheetKeyboard, useRevealActiveChip, tappable } from './lib/use-sheet-keyboard.js'
+import { useSheetKeyboard, tappable } from './lib/use-sheet-keyboard.js'
 import { useAutoMore } from './lib/use-auto-more.js'
-import { isFav, toggleFav, sortFavouritesFirst, sortYoursFirst } from './lib/favourites.js'
+import { isFav, toggleFav, sortYoursFirst } from './lib/favourites.js'
+import { exerciseStats, isDefaultSort, readSort, sortExercises, writeSort } from './lib/exercise-sort.ts'
+import { exerciseFiltersSheet, exerciseSortSheet, ListTools } from './components/ExerciseFilters.jsx'
 import { buildSessionEntries, buildPlannedEntry, buildSessionEntry, plannedConfigOf, startsFromLast } from './lib/session-start.js'
 import { finishCompare, finishCardio } from './lib/finish-compare.js'
 import { workoutFit, fitFileName } from './lib/fit-export.js'
@@ -2108,8 +2109,8 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   const [gym, setGym] = useState(null)
   const [shown, setShown] = useState(50)
   const [byMuscle, setByMuscle] = useState(false)
+  const [sort, setSort] = useState(readSort)
   const searchRef = useRef(null)
-  const bpStrip = useRef(null), eqStrip = useRef(null), catStrip = useRef(null)
   const onSearchFocus = useSheetKeyboard(searchRef)
   const moreRef = useAutoMore(() => setShown(s => s + 50))
   const all = allExercises(st).filter(e => e.id !== like)
@@ -2118,24 +2119,30 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   const gymS = gym == null ? st : { ...st, equipFilterOn: !!gym, activeEquipId: gym || st.activeEquipId }
   const profile = activeProfile(gymS)
   const profiles = st.equipProfiles || []
-  const inScope = e => bp === '★' ? usage[e.id] : bp === '☆' ? isFav(st, e.id) : (!bp || e.bp === bp)
+  const inScopeOf = p => e => p === '★' ? usage[e.id] : p === '☆' ? isFav(st, e.id) : (!p || e.bp === p)
   // By name, and by the machine brand you gave it at a gym (#1082, lib/brand-search.js).
-  let inPart = searchWithBrands(bp === SAME ? sameMuscleFirst(all, likeEx) : all.filter(inScope), st, q)
-  if (bp === '★') inPart = [...inPart].sort((a, b) => (usage[b.id] - usage[a.id]) || exerciseNameFor(a).localeCompare(exerciseNameFor(b)))
+  const partOf = p => searchWithBrands(p === SAME ? sameMuscleFirst(all, likeEx) : all.filter(inScopeOf(p)), st, q)
+  let inPart = partOf(bp)
+  if (bp === '★' && isDefaultSort(sort)) inPart = [...inPart].sort((a, b) => (usage[b.id] - usage[a.id]) || exerciseNameFor(a).localeCompare(exerciseNameFor(b)))
   // The Library's Type row (issue #521), with its fallback: a type the search or muscle group
   // narrowed away is ignored for this view, not forgotten.
-  const { opts: catOpts, on: catOn, list: base } = byCategories(inPart, cat)
+  const { on: catOn, list: base } = byCategories(inPart, cat)
   const eqFiltered = (profile && !showAll) ? base.filter(e => exAvailable(gymS, e)) : base
   // What a search found that the gym leaves out, counted under the results.
   const gymHidden = q.trim() ? base.length - eqFiltered.length : 0
   // An equipment pick the search narrowed away is dropped for this view, so you never hit a dead end.
-  const { opts: eqOpts, on: eqOn, list: narrowedList } = byEquipment(eqFiltered, eq)
+  const { on: eqOn, list: narrowedList } = byEquipment(eqFiltered, eq)
   // Favourites float to the top of whatever the filters left (issue #6), the rest keeps its order.
   // On the same-muscle list the equipment order wins: what is on the same kit comes first,
   // favourites leading within each half.
   // While searching, what you have logged or planned follows right after them.
-  const ranked = q.trim() ? sortYoursFirst(narrowedList, st, usage) : sortFavouritesFirst(narrowedList, st)
-  const f = bp === SAME ? sameMuscleFirst(ranked, likeEx) : ranked
+  // An order picked in the Sort menu (lib/exercise-sort.ts) comes before all of that.
+  const stats = useMemo(() => exerciseStats(st.workouts), [st.workouts])
+  const plain = isDefaultSort(sort)
+  const ranked = plain && q.trim() ? sortYoursFirst(narrowedList, st, usage)
+    : plain && bp === '★' ? narrowedList
+      : sortExercises(narrowedList, sort, st, exerciseNameFor, stats)
+  const f = plain && bp === SAME ? sameMuscleFirst(ranked, likeEx) : ranked
   const showSuggestions = !!like && !q.trim() && bp !== '★' && bp !== '☆'
   // A planned backup is already listed first, so it is not suggested a second time.
   const pool = backupList.length && !q.trim() ? f.filter(e => !backupList.includes(e)) : f
@@ -2147,9 +2154,32 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   const special = bp === '★' || bp === '☆'
   // The Library's live result count (GitLab !31), for the same reason: how many are left.
   const narrowed = !!(q.trim() || bp || eqOn.length || catOn.length)
-  useRevealActiveChip(bpStrip, bp)
-  useRevealActiveChip(eqStrip, eqOn.join())
-  useRevealActiveChip(catStrip, catOn.join())
+  // The filters are a sheet of their own (components/ExerciseFilters.jsx); the page only shows the
+  // ones in use. Favourites and Chosen go across body parts, so they start with any equipment.
+  const starIcon = <Icon name="starFill" style={{ fontSize: 'var(--fs-caption)', display: 'inline-block', marginInlineEnd: 4, verticalAlign: '-1px' }} />
+  const parts = [
+    { value: '', label: t('All') },
+    likeTg && { value: SAME, label: t('Same muscle: {0}', t(MUSCLE_NAME[likeTg] || likeTg)) },
+    favCount > 0 && { value: '☆', label: `${t('Favourites')} (${favCount})`, icon: <Icon name="starFill" className="fav-star" /> },
+    chosenCount > 0 && { value: '★', label: `${t('Chosen')} (${chosenCount})`, icon: starIcon },
+    ...BODYPARTS.map(b => ({ value: b, label: capFirst(t(b)) })),
+  ].filter(Boolean)
+  const facetsFor = p => {
+    const c = byCategories(partOf(p.bp), p.cat)
+    const e = byEquipment((profile && !showAll) ? c.list.filter(x => exAvailable(gymS, x)) : c.list, p.eq)
+    return { catOpts: c.opts, catOn: c.on, eqOpts: e.opts, eqOn: e.on }
+  }
+  const openFilters = () => exerciseFiltersSheet({ picks: { bp, cat, eq }, parts, facetsFor,
+    onChange: p => { setBp(p.bp); setCat(p.cat); setEq(p.eq); setShown(50) } })
+  const chooseSort = () => exerciseSortSheet(sort, v => { writeSort(v); setSort(v); setShown(50) })
+  const createOwn = () => customExSheet(null, ex => onPick(ex), q.trim())
+  const cards = st.exerciseView === 'cards'
+  const openMenu = () => menuSheet({ items: [
+    { icon: 'figureStrength', label: t('By muscle'), onClick: () => setByMuscle(true) },
+    { icon: 'grid', label: t('Cards'), on: cards, onClick: () => update(s => { s.exerciseView = cards ? 'list' : 'cards' }) },
+    { icon: 'plusCircle', label: t('Create your own exercise'), sub: t('name + body part, and a photo or video if you like'), onClick: createOwn },
+  ] })
+  const listClass = 'list pick-list' + (cards ? ' ex-grid' : '')
   // Close but not exact (a typo too many, most of the words, a similar name), listed under the
   // results once you have scrolled to their end, so a search almost never ends on nothing.
   // Worked out a beat behind the typing (useDeferredValue): the list itself never waits for it.
@@ -2161,7 +2191,8 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   const pickRow = e => <div key={e.id} className="item tap-host">
         <Thumb ex={e} /><button type="button" className="grow item-open tap-main" onClick={() => onPick(e)}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(st, e.id) && <Icon name="starFill" className="fav-star" />}{exerciseNameFor(e)}</span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
         {/* Accent tag = already in a routine/log ("Chosen"); the yellow star by the name = favourite. */}
-        {usage[e.id] && <span className="tag acc"><Icon name="starFill" /></span>}
+        {!plain && stats.get(e.id) ? <span className="pick-stat">{sort.by === 'last' ? fmtDate(stats.get(e.id).d) : fmtNum(stats.get(e.id).count) + '×'}</span>
+          : usage[e.id] ? <span className="pick-stat"><Icon name="starFill" /></span> : null}
         {/* "Not at my gym" (#923): takes this machine out of the gym the list is filtered for. */}
         {profile && !showAll && <NotHereButton profile={profile} ex={e} />}
         {/* A "+" or "swap" glyph reads as "commit this now" — it used to just open the same detail sheet as
@@ -2181,9 +2212,13 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   </>
 
   return <>
-    <div className="row between" style={{ marginBottom: 10 }}><h3>{title || t('Add exercise')}</h3>
-      <Button size="sm" variant="tinted" icon="figureStrength" onClick={() => setByMuscle(true)}>{t('By muscle')}</Button>
+    <div className="page-sheet page-top">
+      <button type="button" className="iconbtn bare" aria-label={t('Close')} title={t('Close')} onClick={close}><Icon name="xmark" /></button>
+      <span className="grow" />
+      <ListTools filters={(bp ? 1 : 0) + catOn.length + eqOn.length} sorted={!plain} sort={sort} onFilter={openFilters} onSort={chooseSort} />
+      <button type="button" className="iconbtn bare" data-list-more aria-haspopup="dialog" aria-label={t('More')} title={t('More')} onClick={openMenu}><Icon name="more" /></button>
     </div>
+    <h3 className="page-title">{title || t('Add exercise')}</h3>
     {likeEx && <p className="small dim" style={{ margin: '0 0 12px' }}>{t('Replacing {0}', exerciseNameText(likeEx))}</p>}
     {like && profiles.length > 0 && <div className="sect-b" style={{ marginBottom: 12 }}>
       <SelectRow icon="house" title={t('Gym')} value={profiles.some(p => p.id === profile?.id) ? profile.id : ''}
@@ -2196,8 +2231,7 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
     <div className="picker-search"><div className="search-row"><div className={'search' + (narrowed ? ' has-count' : '') + (q ? ' has-clear' : '')}><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
       <input ref={searchRef} className="input" placeholder={t('Search {0} exercises…', all.length)} value={q} onFocus={onSearchFocus} onChange={e => { setQ(e.target.value); setShown(50) }} />
       {narrowed && <span className="search-count" role="status" aria-label={exCount(f.length)}>{fmtNum(f.length)}</span>}
-      {q && <button className="clear" onClick={() => { setQ(''); setShown(50) }} aria-label={t('Clear')}><Icon name="xmark" /></button>}</div>
-      <ExerciseViewToggle /></div></div>
+      {q && <button className="clear" onClick={() => { setQ(''); setShown(50) }} aria-label={t('Clear')}><Icon name="xmark" /></button>}</div></div></div>
     {profile && !(like && profiles.length) && <div className="small dim row" style={{ margin: '8px 0 2px', gap: 6, alignItems: 'center' }}>
       <Icon name="kettlebell" style={{ fontSize: 'var(--fs-footnote)' }} />
       {showAll ? t('Showing all equipment') : t('Showing what you have in "{0}"', profile.name)}
@@ -2207,22 +2241,11 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
     </div>}
     {/* Changing muscle group keeps the equipment filter: if it still has exercises under the new
         group the filter stays applied, and if not the eqOn fallback above drops it for this view
-        without forgetting the choice (issue #71). The favourites/chosen chips still clear it —
-        those are cross-body-part views where a stale equipment filter would be confusing. */}
-    <div className="chips" ref={bpStrip} style={{ margin: eqOpts.length > 1 || catOpts.length > 1 ? '10px 0 6px' : '10px 0' }}>
-      {likeTg && <button className={'chip nocap' + (bp === SAME ? ' on' : '')} onClick={() => { setBp(SAME); setShown(50) }}><Icon name="figureStrength" style={{ fontSize: 'var(--fs-caption)', display: 'inline-block', marginInlineEnd: 4, verticalAlign: '-1px' }} />{t('Same muscle: {0}', t(MUSCLE_NAME[likeTg] || likeTg))}</button>}
-      {favCount > 0 && <button className={'chip' + (bp === '☆' ? ' on' : '')} onClick={() => { setBp('☆'); setEq([]); setShown(50) }}><Icon name="starFill" className="fav-star" />{t('Favourites')} ({favCount})</button>}
-      {chosenCount > 0 && <button className={'chip' + (bp === '★' ? ' on' : '')} onClick={() => { setBp('★'); setEq([]); setShown(50) }}><Icon name="starFill" style={{ fontSize: 'var(--fs-caption)', display: 'inline-block', marginInlineEnd: 4, verticalAlign: '-1px' }} />{t('Chosen')} ({chosenCount})</button>}
-      <button className={'chip nocap' + (!bp ? ' on' : '')} onClick={() => { setBp(''); setShown(50) }}>{t('All')}</button>
-      {BODYPARTS.map(b => <button key={b} className={'chip' + (bp === b ? ' on' : '')} onClick={() => { setBp(b); setShown(50) }}>{capFirst(t(b))}</button>)}
-    </div>
-    {catOpts.length > 1 && <div className="chips" ref={catStrip} style={{ marginBottom: eqOpts.length > 1 ? 6 : 10 }}>
-      <button className={'chip nocap' + (!catOn.length ? ' on' : '')} aria-pressed={!catOn.length} onClick={() => { setCat([]); setShown(50) }}>{t('Any type')}</button>
-      {catOpts.map(x => <button key={x} className={'chip' + (catOn.includes(x) ? ' on' : '')} aria-pressed={catOn.includes(x)} aria-label={nameIn(t('Exercise type'), t(x))} onClick={() => { setCat(c => togglePick(c, x)); setShown(50) }}>{capFirst(t(x))}</button>)}
-    </div>}
-    {eqOpts.length > 1 && <div className="chips" ref={eqStrip} style={{ marginBottom: 10 }}>
-      <button className={'chip nocap' + (!eqOn.length ? ' on' : '')} aria-pressed={!eqOn.length} onClick={() => { setEq([]); setShown(50) }}>{t('Any equipment')}</button>
-      {eqOpts.map(x => <button key={x} className={'chip' + (eqOn.includes(x) ? ' on' : '')} aria-pressed={eqOn.includes(x)} onClick={() => { setEq(e => togglePick(e, x)); setShown(50) }}>{capFirst(t(x))}</button>)}
+        without forgetting the choice (issue #71). Each choice in use is a chip that takes it off. */}
+    {(bp || catOn.length > 0 || eqOn.length > 0) && <div className="chips wrap pick-on" data-picked>
+      {bp && <button type="button" className="chip on ichip nocap" aria-label={t('Clear') + ': ' + (parts.find(o => o.value === bp)?.label || '')} onClick={() => { setBp(''); setShown(50) }}>{parts.find(o => o.value === bp)?.label}<Icon name="xmark" /></button>}
+      {catOn.map(x => <button key={'c' + x} type="button" className="chip on ichip" aria-label={t('Clear') + ': ' + t(x)} onClick={() => { setCat(c => c.filter(y => y !== x)); setShown(50) }}>{capFirst(t(x))}<Icon name="xmark" /></button>)}
+      {eqOn.map(x => <button key={'e' + x} type="button" className="chip on ichip" aria-label={t('Clear') + ': ' + t(x)} onClick={() => { setEq(e => e.filter(y => y !== x)); setShown(50) }}>{capFirst(t(x))}<Icon name="xmark" /></button>)}
     </div>}
     {/* The Coach's pick, when one is set up (#1003): it knows the workout, the gym and the
         history, and answers in the workout's own sheet (components/WorkoutCoachSheet.jsx). */}
@@ -2230,7 +2253,7 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
     {/* The slot's planned substitutes, first, while nothing is typed: the plan already knows. */}
     {backupList.length > 0 && !q.trim() && <>
       <h4 className="sec">{t('Your backups')}</h4>
-      <div className={'list' + (st.exerciseView === 'cards' ? ' ex-grid' : '')}>{backupList.map(pickRow)}</div>
+      <div className={listClass}>{backupList.map(pickRow)}</div>
       {!like && <h4 className="sec">{t('Everything else')}</h4>}
     </>}
     {showSuggestions && <section aria-label={t('Suggested substitutes')}>
@@ -2240,15 +2263,11 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
           : suggested.some(e => e.tg !== likeEx.tg) ? t('Related muscles and exercise type. The movement may differ.')
           : t('Same muscle and exercise type. The movement may differ.')
         : t('No suitable suggestions with these filters. Browse below or change gym.')}</p>
-      <div className={'list' + (st.exerciseView === 'cards' ? ' ex-grid' : '')}>{suggested.map(pickRow)}</div>
+      <div className={listClass}>{suggested.map(pickRow)}</div>
     </section>}
     {like && <h4 className="sec">{q.trim() ? t('Search results') : bp === SAME ? t('Same muscle: {0}', t(MUSCLE_NAME[likeTg] || likeTg))
       : suggested.length || backupList.length ? t('All other exercises') : t('All exercises')}</h4>}
-    <div className={'list' + (st.exerciseView === 'cards' ? ' ex-grid' : '')}>
-      {!special && <div className="item ex-new" {...tappable(() => customExSheet(null, ex => onPick(ex), q.trim()))}>
-        <div className="thumb thumb-x"><Icon name="plusCircle" /></div>
-        <div className="grow"><div className="tt">{t('Create your own exercise')}</div><div className="ss">{t('name + body part, and a photo or video if you like')}</div></div><Icon name="plus" className="chev" />
-      </div>}
+    <div className={listClass}>
       {remaining.slice(0, shown).map(pickRow)}
       {f.length === 0 && !special && <div className="empty">{t('No matches. Try another search or equipment profile.')}</div>}
       {f.length === 0 && bp === '★' && <div className="empty">{t('Nothing picked yet. Add some exercises and they’ll show up here.')}</div>}
@@ -2256,6 +2275,11 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
       {remaining.length <= shown && <GymHiddenLine count={gymHidden} profile={profile} onShowAll={() => setShowAll(true)} />}
       {similar.length > 0 && <h4 className="sec similar-label">{f.length ? t('Similar exercises') : t('No exact match. These come close:')}</h4>}
       {similar.map(pickRow)}
+      {/* Always in the ⋯ menu; offered here once a search has shown all it found. */}
+      {!special && q.trim() && remaining.length <= shown && <div className="item ex-new" {...tappable(createOwn)}>
+        <div className="thumb thumb-x"><Icon name="plusCircle" /></div>
+        <div className="grow"><div className="tt">{t('Create your own exercise')}</div><div className="ss">{t('name + body part, and a photo or video if you like')}</div></div>
+      </div>}
     </div>
     {remaining.length > shown && <><div style={{ height: 8 }} /><Button ref={moreRef} onClick={() => setShown(s => s + 50)}>{t('Show more')}</Button></>}
   </>

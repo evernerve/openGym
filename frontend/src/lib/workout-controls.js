@@ -12,6 +12,7 @@ export const WC_DEFAULT = Object.freeze({
                           // of fixed height that replaces the "Exercise 2 / 5" line in Cards and Focus
   muscleMap: true,        // the tiny body in the workout header that fills in as sets are ticked (#670);
                           // no taller than the header's buttons, so it costs no height
+  deviceIcon: false,      // the watch or server sign in the workout header; Devices is in its ⋯ menu either way
   swipeSets: true,        // swipe actions: a set row (start deletes with Undo, end copies) and, despite the
                           // name, Plan's routines, loop and routine exercises too (Settings: "Swipe actions")
 })

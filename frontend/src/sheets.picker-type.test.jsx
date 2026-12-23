@@ -23,8 +23,10 @@ function renderTop() {
   return host
 }
 
-const chipByText = (host, text) =>
-  [...host.querySelectorAll('.chips .chip')].find(b => b.textContent.trim() === text)
+// The filters are a sheet of their own: opened over the picker, its chips narrow the list behind.
+const openFilters = host => { act(() => host.querySelector('[data-list-filter]').click()); return renderTop() }
+const chipByText = (_host, text) =>
+  [...document.querySelectorAll('.lib-fsheet .chip')].find(b => b.textContent.trim() === text)
 const isOn = el => el.className.split(/\s+/).includes('on')
 // Every row's add button carries the exercise's name, so it tells which exercises are listed.
 const listed = host => [...host.querySelectorAll('.list .item button[aria-label]')]
@@ -45,7 +47,8 @@ describe('exercise picker type filter', () => {
   it('shows the Type row between the muscle groups and the equipment, like the Library', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
-    const strips = [...host.querySelectorAll('.chips')]
+    expect(host.querySelectorAll('.chips')).toHaveLength(0)
+    const strips = [...openFilters(host).querySelectorAll('.chips')]
     expect(strips).toHaveLength(3)
     expect(strips[1].querySelector('.chip').textContent.trim()).toBe('Any type')
     expect(isOn(chipByText(host, 'Any type'))).toBe(true)
@@ -56,6 +59,7 @@ describe('exercise picker type filter', () => {
   it('narrows the list to the picked type', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
+    openFilters(host)
     act(() => chipByText(host, 'Stretching').click())
     expect(isOn(chipByText(host, 'Stretching'))).toBe(true)
     const names = listed(host)
@@ -67,6 +71,7 @@ describe('exercise picker type filter', () => {
   it('keeps the type across a muscle group that has none of it, and picks it back up', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
+    openFilters(host)
     act(() => chipByText(host, 'Yoga').click())
     // Lower arms have no yoga: the row drops the choice for this view instead of listing nothing.
     act(() => chipByText(host, 'Lower arms').click())

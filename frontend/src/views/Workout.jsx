@@ -53,7 +53,7 @@ import { afterScrollRestore, scrollRestorePending } from '../components/Modals.j
 import { effortColor } from '../lib/effort.ts'
 import Elapsed from '../components/Elapsed.jsx'
 import LiveHeartRate from '../components/LiveHeartRate.jsx'
-import LinkSign, { showLinkSign } from '../components/LinkSign.jsx'
+import LinkSign, { openDevices, showLinkSign } from '../components/LinkSign.jsx'
 import LiveCard from '../components/LiveCard.jsx'
 import Icon from '../components/Icon.jsx'
 import { Button, Check, NumberField } from '../components/ui.jsx'
@@ -2121,8 +2121,8 @@ function ActiveWorkout() {
   // The header ⋯, in groups: the settings you change at the gym first (their own sheet, the same
   // values as Settings), then what you do to this workout most: add an exercise, write the
   // session note, switch the layout. Adding a whole routine, renaming and keeping the session out
-  // of progression are once-in-a-while and fold under More (v1.4.4). Nothing in it throws the
-  // session away: that is the Finish sheet's (#751).
+  // of progression are once-in-a-while and fold under More (v1.4.4), with Cancel workout the last
+  // of them; the Finish sheet has it too.
   // Layout here stays this session's own (s.active.workoutView); the settings sheet's Layout is
   // the saved one.
   // Pause (#976, lib/workout-pause.js): the workout clock stops, and so do the rest, a hold and its
@@ -2156,8 +2156,11 @@ function ActiveWorkout() {
         !editing && { icon: 'clipboard', label: t('Add routine'), sub: t('Bring another routine into this session'), onClick: addRoutineToSessionSheet },
         { icon: 'pencil', label: t('Rename workout'), onClick: renameWorkoutSheet },
         !A.backfill && !editing && setsLeft > 0 && { icon: 'checkCircle', label: t('Mark all sets done'), sub: t('Logging after training? Ticks the rest in one go'), onClick: askMarkAllDone },
+        showLinkSign(A, editing, tourSandbox) && { icon: 'link', label: t('Devices'), onClick: openDevices },
         gymSwitchable && { icon: 'house', label: t('Gym'), sub: gymNow ? gymLabel(gymNow) : t('Pick a gym'), onClick: openGymMenu },
         noProgSwitchable && { icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('Every exercise in this workout'), on: sessionNoProg(A), onClick: toggleSessionNoProg },
+        // Rarely wanted, so last in the fold, and it asks before anything is lost.
+        !editing && { icon: 'trash', danger: true, label: t('Cancel workout'), onClick: discardWorkout },
       ] }] },
     ],
   })
@@ -2943,7 +2946,7 @@ function ActiveWorkout() {
         ? <button type="button" className="whdr-gym" onClick={openGymMenu} aria-label={t('Gym: {0}', gymShown)}><Icon name="house" />{gymShown}</button>
         : <span className="whdr-gym"><Icon name="house" />{gymShown}</span>)}</div>
       {!chipRow && sessionMap}
-      {showLinkSign(A, editing, tourSandbox) && <LinkSign />}
+      {wc.deviceIcon && showLinkSign(A, editing, tourSandbox) && <LinkSign />}
       <button className="iconbtn" data-tour="workout-more" aria-label={t('Workout options')} title={t('Workout options')} onClick={openViewMenu}><Icon name="more" /></button>
       <button className="btn primary pill whdr-finish" data-tour="finish" aria-label={editing ? t('Save changes') : undefined}
         onClick={() => (editing ? finishWorkout() : finishWorkoutSheet({ onDiscard: discardWorkout }))}>{editing ? t('Save') : t('Finish')}</button>
@@ -3108,24 +3111,10 @@ function ActiveWorkout() {
     </div>}
     {!listMode && <div style={{ height: 10 }} />}
     {wc.exerciseButtons && listMode && A.entries.length > 0 && <div className="muted small" style={{ marginBottom: 6 }}>{t('Move, swap and remove below act on the exercise marked {0}.', t('Current'))}</div>}
-    {/* The end of the workout (redesign 1.4.5, P3): adding an exercise and the session's note are
-        one inset list of two rows, not two centred text buttons 40px apart, so the finish button
-        under them is the one thing that stands out. Wrapping up is when you know how the session
-        went, so the note sits here with the finish rather than in the header. */}
-    <div className="sect-b wk-end">
-      <button type="button" className="lrow tap wk-end-row acc" onClick={addExercise}>
-        <Icon name="plusCircle" className="wk-end-i" />
-        <span className="lrow-m"><span className="lrow-t">{t('Add exercise')}</span></span>
-      </button>
-      <button type="button" className={'lrow tap wk-end-row' + (A.note ? ' has-note' : '')} onClick={sessionNoteSheet}>
-        <Icon name="note" className="wk-end-i" />
-        <span className="lrow-m">
-          <span className="lrow-t">{A.note ? t('Edit session note') : t('Add session note')}</span>
-          {A.note && <span className="lrow-s wk-end-note">{A.note}</span>}
-        </span>
-        <Icon name="chevronRight" className="lrow-c" />
-      </button>
-    </div>
+    {/* The end of the workout: two buttons, Add exercise and Finish. The session's note is written
+        from the header's ⋯; once there is one it is read, and edited, here. */}
+    {A.note && <button type="button" className="exnote wk-note" aria-label={t('Edit session note') + ': ' + A.note} onClick={sessionNoteSheet}>{A.note}</button>}
+    <Button variant="tinted" icon="plus" data-add-exercise onClick={addExercise}>{t('Add exercise')}</Button>
     {wc.exerciseButtons && A.entries.length > 0 && <>
       <div style={{ height: 6 }} />
       <div className="row">
@@ -3144,16 +3133,8 @@ function ActiveWorkout() {
         <Button size="sm" icon="minus" style={{ color: 'var(--red)' }} disabled={working} onClick={removeExerciseSheet}>{t('Remove exercise')}</Button>
       </div>
     </>}
-    <div style={{ height: 16 }} />
-    {/* Finish is a full-width primary button once every set is done; before that it is the quiet
-        "Finish workout early" line, since the header's Finish already covers the early way out. */}
-    {(() => {
-      const exDone = A.entries.filter(e => e.sets.length && e.sets.every(s => s.done)).length
-      const allDone = A.entries.length > 0 && exDone === A.entries.length
-      return <button className={allDone ? 'btn primary' : 'btn ghost dim'} onClick={finishWorkout}>
-        {editing ? t('Save changes') : allDone ? t('Finish workout') : t('Finish workout early · {0} exercises', exDone + '/' + A.entries.length)}
-      </button>
-    })()}
+    <div style={{ height: 12 }} />
+    <Button variant="primary" icon={editing ? undefined : 'flag'} data-finish onClick={finishWorkout}>{editing ? t('Save changes') : t('Finish workout')}</Button>
     <div className="workout-end-spacer" />
   </WorkoutScrollAnchor>
 }

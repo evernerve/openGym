@@ -9,6 +9,7 @@ import { signFace } from '../lib/device-link-status.js'
 import { useDeviceLink } from './useDeviceLink.js'
 
 // Nothing live to sync in the editor of a saved workout or a backfill, or in the tour's sandbox.
+export const openDevices = () => import('./DevicesSheet.jsx').then(m => m.openDevicesSheet())
 export const showLinkSign = (A, editing, tour) => !(A.backfill || editing) && !tour
 
 const NAME = { apple: () => t('Apple Watch'), wear: () => t('Wear OS watch'), zepp: () => t('Zepp OS watch'), server: () => t('Sync server'), hr: () => t('Heart rate') }
@@ -81,10 +82,9 @@ export function DeviceSign({ face: f }) {
   }, [f.state])
   const label = signLabel(f)
   const Glyph = GLYPH[f.device]
-  const open = () => import('./DevicesSheet.jsx').then(m => m.openDevicesSheet())
   return <button type="button" className="iconbtn dev-sign" data-device={f.device} data-state={f.state}
     data-wake={waking || undefined} onAnimationEnd={e => WAKES.includes(e.animationName) && setWaking(false)}
-    aria-label={label} title={label} onClick={open}>
+    aria-label={label} title={label} onClick={openDevices}>
     <svg className="ds-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17.1" /></svg>
     <svg className="ds-glyph" viewBox="0 0 24 24" aria-hidden="true">
       <defs><filter id="ds-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" /></filter></defs>

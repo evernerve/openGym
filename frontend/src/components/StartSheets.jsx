@@ -149,9 +149,16 @@ function Preview({ ids, close }) {
   const start = () => { close(); if (useStore.getState().S.active) navToWorkout(); else startFlow(built.routineIds) }
   const other = () => { close(); startPickerSheet() }
   return <>
+    {/* A page of its own, with what you can do to it at the top, beside the ✕. */}
+    <div className="page-sheet page-top">
+      <button type="button" className="iconbtn bare" aria-label={t('Close')} title={t('Close')} onClick={close}><Icon name="xmark" /></button>
+      <span className="grow" />
+      {!st.active && <button type="button" className="iconbtn bare" aria-label={t('Choose a different workout')} title={t('Choose a different workout')} onClick={other}><Icon name="swap" /></button>}
+      {built.routines.length === 1 && <button type="button" className="iconbtn bare" aria-label={t('Edit')} title={t('Edit')} onClick={() => closeThenNav(close, '/plan/r/' + built.routines[0].id)}><Icon name="pencil" /></button>}
+    </div>
     <div className="row between" style={{ gap: 12, marginBottom: 4 }}>
       <div style={{ minWidth: 0 }}>
-        <h3 style={{ marginBottom: 2 }}>{name}</h3>
+        <h3 className="page-title" style={{ marginBottom: 2 }}>{name}</h3>
         <div className="muted small">{exCount(built.entries.length)}</div>
       </div>
       <MiniBodyMap routines={built.routines} body={st.body} />
@@ -172,10 +179,7 @@ function Preview({ ids, close }) {
         })}
       </ol>
       : <div className="muted small" style={{ margin: '12px 0 16px' }}>{t('No exercises in it yet. You can add them once it runs.')}</div>}
-    <Button variant="primary" icon="play" onClick={start}>{st.active ? t('Resume workout') : t('Start {0}', name)}</Button>
-    <div style={{ height: 8 }} />
-    {built.routines.length === 1 && <Button icon="pencil" onClick={() => closeThenNav(close, '/plan/r/' + built.routines[0].id)}>{t('Edit')}</Button>}
-    {!st.active && <Button variant="ghost" className="dim" icon="swap" onClick={other}>{t('Choose a different workout')}</Button>}
+    <div className="page-foot"><Button variant="primary" icon="play" onClick={start}>{st.active ? t('Resume workout') : t('Start {0}', name)}</Button></div>
   </>
 }
 export const previewSheet = ids => ui().openSheet(close => <Preview ids={[].concat(ids || [])} close={close} />)

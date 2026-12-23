@@ -859,6 +859,9 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Row icon="figureStrength" iconTint="var(--orange)" title={t('Muscle map at the top')} subtitle={t('A tiny body that lights up as you tick sets. Tap it for the details.')}>
             <Switch aria-label={t('Muscle map at the top')} checked={wc.muscleMap} onChange={v => setWc('muscleMap', v)} />
           </Row>
+          <Row icon="link" iconTint="var(--blue)" title={t('Devices at the top')} subtitle={t('The watch or server sign beside the workout’s name.')}>
+            <Switch aria-label={t('Devices at the top')} checked={wc.deviceIcon} onChange={v => setWc('deviceIcon', v)} />
+          </Row>
           <Row icon="link" iconTint="var(--blue)" title={t('Superset buttons in the exercise header')}>
             <Switch checked={wc.pairButtons} onChange={v => setWc('pairButtons', v)} />
           </Row>

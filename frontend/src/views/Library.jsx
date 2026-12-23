@@ -4,12 +4,12 @@ import { useUI } from '../store/useUI.js'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { searchWithBrands } from '../lib/brand-search.js'
-import { EXDB, BODYPARTS, allExercises, byCategories, byEquipment, togglePick, warmSearch, similarExercises } from '../lib/exercises.ts'
+import { EXDB, BODYPARTS, allExercises, byCategories, byEquipment, warmSearch, similarExercises } from '../lib/exercises.ts'
 import { MUSCLE_NAME } from '../lib/muscles.ts'
 import { activeProfile, exAvailable } from '../lib/equipment.js'
 import { NotHereButton } from '../components/MachinePicker.jsx'
 import { bestWeightFor } from '../lib/history.ts'
-import { fmtNum, exCount, exerciseNameText, capFirst } from '../lib/format.ts'
+import { fmtNum, fmtDate, exCount, exerciseNameText, capFirst } from '../lib/format.ts'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { said } from '../lib/a11y-name.js'
 import { Thumb } from '../components/Media.jsx'
@@ -22,7 +22,9 @@ import GymHiddenLine from '../components/GymHiddenLine.jsx'
 import { Button } from '../components/ui.jsx'
 import { tappable, useRevealActiveChip } from '../lib/use-sheet-keyboard.js'
 import { useAutoMore } from '../lib/use-auto-more.js'
-import { isFav, sortFavouritesFirst, sortYoursFirst, usageOf } from '../lib/favourites.js'
+import { exerciseStats, isDefaultSort, readSort, sortExercises, writeSort } from '../lib/exercise-sort.ts'
+import { exerciseFiltersSheet, exerciseSortSheet, sortName } from '../components/ExerciseFilters.jsx'
+import { isFav, sortYoursFirst, usageOf } from '../lib/favourites.js'
 import { SeasonDeco } from '../components/Seasonal.jsx'
 import { libraryOn } from '../lib/shared-api.js'
 import { isOn } from '../lib/modules.js'
@@ -39,6 +41,7 @@ export default function Library() {
   const [cat, setCat] = useState([])
   const [showAll, setShowAll] = useState(false)   // ignore the active equipment profile for this session
   const [shown, setShown] = useState(40)
+  const [sort, setSort] = useState(readSort)
   const bpStrip = useRef(null)
   const moreRef = useAutoMore(() => setShown(s => s + 40))
   const profile = activeProfile(S)
@@ -63,19 +66,23 @@ export default function Library() {
   // Favourites float to the top of whatever the filters left (issue #6), the rest keeps its order;
   // while searching, the exercises you have logged or planned follow right after them.
   const usage = useMemo(() => (q.trim() ? usageOf(S) : null), [q, S.routines, S.workouts])
-  const f = usage ? sortYoursFirst(narrowedList, S, usage) : sortFavouritesFirst(narrowedList, S)
+  // An order picked in the Sort menu (lib/exercise-sort.ts) comes before that.
+  const stats = useMemo(() => exerciseStats(S.workouts), [S.workouts])
+  const plain = isDefaultSort(sort)
+  const f = usage && plain ? sortYoursFirst(narrowedList, S, usage) : sortExercises(narrowedList, sort, S, exerciseNameFor, stats)
+  const chooseSort = () => exerciseSortSheet(sort, v => { writeSort(v); setSort(v); setShown(40) })
   useRevealActiveChip(bpStrip, bp)
   // Type and equipment live in the Filters sheet (P7). It works out its own options from the same
   // search and body part, so a choice it offers is never a dead end either.
   const sheetOn = catOn.length + eqOn.length
-  const filtersFor = (c, e) => {
-    const by = byCategories(inPart, c)
+  const facetsFor = p => {
+    const by = byCategories(inPart, p.cat)
     const pool = (profile && !showAll) ? by.list.filter(x => exAvailable(S, x)) : by.list
-    const ex = byEquipment(pool, e)
+    const ex = byEquipment(pool, p.eq)
     return { catOpts: by.opts, catOn: by.on, eqOpts: ex.opts, eqOn: ex.on }
   }
-  const openFilters = () => useUI.getState().openSheet(close => <LibraryFilters close={close} cat={cat} eq={eq} filtersFor={filtersFor}
-    onChange={(c, e) => { setCat(c); setEq(e); setShown(40) }} />)
+  const openFilters = () => exerciseFiltersSheet({ picks: { cat, eq }, facetsFor,
+    onChange: p => { setCat(p.cat); setEq(p.eq); setShown(40) } })
   // A live count at the end of the search field while a search or filter narrows the list
   // (idea and first version: GitLab !31) — how many are left, before scrolling to find out.
   const narrowed = !!(q.trim() || bp || eqOn.length || catOn.length)
@@ -93,7 +100,8 @@ export default function Library() {
     return <div key={e.id} className="item tap-host">
       <Thumb ex={e} />
       <button type="button" className="grow item-open tap-main" aria-haspopup="dialog" onClick={() => exerciseDetailSheet(e)}><span className={`tt ${exerciseNameClass(e)}`}>{isFav(S, e.id) && <Icon name="starFill" className="fav-star" />}<bdi>{exerciseNameFor(e)}</bdi></span><span className="ss capitalize">{t(MUSCLE_NAME[e.tg] || e.tg || e.bp)} · {t(e.eq)}</span></button>
-      {best > 0 && <span className="tag acc">{fmtNum(best)}</span>}
+      {!plain && stats.get(e.id) ? <span className="pick-stat">{sort.by === 'last' ? fmtDate(stats.get(e.id).d) : fmtNum(stats.get(e.id).count) + '×'}</span>
+        : best > 0 && <span className="tag acc">{fmtNum(best)}</span>}
       {/* "Not at my gym" (#923): this machine off the active gym's list, with Undo. */}
       {profile && !showAll && <NotHereButton profile={profile} ex={e} />}
       {/* a quiet trailing button (P7): the accent stays on the one action of the screen */}
@@ -138,12 +146,15 @@ export default function Library() {
       <button type="button" className={'chip nocap ichip lib-fbtn' + (sheetOn ? ' on' : '')} aria-haspopup="dialog" onClick={openFilters}>
         <Icon name="slider" />{t('Filters')}{sheetOn ? <span className="lib-fn">{sheetOn}</span> : null}
       </button>
+      <button type="button" className={'chip nocap ichip' + (plain ? '' : ' on')} data-list-sort aria-haspopup="dialog" aria-label={t('Sort') + ': ' + sortName(sort)} onClick={chooseSort}>
+        <Icon name="sortLines" />{t('Sort')}
+      </button>
       {catOn.map(x => <button key={'c' + x} type="button" className="chip on ichip" aria-label={t('Clear') + ': ' + t(x)} onClick={() => { setCat(c => c.filter(y => y !== x)); setShown(40) }}>{capFirst(t(x))}<Icon name="xmark" /></button>)}
       {eqOn.map(x => <button key={'e' + x} type="button" className="chip on ichip" aria-label={t('Clear') + ': ' + t(x)} onClick={() => { setEq(e => e.filter(y => y !== x)); setShown(40) }}>{capFirst(t(x))}<Icon name="xmark" /></button>)}
       {BODYPARTS.map(b => <button key={b} className={'chip' + (bp === b ? ' on ichip' : '')} aria-pressed={bp === b}
         onClick={() => { setBp(bp === b ? '' : b); setShown(40) }}>{capFirst(t(b))}{bp === b && <Icon name="xmark" />}</button>)}
     </div>
-    <div className={'list' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>
+    <div className={'list pick-list' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>
       <div className="item ex-new" data-tour="lib-new" {...tappable(() => customExSheet(null, ex => exerciseDetailSheet(ex), q.trim()))}>
         <div className="thumb thumb-x"><Icon name="plusCircle" /></div>
         <div className="grow"><div className="tt">{t('Create your own exercise')}</div><div className="ss">{t('name + body part, and a photo or video if you like')}</div></div><Icon name="plus" className="chev" />
@@ -164,34 +175,4 @@ export default function Library() {
     </div>
     {f.length > shown && <><div style={{ height: 10 }} /><Button ref={moreRef} onClick={() => setShown(s => s + 40)}>{t('Show more')}</Button></>}
   </>
-}
-
-
-// The Library's Filters sheet (P7): the kind of exercise and the equipment, as wrapping chips. Every
-// tap filters the list behind it at once; Done only closes.
-function LibraryFilters({ close, cat, eq, filtersFor, onChange }) {
-  const [c, setC] = useState(cat)
-  const [e, setE] = useState(eq)
-  const { catOpts, catOn, eqOpts, eqOn } = filtersFor(c, e)
-  const set = (nc, ne) => { setC(nc); setE(ne); onChange(nc, ne) }
-  return <div className="lib-fsheet">
-    <h3>{t('Filters')}</h3>
-    {catOpts.length > 1 && <>
-      <h4 className="sec">{t('Exercise type')}</h4>
-      <div className="chips wrap">
-        <button type="button" className={'chip nocap' + (!catOn.length ? ' on' : '')} aria-pressed={!catOn.length} onClick={() => set([], e)}>{t('Any type')}</button>
-        {catOpts.map(x => <button type="button" key={x} className={'chip' + (catOn.includes(x) ? ' on' : '')} aria-pressed={catOn.includes(x)} onClick={() => set(togglePick(c, x), e)}>{capFirst(t(x))}</button>)}
-      </div>
-    </>}
-    {eqOpts.length > 1 && <>
-      <h4 className="sec">{t('Equipment')}</h4>
-      <div className="chips wrap">
-        <button type="button" className={'chip nocap' + (!eqOn.length ? ' on' : '')} aria-pressed={!eqOn.length} onClick={() => set(c, [])}>{t('Any equipment')}</button>
-        {eqOpts.map(x => <button type="button" key={x} className={'chip' + (eqOn.includes(x) ? ' on' : '')} aria-pressed={eqOn.includes(x)} onClick={() => set(c, togglePick(e, x))}>{capFirst(t(x))}</button>)}
-      </div>
-    </>}
-    <div style={{ height: 16 }} />
-    <Button variant="primary" onClick={close}>{t('Done')}</Button>
-    {(catOn.length > 0 || eqOn.length > 0) && <Button variant="ghost" className="dim" style={{ marginTop: 6 }} onClick={() => set([], [])}>{t('Clear filters')}</Button>}
-  </div>
 }

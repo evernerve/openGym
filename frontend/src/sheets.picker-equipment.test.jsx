@@ -24,8 +24,10 @@ function renderTop() {
 
 // The two chip strips render in order: body parts first, then equipment. Grab a chip by its
 // visible label out of the whole picker.
-const chipByText = (host, text) =>
-  [...host.querySelectorAll('.chips .chip')].find(b => b.textContent.trim() === text)
+// The filters are a sheet of their own: opened over the picker, its chips narrow the list behind.
+const openFilters = host => { act(() => host.querySelector('[data-list-filter]').click()); return renderTop() }
+const chipByText = (_host, text) =>
+  [...document.querySelectorAll('.lib-fsheet .chip')].find(b => b.textContent.trim() === text)
 const isOn = el => el.className.split(/\s+/).includes('on')
 
 beforeEach(() => {
@@ -45,6 +47,7 @@ describe('exercise picker equipment filter', () => {
   it('keeps the dumbbell filter when switching from lower arms to upper arms', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
+    openFilters(host)
 
     // lower arms → dumbbell
     act(() => chipByText(host, 'Lower arms').click())
@@ -66,6 +69,7 @@ describe('exercise picker equipment filter', () => {
   it('takes more than one equipment, lists any of them, and a second tap takes one off', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
+    openFilters(host)
     act(() => chipByText(host, 'Upper arms').click())
     const count = () => Number(host.querySelector('.search-count').textContent.replace(/\D/g, ''))
     act(() => chipByText(host, 'Dumbbell').click())

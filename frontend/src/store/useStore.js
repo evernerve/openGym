@@ -385,14 +385,26 @@ export function restartedState(cur) {
   return s
 }
 
+// Colossus shows the whole workout on one page, and nothing beside it. A copy saved before that is
+// moved over once; Cards and the header's extras are still in Settings, and choosing them sticks.
+const ONE_PAGE = 'gym_one_page'
+function toOnePage(s) {
+  if (localStorage.getItem(ONE_PAGE)) return s
+  localStorage.setItem(ONE_PAGE, '1')
+  if (!s.workoutView || s.workoutView === 'cards') s.workoutView = 'compact'
+  s.wc = { ...(s.wc || {}), exerciseChips: false, muscleMap: false }
+  return s
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(KEY)
+    if (!raw) localStorage.setItem(ONE_PAGE, '1')
     if (raw) {
       const saved = JSON.parse(raw)
       const s = sanitizeAccent(Object.assign(clone(DEF), saved))
       if (!saved.lang) s.lang = detectedLang()
-      return s
+      return toOnePage(s)
     }
   } catch (e) { /* ignore */ }
   return freshState()

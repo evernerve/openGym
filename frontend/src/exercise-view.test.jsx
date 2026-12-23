@@ -73,15 +73,19 @@ describe('exercise list or cards', () => {
     expect(first.classList.contains('ex-new')).toBe(true)
   })
 
-  it('picker: follows the same setting and switches it beside its own search, by muscle too', () => {
+  it('picker: follows the same setting and switches it from its ⋯ menu, by muscle beside the search', () => {
     exercisePicker(vi.fn())
     const host = renderTop()
     expect(isCards(host)).toBe(false)
-    expect(besideSearch(toggle(host))).toBe(true)
-    act(() => toggle(host).click())
+    const menu = label => {
+      act(() => host.querySelector('[data-list-more]').click())
+      const row = [...renderTop().querySelectorAll('.menu-item')].find(r => r.querySelector('.tt').textContent === label)
+      act(() => row.click())
+    }
+    menu('Cards')
     expect(view()).toBe('cards')
     expect(isCards(host)).toBe(true)
-    act(() => [...host.querySelectorAll('button')].find(b => b.textContent === 'By muscle').click())
+    menu('By muscle')
     pickMuscle(host)
     expect(isCards(host)).toBe(true)
     expect(besideSearch(toggle(host))).toBe(true)

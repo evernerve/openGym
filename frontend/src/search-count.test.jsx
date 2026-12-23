@@ -31,7 +31,13 @@ function type(el, value) {
   Object.getOwnPropertyDescriptor(el.constructor.prototype, 'value').set.call(el, value)
   el.dispatchEvent(new Event('input', { bubbles: true }))
 }
-const chip = (host, text) => [...host.querySelectorAll('.chips .chip')].find(b => b.textContent.trim() === text)
+// The Library has its body parts on the page; the picker has them in its Filters sheet.
+const chip = (host, text) => {
+  const find = () => [...host.querySelectorAll('.lib-filters .chip'), ...document.querySelectorAll('.lib-fsheet .chip')].find(b => b.textContent.trim() === text)
+  const icon = host.querySelector('[data-list-filter]')
+  if (icon && !document.querySelector('.lib-fsheet')) { act(() => icon.click()); renderTopSheet() }
+  return find()
+}
 // Every body part again: the picker's "All" chip, or in the Library (one filter row since 1.4.5,
 // P7) a second tap on the chosen body part.
 const allParts = host => chip(host, 'All') || host.querySelector('.lib-filters .chip.on[aria-pressed="true"]')
@@ -70,9 +76,9 @@ describe('exercise search result count', () => {
       expect(count(host).textContent).toBe('1')
       expect(host.textContent).toContain('Custom shoulder press')
       act(() => type(input, 'Zentara lift'))
-      act(() => chip(host, 'Neck').click())
+      { const c = chip(host, 'Neck'); act(() => c.click()) }
       expect(count(host).textContent).toBe('0')
-      act(() => allParts(host).click())
+      { const c = allParts(host); act(() => c.click()) }
       expect(count(host).textContent).toBe('1')
       update(s => { s.exAliases['1162'] = ['Summit lift'] })
       expect(count(host).textContent).toBe('0')
@@ -106,11 +112,11 @@ describe('exercise search result count', () => {
 
     it(`${where}: counts a body-part filter too, and reads "1 exercise" for one`, () => {
       const host = open()
-      act(() => chip(host, 'Neck').click())
+      { const c = chip(host, 'Neck'); act(() => c.click()) }
       const neck = EXDB.filter(e => e.bp === 'neck').length
       expect(Number(count(host).textContent)).toBe(neck)
       const one = EXDB.find(e => searchExercises(EXDB, e.n).length === 1)
-      act(() => allParts(host).click())
+      { const c = allParts(host); act(() => c.click()) }
       act(() => type(host.querySelector('.search input'), one.n))
       expect(count(host).textContent).toBe('1')
       expect(count(host).getAttribute('aria-label')).toBe('1 exercise')
