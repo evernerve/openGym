@@ -5,6 +5,7 @@ import { sessionRoutineNotes } from '../lib/routine-note.ts'
 import SwipeCards from '../components/SwipeCards.jsx'
 import SwipeRow from '../components/SwipeRow.jsx'
 import SetRestBar from '../components/SetRestBar.jsx'
+import { restAfterLine } from '../lib/rest-line.ts'
 import NumberPad from '../components/NumberPad.jsx'
 import { lastSetsFor } from '../lib/last-set.ts'
 import { useNavigate } from 'react-router-dom'
@@ -1187,7 +1188,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
               {!isDropSet(s) && <button className="chip add" aria-label={inSet(s, i, isClusterSet(s) ? t('+ Mini-set') : t('+ Burst'))} onClick={() => addBurstRow(i)}><Icon name="bolt" />{isClusterSet(s) ? t('+ Mini-set') : t('+ Burst')}</button>}
             </div>}
           </>}
-          {dense && !editing && <SetRestBar idx={entryIdx} set={i} />}
+          {/* A hold's two sides rest as one set, so the line is under the second; a pause to switch
+              sides still runs under the first. */}
+          {dense && !editing && <SetRestBar idx={entryIdx} set={i} done={!!s.done} name={setSay(s, i)} onEdit={() => openSetRest(i)}
+            sec={pairHead ? null : restAfterLine(S.active.entries, entryIdx, i, S)} />}
         </div>
       })}
       <div style={{ height: 8 }} />

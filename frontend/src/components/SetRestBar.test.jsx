@@ -23,14 +23,21 @@ describe('the rest between the sets', () => {
     expect(restIsAt(rest, 0, 0)).toBe(false)
     expect(restIsAt(null, 0, 0)).toBe(false)
   })
-  it('shows under that set only, with the docked bar’s controls', async () => {
-    const addRest = vi.fn(), skipRest = vi.fn()
-    useUI.setState({ timer: rest, addRest, skipRest })
-    await render(<><SetRestBar idx={1} set={0} /><SetRestBar idx={1} set={1} /></>)
+  it('is a bar under that set only, and a line with the planned rest under the others', async () => {
+    const onEdit = vi.fn()
+    useUI.setState({ timer: rest })
+    await render(<><SetRestBar idx={1} set={0} sec={90} /><SetRestBar idx={1} set={1} sec={120} onEdit={onEdit} /></>)
     expect(host.querySelectorAll('.setrest').length).toBe(1)
     expect(host.querySelector('.setrest-t').textContent).toBe('1:15')
-    await press(btn('More time')); expect(addRest).toHaveBeenCalledWith(15)
-    await press(btn('Skip')); expect(skipRest).toHaveBeenCalled()
+    const idle = host.querySelectorAll('.setrest-idle')
+    expect([...idle].map(b => b.textContent)).toEqual(['2:00'])
+    await press(idle[0]); expect(onEdit).toHaveBeenCalled()
+  })
+  it('is the line again once the rest is over, and says when a set has none', async () => {
+    useUI.setState({ timer: { ...rest, left: 0, ready: true } })
+    await render(<><SetRestBar idx={1} set={0} sec={90} done /><SetRestBar idx={1} set={1} sec={0} /></>)
+    expect(host.querySelector('.setrest')).toBe(null)
+    expect([...host.querySelectorAll('.setrest-idle')].map(b => b.textContent)).toEqual(['1:30', 'No timer'])
   })
 })
 
