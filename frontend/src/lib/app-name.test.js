@@ -24,6 +24,9 @@ describe('the name on screen', () => {
     _setLangState('de', { 'Support openGym': 'openGym unterstützen' })
     expect(t('Support openGym')).toBe('openGym unterstützen')
   })
+  it('lets a missing text through, as an own exercise without equipment has', () => {
+    expect(t(undefined)).toBeUndefined()
+  })
   it('leaves a name somebody typed alone', () => {
     expect(t('Hello {0}', 'openGym')).toBe('Hello openGym')
   })
