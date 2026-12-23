@@ -61,6 +61,27 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="opengym" />
             </intent-filter>
+            <!-- A workout Claude made (WorkoutFilePlugin, docs/CLAUDE_SHARE.md), opened as a file or
+                 shared from another app. Apps name a .json file differently, some only as text or
+                 "a file", so all of those offer Colossus; the page checks what is inside. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
         </activity>
 
         <!-- The home-screen icon (Settings → Look & Home → App icon, AppIconPlugin): the launcher

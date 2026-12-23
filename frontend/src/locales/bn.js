@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "কারণটি কপি করুন",
   "Save as next workout": "পরের ওয়ার্কআউট হিসেবে সংরক্ষণ করুন",
   "Saved. It’s ready on the Workout tab.": "সংরক্ষিত। ওয়ার্কআউট ট্যাবে প্রস্তুত আছে।",
+  "Buttons for Claude": "Claude-এর বোতাম",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "ওয়ার্কআউট ট্যাবে কপি ও পেস্ট। ওয়ার্কআউট ফাইল সব ক্ষেত্রেই খোলে।",
+  "Saved for {0}.": "{0}-এর জন্য সংরক্ষিত।",
+  "This file could not be opened.": "এই ফাইলটি খোলা যায়নি।",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---

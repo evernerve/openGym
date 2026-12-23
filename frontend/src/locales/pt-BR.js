@@ -14,6 +14,10 @@ export const PT_BR_OVERRIDES = {
   "Copy the reason": "Copiar o motivo",
   "Save as next workout": "Salvar como próximo treino",
   "Saved. It’s ready on the Workout tab.": "Salvo. Está pronto na aba Treino.",
+  "Buttons for Claude": "Botões para o Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Copiar e colar na aba Treino. Um arquivo de treino abre de qualquer forma.",
+  "Saved for {0}.": "Salvo para {0}.",
+  "This file could not be opened.": "Não foi possível abrir este arquivo.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treine dentro dos seus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "คัดลอกเหตุผล",
   "Save as next workout": "บันทึกเป็นการฝึกครั้งถัดไป",
   "Saved. It’s ready on the Workout tab.": "บันทึกแล้ว พร้อมอยู่ในแท็บการฝึก",
+  "Buttons for Claude": "ปุ่มสำหรับ Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "คัดลอกและวางในแท็บออกกำลังกาย ไฟล์การออกกำลังกายเปิดได้เสมอ",
+  "Saved for {0}.": "บันทึกไว้สำหรับ {0} แล้ว",
+  "This file could not be opened.": "เปิดไฟล์นี้ไม่ได้",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "สร้างโดยคนในคอมมูนิตี้ ไม่ใช่โค้ช ฝึกให้อยู่ในขีดจำกัดของตัวเอง",
   // --- Home: change today's plan in rotation mode (#1974) ---

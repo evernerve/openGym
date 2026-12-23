@@ -7,12 +7,14 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
-const m = vi.hoisted(() => ({ copied: [], started: [] }))
+const m = vi.hoisted(() => ({ copied: [], started: [], file: null }))
+vi.mock('../lib/workout-file.js', () => ({ onWorkoutFile: async cb => { m.file = cb; return () => {} } }))
+vi.mock('../sheets.jsx', async load => ({ ...(await load()), startFlow: ids => m.started.push(ids) }))
 vi.mock('../lib/clipboard.js', () => ({ copyText: async v => { m.copied.push(v); return true } }))
 vi.mock('./StartSheets.jsx', () => ({ startOrPreview: ids => m.started.push(ids), startPickerSheet: () => {}, previewSheet: () => {} }))
 
 import Home from '../views/Home.jsx'
-import { pasteFromClaudeSheet } from './ClaudeShare.jsx'
+import { openWorkoutText, pasteFromClaudeSheet, useWorkoutFiles } from './ClaudeShare.jsx'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 
@@ -72,5 +74,62 @@ describe('Claude on the Workout tab', () => {
     await click(button('Copy the reason'))
     expect(m.copied[0]).toContain('60x8-10')
     expect(useStore.getState().S.queue).toBeNull()
+  })
+
+  it('hides both buttons when the setting is off', async () => {
+    useStore.getState().update(s => { s.claudeButtons = false })
+    await show(<Home />)
+    expect(button('Copy for Claude')).toBeUndefined()
+    expect(button('Paste from Claude')).toBeUndefined()
+  })
+
+  it('starts a workout opened from a file', () => {
+    openWorkoutText(answer(['62.5x8']))
+    expect(m.started).toEqual([['r1']])
+    expect(Object.values(useStore.getState().S.sessionTargets)[0].ex[0].rows).toEqual([{ w: 62.5, r: 8 }])
+  })
+
+  it('starts it under a rotation too, as today’s', () => {
+    useStore.getState().update(s => { s.scheduleMode = 'rotation' })
+    openWorkoutText(answer(['62.5x8']))
+    expect(m.started).toEqual([['r1']])
+  })
+
+  it('saves one for another day without starting it', () => {
+    const d = new Date(); d.setDate(d.getDate() + 3)
+    const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    openWorkoutText(JSON.stringify({ gymplan: 1, template: 'r1', unit: 'kg', date, exercises: [{ id: '0025', sets: ['60x8'] }] }))
+    expect(m.started).toEqual([])
+    expect(Object.values(useStore.getState().S.sessionTargets)[0].d).toBe(date)
+    expect(toasts[0]).toContain('Saved for')
+  })
+
+  it('leaves a running workout alone and shows the file instead', async () => {
+    useStore.getState().update(s => { s.active = { id: 'a1', d: '2026-01-01', routineId: 'r1', entries: [] } })
+    openWorkoutText(answer(['62.5x8']))
+    expect(m.started).toEqual([])
+    expect(useStore.getState().S.active.id).toBe('a1')
+    await show(sheet(close))
+    expect(button('Save as next workout')).toBeTruthy()
+    expect(button('Start workout')).toBeUndefined()
+  })
+
+  it('shows a file that does not fit with the reason to copy', async () => {
+    openWorkoutText(answer(['60x8-10']))
+    expect(m.started).toEqual([])
+    await show(sheet(close))
+    expect(button('Copy the reason')).toBeTruthy()
+  })
+
+  it('keeps a file that arrives before setup is done, and says when one cannot be read', async () => {
+    const App = ({ ready }) => { useWorkoutFiles(ready); return null }
+    await show(<App ready={false} />)
+    await act(async () => { m.file({ text: answer(['62.5x8']) }) })
+    expect(m.started).toEqual([])
+    await show(<App ready />)
+    await act(async () => { await new Promise(r => setTimeout(r, 5)) })
+    expect(m.started).toEqual([['r1']])
+    m.file({ failed: true })
+    expect(toasts.at(-1)).toContain('could not be opened')
   })
 })

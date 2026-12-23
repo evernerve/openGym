@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Ok másolása",
   "Save as next workout": "Mentés következő edzésként",
   "Saved. It’s ready on the Workout tab.": "Mentve. Az Edzés lapon vár rád.",
+  "Buttons for Claude": "Gombok Claude-hoz",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Másolás és beillesztés az Edzés lapon. Az edzésfájl így is, úgy is megnyílik.",
+  "Saved for {0}.": "Mentve erre a napra: {0}.",
+  "This file could not be opened.": "Ezt a fájlt nem sikerült megnyitni.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "A közösség egyik tagja készítette, nem edző. Edz a saját határaidon belül.",
   // --- Home: change today's plan in rotation mode (#1974) ---

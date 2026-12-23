@@ -9,6 +9,25 @@ the clipboard is the only connection: the app sends nothing.
 4. **Save as next workout** puts it on the Workout tab for whenever you train next (14 days), or
    on its date. **Start workout** saves it and starts it.
 
+Settings → Workout → **Buttons for Claude** hides both buttons.
+
+## As a file (Android)
+
+Claude can also hand over a file. Tap it and choose Colossus, or share it to Colossus: the workout
+starts at once, whether or not the buttons are shown.
+
+- The file holds the JSON object below and is named like `push-day.json`. Text around the object does
+  no harm, so sharing Claude's whole answer as text works too. At most 256 KB.
+- With a `date` other than today it is saved for that day instead of started.
+- With a workout already running, or when the file does not fit, the paste sheet opens and shows it;
+  the running workout is not touched.
+- Android offers Colossus for every JSON, plain text and unnamed file, because apps label the same
+  file differently. One without a workout in it only says so.
+- An app that cannot open the file: save it, then **Paste from Claude → Pick a file**.
+
+`WorkoutFilePlugin.java` reads what Android hands over, `frontend/src/lib/workout-file.js` listens,
+and `openWorkoutText` in `ClaudeShare.jsx` starts it.
+
 Code: `frontend/src/lib/claude-share.ts` (both formats), `frontend/src/lib/next-workout.ts` (saving),
 `frontend/src/components/ClaudeShare.jsx` (the buttons and the sheet).
 

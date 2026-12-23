@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "نسخ السبب",
   "Save as next workout": "حفظ كتمرين تالٍ",
   "Saved. It’s ready on the Workout tab.": "تم الحفظ. ستجده جاهزًا في تبويب التمرين.",
+  "Buttons for Claude": "أزرار Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "النسخ واللصق في تبويب التمرين. ملف التمرين يُفتح في كل الأحوال.",
+  "Saved for {0}.": "تم الحفظ ليوم {0}.",
+  "This file could not be opened.": "تعذّر فتح هذا الملف.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "صنعه شخص من المجتمع، وليس مدربًا. تمرّن في حدود قدرتك.",
   // --- Home: change today's plan in rotation mode (#1974) ---

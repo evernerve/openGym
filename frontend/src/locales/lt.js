@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Kopijuoti priežastį",
   "Save as next workout": "Išsaugoti kaip kitą treniruotę",
   "Saved. It’s ready on the Workout tab.": "Išsaugota. Ji laukia skirtuke Treniruotė.",
+  "Buttons for Claude": "Claude mygtukai",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopijavimas ir įklijavimas treniruotės skirtuke. Treniruotės failas atsidaro bet kuriuo atveju.",
+  "Saved for {0}.": "Išsaugota datai: {0}.",
+  "This file could not be opened.": "Šio failo atidaryti nepavyko.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Скопіювати причину",
   "Save as next workout": "Зберегти як наступне тренування",
   "Saved. It’s ready on the Workout tab.": "Збережено. Воно чекає на вкладці «Тренування».",
+  "Buttons for Claude": "Кнопки для Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Копіювання та вставлення на вкладці «Тренування». Файл тренування відкриється в будь-якому разі.",
+  "Saved for {0}.": "Збережено на {0}.",
+  "This file could not be opened.": "Не вдалося відкрити цей файл.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Це зробив хтось зі спільноти, а не тренер. Тренуйся в межах своїх можливостей.",
   // --- Home: change today's plan in rotation mode (#1974) ---

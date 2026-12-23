@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Copia el motiu",
   "Save as next workout": "Desa com a pròxim entrenament",
   "Saved. It’s ready on the Workout tab.": "Desat. El tens a punt a la pestanya Entrenament.",
+  "Buttons for Claude": "Botons per a Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Copiar i enganxar a la pestanya Entrenament. Un fitxer d’entrenament s’obre igualment.",
+  "Saved for {0}.": "Desat per al {0}.",
+  "This file could not be opened.": "No s’ha pogut obrir aquest fitxer.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Ho ha fet algú de la comunitat, no un entrenador. Entrena dins dels teus límits.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Kopiera orsaken",
   "Save as next workout": "Spara som nästa pass",
   "Saved. It’s ready on the Workout tab.": "Sparat. Det ligger redo på fliken Pass.",
+  "Buttons for Claude": "Knappar för Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopiera och klistra in på fliken Träning. En träningsfil öppnas ändå.",
+  "Saved for {0}.": "Sparat för {0}.",
+  "This file could not be opened.": "Filen kunde inte öppnas.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Gjort av någon i communityn, inte av en tränare. Träna inom dina gränser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Sao chép lý do",
   "Save as next workout": "Lưu làm buổi tập tiếp theo",
   "Saved. It’s ready on the Workout tab.": "Đã lưu. Buổi tập đã sẵn sàng ở thẻ Buổi tập.",
+  "Buttons for Claude": "Nút cho Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Sao chép và dán ở thẻ Buổi tập. Tệp buổi tập vẫn mở được dù bật hay tắt.",
+  "Saved for {0}.": "Đã lưu cho {0}.",
+  "This file could not be opened.": "Không mở được tệp này.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---

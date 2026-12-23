@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "이유 복사",
   "Save as next workout": "다음 운동으로 저장",
   "Saved. It’s ready on the Workout tab.": "저장했습니다. 운동 탭에 준비되어 있습니다.",
+  "Buttons for Claude": "Claude 버튼",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "운동 탭의 복사 및 붙여넣기. 운동 파일은 꺼져 있어도 열립니다.",
+  "Saved for {0}.": "{0} 운동으로 저장했습니다.",
+  "This file could not be opened.": "이 파일을 열 수 없습니다.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "کپی دلیل",
   "Save as next workout": "ذخیره به‌عنوان تمرین بعدی",
   "Saved. It’s ready on the Workout tab.": "ذخیره شد. در زبانهٔ تمرین آماده است.",
+  "Buttons for Claude": "دکمه‌های Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "کپی و چسباندن در زبانهٔ تمرین. فایل تمرین در هر حال باز می‌شود.",
+  "Saved for {0}.": "برای {0} ذخیره شد.",
+  "This file could not be opened.": "این فایل باز نشد.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "این را کسی از جامعه ساخته، نه یک مربی. در حد توانت تمرین کن.",
   // --- Home: change today's plan in rotation mode (#1974) ---

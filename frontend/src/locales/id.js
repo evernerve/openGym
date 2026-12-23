@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Salin alasannya",
   "Save as next workout": "Simpan sebagai latihan berikutnya",
   "Saved. It’s ready on the Workout tab.": "Tersimpan. Sudah siap di tab Latihan.",
+  "Buttons for Claude": "Tombol untuk Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Salin dan tempel di tab Latihan. File latihan tetap bisa dibuka.",
+  "Saved for {0}.": "Disimpan untuk {0}.",
+  "This file could not be opened.": "File ini tidak bisa dibuka.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Dibuat oleh seseorang dari komunitas, bukan pelatih. Berlatihlah sesuai batas kemampuanmu.",
   // --- Home: change today's plan in rotation mode (#1974) ---

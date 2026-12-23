@@ -41,6 +41,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(GymReminderPlugin.class);
         registerPlugin(AppIconPlugin.class);
         registerPlugin(NfcTagsPlugin.class);
+        registerPlugin(WorkoutFilePlugin.class);
         registerPlugin(WidgetBridgePlugin.class);
         registerPlugin(WatchBridgePlugin.class);
         registerPlugin(OrientationPlugin.class);
@@ -49,6 +50,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TextScalePlugin.class);
         // Settings → Screen orientation (#821), before the first frame: no turn on the way in.
         OrientationPlugin.applySaved(this);
+        // Rebuilt after the system closed it: a workout file it was started with was opened back then.
+        if (savedInstanceState != null && getIntent() != null) getIntent().putExtra(WorkoutFilePlugin.SEEN, true);
         super.onCreate(savedInstanceState);
         // After super: BridgeActivity swaps the splash theme for the app's own there, and the
         // overlay has to go on top of that one (AccentTheme.java, #980).

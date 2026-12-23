@@ -11,6 +11,10 @@ export default {
   "Copy the reason": "Kopiér årsagen",
   "Save as next workout": "Gem som næste træning",
   "Saved. It’s ready on the Workout tab.": "Gemt. Den ligger klar på fanen Træning.",
+  "Buttons for Claude": "Knapper til Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopiér og indsæt på fanen Træning. En træningsfil åbner under alle omstændigheder.",
+  "Saved for {0}.": "Gemt til {0}.",
+  "This file could not be opened.": "Filen kunne ikke åbnes.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lavet af en fra fællesskabet, ikke af en træner. Træn inden for dine grænser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

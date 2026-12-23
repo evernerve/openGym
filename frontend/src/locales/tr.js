@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Nedeni kopyala",
   "Save as next workout": "Sonraki antrenman olarak kaydet",
   "Saved. It’s ready on the Workout tab.": "Kaydedildi. Antrenman sekmesinde hazır.",
+  "Buttons for Claude": "Claude düğmeleri",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Antrenman sekmesinde kopyala ve yapıştır. Antrenman dosyası her durumda açılır.",
+  "Saved for {0}.": "{0} için kaydedildi.",
+  "This file could not be opened.": "Bu dosya açılamadı.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---

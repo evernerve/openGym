@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Kopioi syy",
   "Save as next workout": "Tallenna seuraavaksi treeniksi",
   "Saved. It’s ready on the Workout tab.": "Tallennettu. Se on valmiina Treeni-välilehdellä.",
+  "Buttons for Claude": "Claude-painikkeet",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopiointi ja liittäminen Treeni-välilehdellä. Treenitiedosto avautuu joka tapauksessa.",
+  "Saved for {0}.": "Tallennettu päivälle {0}.",
+  "This file could not be opened.": "Tiedostoa ei voitu avata.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---

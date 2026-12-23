@@ -720,6 +720,12 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           <Switch aria-label={t('Preview before starting')} checked={S.previewStart === true}
             onChange={v => update(s => { if (v) s.previewStart = true; else delete s.previewStart })} />
         </Row>
+        {/* The Copy and Paste buttons on the Workout tab (components/ClaudeShare.jsx). */}
+        <Row icon="copy" iconTint="var(--blue)" title={t('Buttons for Claude')}
+          subtitle={t('Copy and paste on the Workout tab. A workout file opens either way.')}>
+          <Switch aria-label={t('Buttons for Claude')} checked={S.claudeButtons !== false}
+            onChange={v => update(s => { if (v) delete s.claudeButtons; else s.claudeButtons = false })} />
+        </Row>
         {/* The quick weigh-in that opens on Start (sheets.jsx startFlow, issue #137); off skips
             straight to the session. Home and Stats still log weight by hand. */}
         {on('body') && <Row icon="scale" iconTint="var(--green)" title={t('Weigh in before workouts')}

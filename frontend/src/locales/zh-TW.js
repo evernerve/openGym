@@ -9,6 +9,10 @@ export default {
   "Copy the reason": "複製原因",
   "Save as next workout": "存為下次訓練",
   "Saved. It’s ready on the Workout tab.": "已儲存。已在「訓練」分頁準備好。",
+  "Buttons for Claude": "Claude 按鈕",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "「訓練」分頁上的複製與貼上。無論開關，訓練檔案都能開啟。",
+  "Saved for {0}.": "已儲存到 {0}。",
+  "This file could not be opened.": "無法開啟這個檔案。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社群中的某位使用者製作，而非教練。請在自己的能力範圍內訓練。",
   // --- Home: change today's plan in rotation mode (#1974) ---

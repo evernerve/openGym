@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "理由をコピー",
   "Save as next workout": "次のトレーニングとして保存",
   "Saved. It’s ready on the Workout tab.": "保存しました。トレーニングタブに用意できています。",
+  "Buttons for Claude": "Claude用ボタン",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "ワークアウトタブのコピーと貼り付け。ワークアウトファイルはどちらでも開けます。",
+  "Saved for {0}.": "{0}の分として保存しました。",
+  "This file could not be opened.": "このファイルを開けませんでした。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---

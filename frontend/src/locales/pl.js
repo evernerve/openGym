@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "Kopiuj powód",
   "Save as next workout": "Zapisz jako następny trening",
   "Saved. It’s ready on the Workout tab.": "Zapisano. Czeka na karcie Trening.",
+  "Buttons for Claude": "Przyciski dla Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "Kopiowanie i wklejanie na karcie Trening. Plik z treningiem otworzy się tak czy inaczej.",
+  "Saved for {0}.": "Zapisano na {0}.",
+  "This file could not be opened.": "Nie udało się otworzyć tego pliku.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Zrobione przez kogoś ze społeczności, nie przez trenera. Trenuj w granicach swoich możliwości.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -10,6 +10,10 @@ export default {
   "Copy the reason": "העתקת הסיבה",
   "Save as next workout": "שמירה כאימון הבא",
   "Saved. It’s ready on the Workout tab.": "נשמר. הוא מחכה בלשונית אימון.",
+  "Buttons for Claude": "כפתורים ל-Claude",
+  "Copy and paste on the Workout tab. A workout file opens either way.": "העתקה והדבקה בלשונית האימון. קובץ אימון נפתח בכל מקרה.",
+  "Saved for {0}.": "נשמר עבור {0}.",
+  "This file could not be opened.": "לא ניתן לפתוח את הקובץ הזה.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "נוצר על ידי מישהו מהקהילה, לא על ידי מאמן. התאמנו בגבולות היכולת שלכם.",
   // --- Home: change today's plan in rotation mode (#1974) ---
