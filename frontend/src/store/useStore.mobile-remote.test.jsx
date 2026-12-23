@@ -111,6 +111,7 @@ const { DEF } = await import('./useStore.js')
 function pairedPhone({ localStorage: withLocal = true, mirror, synced = true } = {}) {
   h.files.clear()
   localStorage.clear()
+  localStorage.setItem('gym_one_page', '1')   // already on the one-page layout: that move would count as a change of its own
   const S = { ...clone(DEF), ...clone(SERVER_STATE) }
   delete S._rev
   h.files.set('DATA/opengym-remote.json', JSON.stringify({ mode: 'remote', base: BASE, token: 'TOKEN-OLD', user: USER }))
@@ -129,6 +130,7 @@ function pairedPhone({ localStorage: withLocal = true, mirror, synced = true } =
 function zombiePhone(local) {
   h.files.clear()
   localStorage.clear()
+  localStorage.setItem('gym_one_page', '1')
   localStorage.setItem('gym_user', JSON.stringify(USER))
   localStorage.setItem('gym_owner', USER.id)
   localStorage.setItem('gym_guest', '1')
@@ -155,6 +157,7 @@ afterEach(async () => {
   for (const s of stores) s.setState({ user: null, ready: false })
   stores = []
   localStorage.clear()
+  localStorage.setItem('gym_one_page', '1')
   vi.useRealTimers()
 })
 
@@ -503,6 +506,7 @@ describe('the file mirror never brings back a copy that is not this account\'s l
   it('a phone that kept its own workouts out of the account does not push them in on the next start', async () => {
     h.files.clear()
     localStorage.clear()
+  localStorage.setItem('gym_one_page', '1')
     const local = { ...clone(DEF), _ts: Date.now(), workouts: [workout('mine', '2026-09-20')] }
     localStorage.setItem('gym_state_v1', JSON.stringify(local))
     h.files.set('DATA/opengym-remote.json', JSON.stringify({ mode: 'local' }))
@@ -609,6 +613,7 @@ describe('a request that never answers', () => {
 describe('the first-start permission steps (views/PermissionSteps.jsx)', () => {
   const firstLaunch = async () => {
     h.files.clear(); localStorage.clear()
+  localStorage.setItem('gym_one_page', '1')
     const useStore = await freshStore()
     await useStore.getState().boot()
     expect(useStore.getState().needsMobileOnboarding).toBe(true)
