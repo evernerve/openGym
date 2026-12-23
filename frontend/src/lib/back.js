@@ -59,6 +59,14 @@ export function overlayTakesBack() {
   try { return overlayBack() === true } catch { return false }
 }
 
+// The workout's number pad (components/NumberPad.jsx) goes away on back like the phone's own keyboard,
+// and nothing else happens: back used to leave the whole workout.
+export function padTakesBack(doc = document) {
+  if (!doc.body.classList.contains('numpad-on')) return false
+  doc.activeElement?.blur?.()
+  return true
+}
+
 // Registers the listener for the native shell. No-op in web builds, where the browser
 // (or the PWA shell) walks history on its own and there is no plugin to talk to.
 export async function initBackButton() {
@@ -78,7 +86,7 @@ export async function initBackButton() {
       exit: () => App.exitApp(),
     })
     // The app tour takes a back press first: it closes (lib/tour.js).
-    const sub = await App.addListener('backButton', ev => (tourBack() ? 'tour' : overlayTakesBack() ? 'overlay' : handler(ev)))
+    const sub = await App.addListener('backButton', ev => (tourBack() ? 'tour' : overlayTakesBack() ? 'overlay' : !useUI.getState().sheets.length && padTakesBack() ? 'pad' : handler(ev)))
     return () => sub.remove()
   } catch (e) {
     return () => {}   // no plugin (older install): leave back to the default behaviour

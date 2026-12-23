@@ -80,6 +80,21 @@ describe('a phone with no server', { timeout: 30000 }, () => {
 
   // #1089: a value typed into a set is not a move. Typing "102.5" used to write the whole
   // profile to the file five times; it waits the usual 800 ms like any other change.
+  it('the file is moved to the one-page layout too, once', async () => {
+    await localPhone()
+    let useStore = await freshStore()
+    await useStore.getState().boot()
+    expect(useStore.getState().S).toMatchObject({ workoutView: 'compact', onePage: true, wc: { muscleMap: false } })
+    // Cards picked afterwards stays, also when the WebView lost its storage and the file is all there is.
+    useStore.getState().update(s => { s.workoutView = 'cards' })
+    await useStore.getState().saveNow()
+    localStorage.clear()
+    localStorage.setItem('gym_guest', '1')
+    useStore = await freshStore()
+    await useStore.getState().boot()
+    expect(useStore.getState().S.workoutView).toBe('cards')
+  })
+
   it('a typed weight waits the usual 800 ms, and goes once', async () => {
     await localPhone()
     const useStore = await freshStore()

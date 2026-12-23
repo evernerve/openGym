@@ -358,6 +358,7 @@ export function freshState() {
   // Every exercise on one page, just names and set rows; ⋯ → Layout and Settings → Workout switch
   // it. DEF stays on Cards for a profile saved before.
   s.workoutView = 'compact'
+  s.onePage = true   // nothing to move over (toOnePage)
   // Blue, in the phone's own light or dark. DEF stays on the old green and dark, so only a copy
   // made here gets these.
   s.accent = NEW_ACCENT
@@ -387,10 +388,11 @@ export function restartedState(cur) {
 
 // Colossus shows the whole workout on one page, and nothing beside it. A copy saved before that is
 // moved over once; Cards and the header's extras are still in Settings, and choosing them sticks.
-const ONE_PAGE = 'gym_one_page'
+// The mark is in the copy itself: on a phone, boot can put the saved file in place of the copy in
+// localStorage, and that one has to move too, once.
 function toOnePage(s) {
-  if (localStorage.getItem(ONE_PAGE)) return s
-  localStorage.setItem(ONE_PAGE, '1')
+  if (s.onePage) return s
+  s.onePage = true
   if (!s.workoutView || s.workoutView === 'cards') s.workoutView = 'compact'
   s.wc = { ...(s.wc || {}), exerciseChips: false, muscleMap: false }
   return s
@@ -399,7 +401,6 @@ function toOnePage(s) {
 function loadState() {
   try {
     const raw = localStorage.getItem(KEY)
-    if (!raw) localStorage.setItem(ONE_PAGE, '1')
     if (raw) {
       const saved = JSON.parse(raw)
       const s = sanitizeAccent(Object.assign(clone(DEF), saved))
@@ -1566,7 +1567,7 @@ export const useStore = create((set, get) => {
     if (!who || of?.owner !== who || (owner && owner !== who) || of.ts !== (saved._ts || 0)) return
     try { if (!owner) localStorage.setItem('gym_owner', who) } catch { /* setUser writes it again */ }
     seenOwner = readOwner()
-    persist(sanitizeAccent(Object.assign(clone(DEF), saved)), false, false)
+    persist(toOnePage(sanitizeAccent(Object.assign(clone(DEF), saved))), false, false)
     dropSync()
     markOwed(true)
   }
@@ -2319,7 +2320,7 @@ export const useStore = create((set, get) => {
         const saved = await nativeLoad()
         const S = get().S
         if (saved && (!(S._ts > 0) || (saved._ts || 0) >= S._ts)) {
-          persist(sanitizeAccent(Object.assign(clone(DEF), saved)), false, false)
+          persist(toOnePage(sanitizeAccent(Object.assign(clone(DEF), saved))), false, false)
         } else if (hasData(S) || S._ts > 0) {
           nativePersist(true)   // first run after an update from a file-less version, or localStorage ahead of the mirror
         }
