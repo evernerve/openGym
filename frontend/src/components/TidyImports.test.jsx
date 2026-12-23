@@ -8,6 +8,7 @@ import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { _setLangState } from '../lib/i18n-core.ts'
 import { bindUI } from './ui.jsx'
+import { recordsOf } from '../lib/imported-records.ts'
 import { tidyImportsSheet } from './TidyImports.jsx'
 
 bindUI(useUI)
@@ -74,5 +75,21 @@ describe('Tidy up imported exercises', () => {
     await act(async () => { button(confirm, 'Save a backup and apply').click() })
     expect(useUI.getState().toastMsg).toContain('nothing was changed')
     expect(S().customEx.map(c => c.id)).toEqual(['m', 'b', 'g'])
+  })
+  it('the records of imported workouts follow the merge, and the Undo', async () => {
+    const wo = (id, d, ex, w) => ({ id, d, start: 1, name: 'Legs', prs: [], entries: [{ id: ex, target: { mode: 'reps' }, sets: [{ w, r: 8, done: true }] }] })
+    useStore.setState({ S: { ...S(), workouts: [wo('iw1', '2026-09-01', '0743', 100), wo('iw2', '2026-09-02', 'm', 70), wo('iw3', '2026-09-03', 'm', 110)] } })
+    const records = () => S().workouts.map(w => recordsOf(S(), w))
+    // asked before as well, so a stale answer would show
+    expect(records()).toEqual([['0743'], ['m'], ['m']])
+    tidyImportsSheet()
+    const host = renderTop()
+    act(() => button(host, 'Save a backup and apply').click())
+    const confirm = renderTop()
+    await act(async () => { button(confirm, 'Save a backup and apply').click() })
+    // one history now: 70 kg no longer beats the 100 kg before it
+    expect(records()).toEqual([['0743'], [], ['0743']])
+    act(() => button(host, 'Undo').click())
+    expect(records()).toEqual([['0743'], ['m'], ['m']])
   })
 })
