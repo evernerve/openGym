@@ -3,7 +3,7 @@ export default {
   // --- Tidy up imported exercises (components/TidyImports.jsx) ---
   "Tidy up imported exercises": "Sutvarkyti importuotus pratimus",
   "{0} exercise without a picture": "Pratimai be paveikslėlio: {0}",
-  "{0} exercises without a picture": "Pratimai be paveikslėlio: {0}",
+  "{0} exercises without a picture": { one: "{0} pratimas be paveikslėlio", few: "{0} pratimai be paveikslėlio", many: "{0} pratimo be paveikslėlio", other: "{0} pratimų be paveikslėlio" },
   "Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.": "Kiekvienas susietas su integruotu pratimu. Paliesk eilutę, jei nori pakeisti. Niekas neįvyks, kol nepritaikysi.",
   "Check these": "Patikrink šiuos",
   "Keep separate": "Laikyti atskirai",
@@ -19,9 +19,9 @@ export default {
   "“{0}” already has {1}. Merging would mix the weights.": "„{0}“ jau turi: {1}. Sujungus susimaišytų svoriai.",
   "“{0}” goes there too. Merging both would mix the weights.": "„{0}“ taip pat keliauja ten. Sujungus abu susimaišytų svoriai.",
   "{0} logged set. It stays in your history.": "Įrašytos serijos: {0}. Jos lieka istorijoje.",
-  "{0} logged sets. They stay in your history.": "Įrašytos serijos: {0}. Jos lieka istorijoje.",
+  "{0} logged sets. They stay in your history.": { one: "{0} įrašyta serija. Ji lieka istorijoje.", few: "{0} įrašytos serijos. Jos lieka istorijoje.", many: "{0} įrašytos serijos. Jos lieka istorijoje.", other: "{0} įrašytų serijų. Jos lieka istorijoje." },
   "{0} exercise is still marked to check. It is done as shown.": "Dar nepatikrinta: {0}. Bus atlikta taip, kaip rodoma.",
-  "{0} exercises are still marked to check. They are done as shown.": "Dar nepatikrinta: {0}. Bus atlikta taip, kaip rodoma.",
+  "{0} exercises are still marked to check. They are done as shown.": { one: "{0} pratimas dar nepatikrintas. Bus atlikta taip, kaip rodoma.", few: "{0} pratimai dar nepatikrinti. Bus atlikta taip, kaip rodoma.", many: "{0} pratimo dar nepatikrinta. Bus atlikta taip, kaip rodoma.", other: "{0} pratimų dar nepatikrinta. Bus atlikta taip, kaip rodoma." },
   // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
   "Copied. Now paste it in your chat with Claude.": "Nukopijuota. Dabar įklijuok į pokalbį su Claude.",
   "Copy for Claude": "Kopijuoti Claude",
