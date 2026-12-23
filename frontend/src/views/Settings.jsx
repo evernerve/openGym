@@ -66,7 +66,7 @@ import { limitsFrom, fmtMB, MB } from '../lib/media-limits.js'
 import { setRestAccent } from '../lib/rest-alert.js'
 import { CUSTOM, accentKey, adjustedIn, applyAccent, cleanHex, inkOn, isGrey } from '../lib/accent.js'
 import { layoutSheet } from '../components/PageLayout.jsx'
-import { checkForUpdate, downloadAndInstall, fetchChecksum, forgetDownloadedUpdate, RELEASES_PAGE } from '../lib/update.js'
+import { checkForUpdate, downloadAndInstall, fetchChecksum, forgetDownloadedUpdate, hasUpdateToken, askUpdateToken, RELEASES_PAGE } from '../lib/update.js'
 import { APK_VARIANT, VARIANT_NAMES } from '../lib/apk-variant.js'
 import { APP_ICON_VARIANTS } from '../lib/app-icon-variants.js'
 import { hasPrize } from '../lib/prizes.js'
@@ -265,6 +265,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   const offline = useOfflineBuild()
   const [gymReminder, setGymReminder] = useState(true)   // false in a Play build without background location
   const [checking, setChecking] = useState(false)
+  const [tokenSet, setTokenSet] = useState(null)   // Raef's Colossus: is a GitHub token kept; null in every other build
   // Where auto-backup writes on this Android phone, for the Auto-backup row's own subtitle.
   const [backupDir] = useBackupFolder(MOBILE && android && !!S.autoBackup)
 
@@ -287,7 +288,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       if (ok) gymReminderBuilt().then(setGymReminder)
       // Nothing newer: an update APK still in the cache is the one already installed.
       // Raef's Colossus talks to GitHub only when asked to, by a tap; what an update left behind goes.
-      if (channel === 'personal') { if (page === 'about') forgetDownloadedUpdate() }
+      if (channel === 'personal') { if (page === 'about') { forgetDownloadedUpdate(); hasUpdateToken().then(setTokenSet, () => setTokenSet(false)) } }
       else if (own && page === 'about') checkForUpdate().then(info => { setUpdateInfo(info); if (!info?.hasUpdate) forgetDownloadedUpdate() }).catch(() => {})
     })
   }, [page])
@@ -326,15 +327,21 @@ export default function Settings({ page = null, find = null, via = null, entryKe
 
   // The same check, on demand: the automatic one is silent when it finds nothing or cannot
   // reach GitHub, and a person who taps "Check for updates" deserves an answer either way.
+  const enterToken = async () => {
+    const set = await askUpdateToken({ title: t('GitHub token'), message: t('Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.'), save: t('Save'), cancel: t('Cancel') }).catch(() => false)
+    setTokenSet(set)
+    return set
+  }
   const checkNow = async () => {
     if (checking) return
+    if (tokenSet === false && !(await enterToken())) return
     setChecking(true)
     try {
       const info = await checkForUpdate({ fresh: true })
       setUpdateInfo(info)
       if (!info.hasUpdate) { toast(t('You have the latest version.')); forgetDownloadedUpdate() }
-    } catch {
-      toast(t('Couldn’t check for updates. Are you online?'))
+    } catch (e) {
+      toast(e?.code === 'token' ? t('GitHub didn’t accept this token for the releases. Enter a new one.') : t('Couldn’t check for updates. Are you online?'))
     }
     setChecking(false)
   }
@@ -1337,6 +1344,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           : <Row icon="download" iconTint="var(--green)" title={t('Get the Android app')}
               subtitle={t('Download the APK from opengym.ch')} accessory="chevron"
               onClick={() => window.open('https://opengym.ch/#download', '_blank', 'noopener')} />}
+        {tokenSet !== null && <Row icon="key" iconTint="var(--teal)" title={t('GitHub token')} value={tokenSet ? '✓' : null} accessory="chevron" onClick={enterToken} />}
       </Section>
       {/* The notes the app showed once after this update (components/WhatsNew.jsx), to read again. */}
       <Section>

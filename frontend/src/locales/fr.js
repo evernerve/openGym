@@ -6204,4 +6204,7 @@ export default {
   'Tip of the day': 'Conseil du jour',
   'Quote of the day': 'Citation du jour',
   'based on openGym by Duarte Santos': 'basé sur openGym de Duarte Santos',
+  "GitHub token": "Jeton GitHub",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Lecture seule, pour ton dépôt privé de versions. Il reste chiffré sur ce téléphone, jamais dans une sauvegarde.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub n’a pas accepté ce jeton pour les versions. Saisis-en un nouveau.",
 }

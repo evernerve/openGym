@@ -6204,4 +6204,7 @@ export default {
   'Tip of the day': '今日提示',
   'Quote of the day': '今日一句',
   'based on openGym by Duarte Santos': '基于 Duarte Santos 的 openGym',
+  "GitHub token": "GitHub 令牌",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "只读，用于你的私有发布仓库。它加密保存在这部手机上，绝不会进入备份。",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub 不接受用此令牌读取发布版本。请输入新的。",
 }

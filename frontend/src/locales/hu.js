@@ -6207,4 +6207,7 @@ export default {
   'Tip of the day': 'A nap tippje',
   'Quote of the day': 'A nap idézete',
   'based on openGym by Duarte Santos': 'Duarte Santos openGym alkalmazására épül',
+  "GitHub token": "GitHub-token",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Csak olvasásra, a kiadásaid privát tárolójához. Titkosítva ezen a telefonon marad, biztonsági mentésbe soha nem kerül.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "A GitHub nem fogadta el ezt a tokent a kiadásokhoz. Adj meg egy újat.",
 }

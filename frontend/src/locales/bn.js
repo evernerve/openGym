@@ -6283,4 +6283,7 @@ export default {
   'Tip of the day': 'আজকের পরামর্শ',
   'Quote of the day': 'আজকের উক্তি',
   'based on openGym by Duarte Santos': 'Duarte Santos-এর openGym-এর উপর ভিত্তি করে',
+  "GitHub token": "GitHub টোকেন",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "শুধু পড়ার জন্য, আপনার ব্যক্তিগত রিলিজ রিপোজিটরির। এটি এই ফোনে এনক্রিপ্ট করা থাকে, কখনও ব্যাকআপে যায় না।",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "রিলিজের জন্য GitHub এই টোকেন গ্রহণ করেনি। নতুন একটি দিন।",
 }

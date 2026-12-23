@@ -6204,4 +6204,7 @@ export default {
   'Tip of the day': '오늘의 팁',
   'Quote of the day': '오늘의 한마디',
   'based on openGym by Duarte Santos': 'Duarte Santos의 openGym 기반',
+  "GitHub token": "GitHub 토큰",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "비공개 릴리스 저장소용 읽기 전용입니다. 이 휴대폰에 암호화되어 보관되며 백업에는 들어가지 않습니다.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub가 릴리스에 이 토큰을 허용하지 않았습니다. 새 토큰을 입력하세요.",
 }

@@ -11,7 +11,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // 20000 + n since 1.4.7: always above the Wear OS app's code (n + 10000), see wear/build.gradle (#1687).
-        // A Colossus release (.github/workflows/colossus-release.yml, -PcolossusBuild=3) is 100000 + its
+        // A Colossus release (contrib/colossus-releases/release.yml, -PcolossusBuild=3) is 100000 + its
         // number, so each one is newer than the last and than any test build: Android refuses to go back.
         versionCode project.hasProperty('colossusBuild') ? 100000 + (project.property('colossusBuild') as int) : 20059
         versionName "1.4.7"
@@ -116,6 +116,8 @@ android {
             dimension = "channel"
             applicationIdSuffix ".offline"
             buildConfigField "String", "CHANNEL", '"personal"'
+            // The private repository with its releases (GitHubReleasesPlugin).
+            buildConfigField "String", "UPDATE_REPO", '"evernerve/colossus-releases"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
     }

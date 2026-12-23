@@ -19,6 +19,12 @@ final class UpdateFile {
         return fileName != null && NAME.matcher(fileName).matches();
     }
 
+    /** The API's address of one release file under {@code releases}, and nothing that leads elsewhere. */
+    static boolean assetOk(String url, String releases) {
+        String at = releases + "assets/";
+        return url != null && url.startsWith(at) && url.substring(at.length()).matches("[0-9]{1,18}");
+    }
+
     /** A SHA-256 in hex. Without one nothing is installed: a missing hash is not a pass. */
     static boolean hashOk(String sha256) {
         return sha256 != null && SHA256.matcher(sha256).matches();

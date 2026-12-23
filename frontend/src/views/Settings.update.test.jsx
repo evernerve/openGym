@@ -11,7 +11,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 // flips the two gates (MOBILE flag, Capacitor platform) and watches whether Settings even
 // asks gitlab.com for the latest release.
 const mocks = vi.hoisted(() => {
-  const state = { S: null, MOBILE: false, android: false, channel: 'sideload' }
+  const state = { S: null, MOBILE: false, android: false, channel: 'sideload', token: true, typed: true }
   state.snapshot = () => ({
     S: state.S,
     user: null,
@@ -54,6 +54,8 @@ vi.mock('../lib/mobile.js', () => ({
 vi.mock('../lib/update.js', () => ({
   checkForUpdate: (...a) => mocks.checkForUpdate(...a),
   downloadAndInstall: vi.fn(),
+  hasUpdateToken: async () => mocks.token,
+  askUpdateToken: async () => (mocks.token = mocks.typed),
   forgetDownloadedUpdate: (...a) => mocks.forget(...a),
 }))
 vi.mock('../lib/channel.js', () => ({ getChannel: () => Promise.resolve(mocks.channel), gymReminderBuilt: () => Promise.resolve(true) }))
@@ -145,6 +147,21 @@ describe('Settings — in-app update check', () => {
     expect(mocks.checkForUpdate).toHaveBeenCalledWith({ fresh: true })
     await act(async () => { await Promise.resolve() })
     expect(updateRow()).toBeTruthy()
+  })
+
+  it('Raef\'s Colossus asks for the token first, and nothing goes out without one', async () => {
+    mocks.MOBILE = true
+    mocks.android = true
+    mocks.channel = 'personal'
+    mocks.token = false
+    mocks.typed = false
+    await mount()
+    const tap = () => act(async () => { checkRow().click(); for (let i = 0; i < 6; i++) await Promise.resolve() })
+    await tap()
+    expect(mocks.checkForUpdate).not.toHaveBeenCalled()
+    mocks.typed = true
+    await tap()
+    expect(mocks.checkForUpdate).toHaveBeenCalledTimes(1)
   })
 
   it('Android without a newer release: a "Check for updates" row stays, and tapping it checks again', async () => {

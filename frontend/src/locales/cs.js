@@ -6170,4 +6170,7 @@ export default {
   'Tip of the day': 'Tip dne',
   'Quote of the day': 'Citát dne',
   'based on openGym by Duarte Santos': 'založeno na openGym od Duarteho Santose',
+  "GitHub token": "Token GitHubu",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Jen pro čtení, pro tvůj soukromý repozitář s verzemi. Zůstává zašifrovaný v tomto telefonu, nikdy v záloze.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub tento token pro verze nepřijal. Zadej nový.",
 }

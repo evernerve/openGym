@@ -6111,4 +6111,7 @@ export default {
   'Tip of the day': 'Päivän vinkki',
   'Quote of the day': 'Päivän lause',
   'based on openGym by Duarte Santos': 'perustuu Duarte Santosin openGymiin',
+  "GitHub token": "GitHub-tunnus",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Vain luku, yksityiseen julkaisuvarastoosi. Se pysyy salattuna tässä puhelimessa, ei koskaan varmuuskopiossa.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub ei hyväksynyt tätä tunnusta julkaisuille. Anna uusi.",
 }

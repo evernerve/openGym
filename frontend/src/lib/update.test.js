@@ -2,6 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { colossusUpdate, releaseNotes, checkForUpdate, sha256, resetUpdateCheck, fetchChecksum, pickApk, APK_VARIANT, apkKind, updateRepo } from './update.js'
 import { setUpdaterBuild } from './build-caps.js'
 
+const gh = vi.hoisted(() => ({}))
+vi.mock('@capacitor/core', () => ({ registerPlugin: () => gh }))
+
 // __APP_VERSION__ is defined at build time by vite.config.js (reads package.json).
 // In the test environment vitest applies the same define, so it's available here.
 
@@ -28,18 +31,18 @@ describe('Colossus releases', () => {
     expect(releaseNotes(null)).toEqual([])
   })
   it('the personal build is offered its APK and checksum; asking afresh asks GitHub again', async () => {
-    const name = 'Colossus-1.4.7-900000.apk', original = globalThis.fetch
-    globalThis.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ tag_name: 'colossus-1.4.7-900000', body: '- One',
-      assets: [name, name + '.sha256'].map(n => ({ name: n, browser_download_url: 'https://x/' + n })) }) }))
+    const name = 'Colossus-1.4.7-900000.apk', api = 'https://api.github.com/repos/x/y/releases/assets/'
+    gh.latest = vi.fn(async () => ({ body: JSON.stringify({ tag_name: 'colossus-1.4.7-900000', body: '- One',
+      assets: [name, name + '.sha256'].map((n, i) => ({ name: n, url: api + i, browser_download_url: 'https://github.com/' + n })) }) }))
     setUpdaterBuild(true); resetUpdateCheck()
     try {
       const info = await checkForUpdate()
-      expect(info).toMatchObject({ hasUpdate: true, latestVersion: '1.4.7+900000', apkUrl: 'https://x/' + name, hashUrl: 'https://x/' + name + '.sha256', notes: ['One'] })
+      expect(info).toMatchObject({ hasUpdate: true, latestVersion: '1.4.7+900000', apkUrl: api + 0, hashUrl: api + 1, notes: ['One'] })
       await checkForUpdate()
-      expect(globalThis.fetch).toHaveBeenCalledTimes(1)
+      expect(gh.latest).toHaveBeenCalledTimes(1)
       await checkForUpdate({ fresh: true })
-      expect(globalThis.fetch).toHaveBeenCalledTimes(2)
-    } finally { globalThis.fetch = original; setUpdaterBuild(false); resetUpdateCheck() }
+      expect(gh.latest).toHaveBeenCalledTimes(2)
+    } finally { setUpdaterBuild(false); resetUpdateCheck() }
   })
 })
 

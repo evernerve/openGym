@@ -6169,4 +6169,7 @@ export default {
   'Tip of the day': 'Tips hari ini',
   'Quote of the day': 'Kutipan hari ini',
   'based on openGym by Duarte Santos': 'berdasarkan openGym karya Duarte Santos',
+  "GitHub token": "Token GitHub",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Hanya baca, untuk repositori rilis pribadimu. Tetap terenkripsi di ponsel ini, tidak pernah masuk cadangan.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub tidak menerima token ini untuk rilis. Masukkan yang baru.",
 };

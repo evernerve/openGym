@@ -4598,6 +4598,9 @@ export const PT_BR_OVERRIDES = {
   'Tip of the day': 'Dica do dia',
   'Quote of the day': 'Frase do dia',
   'based on openGym by Duarte Santos': 'baseado no openGym, de Duarte Santos',
+  "GitHub token": "Token do GitHub",
+  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Somente leitura, para o seu repositório privado de versões. Fica criptografado neste celular, nunca em um backup.",
+  "GitHub didn’t accept this token for the releases. Enter a new one.": "O GitHub não aceitou este token para as versões. Digite um novo.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }
