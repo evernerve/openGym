@@ -6251,7 +6251,4 @@ export default {
   'Tip of the day': 'Dagens tips',
   'Quote of the day': 'Dagens citat',
   'based on openGym by Duarte Santos': 'baserad på openGym av Duarte Santos',
-  "GitHub token": "GitHub-token",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Endast läsning, för ditt privata arkiv med versioner. Den stannar krypterad på den här telefonen, aldrig i en säkerhetskopia.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub godkände inte denna token för versionerna. Ange en ny.",
 }

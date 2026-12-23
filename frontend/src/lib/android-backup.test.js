@@ -29,11 +29,11 @@ describe('Android backup rules', () => {
     // An <include> would turn either list into an allowlist and drop everything else.
     expect(legacy).not.toMatch(/<include/)
     expect(modern).not.toMatch(/<include/)
-    // Device transfer takes everything but the pairing, the gym reminder's places, the
-    // health file (with its next copy, #1694) and the GitHub token for updates.
+    // Device transfer takes everything but the pairing, the gym reminder's places and the
+    // health file (with its next copy, #1694).
     const transfer = modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1] || ''
     expect(transfer).not.toMatch(EXCLUDE)
-    expect(transfer.match(/<exclude/g)).toHaveLength(5)
+    expect(transfer.match(/<exclude/g)).toHaveLength(4)
   })
 
   it('the gym reminder\'s places (#614) never leave the phone: out of every backup and transfer', () => {
@@ -50,15 +50,6 @@ describe('Android backup rules', () => {
     expect(legacy).toMatch(TOKEN)
     expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(TOKEN)
     expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(TOKEN)
-  })
-
-  it('the GitHub token for updates is left out of every backup and transfer', () => {
-    const UPDATE = /<exclude\s+domain="sharedpref"\s+path="colossus_update\.xml"\s*\/>/
-    expect(legacy).toMatch(UPDATE)
-    expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(UPDATE)
-    expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(UPDATE)
-    const java = readFileSync(new URL('../../android/app/src/personal/java/ch/duartesantos/opengym/GitHubReleasesPlugin.java', import.meta.url), 'utf8')
-    expect(java).toMatch(/PREFS = "colossus_update"/)
   })
 
   it('what was read from Health Connect stays on this phone: out of every backup and transfer', () => {

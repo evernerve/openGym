@@ -6200,7 +6200,4 @@ export default {
   'Tip of the day': 'Dienos patarimas',
   'Quote of the day': 'Dienos citata',
   'based on openGym by Duarte Santos': 'sukurta pagal Duarte Santos openGym',
-  "GitHub token": "GitHub prieigos raktas",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Tik skaitymui, tavo privačiai versijų saugyklai. Lieka užšifruotas šiame telefone, niekada atsarginėje kopijoje.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub nepriėmė šio rakto versijoms. Įvesk naują.",
 }

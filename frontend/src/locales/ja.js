@@ -6136,7 +6136,4 @@ export default {
   'Tip of the day': '今日のヒント',
   'Quote of the day': '今日の言葉',
   'based on openGym by Duarte Santos': 'Duarte Santos の openGym をもとに作成',
-  "GitHub token": "GitHubトークン",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "非公開のリリース用リポジトリの読み取り専用です。このスマホに暗号化して保存され、バックアップには入りません。",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHubはリリース用にこのトークンを受け付けませんでした。新しいものを入力してください。",
 }

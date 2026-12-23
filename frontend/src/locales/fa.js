@@ -6170,7 +6170,4 @@ export default {
   'Tip of the day': 'نکتهٔ روز',
   'Quote of the day': 'جملهٔ روز',
   'based on openGym by Duarte Santos': 'بر پایهٔ openGym از Duarte Santos',
-  "GitHub token": "توکن GitHub",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "فقط خواندنی، برای مخزن خصوصی نسخه‌های شما. رمزگذاری‌شده روی همین گوشی می‌ماند و هرگز در پشتیبان نمی‌آید.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub این توکن را برای نسخه‌ها نپذیرفت. یک توکن جدید وارد کنید.",
 }

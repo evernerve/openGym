@@ -6,7 +6,6 @@ final class FlavorPlugins {
 
     static void register(MainActivity activity) {
         activity.registerFlavorPlugin(PageNetworkPlugin.class);
-        activity.registerFlavorPlugin(GitHubReleasesPlugin.class);
         activity.registerFlavorPlugin(InstallPlugin.class);
     }
 }

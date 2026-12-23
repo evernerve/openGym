@@ -12,6 +12,7 @@
 import { logRequest } from './net-log.js'
 import { MOBILE } from './mobile.js'
 import { updaterBuild } from './build-caps.js'
+import { nativeFetch } from './capacitor-fetch.js'
 import { APK_VARIANTS, APK_VARIANT } from './apk-variant.js'
 
 // Which repository's releases update this build: Colossus's own, never openGym's, whose app is another one.
@@ -80,27 +81,10 @@ export function colossusUpdate(tag, installed = __APP_VERSION__) {
 // What changed, as the release says it: its "- " lines, without Markdown's marks.
 export const releaseNotes = body => String(body || '').split(/\r?\n/).map(l => /^\s*[-*]\s+(.+)$/.exec(l)?.[1].replace(/[*`]/g, '').trim()).filter(Boolean).slice(0, 8)
 
-// Raef's Colossus gets its releases from a private repository through GitHubReleasesPlugin, which
-// keeps the GitHub token and is the only thing in that build that reaches the network. It rejects
-// with the code 'token' when there is none or GitHub does not take it.
-const releases = async () => {
-  const { registerPlugin } = await import('@capacitor/core')
-  return { GitHubReleases: registerPlugin('GitHubReleases') }   // in an object: see installPlugin
-}
-async function privateLatest() {
-  const { GitHubReleases } = await releases()
-  logRequest('https://api.github.com/repos/evernerve/colossus-releases/releases/latest', { via: 'native' })
-  const { body } = await GitHubReleases.latest()
-  return { ok: true, status: 200, json: async () => JSON.parse(body) }
-}
-/** Whether a GitHub token is kept on this phone. */
-export async function hasUpdateToken() { return !!(await (await releases()).GitHubReleases.hasToken()).set }
-/** Opens the phone's own dialog for the token (the page never sees it); whether one is kept now. */
-export async function askUpdateToken(texts) { return !!(await (await releases()).GitHubReleases.askToken(texts)).set }
-
 async function fetchLatest() {
+  // Raef's Colossus keeps its page off the network (PageNetworkPlugin): it asks natively.
   const personal = updaterBuild()
-  const res = personal ? await privateLatest() : await fetch(LATEST_URL, { headers: { Accept: 'application/vnd.github+json' } })
+  const res = await (personal ? nativeFetch : fetch)(LATEST_URL, { headers: { Accept: 'application/vnd.github+json' } })
   // 404: the repository has no published release yet
   if (res.status === 404) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   if (!res.ok) throw new Error(`GitHub API ${res.status}`)
@@ -108,8 +92,7 @@ async function fetchLatest() {
   const latestVersion = String(latest.tag_name || '').replace(/^v/, '')
   if (!latestVersion) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   const hasUpdate = compareSemver(latestVersion, __APP_VERSION__) > 0
-  // A private repository's files have only their API link.
-  const { apk, hash, sums } = pickApk((latest.assets || []).map(a => personal ? { name: a.name, browser_download_url: a.url } : a))
+  const { apk, hash, sums } = pickApk(latest.assets || [])
   const own = personal ? colossusUpdate(latest.tag_name) || { hasUpdate: false, latestVersion: __APP_VERSION__ } : { hasUpdate, latestVersion }
   return { ...own, notes: releaseNotes(latest.body), apkUrl: apk?.browser_download_url || null, hashUrl: hash?.browser_download_url || null,
     apkApiUrl: apk?.url || null, hashApiUrl: hash?.url || null,
@@ -191,10 +174,6 @@ async function readChecksum(hashUrl, headers) {
 }
 async function downloadText(url, headers) {
   if (!url) return null
-  if (updaterBuild()) {
-    logRequest(url, { via: 'native' })
-    return (await (await releases()).GitHubReleases.text({ url })).text
-  }
   if (MOBILE) {
     const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
     logRequest(url, { via: 'native' })
@@ -274,13 +253,6 @@ export async function downloadAndInstall(url, expectedHash, onProgress = null, a
   } catch { /* nothing usable in the cache yet: download it */ }
   const { Filesystem, Directory } = await import('@capacitor/filesystem')
   const download = async (from, headers) => {
-    if (updaterBuild()) {
-      const { GitHubReleases } = await releases()
-      const heard = onProgress ? await GitHubReleases.addListener('progress', p => onProgress(p.bytes, p.contentLength)) : null
-      logRequest(from, { via: 'native' })
-      try { await GitHubReleases.download({ url: from, fileName: UPDATE_FILE }) } finally { await heard?.remove() }
-      return
-    }
     const listener = onProgress
       ? await Filesystem.addListener('progress', p => onProgress(p.bytes, p.contentLength))
       : null

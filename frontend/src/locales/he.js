@@ -6111,7 +6111,4 @@ export default {
   'Tip of the day': 'הטיפ היומי',
   'Quote of the day': 'הציטוט היומי',
   'based on openGym by Duarte Santos': 'מבוסס על openGym מאת Duarte Santos',
-  "GitHub token": "אסימון GitHub",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "לקריאה בלבד, למאגר הגרסאות הפרטי שלך. הוא נשאר מוצפן בטלפון הזה, אף פעם לא בגיבוי.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub לא קיבל את האסימון הזה עבור הגרסאות. צריך להזין חדש.",
 }

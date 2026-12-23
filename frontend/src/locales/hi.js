@@ -6204,7 +6204,4 @@ export default {
   'Tip of the day': 'आज की टिप',
   'Quote of the day': 'आज का विचार',
   'based on openGym by Duarte Santos': 'Duarte Santos के openGym पर आधारित',
-  "GitHub token": "GitHub टोकन",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "केवल पढ़ने के लिए, आपकी निजी रिलीज़ रिपॉज़िटरी का। यह इसी फ़ोन पर एन्क्रिप्टेड रहता है, बैकअप में कभी नहीं जाता।",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub ने रिलीज़ के लिए यह टोकन स्वीकार नहीं किया। नया दर्ज करें।",
 }

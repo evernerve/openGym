@@ -6170,7 +6170,4 @@ export default {
   'Tip of the day': 'Mẹo trong ngày',
   'Quote of the day': 'Câu nói trong ngày',
   'based on openGym by Duarte Santos': 'dựa trên openGym của Duarte Santos',
-  "GitHub token": "Token GitHub",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Chỉ đọc, cho kho phát hành riêng tư của bạn. Token được mã hóa và ở lại trên điện thoại này, không bao giờ nằm trong bản sao lưu.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub không chấp nhận token này cho các bản phát hành. Hãy nhập token mới.",
 };

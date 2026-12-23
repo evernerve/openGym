@@ -1,0 +1,82 @@
+# Raef's Colossus as a GitHub release, which the app then offers under Settings → About & updates
+# (docs/COLOSSUS_UPDATES.md). Runs for a tag like colossus-1.4.7-3: openGym's version it is built
+# on, then the release's own number, one higher every time.
+name: Colossus release
+
+on:
+  push:
+    tags: ['colossus-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colossus-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      checks: read
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag fits the code and is the next number
+        run: |
+          [[ "$TAG" =~ ^colossus-([0-9]+\.[0-9]+\.[0-9]+)-([1-9][0-9]{0,5})$ ]] || { echo "::error::$TAG is not colossus-<version>-<number>"; exit 1; }
+          version=${BASH_REMATCH[1]}; build=${BASH_REMATCH[2]}
+          have=$(node -p "require('./frontend/package.json').version")
+          [ "$version" = "$have" ] || { echo "::error::the tag says $version, package.json $have"; exit 1; }
+          last=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft | not) | .tag_name' | sed -nE 's/^colossus-.*-([0-9]+)$/\1/p' | sort -n | tail -1)
+          [ "$build" -gt "${last:-0}" ] || { echo "::error::release $last is already out, $build is not newer"; exit 1; }
+          echo "BUILD=$build" >> "$GITHUB_ENV"
+          echo "APK=Colossus-$version-$build.apk" >> "$GITHUB_ENV"
+      # The suites are not run again here: the tagged commit has to have passed them already.
+      - name: The tests passed for this commit
+        run: |
+          ok=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=tests-ok&per_page=100" --jq '[.check_runs[] | select(.conclusion == "success")] | length')
+          [ "$ok" -gt 0 ] || { echo "::error::no green Tests run for $GITHUB_SHA"; exit 1; }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: true
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: frontend
+      - name: Phone bundle + cap sync
+        run: APP_BUILD="$BUILD" npm run build:mobile
+        working-directory: frontend
+      - name: APK
+        run: ./gradlew --no-daemon assemblePersonalDebug -PcolossusBuild="$BUILD"
+        working-directory: frontend/android
+      - name: It installs over the last one
+        run: |
+          mkdir out && cp frontend/android/app/build/outputs/apk/personal/debug/*.apk "out/$APK"
+          scripts/android/check-personal.sh "out/$APK" "$BUILD"
+          cd out && sha256sum "$APK" > "$APK.sha256"
+      # The "- " lines of the tag's own message; the app shows them before it updates.
+      - name: Publish
+        run: |
+          git fetch --force --depth=1 origin "refs/tags/$TAG:refs/tags/$TAG"
+          git for-each-ref --format='%(contents)' "refs/tags/$TAG" | grep '^- ' > notes.md || true
+          cat >> notes.md <<END
+
+          Install $APK on Android. The app checks for the next one under Settings, About & updates.
+
+          Colossus is a modified openGym (© Duarte Santos, AGPL-3.0) for private, non-commercial use, not connected with openGym's author. Source: https://github.com/$GITHUB_REPOSITORY/tree/$TAG
+
+          Exercise animations © Aliaksandr Makatserchyk, Gym visual, gymvisual.com: not covered by the AGPL and not free to reuse. See NOTICE.md.
+          END
+          gh release create "$TAG" "out/$APK" "out/$APK.sha256" NOTICE.md LICENSE --verify-tag --latest --title "Colossus $BUILD" --notes-file notes.md

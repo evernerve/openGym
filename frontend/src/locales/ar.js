@@ -6259,7 +6259,4 @@ export default {
   'Tip of the day': 'نصيحة اليوم',
   'Quote of the day': 'اقتباس اليوم',
   'based on openGym by Duarte Santos': 'مبني على openGym من Duarte Santos',
-  "GitHub token": "رمز GitHub",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "للقراءة فقط، لمستودع الإصدارات الخاص بك. يبقى مشفّرًا على هذا الهاتف ولا يدخل في أي نسخة احتياطية.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "لم يقبل GitHub هذا الرمز للإصدارات. أدخل رمزًا جديدًا.",
 }

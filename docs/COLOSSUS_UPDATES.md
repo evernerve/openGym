@@ -4,18 +4,7 @@ Settings → About & updates → **Check for updates** asks GitHub for this repo
 shows what changed, downloads the APK, checks it against its SHA-256 and opens Android's installer.
 The first time, Android asks to allow Colossus to install apps. The workouts stay.
 
-The releases are in a private repository, `evernerve/colossus-releases`, because they carry the
-licensed exercise animations (NOTICE.md) and Colossus is for private use.
-
-## The token
-
-On GitHub: Settings → Developer settings → Fine-grained tokens → Generate new token. Only select
-repositories: `colossus-releases`. Repository permissions: Contents, Read-only. Nothing else. Then in
-the app: Settings → About & updates → **GitHub token**. Saving an empty field forgets it.
-
-It is typed into a dialog of the phone's own, so the page never sees it. `GitHubReleasesPlugin` keeps
-it encrypted with a key in the Android Keystore, outside the app's backups and Android's, and sends it
-to api.github.com for that one repository only.
+No GitHub token: the repository is public, so its releases are too.
 
 ## What it means for the network
 
@@ -30,12 +19,18 @@ Only the `personal` build has the updater. It is openGym Offline in everything e
 
 ## Making a release
 
-1. Push the commit to its pull request here and wait for a green **Tests** run.
-2. In `colossus-releases`, run the **Release** workflow with the full commit SHA, the next number and what
-   changed as `- ` lines. It is kept here as `contrib/colossus-releases/release.yml`.
+Raef chose public releases on 2026-12-23. Each carries NOTICE.md and LICENSE: the exercise animations
+are licensed, not free.
 
-It builds the `personal` debug APK, checks it (`scripts/android/check-personal.sh`) and publishes it as
-`colossus-<openGym version>-<number>`.
+1. Push the commit to its pull request and wait for a green **Tests** run.
+2. Tag it with the next number, with what changed as `- ` lines in the tag's message, and push the tag:
+
+   ```bash
+   git tag -a colossus-1.4.7-3 -m "- Faster tab switching" && git push origin colossus-1.4.7-3
+   ```
+
+The tag is openGym's version from `package.json`, then the release number. `colossus-release.yml` builds
+the `personal` debug APK, checks it (`scripts/android/check-personal.sh`) and publishes it.
 
 - The number must go up. The version code is 100000 + the number, and Android refuses a lower one: a
   test build from the Tests workflow (20059) no longer installs over a release.

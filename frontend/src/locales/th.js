@@ -6215,7 +6215,4 @@ export default {
   'Tip of the day': 'เคล็ดลับประจำวัน',
   'Quote of the day': 'คำคมประจำวัน',
   'based on openGym by Duarte Santos': 'พัฒนาจาก openGym โดย Duarte Santos',
-  "GitHub token": "โทเค็น GitHub",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "อ่านอย่างเดียว สำหรับที่เก็บรุ่นส่วนตัวของคุณ เก็บแบบเข้ารหัสในโทรศัพท์เครื่องนี้ ไม่อยู่ในข้อมูลสำรอง",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub ไม่ยอมรับโทเค็นนี้สำหรับรุ่นต่างๆ ใส่โทเค็นใหม่",
 }

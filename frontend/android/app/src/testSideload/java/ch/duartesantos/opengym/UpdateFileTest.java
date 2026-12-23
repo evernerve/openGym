@@ -30,14 +30,4 @@ public class UpdateFileTest {
         assertFalse(UpdateFile.hashOk("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdeg"));
         assertFalse(UpdateFile.hashOk("0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0"));
     }
-
-    @Test
-    public void onlyTheRepositorysOwnReleaseFilesGetTheToken() {
-        String api = "https://api.github.com/repos/me/app/releases/";
-        assertTrue(UpdateFile.assetOk(api + "assets/123", api));
-        for (String no : new String[] { null, "", api + "latest", api + "assets/", api + "assets/1/../../x", api + "assets/1?x=1",
-                "https://api.github.com/repos/you/app/releases/assets/123", "https://evil.example/" + api + "assets/123" }) {
-            assertFalse(UpdateFile.assetOk(no, api));
-        }
-    }
 }

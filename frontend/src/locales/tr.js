@@ -6204,7 +6204,4 @@ export default {
   'Tip of the day': 'Günün ipucu',
   'Quote of the day': 'Günün sözü',
   'based on openGym by Duarte Santos': 'Duarte Santos’un openGym uygulamasına dayanır',
-  "GitHub token": "GitHub belirteci",
-  "Read-only, for your private releases repository. It stays encrypted on this phone, never in a backup.": "Salt okunur, özel sürüm depon için. Bu telefonda şifreli kalır, hiçbir zaman yedeğe girmez.",
-  "GitHub didn’t accept this token for the releases. Enter a new one.": "GitHub sürümler için bu belirteci kabul etmedi. Yenisini gir.",
 }
