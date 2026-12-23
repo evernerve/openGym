@@ -5100,3 +5100,5 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 .whdr-bar .iconbtn,.dense .exhd .iconbtn{background:none}
 .dense .exhd .iconbtn{color:var(--acc-ink);font-size:1.3125rem}
 .dense .exhd>div:not(.row){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4 !important}
+/* Solid behind the pinned header: a blur is worked out again on every frame of a scroll. */
+.whdr.stick:has(~ .workout-list.dense){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}

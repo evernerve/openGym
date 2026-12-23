@@ -57,6 +57,7 @@ import { useTourOffer } from './lib/tour-offer.js'
 import { exitWorkoutEdit, beginWorkout, bwSheet, finishWorkoutNow, confirmSheet } from './sheets.jsx'
 import { BrandMark } from './components/BrandLogo.jsx'
 import TabBar from './components/TabBar.jsx'
+import { setEdgeStretch } from './lib/edge-stretch.ts'
 import ResumeBar from './components/ResumeBar.jsx'
 import { startOrPreview, startPickerSheet } from './components/StartSheets.jsx'
 import ScrollTopButton from './components/ScrollTopButton.jsx'
@@ -371,7 +372,8 @@ function Shell() {
   const inWorkout = loc.pathname === '/workout' && !!S.active
   useEffect(() => {
     document.body.classList.toggle('no-tabbar', inWorkout)
-    return () => document.body.classList.remove('no-tabbar')
+    setEdgeStretch(inWorkout)
+    return () => { document.body.classList.remove('no-tabbar'); setEdgeStretch(false) }
   }, [inWorkout])
   // The chat owns the bottom of the screen as well: its composer sits where the tabs would be.
   // The first-launch card has no tabs either: they changed the route behind it.

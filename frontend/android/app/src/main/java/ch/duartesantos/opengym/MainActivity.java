@@ -48,6 +48,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ReminderSoundPlugin.class);
         // Text size "Like the phone": the system font scale goes to the page, not to the WebView's zoom.
         registerPlugin(TextScalePlugin.class);
+        registerPlugin(EdgeStretchPlugin.class);
         // Settings → Screen orientation (#821), before the first frame: no turn on the way in.
         OrientationPlugin.applySaved(this);
         // Rebuilt after the system closed it: a workout file it was started with was opened back then.
@@ -67,7 +68,7 @@ public class MainActivity extends BridgeActivity {
      * picture, so it stretched and bounced with the page instead of staying put like a native
      * bar. The page asks for no overscroll effect already (index.css overscroll-behavior: none),
      * but that stretch is the WebView's own and does not hear it. Off here, the page stops at its
-     * edges.
+     * edges. A running workout, which has no tab bar, turns it back on (EdgeStretchPlugin).
      */
     private void stopOverscrollStretch() {
         if (getBridge() == null || getBridge().getWebView() == null) return;

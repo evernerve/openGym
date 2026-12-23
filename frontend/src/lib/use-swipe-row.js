@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { vibrate } from './sound.js'
+import { needsTouchGuard } from './edge-stretch.ts'
 
 // Swipe on sets (v1.3.11): the gesture core behind components/SwipeRow.jsx. A set row swiped
 // toward the start of the line (left in a left-to-right language, right in Arabic) deletes, toward
@@ -287,11 +288,12 @@ export function useSwipeRow({ canDelete = true, canCopy = true, canSwipe, onComm
   // touchmove is attached by hand and not passive, so a locked sideways swipe can keep the page
   // from scrolling under it on browsers that do not honour touch-action on the row: React's own
   // touch handlers are passive, and on iOS Safari a touch that starts on a row is claimed for the
-  // page's scroll before a passive handler gets a say. Before the lock it does nothing.
+  // page's scroll before a passive handler gets a say. Before the lock it does nothing. Not on
+  // Android, where it would only hold up the start of every scroll over the sets.
   useEffect(() => {
     install()
     const el = outerRef.current
-    if (!el) return
+    if (!el || !needsTouchGuard()) return
     const onTouchMove = e => { if (g.current?.lock === 'x' && e.cancelable) e.preventDefault() }
     el.addEventListener('touchmove', onTouchMove, { passive: false })
     return () => el.removeEventListener('touchmove', onTouchMove)
