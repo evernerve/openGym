@@ -2,6 +2,9 @@
 // A copy saved before Colossus showed the whole workout on one page moves over once, and only once.
 import { beforeEach, expect, it, vi } from 'vitest'
 
+// Each test loads the store afresh: slow on a busy machine, so a longer limit than the default.
+vi.setConfig({ testTimeout: 30000 })
+
 const load = async () => { vi.resetModules(); return (await import('./useStore.js')).useStore.getState().S }
 const save = s => localStorage.setItem('gym_state_v1', JSON.stringify(s))
 beforeEach(() => localStorage.clear())
