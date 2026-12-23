@@ -3,10 +3,11 @@
 import { memo, useMemo } from 'react'
 import { useStore } from '../store/useStore.js'
 import { cardLines } from '../lib/history-cards.ts'
+import { recordsOf } from '../lib/imported-records.ts'
 import { setLabel, sessionVolume, workoutDuration } from '../lib/history.ts'
 import { viewEntry, exUnitOf } from '../lib/ex-unit.js'
 import { speedUnitOf } from '../lib/speed.js'
-import { exOr } from '../lib/exercises.ts'
+import { EXIDX } from '../lib/exercises.ts'
 import { exerciseNameFor, exerciseNameClass, dateLocale, t, tn } from '../lib/i18n.js'
 import { fmtDate, fmtDur, fmtVol } from '../lib/format.ts'
 import { workoutMediaCount } from './WorkoutMedia.jsx'
@@ -15,9 +16,10 @@ import Icon from './Icon.jsx'
 
 function HistoryCard({ w, onOpen, onMenu, tour }) {
   const S = useStore(s => s.S)
-  const lines = useMemo(() => cardLines(w), [w])
+  const records = recordsOf(S, w)
+  const lines = useMemo(() => cardLines(w, records), [w, records])
   const ms = workoutDuration(w), vol = sessionVolume(w, S)
-  const prs = Array.isArray(w.prs) ? w.prs.length : 0
+  const prs = records.length
   const media = workoutMediaCount(w), gym = workoutGymLabel(S, w)
   // The set as its exercise shows it: a lift kept in lb reads in lb (lib/ex-unit.js).
   const best = l => {
@@ -43,13 +45,14 @@ function HistoryCard({ w, onOpen, onMenu, tour }) {
     </div>
     {lines.length > 0 && <div className="hcard-x">
       <span className="hcard-h">{t('Exercise')}</span><span className="hcard-h end">{t('Best set')}</span>
-      {lines.map((l, i) => <HistoryLine key={i} l={l} ex={exOr(l.id)} best={best(l)} />)}
+      {lines.map((l, i) => <HistoryLine key={i} l={l} ex={EXIDX[l.id]} best={best(l)} />)}
     </div>}
   </div>
 }
 
+// An exercise of your own that was deleted since keeps the name its sets were left with.
 const HistoryLine = ({ l, ex, best }) => <>
-  <span className="hcard-e">{l.sets} × <span className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</span></span>
+  <span className="hcard-e">{l.sets} × {ex ? <span className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</span> : (l.entry.n || t('Unknown exercise'))}</span>
   <span className="hcard-b end">{l.pr && <Icon name="trophy" />}{best}</span>
 </>
 
