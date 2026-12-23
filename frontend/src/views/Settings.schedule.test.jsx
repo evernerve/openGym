@@ -69,7 +69,7 @@ const mount = over => { mocks.S = baseS(over); act(() => root.render(<Settings p
 const seg = () => [...host.querySelectorAll('button')].filter(b => ['Fixed Week', 'Rotation'].includes(b.textContent))
 const pick = label => act(() => seg().find(b => b.textContent === label).dispatchEvent(new MouseEvent('click', { bubbles: true })))
 const selected = () => seg().find(b => b.className.includes('on'))?.textContent
-const buildRow = () => [...host.querySelectorAll('.lrow')].find(r => r.textContent.includes('Build your loop in Plan'))
+const buildRow = () => [...host.querySelectorAll('.lrow')].find(r => r.textContent.includes('The loop'))
 
 describe('Settings — How you train (Plan & schedule)', () => {
   it('selects Fixed Week without a usable queue, Rotation with one this app manages', () => {

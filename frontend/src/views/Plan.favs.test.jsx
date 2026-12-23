@@ -3,7 +3,7 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import Plan, { PLAN_VIEW_KEY as KEY } from './Plan.jsx'
+import { RoutineList } from './Plan.jsx'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -46,7 +46,7 @@ afterEach(() => {
   host.remove()
 })
 
-const mount = () => { localStorage.setItem(KEY, 'routines'); act(() => root.render(<Plan />)) }
+const mount = () => { act(() => root.render(<RoutineList />)) }
 
 describe('Plan: favourite routines', () => {
   it('lists the starred routine first under Favourites, and not again in its folder', () => {

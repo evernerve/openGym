@@ -14,7 +14,7 @@ import { exOr } from '../lib/exercises.ts'
 import { speedUnitOf } from '../lib/speed.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { leftoversBefore } from '../lib/leftovers.js'
-import { navToWorkout } from '../lib/nav.js'
+import { navToWorkout, closeThenNav } from '../lib/nav.js'
 import { Button, Row } from './ui.jsx'
 import MiniBodyMap from './MiniBodyMap.jsx'
 import { Thumb } from './Media.jsx'
@@ -173,9 +173,10 @@ function Preview({ ids, close }) {
         })}
       </ol>
       : <div className="muted small" style={{ margin: '12px 0 16px' }}>{t('No exercises in it yet. You can add them once it runs.')}</div>}
-    <Button variant="primary" icon="play" onClick={start}>{t('Start {0}', name)}</Button>
+    <Button variant="primary" icon="play" onClick={start}>{st.active ? t('Resume workout') : t('Start {0}', name)}</Button>
     <div style={{ height: 8 }} />
-    <Button variant="ghost" className="dim" icon="swap" onClick={other}>{t('Choose a different workout')}</Button>
+    {built.routines.length === 1 && <Button icon="pencil" onClick={() => closeThenNav(close, '/plan/r/' + built.routines[0].id)}>{t('Edit')}</Button>}
+    {!st.active && <Button variant="ghost" className="dim" icon="swap" onClick={other}>{t('Choose a different workout')}</Button>}
   </>
 }
 export const previewSheet = ids => ui().openSheet(close => <Preview ids={[].concat(ids || [])} close={close} />)

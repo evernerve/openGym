@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // A tap on a page's own back button brings the page it goes to back where it was scrolled to, as
 // the edge swipe back (which presses that same button) and the system back already did. Its push
-// used to open the page at the top, so Stats scrolled down, then Structural balance and back,
+// used to open the page at the top, so Profile scrolled down, then Stats and back,
 // started over.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -36,12 +36,11 @@ beforeEach(async () => {
   originalS = useStore.getState().S
   useStore.setState({ S: JSON.parse(JSON.stringify(DEF)) })
   localStorage.setItem('gym_guest', '1')
-  window.location.hash = '#/stats'
+  window.location.hash = '#/profile'
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
   scrolls = []
   window.scrollTo = vi.fn((x, y) => { scrolls.push([x, y]); Object.defineProperty(window, 'scrollY', { configurable: true, value: y }) })
   await act(async () => { root.render(<App />) })
-  await appear('#app .hdr button[aria-label="History"]')   // Stats loads on demand too
 })
 afterEach(() => {
   act(() => root.unmount())
@@ -51,22 +50,22 @@ afterEach(() => {
 })
 
 describe("a page's own back button", () => {
-  it('brings Stats back where it was scrolled, not at the top', async () => {
+  it('brings Profile back where it was scrolled, not at the top', async () => {
     await scrolledTo(900)
-    await tap(document.querySelector('#app .hdr button[aria-label="History"]'))
-    expect(window.location.hash).toBe('#/history')
+    await tap(document.querySelector('[data-tour="profile-stats"]'))
+    expect(window.location.hash).toBe('#/stats')
     expect(scrolls.at(-1)).toEqual([0, 0])          // a page you open starts at the top
     await tap(await appear('#app [data-back]'))
-    expect(window.location.hash).toBe('#/stats')
+    expect(window.location.hash).toBe('#/profile')
     expect(scrolls.at(-1)).toEqual([0, 900])
   })
 
-  it('takes Body measurements back to Stats, the screen it is opened from', async () => {
+  it('takes Body measurements back to Measure, the tab it is opened from', async () => {
     await go('#/measurements')
     const back = await appear('#app [data-back]')
-    expect(back.getAttribute('data-back')).toBe('/stats')
+    expect(back.getAttribute('data-back')).toBe('/measure')
     await tap(back)
-    expect(window.location.hash).toBe('#/stats')
+    expect(window.location.hash).toBe('#/measure')
   })
 
   it('a page opened at the top is remembered at the top, though no scroll event says so', async () => {

@@ -93,7 +93,7 @@ export default function CoachIntake() {
   const optional = ['equipment', 'limits', 'extras'].includes(key)
 
   const next = () => (last ? finish() : setStep(step + 1))
-  const back = () => (step ? setStep(step - 1) : nav(editing ? '/coach' : '/plan'))
+  const back = () => (step ? setStep(step - 1) : nav(editing ? '/coach' : '/profile'))
 
   const agree = info => {
     // This screen just named the provider and listed what goes there, which is the question the
@@ -153,7 +153,7 @@ export default function CoachIntake() {
 
   return <div className="narrow ob">
     <div className="ob-top">
-      <button className="iconbtn" data-back={step ? '' : editing ? '/coach' : '/plan'} onClick={back} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
+      <button className="iconbtn" data-back={step ? '' : editing ? '/coach' : '/profile'} onClick={back} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
       {key !== 'consent' && <div className="ob-dots">
         {dots.map((s, i) => <span key={s} className={'ob-dot' + (i === dotIndex ? ' on' : i < dotIndex ? ' done' : '')} />)}
       </div>}
@@ -161,7 +161,7 @@ export default function CoachIntake() {
     </div>
 
     <div className="ob-body">
-      {key === 'consent' && <Consent onAgree={agree} onDecline={() => nav('/plan')} />}
+      {key === 'consent' && <Consent onAgree={agree} onDecline={() => nav('/profile')} />}
 
       {key === 'goal' && <>
         <div className="ob-eyebrow">{t('Your goal')}</div>

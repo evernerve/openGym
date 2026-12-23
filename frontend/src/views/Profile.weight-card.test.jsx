@@ -3,7 +3,7 @@ import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { useStore } from '../store/useStore.js'
-import Home from './Home.jsx'
+import Profile from './Profile.jsx'
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
 vi.mock('../sheets.jsx', () => ({
@@ -25,11 +25,11 @@ const mountWith = showWeightCard => {
     S: { ...s.S, routines: [], workouts: [], bodyweight: [], dayPlan: {}, week: {}, active: null, showWeightCard },
     user: null,
   }))
-  act(() => root.render(<Home />))
+  act(() => root.render(<Profile />))
 }
 const weightHeading = () => [...host.querySelectorAll('.card-head-title')].find(el => el.textContent === 'Body weight')
 
-describe('Home body-weight card preference', () => {
+describe('Profile body-weight card preference', () => {
   it('shows the card for legacy profiles without the preference', () => {
     mountWith(undefined)
     expect(weightHeading()).toBeTruthy()
@@ -40,7 +40,7 @@ describe('Home body-weight card preference', () => {
     expect(weightHeading()).toBeTruthy()
   })
 
-  it('hides only the Home card when disabled', () => {
+  it('hides only the Profile card when disabled', () => {
     mountWith(false)
     expect(weightHeading()).toBeFalsy()
   })

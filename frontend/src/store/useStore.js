@@ -370,6 +370,9 @@ export function freshState() {
   // come back with their switches (Settings → During a workout → Workout controls).
   s.wc = { ...(s.wc || {}), exerciseChips: false, muscleMap: false }
   s.dailyForm = false
+  // Weight and measurements live on the Measure tab; Customize puts their cards on Profile as well.
+  s.showWeightCard = false
+  s.showMeasureCard = false
   return s
 }
 

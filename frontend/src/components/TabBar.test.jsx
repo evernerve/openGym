@@ -39,7 +39,7 @@ const tabs = () => [...host.querySelectorAll('#tabbar button')]
 
 describe('the tab bar across a store write', () => {
   it('keeps the very same buttons instead of rebuilding them every tick', () => {
-    act(() => { root.render(<TabBar onStart={() => {}} />) })
+    act(() => { root.render(<TabBar />) })
     const before = tabs()
     expect(before).toHaveLength(5)
 
@@ -52,120 +52,66 @@ describe('the tab bar across a store write', () => {
   })
 
   it('still lights the tab for the route it is on, and follows a change of state', () => {
-    act(() => { root.render(<TabBar onStart={() => {}} />) })
-    expect(tabs()[0].className).toBe('on')
-    expect(tabs()[1].className).toBe('')
-    expect(tabs()[2].className).toBe('start')
-
+    act(() => { root.render(<TabBar />) })
+    expect(tabs().map(b => b.className)).toEqual(['', '', 'on', '', ''])
+    where.loc = { pathname: '/profile' }
     act(() => { useStore.getState().update(s => { s.active = { id: 'a', entries: [], cur: 0 } }, false) })
-    expect(tabs()[2].className).toBe('start rec')
-    expect(tabs()[0].className).toBe('on')
+    expect(tabs().map(b => b.className)).toEqual(['on', '', '', '', ''])
   })
 })
 
-// Settings → "Show connection status" off (#369, #330): a stuck sync shows as a dot on Home, the
+// Settings → "Show connection status" off (#369, #330): a stuck sync shows as a dot on Profile, the
 // tab Settings opens from, and the tab's name says it.
-describe('the connection dot on Home', () => {
-  const home = () => tabs()[0]
+describe('the connection dot on Profile', () => {
+  const profile = () => tabs()[0]
   it('is there for a sync problem only while the banner is switched off', () => {
     const original = useStore.getState().sync
     try {
       useStore.setState({ sync: { status: 'error', lastError: { status: 502 }, pending: true } })
-      act(() => { root.render(<TabBar onStart={() => {}} />) })
-      expect(home().querySelector('.tab-dot')).toBeNull()
+      act(() => { root.render(<TabBar />) })
+      expect(profile().querySelector('.tab-dot')).toBeNull()
       act(() => { useStore.getState().update(s => { s.connStatus = false }, false) })
-      expect(home().querySelector('.tab-dot')).not.toBeNull()
-      expect(home().getAttribute('aria-label')).toBe('Home, Connection problem')
+      expect(profile().querySelector('.tab-dot')).not.toBeNull()
+      expect(profile().getAttribute('aria-label')).toBe('Profile, Connection problem')
       act(() => { useStore.setState({ sync: { status: 'ok', lastError: null, pending: false } }) })
-      expect(home().querySelector('.tab-dot')).toBeNull()
-      expect(home().getAttribute('aria-label')).toBeNull()
+      expect(profile().querySelector('.tab-dot')).toBeNull()
+      expect(profile().getAttribute('aria-label')).toBeNull()
     } finally { useStore.setState({ sync: original }) }
   })
 })
 
-// v1.3.11 icon sweep: one icon per concept. Every tab carries its name under the icon, Start is a
-// play button whether or not a session runs, and Exercises is the dumbbell (no more generic list).
+// One icon per concept, the name under each, and no tab for a module that is off.
 describe('the tab icons and labels', () => {
   const icon = el => el.querySelector('svg')?.getAttribute('data-icon')
   const label = el => el.querySelector('span:last-child').textContent
   it('labels every tab and uses one icon per concept', () => {
-    act(() => { root.render(<TabBar onStart={() => {}} />) })
-    expect(tabs().map(icon)).toEqual(['house', 'calendar', 'play', 'chart', 'dumbbell'])
-    expect(tabs().map(label)).toEqual(['Home', 'Plan', 'Start', 'Stats', 'Exercises'])
-
-    act(() => { useStore.getState().update(s => { s.active = { id: 'a', entries: [], cur: 0 } }, false) })
-    expect(icon(tabs()[2])).toBe('play')
-    expect(label(tabs()[2])).toBe('Resume')
+    act(() => { root.render(<TabBar />) })
+    expect(tabs().map(icon)).toEqual(['person', 'history', 'plus', 'dumbbell', 'ruler'])
+    expect(tabs().map(label)).toEqual(['Profile', 'History', 'Workout', 'Exercises', 'Measure'])
   })
-
-  it('shows a minimized session’s running time, still named Resume', () => {
-    vi.useFakeTimers()
-    try {
-      vi.setSystemTime(new Date(2026, 9, 5, 18, 0, 0))
-      act(() => { useStore.getState().update(s => { s.active = { id: 'a', entries: [], cur: 0, start: Date.now() - 754_000 } }, false) })
-      act(() => { root.render(<TabBar onStart={() => {}} />) })
-      const start = tabs()[2]
-      expect(label(start)).toBe('12:34')
-      expect(start.getAttribute('aria-label')).toBe('Resume')
-      act(() => { vi.advanceTimersByTime(2000) })
-      expect(label(start)).toBe('12:36')
-      expect(tabs()[2]).toBe(start)   // the same button, only its text ticks
-
-      // a past workout being edited has no clock running
-      act(() => { useStore.getState().update(s => { s.active.editingWorkoutId = 'w1' }, false) })
-      expect(label(tabs()[2])).toBe('Edit workout')
-    } finally { vi.useRealTimers() }
+  it('has no Measure tab with the Body module off', () => {
+    act(() => { useStore.getState().update(s => { s.modules = { ...s.modules, body: false } }, false) })
+    act(() => { root.render(<TabBar />) })
+    expect(tabs().map(label)).toEqual(['Profile', 'History', 'Workout', 'Exercises'])
   })
 })
 
-// A screen without a tab of its own keeps the tab it was opened from lit. Check-in, Progress photos
-// and Body measurements lit none: Measurements moved under Stats (75a3b750) and the bar never heard.
+// A screen without a tab of its own keeps the tab it is opened from lit.
 describe('the tab a screen without its own lights', () => {
   const lit = () => tabs().filter(b => b.classList.contains('on')).map(b => b.textContent)
   it.each([
-    ['/history', 'Stats'], ['/structural-balance', 'Stats'], ['/progress-photos', 'Stats'], ['/measurements', 'Stats'],
-    ['/settings', 'Home'], ['/settings/units', 'Home'], ['/checkin', 'Home'], ['/muscles', 'Exercises'],
+    ['/home', 'Workout'], ['/plan', 'Workout'], ['/plan/r/one', 'Workout'], ['/journal', 'History'],
+    ['/progress-photos', 'Measure'], ['/measurements', 'Measure'], ['/muscles', 'Exercises'],
+    ['/stats', 'Profile'], ['/structural-balance', 'Profile'], ['/tools', 'Profile'], ['/settings', 'Profile'], ['/settings/units', 'Profile'], ['/checkin', 'Profile'],
   ])('%s lights %s', (pathname, tab) => {
     where.loc = { pathname }
-    act(() => { root.render(<TabBar onStart={() => {}} />) })
+    act(() => { root.render(<TabBar />) })
     expect(lit()).toEqual([tab])
   })
 
-  it('Muscles opened from Stats lights Stats, the way its back button goes', () => {
+  it('Muscles opened from Stats lights Profile, the way its back button goes', () => {
     where.loc = { pathname: '/muscles', state: { from: '/stats' } }
-    act(() => { root.render(<TabBar onStart={() => {}} />) })
-    expect(lit()).toEqual(['Stats'])
-  })
-})
-
-// Start after today's session (Discord, 12-2026): the tap began the same routine again. With the
-// day's plan done it asks what to train instead, like a long press.
-describe('Start once today’s plan is done', () => {
-  const plan = done => act(() => {
-    useStore.getState().update(s => {
-      const today = new Date(); const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-      s.routines = [{ id: 'r1', name: 'Push', ex: [{ id: 'bench', sets: 3, reps: 8 }] }]
-      s.dayPlan = { [iso]: 'r1' }
-      s.workouts = done ? [{ id: 'w1', d: iso, routineIds: ['r1'], routineId: 'r1', entries: [] }] : []
-    }, false)
-  })
-  const start = () => tabs()[2]
-
-  it('starts today’s routine while it is still to do', () => {
-    const onStart = vi.fn(), onPick = vi.fn()
-    plan(false)
-    act(() => { root.render(<TabBar onStart={onStart} onPick={onPick} />) })
-    act(() => start().click())
-    expect(onStart).toHaveBeenCalledWith(['r1'])
-    expect(onPick).not.toHaveBeenCalled()
-  })
-
-  it('opens the picker instead of the same routine once it is logged today', () => {
-    const onStart = vi.fn(), onPick = vi.fn()
-    plan(true)
-    act(() => { root.render(<TabBar onStart={onStart} onPick={onPick} />) })
-    act(() => start().click())
-    expect(onStart).not.toHaveBeenCalled()
-    expect(onPick).toHaveBeenCalledTimes(1)
+    act(() => { root.render(<TabBar />) })
+    expect(lit()).toEqual(['Profile'])
   })
 })

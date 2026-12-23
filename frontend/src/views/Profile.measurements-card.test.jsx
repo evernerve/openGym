@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Body measurements on Home (tatito786891 on Discord): the measurements you track with their last
+// Body measurements on Profile (tatito786891 on Discord): the measurements you track with their last
 // reading and a small line, hideable and movable in Customize like the weight card, and nothing
 // at all while none is logged.
 import React, { act } from 'react'
@@ -9,7 +9,7 @@ import { DEF, useStore } from '../store/useStore.js'
 import { cardState, setCardState, layoutOf, orderedCards, arrange, resetLayout } from '../lib/page-layout.js'
 import { homeMeasurements } from '../components/MeasurementsCard.jsx'
 import { mergeStates, stampEdits } from '../lib/sync-merge.ts'
-import Home from './Home.jsx'
+import Profile from './Profile.jsx'
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
 vi.mock('../sheets.jsx', () => ({
@@ -38,11 +38,11 @@ const mountWith = extra => {
     S: { ...clone(DEF), routines: [], workouts: [], bodyweight: [], dayPlan: {}, week: {}, active: null, measurements: [], ...extra },
     user: null,
   })
-  act(() => root.render(<Home />))
+  act(() => root.render(<Profile />))
 }
 const card = () => host.querySelector('.measure-home')
 
-describe('Home body measurements card', () => {
+describe('Profile body measurements card', () => {
   it('draws nothing while no measurement is logged', () => {
     mountWith({})
     expect(card()).toBeNull()
@@ -101,7 +101,7 @@ describe('Home body measurements card', () => {
     expect(ids(old).slice(0, 3)).toEqual(['streak', 'bodyweight', 'measurements'])
   })
 
-  it('is hidden on Home when switched off', () => {
+  it('is hidden on Profile when switched off', () => {
     mountWith({ measurements: clone(READINGS), showMeasureCard: false })
     expect(card()).toBeNull()
   })

@@ -31,7 +31,7 @@ beforeEach(() => {
   page.innerHTML = '<div class="page"><div class="search"><input class="input"></div></div>'
   document.body.appendChild(page)
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
-  router = createMemoryRouter([{ path: '*', element: <TabBar onStart={vi.fn()} /> }], { initialEntries: ['/library'] })
+  router = createMemoryRouter([{ path: '*', element: <TabBar /> }], { initialEntries: ['/library'] })
   act(() => root.render(<RouterProvider router={router} />))
 })
 afterEach(() => {
@@ -44,8 +44,8 @@ afterEach(() => {
 })
 
 describe('tapping the tab you are on', () => {
-  it.each(['Home', 'Plan', 'Stats', 'Exercises'])('%s scrolls its page to the top, smoothly', async label => {
-    const path = { Home: '/home', Plan: '/plan', Stats: '/stats', Exercises: '/library' }[label]
+  it.each(['Workout', 'History', 'Profile', 'Measure', 'Exercises'])('%s scrolls its page to the top, smoothly', async label => {
+    const path = { Workout: '/home', History: '/history', Profile: '/profile', Measure: '/measure', Exercises: '/library' }[label]
     await act(async () => router.navigate(path))
     const key = router.state.location.key
     at(3000)
@@ -68,8 +68,8 @@ describe('tapping the tab you are on', () => {
   })
 
   it('at the top of another tab does nothing', async () => {
-    await act(async () => router.navigate('/plan'))
-    await tap('Plan')
+    await act(async () => router.navigate('/history'))
+    await tap('History')
     expect(window.scrollTo).not.toHaveBeenCalled()
     expect(document.activeElement).not.toBe(page.querySelector('.search input'))
   })
@@ -84,15 +84,15 @@ describe('tapping the tab you are on', () => {
 
 it('a tap on another tab switches as before and does not scroll', async () => {
   at(3000)
-  await tap('Stats')
-  expect(router.state.location.pathname).toBe('/stats')
+  await tap('Profile')
+  expect(router.state.location.pathname).toBe('/profile')
   expect(window.scrollTo).not.toHaveBeenCalled()
 })
 
-it('History lights Stats, and a tap there goes to Stats rather than up History', async () => {
-  await act(async () => router.navigate('/history'))
+it('Stats lights Profile, and a tap there goes to Profile rather than up Stats', async () => {
+  await act(async () => router.navigate('/stats'))
   at(3000)
-  await tap('Stats')
-  expect(router.state.location.pathname).toBe('/stats')
+  await tap('Profile')
+  expect(router.state.location.pathname).toBe('/profile')
   expect(window.scrollTo).not.toHaveBeenCalled()
 })

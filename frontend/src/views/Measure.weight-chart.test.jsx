@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
-// Issue #632 companion: the Home weight card draws the same bodyweight entries and must place
+// Issue #632 companion: the Measure weight card draws the same bodyweight entries and must place
 // them by their own date too — the change stamp `t` (fresh for a whole imported history) is not
 // the day they were weighed.
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { useStore } from '../store/useStore.js'
-import Home from './Home.jsx'
+import Measure from './Measure.jsx'
 
 const mocks = vi.hoisted(() => ({ charts: [] }))
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
@@ -31,10 +31,10 @@ const mountWith = bodyweight => {
     S: { ...s.S, routines: [], workouts: [], bodyweight, dayPlan: {}, week: {}, active: null, showWeightCard: true },
     user: null,
   }))
-  act(() => root.render(<Home />))
+  act(() => root.render(<Measure />))
 }
 
-describe('Home body-weight card points', () => {
+describe('Measure body-weight card points', () => {
   it('places imported weigh-ins on their own days, not on the import moment', () => {
     const stamp = Date.now()   // what the store's stampChange leaves on a fresh import
     const imported = [

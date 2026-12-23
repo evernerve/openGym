@@ -551,7 +551,7 @@ quiet; a black-holed server: posts after the 3 s bound; no server: posts).
 
 ### Routine links: "Share with a friend" (v1.4.4)
 
-A routine (Plan → a routine → **Share with a friend**) or a past workout (History → the workout →
+A routine (Workout → a routine → Edit → **Share with a friend**) or a past workout (History → the workout →
 Workout options → **Share with a friend**, sent as the routine Save as routine would make) goes out
 as `https://opengym.ch/r#<payload>` through the share sheet (`components/RoutineShare.jsx`,
 `src/lib/routine-link.js`). The payload is `1.d.<base64url>`: link format 1, a plan file holding
@@ -575,7 +575,7 @@ created like a plan file's. A newer link format than the app reads asks for an u
 iPhone: without associated domains the https link opens the page in Safari, one more tap to the
 app. Adding `applinks:opengym.ch` (see the NFC notes below) would cover `/r*` too.
 
-### Library routines and Plan → Scan a QR code (v1.4.5)
+### Library routines and Workout → ⋯ → Scan a QR code (v1.4.5)
 
 A whole routine from the library (docs/ROUTINES_LIBRARY.md) opens the app like a Spotify link:
 `https://opengym.ch/routines/<slug>/`, tapped or scanned with the phone camera, starts openGym,
@@ -592,7 +592,7 @@ claims, so it cannot bounce back into the app (`src/lib/library-link.js`,
 | iPhone | `website/.well-known/apple-app-site-association` | `/routines/*`, after excludes for `/routines/`, `index.html`, `submit/*`, `api/*`, `media/*`, `plans/*`, `assets/*`, `covers/*`, `*.json`, `*.xml` and `*/index.html` (first match wins). Must be served as `application/json` at `https://opengym.ch/.well-known/apple-app-site-association`; Apple's CDN caches it, so a change can take a day to reach phones |
 | Android | `pathPattern="/routines/.*/"`, `autoVerify` | the glob's `.*` stops at the next `/`, so one segment plus the slash. An intent filter has no "except": `/routines/submit/` arrives in the app, which opens `/routines/submit/index.html` in the browser |
 
-**Plan → Scan a QR code** (`components/ScanCode.jsx`) reuses the gym check-in scanner: ML Kit in
+**Workout → ⋯ → Scan a QR code** (`components/ScanCode.jsx`) reuses the gym check-in scanner: ML Kit in
 the Play/sideload and iPhone apps, `CameraScan.jsx` with jsQR (or the browser's
 `BarcodeDetector`) on the web and in the F-Droid build, which has no ML Kit (`webScanner()`).
 What it read goes where a tap would (`src/lib/scan-route.js`): `opengym.ch/r#…` to the routine

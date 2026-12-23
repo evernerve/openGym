@@ -319,7 +319,7 @@ body::before{content:'';position:fixed;inset-inline:0;top:0;height:var(--sat);z-
   background:var(--bg);background:color-mix(in srgb,var(--bg) 94%,transparent);
   -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px)}
 #app{
-  padding:calc(var(--sat) + var(--conn) + 8px) var(--pad) calc(88px + var(--sab));
+  padding:calc(var(--sat) + var(--conn) + 8px) var(--pad) calc(88px + var(--resume-h) + var(--sab));
   max-width:560px;margin:0 auto;
 }
 /* Android 15 with the keyboard up: room to scroll the last field on a page above the keys.
@@ -327,7 +327,7 @@ body::before{content:'';position:fixed;inset-inline:0;top:0;height:var(--sat);z-
 :root[data-native-kb] #app,:root[data-native-kb] body.resting #app,:root[data-native-kb] body.no-tabbar.resting #app{padding-bottom:calc(88px + var(--native-kb))}
 /* Keep the last workout controls clear of the mobile overlays without adding a second
    screenful of blank scroll space. The stacked rest timer needs the larger reserve. */
-body.resting #app{padding-bottom:calc(166px + var(--sab))}
+body.resting #app{padding-bottom:calc(166px + var(--resume-h) + var(--sab))}
 /* The workout screen has no tab bar (App.jsx): only the docked rest bar, when it is there. */
 body.no-tabbar #app{padding-bottom:calc(24px + var(--sab))}
 body.no-tabbar.resting #app{padding-bottom:calc(96px + var(--sab))}
@@ -785,32 +785,21 @@ h4.sec{
   background:var(--orange);box-shadow:0 0 0 2px var(--bg-el);pointer-events:none;
 }
 .iconbtn .tab-dot{top:5px;right:5px;box-shadow:0 0 0 2px var(--bg)}
-#tabbar button.start{margin-top:-24px}
-#tabbar button.start .cir{
-  width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--on-acc);
-  display:flex;align-items:center;justify-content:center;position:relative;
-  box-shadow:0 6px 18px -4px var(--acc);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--acc) 55%,transparent);
-  transition:transform var(--fast) var(--ease);
+/* A workout you stepped away from (components/ResumeBar.jsx): a bar on top of the tabs. Whatever
+   floats over the tabs adds --resume-h, so nothing covers anything. */
+:root{--resume-h:0px}
+body.has-resume{--resume-h:48px}
+body.no-tabbar{--resume-h:0px}
+.resume-bar{
+  position:fixed;inset-inline:0;bottom:calc(58px + var(--sab));z-index:49;height:48px;
+  display:flex;align-items:center;gap:10px;padding:0 var(--pad);text-align:start;
+  background:var(--bg-el);border-top:var(--hair) solid var(--sep-op);color:var(--label);
 }
-#tabbar button.start:active .cir{transform:scale(.93)}
-#tabbar button.start .cir .icn{font-size:1.625rem;--icon-stroke:2;color:inherit;opacity:1}
-#tabbar button.start span{color:var(--acc-ink);font-weight:600}
-#tabbar button.start .tab-time{font-variant-numeric:tabular-nums}
-/* `.cir` is itself a <span>, so the label rules above and below reach it too and
-   outrank the `.cir` block — which is how the running state ended up painting an
-   orange play glyph onto an orange disc. Both states restate their own colour.
-   The disc is orange in either theme, so its glyph is black, not `--on-acc`. */
-#tabbar button.start .cir{color:var(--on-acc)}
-#tabbar button.start.rec .cir{background:var(--orange);color:#000;box-shadow:0 6px 18px -4px var(--orange);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--orange) 55%,transparent)}
-#tabbar button.start.rec span{color:var(--orange-ink)}   /* the running clock is read: #ff9500 was 2.1:1 on the light bar */
-/* Three pings when a workout starts, then still (review 1.4.6): an endless ring kept the phone's
-   compositor busy for the whole workout, the biggest battery cost the Android pass measured.
-   The orange disc and the running clock already say a workout is on. */
-#tabbar button.start.rec .cir::after{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  border:2px solid var(--orange);animation:ping 1.9s var(--ease) 3 both;
-}
-@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.45);opacity:0}}
+.resume-bar .icn{flex:none;color:var(--acc-ink)}
+.resume-bar .grow{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resume-bar .resume-t{flex:none;color:var(--acc-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.home-start{width:100%;margin-top:12px}
+.home-routines-h{margin-top:24px}
 
 /* NOTE on every backdrop-filter pair in this file: the -webkit- line comes first and the
    standard property last, which is the order a prefixed/standard pair wants — whichever is
@@ -2307,7 +2296,7 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
    no tab bar (body.no-tabbar, App.jsx), the bar is docked to the bottom edge; anywhere else it
    sits just above the tab bar. */
 #timer{
-  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(88px + var(--sab));z-index:60;
+  position:fixed;inset-inline-start:12px;inset-inline-end:12px;bottom:calc(88px + var(--resume-h) + var(--sab));z-index:60;
   /* nearly opaque: the set rows underneath were reading through the old 82% and made the
      clock hard to pick out mid-set. The blur stays, so it still sits above the page. */
   background:var(--surface-raised);background:color-mix(in srgb,var(--surface-raised) 97%,transparent);
@@ -3096,7 +3085,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 /* --- toast --- */
 #toast{
   position:fixed;left:50%;transform:translateX(-50%) translateY(6px);
-  bottom:calc(96px + var(--sab));z-index:200;
+  bottom:calc(96px + var(--resume-h) + var(--sab));z-index:200;
   background:var(--surface-2);background:color-mix(in srgb,var(--surface-2) 88%,transparent);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   /* 22px, not a pill radius: one line (about 41px high) still reads as a pill, and a toast that
@@ -3127,7 +3116,7 @@ body.no-tabbar.resting #toast{bottom:calc(100px + var(--sab))}
    without one. Visibility goes last on the way out, so a hidden button takes no taps or focus.
    The Halloween decorations live at the top of the screen and on the cards, never down here. */
 #totop{
-  position:fixed;inset-inline-end:max(16px,calc(50vw - 264px));bottom:calc(80px + var(--sab));z-index:45;
+  position:fixed;inset-inline-end:max(16px,calc(50vw - 264px));bottom:calc(80px + var(--resume-h) + var(--sab));z-index:45;
   width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   background:var(--surface-raised);color:var(--acc-ink);border:var(--hair) solid var(--raised-line);
   box-shadow:0 8px 22px -8px rgba(0,0,0,.5);
@@ -3142,7 +3131,7 @@ body.no-tabbar.resting #toast{bottom:calc(100px + var(--sab))}
 #totop:active{transform:scale(var(--press-scale-sm))}
 #totop:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
 #totop .icn{font-size:1.3125rem;--icon-stroke:2.1}
-body.resting #totop{bottom:calc(172px + var(--sab))}
+body.resting #totop{bottom:calc(172px + var(--resume-h) + var(--sab))}
 /* While it shows, the page ends a button's height further up, so the last row's controls scroll
    out from under it rather than sitting beneath it. */
 body.totop-on #app{padding-bottom:calc(144px + var(--sab))}
@@ -3546,11 +3535,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
     border:var(--hair) solid var(--sep-op);border-radius:var(--r-xl);
     padding:7px 10px 9px;box-shadow:0 12px 40px -10px rgba(0,0,0,.5);
   }
-  #tabbar button.start{margin-top:-26px}
+  .resume-bar{left:50%;right:auto;bottom:84px;transform:translateX(-50%);width:520px;border:var(--hair) solid var(--sep-op);border-radius:var(--r-lg)}
   .sheet{left:50%;right:auto;margin-left:-320px;width:640px;border-radius:var(--r-xl) var(--r-xl) 0 0}
   .center{width:340px}
   .center.wide{width:440px}
-  #timer{left:50%;right:auto;margin-left:-260px;width:520px;bottom:112px}
+  #timer{left:50%;right:auto;margin-left:-260px;width:520px;bottom:calc(112px + var(--resume-h))}
   /* Back to top: at the end of the wide column, level with the floating tab bar and clear of it,
      so the page's own 128px at the bottom already keeps the last row out from under it. */
   #totop,body.resting #totop{inset-inline-end:max(16px,calc(50vw - 540px + var(--pad)));bottom:calc(20px + var(--sab))}

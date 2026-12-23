@@ -170,6 +170,16 @@ describe('Modals scroll restoration', () => {
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 240)
   })
 
+  // The routine preview's Edit: the editor opened as far down as the list behind the sheet was.
+  it('leaves the scroll alone when the sheet closed by opening another page', async () => {
+    await setSheets([sheet('preview')])
+    document.body.style.top = '-240px'
+    window.scrollTo.mockClear()
+    locationMock.href = 'https://opengym.test/#/plan/r/one'
+    await setSheets([])
+    expect(window.scrollTo).not.toHaveBeenCalled()
+  })
+
   it('does not undo a newer workout scroll anchor with its delayed keyboard restore', async () => {
     vi.useFakeTimers()
     try {

@@ -40,27 +40,29 @@ const KEY = 'gym_tour_v1'
      tick, a row this device does not have) is passed over rather than shown pointing at nothing. */
 export const STEPS = [
   { id: 'today', route: '/home', anchor: 'today' },
-  { id: 'go-plan', route: '/home', anchor: 'tab-plan', go: '/plan' },
+  { id: 'plan-views', route: '/home', anchor: 'home-routines', optional: true },
+  { id: 'plan-menu', route: '/home', anchor: 'plan-menu' },
+  { id: 'go-plan', route: '/home', anchor: 'home-schedule', go: '/plan', optional: true },
   { id: 'plan-mode', route: '/plan', anchor: 'plan-mode' },
-  { id: 'plan-views', route: '/plan', anchor: 'plan-views' },
   { id: 'plan-body', route: '/plan', anchor: 'plan-body', when: c => c.plannedDays, optional: true },
-  { id: 'plan-menu', route: '/plan', anchor: 'plan-menu' },
   { id: 'go-library', route: '/plan', anchor: 'tab-library', go: '/library' },
   { id: 'lib-search', route: '/library', anchor: 'lib-search' },
   { id: 'lib-filters', route: '/library', anchor: 'lib-filters' },
-  { id: 'start', route: '/library', anchor: 'start', intercept: true },
+  { id: 'go-workout', route: '/library', anchor: 'tab-workout', go: '/home' },
+  { id: 'start', route: '/home', anchor: 'start', intercept: true },
   { id: 'set', route: '/workout', anchor: 'set', sandbox: 'practice' },
   { id: 'tick', route: '/workout', anchor: 'tick', sandbox: 'practice', tap: true },
   { id: 'rest', route: '/workout', anchor: 'rest', sandbox: 'practice', when: c => c.rest, optional: true },
   { id: 'swipe', route: '/workout', anchor: 'swipe', sandbox: 'practice', when: c => c.swipe, optional: true },
   { id: 'more', route: '/workout', anchor: 'workout-more', sandbox: 'practice' },
   { id: 'finish', route: '/workout', anchor: 'finish', sandbox: 'practice' },
-  { id: 'go-stats', route: '/home', anchor: 'tab-stats', go: '/stats' },
+  { id: 'go-profile', route: '/home', anchor: 'tab-profile', go: '/profile' },
+  { id: 'go-stats', route: '/profile', anchor: 'profile-stats', go: '/stats' },
   { id: 'stats', route: '/stats', anchor: 'stats-tiles' },
   { id: 'stats-body', route: '/stats', anchor: 'stats-body', when: c => c.balance, optional: true },
   { id: 'stats-records', route: '/stats', anchor: 'stats-records', when: c => c.workouts, optional: true },
-  { id: 'go-home', route: '/stats', anchor: 'tab-home', go: '/home' },
-  { id: 'go-settings', route: '/home', anchor: 'settings-gear', go: '/settings' },
+  { id: 'go-back', route: '/stats', anchor: 'stats-back', go: '/profile' },
+  { id: 'go-settings', route: '/profile', anchor: 'settings-gear', go: '/settings' },
   // Top to bottom, as the Settings screen lists them (#1105).
   { id: 'units', route: '/settings', anchor: 'settings-units' },
   { id: 'look', route: '/settings', anchor: 'settings-look' },
@@ -70,24 +72,21 @@ export const STEPS = [
 
 const routineOf = c => c.S?.routines?.find(r => r.id === c.made)
 const inSettings = c => /^\/settings(\/|$)/.test(c.path || '')
-const scheduled = c => c.has('plan-week') || c.has('plan-loop-add')
 
 // Build your first plan: a real routine, built in a copy (sandbox 'plan') so that quitting halfway
 // leaves nothing behind, and saved into the real plan only by the Save on its card.
 const PLAN = [
   { id: 'p-intro', route: null, anchor: null },
-  { id: 'p-go', route: null, anchor: 'tab-plan', go: '/plan' },
-  // "New routine" is on the Routines side of Plan; already there, this one is passed over.
-  { id: 'p-views', route: '/plan', anchor: 'plan-views', open: true, until: c => c.has('plan-new'), skip: c => c.has('plan-new') },
-  { id: 'p-new', route: '/plan', anchor: 'plan-new', go: /^\/plan\/r\/[^/]+$/, sandbox: 'plan' },
+  { id: 'p-go', route: null, anchor: 'tab-workout', go: '/home' },
+  { id: 'p-new', route: '/home', anchor: 'plan-new', go: /^\/plan\/r\/[^/]+$/, sandbox: 'plan' },
   { id: 'p-name', route: c => '/plan/r/' + c.made, anchor: 'routine-name', open: true, sandbox: 'plan' },
   { id: 'p-add', route: c => '/plan/r/' + c.made, anchor: 'routine-add', open: true, sandbox: 'plan', until: c => c.sheets > 0 },
   { id: 'p-pick', route: c => '/plan/r/' + c.made, anchor: null, free: true, sheet: true, sandbox: 'plan',
     until: c => !c.sheets && (routineOf(c)?.ex.length || 0) > 0, lost: c => !c.sheets && !routineOf(c)?.ex.length, back: 'p-add' },
   { id: 'p-row', route: c => '/plan/r/' + c.made, anchor: 'routine-ex', sandbox: 'plan', optional: true },
   { id: 'p-save', route: c => '/plan/r/' + c.made, anchor: null, sandbox: 'plan', commit: true },
-  { id: 'p-back', route: c => '/plan/r/' + c.made, anchor: 'routine-back', go: '/plan' },
-  { id: 'p-sched', route: '/plan', anchor: 'plan-views', open: true, until: scheduled, skip: scheduled },
+  { id: 'p-back', route: c => '/plan/r/' + c.made, anchor: 'routine-back', go: '/home' },
+  { id: 'p-sched', route: '/home', anchor: 'home-schedule', go: '/plan' },
   // A weekday, or a place in the loop, whichever way this profile trains (the other is passed over).
   { id: 'p-day', route: '/plan', anchor: 'plan-week', free: true, sheet: true, optional: true, skip: c => c.has('plan-loop-add'),
     until: c => !c.sheets && Object.values(c.S?.week || {}).some(v => [].concat(v || []).includes(c.made)) },
@@ -116,20 +115,19 @@ const CUSTOM = [
 // weigh-in, so poking at them changes nothing of the user's.
 const EDIT = [
   { id: 'e-intro', route: null, anchor: null, sandbox: 'edit' },
-  { id: 'e-go-home', route: null, anchor: 'tab-home', go: '/home', sandbox: 'edit' },
-  { id: 'e-weighins', route: '/home', anchor: 'home-weighins', open: true, sandbox: 'edit', optional: true, until: c => c.sheets > 0 },
-  { id: 'e-weighin', route: '/home', anchor: 'weighin-del', sheet: true, sandbox: 'edit', optional: true },
-  { id: 'e-go-stats', route: '/home', anchor: 'tab-stats', go: '/stats', sandbox: 'edit' },
-  { id: 'e-history', route: '/stats', anchor: 'stats-history', go: '/history', sandbox: 'edit' },
+  { id: 'e-go-measure', route: null, anchor: 'tab-measure', go: '/measure', sandbox: 'edit', when: c => c.body },
+  { id: 'e-weighins', route: '/measure', anchor: 'home-weighins', when: c => c.body, open: true, sandbox: 'edit', optional: true, until: c => c.sheets > 0 },
+  { id: 'e-weighin', route: '/measure', anchor: 'weighin-del', when: c => c.body, sheet: true, sandbox: 'edit', optional: true },
+  { id: 'e-go-history', route: null, anchor: 'tab-history', go: '/history', sandbox: 'edit' },
   { id: 'e-past', route: '/history', anchor: 'history-add', sandbox: 'edit' },
   { id: 'e-row', route: '/history', anchor: 'history-row', open: true, sandbox: 'edit', until: c => c.sheets > 0 },
   { id: 'e-edit', route: '/history', anchor: 'wd-edit', sheet: true, sandbox: 'edit', lost: c => !c.sheets, back: 'e-row' },
   { id: 'e-note', route: '/history', anchor: 'wd-note', sheet: true, sandbox: 'edit', optional: true, lost: c => !c.sheets, back: 'e-row' },
   // Date & time, duration, sharing and Delete sit behind one row since v1.4.4 (was: e-date on its own button).
   { id: 'e-options', route: '/history', anchor: 'wd-options', sheet: true, sandbox: 'edit', lost: c => !c.sheets, back: 'e-row' },
-  { id: 'e-back', route: '/history', anchor: 'history-back', go: '/stats', sandbox: 'edit' },
-  { id: 'e-measure', route: '/stats', anchor: 'stats-measure', sandbox: 'edit' },
-  { id: 'e-routines', route: '/stats', anchor: 'tab-plan', sandbox: 'edit' },
+  { id: 'e-go-photos', route: null, anchor: 'tab-measure', go: '/measure', sandbox: 'edit', when: c => c.body },
+  { id: 'e-measure', route: '/measure', anchor: 'measure-links', sandbox: 'edit', when: c => c.body },
+  { id: 'e-routines', route: null, anchor: 'tab-workout', sandbox: 'edit' },
   { id: 'e-cant', route: null, anchor: null, sandbox: 'edit' },
   { id: 'e-done', route: null, anchor: null },
 ]
@@ -138,7 +136,7 @@ const EDIT = [
 const BACKUP = [
   { id: 'b-intro', route: null, anchor: null },
   { id: 'b-up', route: null, anchor: 'sp-back', go: '/settings', skip: c => !/^\/settings\/./.test(c.path || '') },
-  { id: 'b-go-home', route: null, anchor: 'tab-home', go: '/home', skip: inSettings },
+  { id: 'b-go-profile', route: null, anchor: 'tab-profile', go: '/profile', skip: inSettings },
   { id: 'b-go-settings', route: null, anchor: 'settings-gear', go: '/settings' },
   { id: 'b-data', route: '/settings', anchor: 'settings-data', go: '/settings/data' },
   { id: 'b-export', route: '/settings/data', anchor: 'data-export' },
@@ -164,7 +162,7 @@ export const TUTORIAL_COPY = {
 }
 
 
-/** The stops of `flow` for this profile, in order. `ctx`: { plannedDays, rest, swipe, balance, workouts }. */
+/** The stops of `flow` for this profile, in order. `ctx`: { plannedDays, rest, swipe, balance, workouts, body }. */
 export function tourSteps(ctx = {}, flow = 'tour') {
   return (FLOWS[flow] || STEPS).filter(s => !s.when || s.when(ctx))
 }

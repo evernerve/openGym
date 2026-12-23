@@ -59,8 +59,8 @@ afterEach(() => {
 
 describe('on a long page', () => {
   it('the button comes in far down, and a tap glides to the top', async () => {
-    await start('#/stats')
-    await appear('#app .hdr button[aria-label="History"]')
+    await start('#/profile')
+    await appear('[data-tour="profile-stats"]')
     expect(document.querySelector('#totop.on')).toBeNull()
     await scrolledTo(2400)
     expect(document.querySelector('#totop.on')).toBeTruthy()
@@ -73,8 +73,8 @@ describe('on a long page', () => {
   // room away with the button shortened the page under the glide, and WebKit dropped it.
   it('keeps the bottom room while the page glides up, and lets it go near the top', async () => {
     window.scrollTo = vi.fn(x => { scrolls.push(x) })   // a glide: nothing moves yet
-    await start('#/stats')
-    await appear('#app .hdr button[aria-label="History"]')
+    await start('#/profile')
+    await appear('[data-tour="profile-stats"]')
     await scrolledTo(2400)
     expect(document.body.classList.contains('totop-on')).toBe(true)
     await tap(document.querySelector('#totop'))
@@ -85,23 +85,23 @@ describe('on a long page', () => {
   })
 
   it('the tab you are on, tapped again, glides to the top too', async () => {
-    await start('#/stats')
-    await appear('#app .hdr button[aria-label="History"]')
+    await start('#/profile')
+    await appear('[data-tour="profile-stats"]')
     await scrolledTo(1500)
-    await tap([...document.querySelectorAll('#tabbar button')].find(b => b.textContent === 'Stats'))
-    expect(window.location.hash).toBe('#/stats')
+    await tap([...document.querySelectorAll('#tabbar button')].find(b => b.textContent === 'Profile'))
+    expect(window.location.hash).toBe('#/profile')
     expect(scrolls.at(-1)).toEqual({ top: 0, left: 0, behavior: 'smooth' })
   })
 
-  it('leaves the remembered position alone: back from History lands where Stats was', async () => {
-    await start('#/stats')
-    await appear('#app .hdr button[aria-label="History"]')
+  it('leaves the remembered position alone: back from Stats lands where Profile was', async () => {
+    await start('#/profile')
+    await appear('[data-tour="profile-stats"]')
     await scrolledTo(3000)
-    await tap(document.querySelector('#app .hdr button[aria-label="History"]'))
-    expect(window.location.hash).toBe('#/history')
+    await tap(document.querySelector('[data-tour="profile-stats"]'))
+    expect(window.location.hash).toBe('#/stats')
     expect(scrolls.at(-1)).toEqual([0, 0])
     await tap(await appear('#app [data-back]'))
-    expect(window.location.hash).toBe('#/stats')
+    expect(window.location.hash).toBe('#/profile')
     expect(scrolls.at(-1)).toEqual([0, 3000])
   })
 })

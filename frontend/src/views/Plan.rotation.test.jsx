@@ -33,7 +33,7 @@ vi.mock('../lib/mobile.js', () => ({ MOBILE: false }))
 vi.mock('../lib/demo.js', () => ({ DEMO: false }))
 vi.mock('../lib/coach.js', () => ({ coachAvailable: () => false }))
 
-import Plan from './Plan.jsx'
+import Plan, { PlanMenuButton, RoutineList } from './Plan.jsx'
 import { menuSheet, confirmSheet } from '../sheets.jsx'
 import { todayISO, isoOf, fmtDate } from '../lib/format.ts'
 
@@ -48,7 +48,6 @@ const baseS = over => ({ routines, week: { 1: ['c'] }, dayPlan: {}, workouts: []
 
 let host, root
 beforeEach(() => {
-  localStorage.removeItem('gym_plan_view')
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
   menuSheet.mockClear(); confirmSheet.mockClear(); mocks.nav = vi.fn()
 })
@@ -160,12 +159,10 @@ describe('Plan — the loop', () => {
   it('the routine list names no weekday for a routine in the loop, and keeps it for one beside it (#1913)', () => {
     const subs = () => [...host.querySelectorAll('.plan-routine .ss')].map(e => e.textContent)
     const week = { 1: ['a', 'c'], 3: ['b'] }
-    localStorage.setItem('gym_plan_view', 'routines')
-    mount({ queue: live({ rotationId: 'r1' }), rotation: saved, week })
+    const list = over => { mocks.S = baseS(over); act(() => root.render(<RoutineList key={Math.random()} />)) }
+    list({ queue: live({ rotationId: 'r1' }), rotation: saved, week })
     expect(subs().map(x => x.includes('·'))).toEqual([false, false, true])
-    remount()
-    mount({ rotation: saved, week })
-    remount()
+    list({ rotation: saved, week })
     expect(subs().map(x => x.includes('·'))).toEqual([true, true, true])
   })
 
@@ -259,7 +256,7 @@ describe('Plan — the loop', () => {
     const d = new Date(); d.setDate(d.getDate() + 1)
     const tomorrow = isoOf(d)
     mount({ queue: live({ startsOn: tomorrow, rotationId: 'r1' }), rotation: saved })
-    expect(host.querySelector('.rotation .sect-f').textContent).toBe('Next round starts ' + fmtDate(tomorrow, true) + '. Trained out of order? Just pick another routine on Home.')
+    expect(host.querySelector('.rotation .sect-f').textContent).toBe('Next round starts ' + fmtDate(tomorrow, true) + '. Trained out of order? Just start another routine.')
   })
 
   it('a saved loop with no round running offers Start the loop', () => {
@@ -350,23 +347,8 @@ describe('Plan — Schedule extras', () => {
     expect(host.querySelector('.plan-link')).toBe(null)
   })
 
-  it('switches to Routines and remembers it for next time', () => {
-    mount()
-    const seg = label => [...host.querySelectorAll('.plan-views button')].find(b => b.textContent === label)
-    click(seg('Routines'))
-    expect(localStorage.getItem('gym_plan_view')).toBe('routines')
-    expect(host.querySelector('.plan-mode')).toBe(null)
-    expect(host.querySelector('.plan-routines')).toBeTruthy()
-    act(() => root.unmount()); root = createRoot(host)
-    act(() => root.render(<Plan />))
-    expect(seg('Routines').className).toContain('on')
-    click(seg('Schedule'))
-    expect(localStorage.getItem('gym_plan_view')).toBe('schedule')
-    expect(host.querySelector('.plan-mode')).toBeTruthy()
-  })
-
   it('one Plan menu holds share, print, import, the QR scanner, the starter plans and the programmes', () => {
-    mount()
+    mocks.S = baseS(); act(() => root.render(<PlanMenuButton />))
     click(byLabel('Plan options'))
     const items = menuSheet.mock.calls.at(-1)[0].items.filter(Boolean)
     expect(items.map(i => i.label)).toEqual(['Export plan file', 'Print / Save as PDF', 'Import a plan file', 'Scan a QR code', 'Load starter plan', 'Routine from a past workout', 'Programmes'])

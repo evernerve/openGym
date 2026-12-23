@@ -9,10 +9,12 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
-import Plan from './Plan.jsx'
+import { RoutineList } from './Plan.jsx'
 
 const nav = vi.fn()
 vi.mock('react-router-dom', () => ({ useNavigate: () => nav }))
+const previewSheet = vi.hoisted(() => vi.fn())
+vi.mock('../components/StartSheets.jsx', () => ({ previewSheet }))
 vi.mock('../sheets.jsx', () => ({
   dayAssignSheet: vi.fn(), starterPlanSheet: vi.fn(), confirmSheet: vi.fn(), menuSheet: vi.fn(),
   planHasRoutines: () => true, exportPlanFile: vi.fn(), printWholePlan: vi.fn(), importPlanFile: vi.fn(),
@@ -24,14 +26,13 @@ const routine = (id, name) => ({ id, name, emoji: null, ex: [{ id: '0025' }] })
 let host, root
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
-  localStorage.setItem('gym_plan_view', 'routines')
-  confirmSheet.mockClear(); nav.mockClear()
+  confirmSheet.mockClear(); nav.mockClear(); previewSheet.mockClear()
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
   useStore.setState(s => ({ S: { ...s.S, routines: [routine('a', 'Push A'), routine('b', 'Pull A'), routine('c', 'Legs A')], week: { 1: ['b'] }, dayPlan: {} }, user: null }))
 })
-afterEach(() => { act(() => root.unmount()); host.remove(); localStorage.removeItem('gym_plan_view') })
+afterEach(() => { act(() => root.unmount()); host.remove() })
 
-const mount = () => act(() => root.render(<Plan />))
+const mount = () => act(() => root.render(<RoutineList />))
 const rows = () => [...host.querySelectorAll('.plan-routines .plan-routine')]
 const names = () => rows().map(e => e.querySelector('.tt').textContent)
 const stored = () => useStore.getState().S.routines.map(r => r.name)
@@ -64,7 +65,7 @@ describe('routine order', () => {
     expect(handles().map(b => b.getAttribute('aria-label'))).toEqual(['Move Push A', 'Move Pull A', 'Move Legs A'])
     expect(host.textContent).toContain('Drag to reorder. Tap the minus to delete.')
     click(rows()[0])
-    expect(nav).not.toHaveBeenCalled()
+    expect(previewSheet).not.toHaveBeenCalled()
     click(button('Done'))
     expect(handles()).toEqual([])
   })
@@ -187,7 +188,7 @@ describe('hold to move, outside Edit', () => {
       at(row, 'pointerup', 30 + 150)
       click(row)
       expect(stored()).toEqual(['Pull A', 'Legs A', 'Push A'])
-      expect(nav).not.toHaveBeenCalled()
+      expect(previewSheet).not.toHaveBeenCalled()
       expect(host.querySelector('[data-held]')).toBe(null)
     } finally { vi.useRealTimers() }
   })
@@ -205,7 +206,7 @@ describe('hold to move, outside Edit', () => {
       at(row, 'pointerup', 125)
       vi.advanceTimersByTime(500)
       click(row)
-      expect(nav).toHaveBeenCalledWith('/plan/r/b')
+      expect(previewSheet).toHaveBeenCalledWith(['b'])
       expect(stored()).toEqual(['Push A', 'Pull A', 'Legs A'])
     } finally { vi.useRealTimers() }
   })

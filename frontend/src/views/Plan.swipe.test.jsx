@@ -9,7 +9,7 @@ import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { closeOpenRow } from '../lib/use-swipe-row.js'
 import { restoreRoutine, routineSnapshot, deleteRoutine } from '../lib/routines.ts'
-import Plan, { deleteRoutineWithUndo, takeOutOfLoop } from './Plan.jsx'
+import Plan, { RoutineList, deleteRoutineWithUndo, takeOutOfLoop } from './Plan.jsx'
 import { chooseFixedWeek, saveRotation, scheduleModeOf } from '../lib/rotation.js'
 
 const nav = vi.fn()
@@ -17,6 +17,8 @@ vi.mock('react-router-dom', () => ({ useNavigate: () => nav }))
 vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), chime: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})), beacon: vi.fn(), appBase: () => '/' }))
 const confirmSheet = vi.hoisted(() => vi.fn())
+const previewSheet = vi.hoisted(() => vi.fn())
+vi.mock('../components/StartSheets.jsx', () => ({ previewSheet }))
 vi.mock('../sheets.jsx', () => ({
   dayAssignSheet: vi.fn(), starterPlanSheet: vi.fn(), menuSheet: vi.fn(), confirmSheet,
   planHasRoutines: () => true, exportPlanFile: vi.fn(), printWholePlan: vi.fn(), importPlanFile: vi.fn(),
@@ -28,7 +30,6 @@ const routine = (id, name) => ({ id, name, emoji: null, ex: [{ id: '0025' }] })
 let host, root, widthSpy
 
 function mount(view, extra = {}) {
-  localStorage.setItem('gym_plan_view', view)
   const S = clone(DEF)
   Object.assign(S, {
     routines: [routine('a', 'Push A'), routine('b', 'Pull A'), routine('c', 'Legs')],
@@ -36,7 +37,7 @@ function mount(view, extra = {}) {
   }, extra)
   useStore.setState({ S, user: null })
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
-  act(() => root.render(<Plan />))
+  act(() => root.render(view === 'routines' ? <RoutineList /> : <Plan />))
 }
 const S = () => useStore.getState().S
 const swrows = () => [...host.querySelectorAll('.swrow')]
@@ -68,7 +69,7 @@ const fakeAnimate = () => vi.spyOn(Element.prototype, 'animate').mockImplementat
 beforeEach(() => {
   vi.useFakeTimers()
   fakeAnimate()
-  nav.mockClear(); confirmSheet.mockClear()
+  nav.mockClear(); previewSheet.mockClear(); confirmSheet.mockClear()
   document.documentElement.dir = 'ltr'
   useUI.setState({ sheets: [], toastMsg: '', toastAction: null })
   // happy-dom lays nothing out: a phone's width, so the thresholds mean what they do there.
@@ -77,7 +78,6 @@ beforeEach(() => {
 afterEach(() => {
   closeOpenRow(true)
   if (root) { act(() => root.unmount()); host.remove(); root = host = null }   // restoreRoutine's tests mount nothing
-  localStorage.removeItem('gym_plan_view')
   widthSpy.mockRestore()
   vi.clearAllTimers(); vi.useRealTimers()
   vi.mocked(Element.prototype.animate).mockRestore?.()
@@ -91,9 +91,9 @@ describe('the routines list', () => {
     expect(r.getAttribute('role')).toBe('button')
     expect(r.tabIndex).toBe(0)
     act(() => { r.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) })
-    expect(nav).toHaveBeenLastCalledWith('/plan/r/b')
+    expect(previewSheet).toHaveBeenLastCalledWith(['b'])
     click(rowOf('Push A').querySelector('.item'))
-    expect(nav).toHaveBeenLastCalledWith('/plan/r/a')
+    expect(previewSheet).toHaveBeenLastCalledWith(['a'])
     const panes = rowOf('Push A').querySelectorAll('.swpane')
     expect(panes).toHaveLength(2)
     for (const pane of panes) {

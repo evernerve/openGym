@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
-// Settings → Modules on Home: a module switched off takes its cards with it, and brings them
+// Settings → Modules on Profile: a module switched off takes its cards with it, and brings them
 // back when it is on again. Visibility only; what the cards do is their own tests'.
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createRoot } from 'react-dom/client'
 import { useStore } from '../store/useStore.js'
 import { presetModules } from '../lib/modules.js'
-import Home from './Home.jsx'
+import Profile from './Profile.jsx'
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }))
 vi.mock('../sheets.jsx', () => ({
@@ -27,14 +27,14 @@ const today = new Date().toISOString().slice(0, 10)
 const mountWith = (modules, extra = {}) => {
   useStore.setState(s => ({
     S: { ...s.S, routines: [{ id: 'r1', name: 'Push', ex: [] }], workouts: [{ id: 'w1', d: today, start: Date.now() - 4e6, end: Date.now() - 3e6, entries: [] }],
-      bodyweight: [{ d: today, w: 80, t: Date.now() }], dayPlan: {}, week: {}, active: null, modules, homeMuscleSets: false, ...extra },
+      bodyweight: [{ d: today, w: 80, t: Date.now() }], dayPlan: {}, week: {}, active: null, modules, homeMuscleSets: false, showWeightCard: true, ...extra },
     user: null,
   }))
-  act(() => root.render(<Home />))
+  act(() => root.render(<Profile />))
 }
 const heads = () => [...host.querySelectorAll('.card-head-title')].map(el => el.textContent)
 
-describe('Home follows the modules', () => {
+describe('Profile follows the modules', () => {
   it('Everything: the weight card, the check-in and the streak are there', () => {
     mountWith(undefined)
     expect(heads()).toContain('Body weight')
@@ -42,13 +42,13 @@ describe('Home follows the modules', () => {
     expect(heads().some(h => /week streak/.test(h))).toBe(true)
   })
 
-  it('Just training: none of them, and the week strip and today row stay', () => {
+  it('Just training: none of them, and the ways to Stats, Tools and Settings stay', () => {
     mountWith(presetModules('training'))
     expect(heads()).not.toContain('Body weight')
     expect(heads()).not.toContain('Check in')
     expect(heads().some(h => /week streak/.test(h))).toBe(false)
-    expect(host.querySelector('[data-tour="today"]')).toBeTruthy()
-    expect(host.querySelector('.week')).toBeTruthy()
+    expect(host.querySelector('[data-tour="profile-stats"]')).toBeTruthy()
+    expect(host.querySelector('[data-tour="settings-gear"]')).toBeTruthy()
   })
 
   it('one module at a time, and back on brings it back', () => {

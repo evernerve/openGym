@@ -3643,7 +3643,7 @@ function PlanImport({ bundle, close }) {
     update(s => mergePlan(s, bundle, { schedule, rename: true }))
     close()
     toast(tn('Added {0} routine to your plan', 'Added {0} routines to your plan', bundle.routineCount))
-    nav('/plan')
+    nav('/home')
   }
   return <>
     <h3>{bundle.name ? t('Import “{0}”', bundle.name) : t('Import this plan')}</h3>

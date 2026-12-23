@@ -11,6 +11,7 @@ import { useStore } from '../store/useStore.js'
 import { startFlow } from '../sheets.jsx'
 import { todayISO, isoOf, fmtDate } from '../lib/format.ts'
 import Home from './Home.jsx'
+import Profile from './Profile.jsx'
 import { setLang } from '../lib/i18n.js'
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => () => {} }))
@@ -199,7 +200,7 @@ describe('Home — coach week progress row', () => {
     // calendar week, whichever weekday today is, so a calendar-week count would show 0 / 3.
     const since = Date.now() - 10 * 86400000, start = since + 3600000
     setS({ queue: queue({ since, startsOn: daysFromToday(-9) }), workouts: [{ ...logged('d1'), d: isoOf(new Date(start)), start, end: start + 3600000 }] })
-    mount()
+    act(() => root.render(<Profile />))
     expect(card()).toMatch(/^1 \/ 3 this week · 1 workout total$/)
   })
 
@@ -207,8 +208,9 @@ describe('Home — coach week progress row', () => {
     const now = Date.now()
     const core = { id: 'w-own', d: todayISO(), start: now - 3600000, end: now, routineIds: ['own'], routineId: 'own', name: 'Core', entries: [] }
     setS({ week: { [new Date().getDay()]: ['own'] }, workouts: [logged('d1'), core] })
-    mount()
+    act(() => root.render(<Profile />))
     expect(card()).toMatch(/^2 \/ 4 this week · 2 workouts total$/)
+    mount()
     expect(host.querySelectorAll('.queue .row .small')[1].textContent).toBe('1 / 3')
   })
 
@@ -220,8 +222,9 @@ describe('Home — coach week progress row', () => {
       rotation: { id: 'r1', sequence: ['d1', 'd2', 'd3'], label: 'US W1' },
       week: { [new Date().getDay()]: ['own'] }, workouts: [logged('d1'), core],
     })
-    mount()
+    act(() => root.render(<Profile />))
     expect(card()).toMatch(/^2 \/ 4 this week · 2 workouts total$/)
+    mount()
     expect(host.querySelectorAll('.queue .row .small')[1].textContent).toBe('1 of 3 done this round.')
   })
 
@@ -344,7 +347,7 @@ describe('Home — the today row follows today\'s plan, not just the last sessio
     mount()
     expect(status()).toBe('Next: US W1 D2, today')
     expect(todayTitle()).toBe('US W1 D2')
-    expect(tag()).toBe('Start')
+    expect(host.querySelector('.today-done-tag')).toBe(null)
   })
 
   it('a freestyle session on a planned day leaves the plan offered', () => {
@@ -352,7 +355,7 @@ describe('Home — the today row follows today\'s plan, not just the last sessio
     setS({ queue: null, week: { [wd]: ['own'] }, workouts: [at(null, Date.now() - 3600000, 'Freestyle')] })
     mount()
     expect(todayTitle()).toBe('Core')
-    expect(tag()).toBe('Start')
+    expect(host.querySelector('.today-done-tag')).toBe(null)
   })
 
   it('the planned routine done today still reads as done', () => {
@@ -374,7 +377,7 @@ describe('Home — the today row follows today\'s plan, not just the last sessio
     expect(chipTexts()).toEqual(['US W1 D1Up next', 'US W1 D2Later', 'US W1 D3Later'])
     expect(status()).toBe('Next: US W1 D1, today')
     expect(todayTitle()).toBe('US W1 D1')
-    expect(tag()).toBe('Start')
+    expect(host.querySelector('.today-done-tag')).toBe(null)
   })
 })
 

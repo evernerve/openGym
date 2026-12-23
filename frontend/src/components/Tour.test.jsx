@@ -28,9 +28,9 @@ import { openTour, closeTour, tourState, readTour, noteStep, SAMPLE_ROUTINE_ID, 
 import Tour, { _setAnchorWait } from './Tour.jsx'
 
 const clone = o => JSON.parse(JSON.stringify(o))
-const ANCHORS = ['today', 'start', 'plan-mode', 'plan-views', 'plan-menu', 'lib-search', 'lib-filters', 'set', 'tick', 'swipe', 'workout-more', 'finish', 'stats-tiles',
-  'settings-look', 'settings-units', 'settings-data', 'tab-home', 'tab-plan', 'tab-stats', 'tab-library', 'settings-gear']
-const TABS = { 'tab-home': '/home', 'tab-plan': '/plan', 'tab-stats': '/stats', 'tab-library': '/library', 'settings-gear': '/settings' }
+const ANCHORS = ['today', 'start', 'plan-mode', 'home-routines', 'home-schedule', 'plan-menu', 'lib-search', 'lib-filters', 'set', 'tick', 'swipe', 'workout-more', 'finish', 'stats-tiles',
+  'settings-look', 'settings-units', 'settings-data', 'tab-profile', 'tab-history', 'tab-workout', 'tab-library', 'tab-measure', 'profile-stats', 'stats-back', 'settings-gear']
+const TABS = { 'tab-profile': '/profile', 'tab-history': '/history', 'tab-workout': '/home', 'tab-library': '/library', 'tab-measure': '/measure', 'home-schedule': '/plan', 'profile-stats': '/stats', 'stats-back': '/profile', 'settings-gear': '/settings' }
 let root, host, where, tapped, made
 function Screens({ skip = [] }) {
   const nav = useNavigate()
@@ -46,12 +46,12 @@ function Screens({ skip = [] }) {
   return <div>
     {ANCHORS.filter(a => !skip.includes(a)).map(a => <button key={a} data-tour={a} aria-label={'the ' + a}
       onClick={() => { tapped = a; if (TABS[a]) nav(TABS[a], { replace: true }) }}>{a}</button>)}
-    {where === '/plan' && <button data-tour="plan-new" onClick={newRoutine}>new routine</button>}
+    {where === '/home' && <button data-tour="plan-new" onClick={newRoutine}>new routine</button>}
     {where === '/library' && <button data-tour="lib-new" onClick={() => useUI.getState().openSheet(() => <ExForm />)}>create</button>}
     {r && <>
       <input data-tour="routine-name" aria-label="Routine name" />
       <button data-tour="routine-add" onClick={() => useUI.getState().openSheet(() => <div>picker</div>)}>add exercise</button>
-      <button data-tour="routine-back" onClick={() => nav('/plan')}>back</button>
+      <button data-tour="routine-back" onClick={() => nav('/home')}>back</button>
       {r.ex.length > 0 && <div data-tour="routine-ex">{r.ex.length} exercises</div>}
     </>}
   </div>
@@ -158,7 +158,7 @@ describe('the stops', () => {
     expect(card().textContent).toMatch(/Step 1 of \d+/)
     expect(btn('Back')).toBeUndefined()
     await click(btn('Next'))
-    expect(step()).toBe('go-plan')
+    expect(step()).toBe('plan-views')
     await click(btn('Back'))
     expect(step()).toBe('today')
     expect(readTour().at).toBe('today')
@@ -230,15 +230,15 @@ describe('the ways between screens', () => {
   it('points at the real tab and waits for the tap, then goes on on the new screen', async () => {
     await run('go-plan')
     expect(where).toBe('/home')
-    expect(card().textContent).toContain('Tap Plan')
+    expect(card().textContent).toContain('Schedule')
     expect(btn('Next')).toBeUndefined()
     expect(btn('Show me')).toBeTruthy()
     // the hole lets the tap through: no pane over it
     expect(document.querySelectorAll('.tour-block').length).toBe(4)
     await settle(300)
     expect(step()).toBe('go-plan')   // it waits
-    await click(anchor('tab-plan'))
-    expect(tapped).toBe('tab-plan')
+    await click(anchor('home-schedule'))
+    expect(tapped).toBe('home-schedule')
     expect(where).toBe('/plan')
     expect(step()).toBe('plan-mode')
     // Back takes the tour to the screen the way started from, to be shown again
@@ -249,16 +249,16 @@ describe('the ways between screens', () => {
   it('Show me taps it for you', async () => {
     await run('go-stats')
     await click(btn('Show me'))
-    expect(tapped).toBe('tab-stats')
+    expect(tapped).toBe('profile-stats')
     expect(where).toBe('/stats')
     expect(step()).toBe('stats')
   })
-  it('Settings is shown the way it is reached: Home first, then the gear', async () => {
+  it('Settings is shown the way it is reached: Profile first, then the gear', async () => {
     await run('stats', null, '/stats')
     await click(btn('Next'))
     await settle(300)
-    expect(step()).toBe('go-home')
-    await click(anchor('tab-home'))
+    expect(step()).toBe('go-back')
+    await click(anchor('stats-back'))
     expect(step()).toBe('go-settings')
     await click(anchor('settings-gear'))
     expect(where).toBe('/settings')
@@ -328,7 +328,7 @@ describe('the practice workout', () => {
     useStore.getState().update(s => { s.routines = [{ id: 'mine', name: 'Mine', ex: [] }] }, false)
     const real = useStore.getState().S
     const saved = localStorage.getItem('gym_state_v1')
-    await run('start', null, '/library')
+    await run('start')
     expect(card().textContent).toContain('Tap it for a practice run')
     await click(anchor('start'))
     expect(tapped).toBe(null)   // the app's own Start never heard of it
@@ -339,7 +339,7 @@ describe('the practice workout', () => {
     expect(st.S.active.tour).toBe(true)
     expect(st.S.routines.map(r => r.id)).toEqual(['mine', SAMPLE_ROUTINE_ID])
     expect(localStorage.getItem('gym_state_v1')).toBe(saved)
-    // Back to the Library: the sample is thrown away
+    // Back to the Workout tab: the sample is thrown away
     await click(btn('Back'))
     expect(useStore.getState().tourSandbox).toBe(false)
     expect(useStore.getState().S).toBe(real)
@@ -356,24 +356,22 @@ describe('the practice workout', () => {
     expect(useStore.getState().S.active).toBeFalsy()
     expect(where).toBe('/home')
   })
-  it('the practice is over before the way to Stats, on Home', async () => {
+  it('the practice is over before the way to Profile, on Workout', async () => {
     await run('finish')
     await click(btn('Next'))
-    expect(step()).toBe('go-stats')
+    expect(step()).toBe('go-profile')
     expect(useStore.getState().tourSandbox).toBe(false)
     expect(where).toBe('/home')
   })
 })
 
 describe('Build your first plan', () => {
-  // From Home to the new routine's Save card: Plan tab, New routine, a name, an exercise.
+  // From Home to the new routine's Save card: Workout tab, New routine, a name, an exercise.
   const toSave = async () => {
     await run(null, 'plan')
     expect(step()).toBe('p-intro')
     await click(btn('Next'))
-    expect(step()).toBe('p-go')
-    await click(anchor('tab-plan'))
-    // already on the Routines side: straight to New routine, in the copy
+    // already on Workout: straight to New routine, in the copy
     expect(step()).toBe('p-new')
     expect(useStore.getState().tourSandbox).toBe(true)
     await click(anchor('plan-new'))
@@ -411,13 +409,12 @@ describe('Build your first plan', () => {
     expect(useStore.getState().S).toBe(real)
     expect(useStore.getState().S.routines.map(r => r.id)).toEqual(['mine'])
     expect(localStorage.getItem('gym_state_v1')).toBe(saved)
-    // the routine's screen had nothing left to show: back to Plan
-    expect(where).toBe('/plan')
+    // the routine's screen had nothing left to show: back to Workout
+    expect(where).toBe('/home')
   })
   it('quitting halfway (Escape on the name) leaves nothing either, and keeps no resume point', async () => {
     await run(null, 'plan')
     await click(btn('Next'))
-    await click(anchor('tab-plan'))
     await click(anchor('plan-new'))
     expect(step()).toBe('p-name')
     await key('Escape')
@@ -434,12 +431,11 @@ describe('Build your first plan', () => {
     expect(st.S.routines[0].ex).toHaveLength(1)
     expect(step()).toBe('p-back')
     await click(anchor('routine-back'))
-    expect(where).toBe('/plan')
+    expect(where).toBe('/home')
   })
   it('Save waits for an exercise, and closing the picker empty goes back to Add exercise', async () => {
     await run(null, 'plan')
     await click(btn('Next'))
-    await click(anchor('tab-plan'))
     await click(anchor('plan-new'))
     await click(btn('Next'))
     await click(anchor('routine-add'))
@@ -465,9 +461,10 @@ describe('Edit your data', () => {
     // poking at the copy
     await act(async () => { useStore.getState().update(s => { s.workouts = [] }) })
     await click(btn('Next'))
-    // already Home, and no weigh-in card in this stand-in: on to Stats (polled: the skip past a
+    await click(anchor('tab-measure'))
+    // no weigh-in card in this stand-in: on to History (polled: the skip past a
     // missing anchor takes longer than 400 ms on a slow CI runner)
-    await vi.waitFor(async () => { await settle(50); expect(step()).toBe('e-go-stats') }, { timeout: 5000 })
+    await vi.waitFor(async () => { await settle(50); expect(step()).toBe('e-go-history') }, { timeout: 5000 })
     expect(localStorage.getItem('gym_state_v1')).toBe(saved)
     await click(document.querySelector('.tour-skip'))
     expect(useStore.getState().tourSandbox).toBe(false)

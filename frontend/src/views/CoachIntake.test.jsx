@@ -193,11 +193,11 @@ describe('CoachIntake — the consent screen', () => {
     expect(await aiConsents()).toEqual([])
   })
 
-  it('"Not now" writes nothing at all and goes back to the plan', () => {
+  it('"Not now" writes nothing at all and goes back to Profile', () => {
     mount()
     tap('button', 'Not now')
     expect(mocks.S.coach).toBeUndefined()
-    expect(mocks.nav).toHaveBeenCalledWith('/plan')
+    expect(mocks.nav).toHaveBeenCalledWith('/profile')
   })
 
   it('a returning athlete whose consent is out of date reads the new terms only, then goes back to the Coach', () => {
@@ -358,7 +358,7 @@ describe('CoachIntake — the two answers that gate the flow', () => {
 })
 
 describe('CoachIntake — moving around', () => {
-  it('Back walks the steps and then leaves for the plan', () => {
+  it('Back walks the steps and then leaves for Profile', () => {
     mount(); walkTo('Schedule')
     act(() => host.querySelector('.iconbtn').click())
     expect(eyebrow()).toBe('Experience')
@@ -367,7 +367,7 @@ describe('CoachIntake — moving around', () => {
     act(() => host.querySelector('.iconbtn').click())
     expect(eyebrow()).toBe('Before we start')
     act(() => host.querySelector('.iconbtn').click())
-    expect(mocks.nav).toHaveBeenCalledWith('/plan')
+    expect(mocks.nav).toHaveBeenCalledWith('/profile')
   })
 
   it('Back from the first screen of the editor goes to the conversation, not the plan', () => {

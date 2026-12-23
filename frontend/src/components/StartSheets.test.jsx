@@ -19,7 +19,7 @@ import { startPickerSheet, startOrPreview, previewSheet } from './StartSheets.js
 import TabBar, { START_HOLD_MS } from './TabBar.jsx'
 
 const navs = vi.hoisted(() => [])
-vi.mock('../lib/nav.js', () => ({ navToWorkout: () => navs.push('/workout') }))
+vi.mock('../lib/nav.js', () => ({ navToWorkout: () => navs.push('/workout'), closeThenNav: (close, to) => { close(); navs.push(to) } }))
 vi.mock('react-router-dom', () => ({ useNavigate: () => () => {}, useLocation: () => ({ pathname: '/home' }) }))
 
 bindUI(useUI)
@@ -70,24 +70,18 @@ describe('the start picker (#930)', () => {
     expect(useUI.getState().sheets).toHaveLength(0)
     expect(started).toEqual([])
   })
-  it('the Start tab: a tap starts today, a long press opens the picker, "Let me pick" asks every time', () => {
+  it('the Workout tab: a long press opens the picker, and the release goes nowhere', () => {
     vi.useFakeTimers()
     try {
-      const onStart = vi.fn(), onPick = vi.fn()
-      const btn = () => host.querySelector('[data-tour="start"]')
-      act(() => root.render(<TabBar onStart={onStart} onPick={onPick} />))
-      act(() => btn().click())
-      expect(onStart).toHaveBeenCalledWith(['push'])
+      const onPick = vi.fn()
+      const btn = () => host.querySelector('[data-tour="tab-workout"]')
+      act(() => root.render(<TabBar onPick={onPick} />))
       act(() => btn().dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })))
       act(() => vi.advanceTimersByTime(START_HOLD_MS + 10))
       expect(onPick).toHaveBeenCalledTimes(1)
       act(() => btn().dispatchEvent(new PointerEvent('pointerup', { bubbles: true })))
-      act(() => btn().click())   // the release of the hold starts nothing
-      expect(onStart).toHaveBeenCalledTimes(1)
-      act(() => useStore.getState().update(s => { s.startPick = 'ask' }))
       act(() => btn().click())
-      expect(onPick).toHaveBeenCalledTimes(2)
-      expect(onStart).toHaveBeenCalledTimes(1)
+      expect(onPick).toHaveBeenCalledTimes(1)
     } finally { vi.useRealTimers() }
   })
 })
@@ -144,9 +138,18 @@ describe('the preview (#976)', () => {
     started.length = 0; navs.length = 0
     previewSheet(['push']); renderTop()
     useStore.setState(st => ({ S: { ...st.S, active: { id: 'w', name: 'Watch', start: 1, cur: 0, entries: [] } } }))
-    click('Start Push')
+    renderTop()
+    click('Resume workout')
     expect(started).toEqual([])
     expect(navs).toEqual(['/workout'])
+  })
+  it('Edit opens the routine, for one routine only', () => {
+    navs.length = 0
+    previewSheet(['push']); renderTop()
+    click('Edit')
+    expect(navs).toEqual(['/plan/r/push'])
+    previewSheet(['push', 'pull']); renderTop()
+    expect([...host.querySelectorAll('button')].some(b => b.textContent === 'Edit')).toBe(false)
   })
   it('can swap to another workout from the preview', () => {
     previewSheet(['pull']); renderTop()

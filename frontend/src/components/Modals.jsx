@@ -16,6 +16,7 @@ import { trapTab, canTakeFocusBack } from '../lib/focus-trap.js'
 // scroll. So the last re-assert runs these itself, in its own timer callback, right after its own
 // scrollTo: there is no ordering left to get wrong.
 const RESTORE_MS = 350
+const pageNow = () => location.href.split('?')[0]
 let restoreUntil = 0
 // Real closes, counted, so the last re-assert can tell whether it belongs to the latest one. That,
 // not the clock, ends the sequence: with Date.now() coarsened or jittered (privacy.resistFingerprinting
@@ -267,6 +268,7 @@ export default function Modals() {
     const a = document.activeElement
     if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable) && !a.closest?.('#modal-root')) a.blur?.()
     const y = window.scrollY || 0
+    const page = pageNow()
     const b = document.body.style
     b.position = 'fixed'; b.top = -y + 'px'; b.left = '0'; b.right = '0'; b.width = '100%'
     return () => {
@@ -280,10 +282,13 @@ export default function Modals() {
       // dev, on time in production. In production this cleanup runs on the close path alone.
       const close = useUI.getState().sheets.length ? 0 : ++closes
       if (close) restoreUntil = Date.now() + RESTORE_MS
-      window.scrollTo(0, restoreY)
+      // A sheet that closed by opening another page (the routine preview's Edit) has nothing to put
+      // back: that page starts where App.jsx puts it, not where the old one was scrolled to.
+      const same = () => pageNow() === page
+      if (same()) window.scrollTo(0, restoreY)
       // iOS scrolls asynchronously; a restore issued in the same task as the un-pin can be applied
       // a frame late or against the still-short layout. Say it once more on the next frame.
-      if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(() => { if (document.body.style.position !== 'fixed') window.scrollTo(0, restoreY) })
+      if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(() => { if (same() && document.body.style.position !== 'fixed') window.scrollTo(0, restoreY) })
       // If the sheet closed with the keyboard still up (tap "+" in the picker, then finish),
       // iOS scrolls the page again while the keyboard dismisses — after the line above ran.
       // Ask once more when that animation is over. The window-level guard in
@@ -307,7 +312,7 @@ export default function Modals() {
       window.addEventListener('workout-scroll-anchor', onAnchor, { once: true })
       window.setTimeout(() => {
         window.removeEventListener('workout-scroll-anchor', onAnchor)
-        if (hadKeyboard && !anchored && document.body.style.position !== 'fixed') window.scrollTo(0, restoreY)
+        if (same() && hadKeyboard && !anchored && document.body.style.position !== 'fixed') window.scrollTo(0, restoreY)
         drainScrollRestore(close)
       }, RESTORE_MS)
     }

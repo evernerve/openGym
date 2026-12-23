@@ -189,7 +189,7 @@ The card says two things worth reading: which account is being spent, and — fo
 providers — that jobs run no child process at all, so the privilege-drop line reads as not
 applicable rather than as a problem.
 
-**3. Use it.** Each person opens **Plan → Coach**, agrees to the consent screen — which lists
+**3. Use it.** Each person opens **Profile → Coach**, agrees to the consent screen — which lists
 exactly what leaves the server, generated from the same module that builds payloads — and
 answers a short intake, one question per screen: goal, experience, days per week, session
 length, equipment, limitations. From then on the Coach is a chat. The answers are its first
@@ -351,7 +351,7 @@ A review can now also:
   plates itself;
 - write a multi-week **programme** over the plan's routines, or revise the one you have
   (`programme`: per week a deload, a week-wide RPE, or %1RM and RPE targets per exercise). A new
-  programme is saved under Plan → Programmes and starts when you start it.
+  programme is saved under Workout → ⋯ → Programmes and starts when you start it.
 
 Both are undone by **Undo the Coach's changes** like everything else.
 
