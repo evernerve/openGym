@@ -1626,17 +1626,13 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .wbars{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;height:120px;margin-top:10px}
 .wbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .wbar-n{font-size:var(--fs-caption);color:var(--label-2);font-variant-numeric:tabular-nums}
-.wbar-f{width:100%;max-width:26px;height:calc(var(--h) * 100px);border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--acc) 45%,var(--surface))}
+.wbar-f{width:100%;max-width:26px;height:calc(var(--h) * 100px);border-radius:4px 4px 0 0;background:linear-gradient(var(--acc-line),var(--acc-line)),var(--surface);background:color-mix(in srgb,var(--acc) 45%,var(--surface))}
 .wbar.now .wbar-f{background:var(--acc)}
 .wbar.now .wbar-n{color:var(--label);font-weight:600}
 .wbars-plan{position:absolute;inset-inline:0;bottom:calc(var(--h) * 100px);border-top:1px dashed var(--label-3)}
 .wbars-x{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:5px;font-size:var(--fs-caption2);color:var(--label-2);text-align:center;white-space:nowrap}
 .wbars-x span{display:flex;justify-content:center}
 .week-muscles-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
-.week-muscles .sbar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";gap:4px 8px;min-height:28px;padding:5px 0}
-.week-muscles .sbar-n{grid-area:n}
-.week-muscles .sbar-v{grid-area:v}
-.week-muscles .sbar-t{grid-area:t}
 .day-quote{margin-inline:0}
 .day-quote blockquote{margin:0;font-size:var(--fs-body);font-weight:500;line-height:1.4}
 .day-quote figcaption{margin-top:6px;font-size:var(--fs-footnote);color:var(--label-2)}
@@ -4042,6 +4038,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .sbar-l1>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sbar-tag{flex:none;font-size:var(--fs-caption2);color:var(--label-dim)}
 .sbar-l2{display:block;font-size:var(--fs-footnote);line-height:var(--lh-small);color:var(--label-2);font-weight:400;white-space:normal}
+/* Profile's muscles this week: beside the body map there is only room for two lines. */
+.week-muscles .sbar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";gap:4px 8px;min-height:28px;padding:5px 0}
+.week-muscles .sbar-n{grid-area:n}
+.week-muscles .sbar-v{grid-area:v}
+.week-muscles .sbar-t{grid-area:t}
 .sbar-find{display:flex;justify-content:flex-end;margin-top:6px}
 .sbar-list+.btn,.sbar-find+.btn,.slevel-row+.btn{margin-top:6px}
 /* A phone narrower than about 400px has no room for name, bar and figure on one line: the name and
