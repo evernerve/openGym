@@ -15,7 +15,7 @@ import { said } from '../lib/a11y-name.js'
 import { Thumb } from '../components/Media.jsx'
 import { exerciseDetailSheet, addToRoutineSheet, customExSheet } from '../sheets.jsx'
 import Icon from '../components/Icon.jsx'
-import { tidyImportsSheet } from '../components/TidyImports.jsx'
+import { mergedNamesSheet, namesToChoose, tidyImportsSheet } from '../components/TidyImports.jsx'
 import { tidyCandidates } from '../lib/tidy-imports.ts'
 import ExerciseViewToggle from '../components/ExerciseViewToggle.jsx'
 import GymHiddenLine from '../components/GymHiddenLine.jsx'
@@ -47,6 +47,7 @@ export default function Library() {
   const ownCount = (S.customEx || []).filter(c => c && c.id).length
   // What an import left without a picture (components/TidyImports.jsx); the row goes once they are done.
   const untidy = tidyCandidates(S).length
+  const toName = namesToChoose(S)
   // The search words of every exercise, built while the phone is idle before the first letter.
   useEffect(() => { warmSearch(allExercises(useStore.getState().S)) }, [])
   // By name, and by the machine brand you gave it at a gym (#1082, lib/brand-search.js).
@@ -150,6 +151,10 @@ export default function Library() {
       {untidy > 0 && !narrowed && <div className="item ex-new" {...tappable(tidyImportsSheet)}>
         <div className="thumb thumb-x"><Icon name="sparkles" /></div>
         <div className="grow"><div className="tt">{t('Tidy up imported exercises')}</div><div className="ss">{tn('{0} exercise without a picture', '{0} exercises without a picture', untidy)}</div></div><Icon name="chevronRight" className="chev" />
+      </div>}
+      {toName > 0 && !narrowed && <div className="item ex-new" {...tappable(mergedNamesSheet)}>
+        <div className="thumb thumb-x"><Icon name="pencil" /></div>
+        <div className="grow"><div className="tt">{t('Names of merged exercises')}</div><div className="ss">{t('Choose the name each one shows.')}</div></div><Icon name="chevronRight" className="chev" />
       </div>}
       {f.slice(0, shown).map(row)}
       {f.length === 0 && !similar.length && <div className="empty"><div className="ico"><Icon name="magnifier" /></div>{t('No match')}</div>}

@@ -9,7 +9,7 @@ import { useUI } from '../store/useUI.js'
 import { _setLangState } from '../lib/i18n-core.ts'
 import { bindUI } from './ui.jsx'
 import { recordsOf } from '../lib/imported-records.ts'
-import { tidyImportsSheet } from './TidyImports.jsx'
+import { mergedNamesSheet, namesToChoose, tidyImportsSheet } from './TidyImports.jsx'
 
 bindUI(useUI)
 const mounted = []
@@ -37,6 +37,7 @@ beforeEach(() => {
   _setLangState('en', null, null, null)
   document.body.innerHTML = ''
   saved = null
+  localStorage.removeItem('tidy_names_seen')
   vi.spyOn(URL, 'createObjectURL').mockImplementation(b => { saved = b; return 'blob:x' })
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
 })
@@ -50,7 +51,7 @@ describe('Tidy up imported exercises', () => {
     expect(host.querySelector('[data-tidy=m]').textContent).toContain('Merge: Sled Hack Squat')
     expect(host.querySelector('[data-tidy=b]').textContent).toContain('Pictures of “Lever Seated Fly”')
     // the guess: delete it instead, and it is no longer under Check these
-    act(() => host.querySelector('[data-tidy=g]').click())
+    act(() => host.querySelector('[data-tidy=g] .lrow').click())
     const menu = renderTop()
     act(() => [...menu.querySelectorAll('.menu-item')].find(e => e.textContent === 'Delete').click())
     expect(host.textContent).not.toContain('Check these')
@@ -91,5 +92,31 @@ describe('Tidy up imported exercises', () => {
     expect(records()).toEqual([['0743'], [], ['0743']])
     act(() => button(host, 'Undo').click())
     expect(records()).toEqual([['0743'], ['m'], ['m']])
+  })
+  it('takes a name per merge, and the switch only sets them all', async () => {
+    tidyImportsSheet()
+    const host = renderTop()
+    const pressed = id => host.querySelector(`[data-tidy=${id}] [aria-pressed=true]`).textContent
+    expect(pressed('m')).toBe('Hack Squat')
+    act(() => host.querySelector('[role=switch]').click())
+    expect([pressed('m'), pressed('g')].map(x => x.toLowerCase())).toEqual(['sled hack squat', 'dumbbell seated palms up wrist curl'])
+    act(() => host.querySelector('[data-tidy=g] [aria-pressed=false]').click())
+    // choosing a name does not count as having checked the match
+    expect(host.textContent).toContain('Check these (1)')
+    act(() => button(host, 'Save a backup and apply').click())
+    const confirm = renderTop()
+    await act(async () => { button(confirm, 'Save a backup and apply').click() })
+    expect(S().exShownName).toEqual({ '0401': 'Wrist Curl' })
+    expect(namesToChoose(S())).toBe(0)
+  })
+  it('merges already done get their names chosen one by one, once', () => {
+    useStore.setState({ S: { ...S(), customEx: [], exMerged: { m: { into: '0743' }, g: { into: '0401' } }, exAliases: { '0743': ['Hack Squat'], '0401': ['Wrist Curl'] }, exShownName: { '0743': 'Hack Squat', '0401': 'Wrist Curl' } } })
+    expect(namesToChoose(S())).toBe(2)
+    mergedNamesSheet()
+    const host = renderTop()
+    act(() => host.querySelector('[data-names="0743"] [aria-pressed=false]').click())
+    expect(S().exShownName).toEqual({ '0743': null, '0401': 'Wrist Curl' })
+    act(() => button(host, 'Done').click())
+    expect(namesToChoose(S())).toBe(0)
   })
 })

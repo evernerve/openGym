@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { registerCustom, builtinById, mediaSourceOf, EXIDX } from './exercises.ts'
 import { registerExerciseAliases, shownNameOf } from './exercise-aliases.js'
 import { mergeImport } from './import-csv.js'
-import { applyTidy, suggestTidy, tidyCandidates, tidyConcern, tidyName, undoTidy } from './tidy-imports.ts'
+import { applyTidy, mergedNames, suggestTidy, tidyCandidates, tidyConcern, tidyName, undoTidy } from './tidy-imports.ts'
 
 const own = (id, n, extra) => ({ id, n, custom: true, eq: 'custom', tg: '', desc: '', bp: null, ...extra })
 const set = (w, r) => ({ w, r, done: true })
@@ -83,13 +83,19 @@ describe('applyTidy', () => {
     for (const f of ['customEx', 'routines', 'exWeights', 'favEx', 'exAliases', 'exShownName']) expect(S[f], f).toEqual(before[f])
     expect(S.exMerged).toEqual({ m: { into: null, _ts: 2000 } })
   })
-  it('keeps the built-in name when asked, or when it has history of its own', () => {
-    const S = draft(full())
-    applyTidy(S, suggestTidy(S), { keepNames: false })
-    expect(S.exShownName?.['0743']).toBeUndefined()
-    const T = draft({ ...full(), workouts: [wo('w1', '2026-01-01', ['0743', set(100, 5)], ['m', set(70, 8)])] })
-    applyTidy(T, suggestTidy(T))
-    expect(T.exShownName?.['0743']).toBeUndefined()
+  it('names each merge as its own row says', () => {
+    const S = draft(state([own('a', 'hack squat'), own('b', 'spider curl')]))
+    applyTidy(S, suggestTidy(S).map(r => ({ ...r, keepName: r.id === 'a' })))
+    expect(S.exShownName).toEqual({ '0743': 'Hack Squat' })
+    // your name still finds the other one, and it can be chosen later
+    expect(mergedNames(S).map(m => [m.ex.id, m.names])).toEqual([['0743', ['Hack Squat']], ['1628', ['Spider Curl']]])
+  })
+  it('proposes the built-in name where that has history of its own, and follows another choice', () => {
+    const S = draft({ ...full(), workouts: [wo('w1', '2026-01-01', ['0743', set(100, 5)], ['m', set(70, 8)])] })
+    const rows = suggestTidy(S)
+    expect(rows.find(r => r.id === 'm').keepName).toBe(false)
+    applyTidy(S, rows.map(r => ({ ...r, keepName: true })))
+    expect(S.exShownName['0743']).toBe('Hack Squat')
   })
   it('changes nothing when a row has nowhere to go or its exercise is being trained', () => {
     const S = draft(full()), copy = structuredClone(S)

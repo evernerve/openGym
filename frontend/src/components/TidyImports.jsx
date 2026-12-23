@@ -9,10 +9,12 @@ import { t, tn } from '../lib/i18n.js'
 import { EXIDX, isBuiltinEx } from '../lib/exercises.ts'
 import { exerciseNameText, todayISO } from '../lib/format.ts'
 import { MOBILE, writeBackupNow } from '../lib/mobile.js'
-import { applyTidy, suggestTidy, tidyConcern, undoTidy, usedIn } from '../lib/tidy-imports.ts'
+import { shownNameOf } from '../lib/exercise-aliases.js'
+import { applyTidy, mergedNames, suggestTidy, tidyConcern, undoTidy, usedIn } from '../lib/tidy-imports.ts'
 import { exercisePicker, menuSheet, confirmSheet } from '../sheets.jsx'
 import { Button, Row, Section, Switch } from './ui.jsx'
 import { Thumb } from './Media.jsx'
+import { ShownAs } from './ExerciseAliases.jsx'
 import Icon from './Icon.jsx'
 
 const ui = () => useUI.getState()
@@ -41,11 +43,13 @@ function concernText(c, row) {
   return tn('{0} logged set. It stays in your history.', '{0} logged sets. They stay in your history.', c.sets)
 }
 
-function TidyLine({ S, row, rows, onOpen }) {
+function TidyLine({ S, row, rows, onOpen, onKeepName }) {
   const borrowed = row.action === 'merge' || row.action === 'borrow'
   const concern = concernText(tidyConcern(S, row, rows), row)
   const used = usedIn(S, row.id).workouts
-  return <button type="button" className="lrow tap" onClick={onOpen} data-tidy={row.id}>
+  const ex = EXIDX[row.target]
+  const named = row.action === 'merge' && row.name.toLowerCase() !== String(ex.n).toLowerCase()
+  return <div className="tidy-row" data-tidy={row.id}><button type="button" className="lrow tap" onClick={onOpen}>
     {borrowed ? <Thumb ex={EXIDX[row.target]} /> : <div className="thumb thumb-x"><Icon name={row.action === 'delete' ? 'trash' : 'dumbbell'} /></div>}
     <span className="lrow-m">
       <span className="lrow-t">{row.name}</span>
@@ -56,6 +60,8 @@ function TidyLine({ S, row, rows, onOpen }) {
     </span>
     <Icon name="chevronRight" className="lrow-c" />
   </button>
+    {named && <ShownAs ex={ex} names={[row.name]} picked={row.keepName ? row.name : null} onPick={n => onKeepName(!!n)} />}
+  </div>
 }
 
 function TidyImports({ close }) {
@@ -66,11 +72,13 @@ function TidyImports({ close }) {
     return draft && fresh.length === draft.length && fresh.every((r, i) => r.id === draft[i].id) ? draft : fresh
   })
   const setRows = f => setRowsNow(rs => (draft = f(rs)))
-  const [keepNames, setKeepNames] = useState(true)
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(null)
   // Whatever is chosen for a row, the same again included, settles it.
   const set = (id, patch) => setRows(rs => rs.map(r => (r.id === id ? { ...r, ...patch, check: false } : r)))
+  // The name is a choice of its own: it does not settle a row that is still to check.
+  const keepName = (id, on) => setRows(rs => rs.map(r => (r.id === id ? { ...r, keepName: on } : r)))
+  const merges = rows.filter(r => r.action === 'merge')
   const pick = (row, action) => {
     const p = exercisePicker(ex => {
       if (!isBuiltinEx(ex)) { toast(t('Pick a different exercise.')); return }
@@ -107,10 +115,11 @@ function TidyImports({ close }) {
     try { file = await saveBackup() }
     catch { setBusy(false); toast(t('The backup could not be saved, so nothing was changed.')); return }
     let result = null
-    try { update(s => { result = applyTidy(s, rows, { keepNames }) }) }
+    try { update(s => { result = applyTidy(s, rows) }) }
     catch (e) { setBusy(false); toast(t(e.message)); return }
     setBusy(false)
     draft = null
+    setNamesSeen()
     setDone({ ...result, file })
   }
   const ask = () => {
@@ -134,14 +143,14 @@ function TidyImports({ close }) {
   return <>
     <h3>{t('Tidy up imported exercises')}</h3>
     <div className="muted small" style={{ marginBottom: 12, lineHeight: 1.4 }}>{t('Each one is matched to a built-in exercise. Tap a row to change it. Nothing happens until you apply.')}</div>
-    {groups.map(([title, rs]) => <Section key={title} title={`${title} (${rs.length})`}>
-      {rs.map(r => <TidyLine key={r.id} S={S} row={r} rows={rows} onOpen={() => open(r)} />)}
-    </Section>)}
-    <Section>
-      <Row title={t('Keep my names')} subtitle={t('Merged exercises go on showing your name.')}>
-        <Switch checked={keepNames} onChange={setKeepNames} />
+    {merges.length > 1 && <Section>
+      <Row title={t('Keep my names')} subtitle={t('Changes all of them at once. You can also choose for each one below.')}>
+        <Switch checked={merges.every(r => r.keepName)} onChange={on => setRows(rs => rs.map(r => ({ ...r, keepName: on })))} />
       </Row>
-    </Section>
+    </Section>}
+    {groups.map(([title, rs]) => <Section key={title} title={`${title} (${rs.length})`}>
+      {rs.map(r => <TidyLine key={r.id} S={S} row={r} rows={rows} onOpen={() => open(r)} onKeepName={on => keepName(r.id, on)} />)}
+    </Section>)}
     <Button variant="primary" disabled={busy || !rows.length} onClick={ask}>{t('Save a backup and apply')}</Button>
   </>
 }
@@ -150,3 +159,32 @@ export const tidyImportsSheet = () => {
   if (useStore.getState().S.active) { toast(t('Finish your current workout first')); return }
   ui().openSheet(close => <TidyImports close={close} />)
 }
+
+// Merges done without choosing the names leave a row in Exercises until they were looked at once,
+// here on this device. Afterwards the choice stays on each exercise's own page ("Shown as").
+const NAMES_SEEN = 'tidy_names_seen'
+const setNamesSeen = () => { try { localStorage.setItem(NAMES_SEEN, '1') } catch { /* asked again, no harm */ } }
+export const namesToChoose = S => {
+  try { if (localStorage.getItem(NAMES_SEEN)) return 0 } catch { return 0 }
+  return mergedNames(S).length
+}
+
+function MergedNames({ close }) {
+  const S = useStore(s => s.S)
+  const update = useStore(s => s.update)
+  return <>
+    <h3>{t('Names of merged exercises')}</h3>
+    <div className="muted small" style={{ marginBottom: 12, lineHeight: 1.4 }}>{t('Choose the name each one shows.')}</div>
+    <Section>
+      {mergedNames(S).map(({ ex, names }) => {
+        const picked = shownNameOf(ex, S.exShownName, S.exAliases)
+        return <div key={ex.id} className="tidy-row" data-names={ex.id}>
+          <div className="lrow"><Thumb ex={ex} /><span className="lrow-m"><span className="lrow-t">{exerciseNameText(ex)}</span></span></div>
+          <ShownAs ex={ex} names={names} picked={picked} onPick={n => update(s => { s.exShownName = { ...s.exShownName, [ex.id]: n || null } })} />
+        </div>
+      })}
+    </Section>
+    <Button variant="primary" onClick={() => { setNamesSeen(); close() }}>{t('Done')}</Button>
+  </>
+}
+export const mergedNamesSheet = () => ui().openSheet(close => <MergedNames close={close} />)

@@ -56,7 +56,7 @@ export default function ExerciseAliasesEditor({ ex }) {
 // Which name the exercise goes by everywhere (#903): its own, or one of its other names, the way
 // your gym says it ("Pec deck" for "lever seated fly"). Logged workouts, exports and the API keep
 // the id and the catalogue title; only what you read changes. `null` is its own name again.
-function ShownAs({ ex, names, picked, onPick }) {
+export function ShownAs({ ex, names, picked, onPick }) {
   const opts = [{ name: null, label: exerciseOwnName(ex), cls: exerciseOwnNameClass(ex) }, ...names.map(n => ({ name: n, label: n, cls: '' }))]
   return <div className="exshown" role="group" aria-label={t('Shown as')} style={{ marginTop: 8 }}>
     <div className="small dim" style={{ marginBottom: 6 }}>{t('Shown as')}</div>

@@ -143,6 +143,10 @@ repeat into the built-in exercise (its history moves there), keep a variation se
 weights and a similar exercise's pictures, leave it, or delete it. Tap a row to change it. Nothing
 happens until you apply; a backup is saved first, and Undo on the last screen puts everything back.
 
+Each merge has its own **Shown as** choice: your name or the built-in one. **Keep my names** at the
+top sets all of them at once. After merging, **Names of merged exercises** in the same place lets you
+choose again, and so does each exercise's own page.
+
 ## Body weight from Apple Health
 
 In the Health app on your iPhone, tap your profile picture, then **Export All Health Data**. Unzip

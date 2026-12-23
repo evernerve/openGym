@@ -12,7 +12,8 @@ import type { Exercise } from '../types/library.ts'
 import type { CustomExercise, LogProfile } from './log-workout.ts'
 import { builtinById, smOf } from './exercises.ts'
 import { exerciseMuscleSnapshot, MUSCLE_MODEL } from './muscles.ts'
-import { MERGE_FIELDS, mergeExercise, mergePreview } from './exercise-merge.js'
+import { MERGE_FIELDS, mergedAway, mergedInto, mergeExercise, mergePreview } from './exercise-merge.js'
+import { exerciseAliases } from './exercise-aliases.js'
 import { matchExercise } from './import-csv.js'
 import { cleanupSg } from './history.ts'
 import { stampWorkout } from './sync-merge.ts'
@@ -28,6 +29,8 @@ export interface TidyRow {
   target: string | null
   /** A guess to look at before applying. Choosing anything for the row settles it. */
   check: boolean
+  /** For a merge: the merged exercise shows this name, not the built-in one. */
+  keepName: boolean
 }
 type Suggestion = [action: TidyAction, target?: string, opts?: { check?: boolean; as?: string }]
 
@@ -109,15 +112,19 @@ export function suggestTidy(S: LogProfile): TidyRow[] {
     const known = KNOWN_BY_KEY.get(keyOf(c.n))
     if (known) {
       const [action, target, opts] = known
-      return { id: c.id, name: opts?.as || tidyName(c.n), action, target: target || null, check: !!opts?.check }
+      return { id: c.id, name: opts?.as || tidyName(c.n), action, target: target || null, check: !!opts?.check, keepName: true }
     }
     // The catalogue may have learnt the name since the import.
     const target = matchExercise(c.n)
     const found = target && builtinById(target) ? target : null
-    return { id: c.id, name: tidyName(c.n), action: found ? 'merge' : 'keep', target: found, check: !!found }
+    return { id: c.id, name: tidyName(c.n), action: found ? 'merge' : 'keep', target: found, check: !!found, keepName: true }
   })
   // A merge that would mix two machines' weights, or a delete that has sets, is looked at first.
-  return rows.map(r => (r.check || !tidyConcern(S, r, rows) ? r : { ...r, check: true }))
+  // One with a history of its own is known by its own name already.
+  return rows.map(r => {
+    const concern = tidyConcern(S, r, rows)
+    return concern ? { ...r, check: true, keepName: concern.kind !== 'history' } : r
+  })
 }
 
 export type TidyConcern = { kind: 'history'; workouts: number } | { kind: 'shared'; name: string } | { kind: 'logged'; sets: number }
@@ -187,11 +194,11 @@ export interface TidyResult { merged: number; borrowed: number; kept: number; de
 const workoutKey = (w: Workouts[number]): string => (w.id != null ? String(w.id) : `${w.d}|${w.start}`)
 
 /**
- * Does every row in `S` (a store draft). With `keepNames` a merged exercise goes on showing your
- * name, unless the built-in one already had workouts of its own under its name. Throws, before
+ * Does every row in `S` (a store draft). A merge shows your name or the built-in one, as its row
+ * says (`keepName`); of two going to the same exercise, the first that keeps its name. Throws, before
  * anything is changed, when a row has nowhere to go or its exercise is in the workout running now.
  */
-export function applyTidy(S: LogProfile, rows: TidyRow[], { keepNames = true, now = Date.now() } = {}): TidyResult {
+export function applyTidy(S: LogProfile, rows: TidyRow[], { now = Date.now() } = {}): TidyResult {
   const mine = rows.filter(r => list(S.customEx).some(c => c.id === r.id))
   if (!mine.every(ready)) throw new Error('Pick a different exercise.')
   if (list(S.active?.entries).some(e => mine.some(r => r.id === e.id && (r.action === 'merge' || r.action === 'delete')))) {
@@ -205,8 +212,7 @@ export function applyTidy(S: LogProfile, rows: TidyRow[], { keepNames = true, no
     merged: mine.filter(r => r.action === 'merge').map(r => r.id),
   }
   const out: TidyResult = { merged: 0, borrowed: 0, kept: 0, deleted: 0, undo }
-  // Asked before any merge: two of yours going to the same exercise do not count as its own history.
-  const own = new Set(mine.filter(r => r.action === 'merge' && usedIn(S, r.target!).workouts > 0).map(r => r.target))
+  const named = new Set<string>()
   for (const r of mine) {
     const c = S.customEx!.find(x => x.id === r.id)!
     if (r.action === 'delete') { removeCustomEx(S, c); out.deleted++; continue }
@@ -217,8 +223,10 @@ export function applyTidy(S: LogProfile, rows: TidyRow[], { keepNames = true, no
     const name = c.n
     mergeExercise(S, r.id, r.target!, { now })
     out.merged++
-    const shown = (bag.exShownName || {}) as Record<string, string | null>
-    if (keepNames && !own.has(r.target) && !shown[r.target!]) bag.exShownName = { ...shown, [r.target!]: name }
+    if (r.keepName && !named.has(r.target!)) {
+      bag.exShownName = { ...(bag.exShownName as Bag | undefined), [r.target!]: name }
+      named.add(r.target!)
+    }
   }
   return out
 }
@@ -239,4 +247,14 @@ export function undoTidy(S: LogProfile, undo: TidyUndo, { now = Date.now() } = {
     return restored
   })
   if (undo.merged.length) S.exMerged = { ...S.exMerged, ...Object.fromEntries(undo.merged.map(id => [id, { into: null, _ts: now }])) }
+}
+
+/** The built-in exercises something was merged into that go by more than one name, for choosing which. */
+export function mergedNames(S: LogProfile): { ex: Exercise; names: string[] }[] {
+  const into = new Set([...(mergedAway(S) || [])].map(id => mergedInto(S, id) as string))
+  return [...into].flatMap(id => {
+    const ex = builtinById(id)
+    const names: string[] = ex ? exerciseAliases(ex, (S as unknown as { exAliases?: Record<string, unknown> }).exAliases) : []
+    return ex && names.length ? [{ ex, names }] : []
+  })
 }
