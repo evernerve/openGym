@@ -40,6 +40,22 @@ describe('the native back listener', () => {
     expect(remove).toHaveBeenCalledOnce()
   })
 
+  it('only closes the number pad while it is up', async () => {
+    history.replaceState({ key: 'workout' }, '', '#/workout')
+    const stop = await initBackButton()
+    const handler = App.addListener.mock.calls[0][1]
+    const input = document.body.appendChild(document.createElement('input'))
+    input.focus()
+    document.body.classList.add('numpad-on')
+    expect(handler({ canGoBack: true })).toBe('pad')
+    expect(document.activeElement).not.toBe(input)
+    expect(back).not.toHaveBeenCalled()
+    document.body.classList.remove('numpad-on')   // NumberPad does this when its field loses focus
+    expect(handler({ canGoBack: true })).toBe('history')
+    input.remove()
+    await stop()
+  })
+
   it('keeps native Back navigating history on a detail page', async () => {
     history.replaceState({ key: 'detail' }, '', '#/plan/r/one')
     const stop = await initBackButton()

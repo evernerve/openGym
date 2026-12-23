@@ -2110,6 +2110,9 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
   const [shown, setShown] = useState(50)
   const [byMuscle, setByMuscle] = useState(false)
   const [sort, setSort] = useState(readSort)
+  // What "+" added while this stayed open: its button turns into a tick, or it looked like nothing happened.
+  const [added, setAdded] = useState(() => new Set())
+  const quickAdd = e => { onPick(e, true); if (quickIcon === 'plus') setAdded(s => new Set(s).add(e.id)) }
   const searchRef = useRef(null)
   const onSearchFocus = useSheetKeyboard(searchRef)
   const moreRef = useAutoMore(() => setShown(s => s + 50))
@@ -2201,8 +2204,8 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
             config right away. In a swap or replace flow (#561), the opposed-arrows glyph makes it clear
             this replaces the chosen exercise rather than adding a new one. Tapping the row itself still
             opens the detail/config sheet, for when you want to set sets/reps before committing. */}
-        <button type="button" className="iconbtn chev" aria-label={quickLabel(e)} style={{ padding: 8, margin: -8 }}
-          onClick={() => onPick(e, true)}><Icon name={quickIcon} /></button>
+        <button type="button" className={'iconbtn chev' + (added.has(e.id) ? ' added' : '')} aria-label={quickLabel(e)} style={{ padding: 8, margin: -8 }}
+          onClick={() => quickAdd(e)}><Icon name={added.has(e.id) ? 'check' : quickIcon} /></button>
       </div>
   if (byMuscle) return <>
     <div className="row between" style={{ marginBottom: 10 }}><h3>{title || t('Add exercise')}</h3>

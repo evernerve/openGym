@@ -106,12 +106,12 @@ const ids = xs => (xs || []).map(x => x.id)
 const SERVER_STATE = { _ts: 1000, _rev: 5, unit: 'kg', restSec: 90, workouts: [workout('w1', '2026-09-10')], routines: [routine('push', 10)], bodyweight: [] }
 // At collection, not in a hook: the cold transform of the store's imports (the 1 MB exercise
 // table among them) takes seconds, and under a parallel run it went past the hook's timeout.
-const { DEF } = await import('./useStore.js')
+// Already on the one-page layout: that move would count as a change of its own.
+const DEF = { ...(await import('./useStore.js')).DEF, onePage: true }
 // `synced`: it last agreed with the server under this version, so it knows what that copy was.
 function pairedPhone({ localStorage: withLocal = true, mirror, synced = true } = {}) {
   h.files.clear()
   localStorage.clear()
-  localStorage.setItem('gym_one_page', '1')   // already on the one-page layout: that move would count as a change of its own
   const S = { ...clone(DEF), ...clone(SERVER_STATE) }
   delete S._rev
   h.files.set('DATA/opengym-remote.json', JSON.stringify({ mode: 'remote', base: BASE, token: 'TOKEN-OLD', user: USER }))
@@ -130,7 +130,6 @@ function pairedPhone({ localStorage: withLocal = true, mirror, synced = true } =
 function zombiePhone(local) {
   h.files.clear()
   localStorage.clear()
-  localStorage.setItem('gym_one_page', '1')
   localStorage.setItem('gym_user', JSON.stringify(USER))
   localStorage.setItem('gym_owner', USER.id)
   localStorage.setItem('gym_guest', '1')
@@ -157,7 +156,6 @@ afterEach(async () => {
   for (const s of stores) s.setState({ user: null, ready: false })
   stores = []
   localStorage.clear()
-  localStorage.setItem('gym_one_page', '1')
   vi.useRealTimers()
 })
 
@@ -506,7 +504,6 @@ describe('the file mirror never brings back a copy that is not this account\'s l
   it('a phone that kept its own workouts out of the account does not push them in on the next start', async () => {
     h.files.clear()
     localStorage.clear()
-  localStorage.setItem('gym_one_page', '1')
     const local = { ...clone(DEF), _ts: Date.now(), workouts: [workout('mine', '2026-09-20')] }
     localStorage.setItem('gym_state_v1', JSON.stringify(local))
     h.files.set('DATA/opengym-remote.json', JSON.stringify({ mode: 'local' }))
@@ -613,7 +610,6 @@ describe('a request that never answers', () => {
 describe('the first-start permission steps (views/PermissionSteps.jsx)', () => {
   const firstLaunch = async () => {
     h.files.clear(); localStorage.clear()
-  localStorage.setItem('gym_one_page', '1')
     const useStore = await freshStore()
     await useStore.getState().boot()
     expect(useStore.getState().needsMobileOnboarding).toBe(true)
