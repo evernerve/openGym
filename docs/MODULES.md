@@ -44,8 +44,7 @@ The row at the top picks a preset for every module at once:
 - **Custom** is what the row says once you flip a switch away from a preset.
 
 A new profile starts with the extras off: Effort, Form videos, Gym check-in, Motivation, Community and
-Seasonal themes. The first card after setup (the one that offers the tour) also shows the three
-presets. None is chosen until you tap one, so skipping straight on keeps that quiet start.
+Seasonal themes. Nothing is asked at the start; each comes back with one switch here.
 
 ## Nothing is deleted
 
