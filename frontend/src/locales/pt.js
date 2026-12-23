@@ -6223,4 +6223,5 @@ export default {
   'Cancel workout': 'Cancelar treino',
   'Devices at the top': 'Dispositivos no topo',
   'The watch or server sign beside the workout’s name.': 'O símbolo do relógio ou do servidor ao lado do nome do treino.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Arrasta para mudar a ordem. O que está abaixo de “Mais” fica recolhido, e o que desligas desaparece do menu.',
 }

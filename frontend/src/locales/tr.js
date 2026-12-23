@@ -6223,4 +6223,5 @@ export default {
   'Cancel workout': 'Antrenmanı iptal et',
   'Devices at the top': 'Üstte cihazlar',
   'The watch or server sign beside the workout’s name.': 'Antrenman adının yanındaki saat veya sunucu simgesi.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Sırayı değiştirmek için sürükle. “Çok” altındakiler katlanır, kapattıkların menüden kalkar.',
 }

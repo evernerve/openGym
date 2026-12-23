@@ -6220,4 +6220,5 @@ export default {
   'Cancel workout': 'Скасувати тренування',
   'Devices at the top': 'Пристрої вгорі',
   'The watch or server sign beside the workout’s name.': 'Значок годинника або сервера поруч із назвою тренування.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Перетягніть, щоб змінити порядок. Усе, що нижче «Більше», згорнуто, а вимкнене зникає з меню.',
 }

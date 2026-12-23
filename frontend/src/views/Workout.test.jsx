@@ -3178,7 +3178,7 @@ describe('workout controls: the more menu and the set menu', () => {
   it('opens a per-set menu from the set number with drop, burst and remove', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Make it a warm-up set', 'Drop set', 'Taken to failure', 'Rest after this set', 'Copy this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Remove this set'])
+    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Make it a warm-up set', 'Drop set', 'Taken to failure', 'Rest after this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Customize', 'Remove this set'])
     expect(item('Make it a warm-up set').icon).toBe('sunrise')
 
     await act(async () => { item('Drop set').onClick() })
@@ -3958,7 +3958,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
   })
 
   // v1.4.4 ("the ⋯ menu has a lot lot lot"): the five reached for at the gym on show, the rest in
-  // one More fold, grouped, and Remove on its own at the end.
+  // one More fold, and Remove on its own at the end. Each person can change it (lib/menu-layout.test.ts).
   it('groups the exercise menu: what you reach for on show, the rest under More, and Remove on its own', async () => {
     await mount([exercise('plain-bench', [false]), exercise('plain-row', [false])])
     await openMore()
@@ -3966,9 +3966,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     expect(groupsOf(lastMenu().sections)).toEqual([
       [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Make superset with next', 'Exercise settings']],
       ['More', [
-        ['Exercise', ['History', 'Plate loading', 'How to do it']],
-        ['Order and supersets', ['Move up', 'Move down']],
-        ['This session', ['Film a set', 'Don’t count for progression']],
+        [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Don’t count for progression', 'Customize']],
       ]],
       [undefined, ['Remove exercise']],
     ])
@@ -4029,7 +4027,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await click(container.querySelector('button[aria-label="Set 1"]'))
     expect(lastMenu().sections.map(g => g.more ? ['More', menuItemsOf({ sections: g.more }).map(it => it.label)] : g.items.filter(Boolean).map(it => it.label))).toEqual([
       ['Make it a warm-up set', 'Drop set', 'Taken to failure', 'Rest after this set'],
-      ['More', ['Copy this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag']],
+      ['More', ['Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Customize']],
       ['Remove this set'],
     ])
   })

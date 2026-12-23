@@ -6302,4 +6302,5 @@ export default {
   'Cancel workout': 'ওয়ার্কআউট বাতিল করুন',
   'Devices at the top': 'উপরে ডিভাইস',
   'The watch or server sign beside the workout’s name.': 'ওয়ার্কআউটের নামের পাশে ঘড়ি বা সার্ভারের চিহ্ন।',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'ক্রম বদলাতে টেনে সরান। “বেশি”-এর নিচের সবকিছু ভাঁজ করা থাকে, আর যা বন্ধ করেন তা মেনু থেকে চলে যায়।',
 }

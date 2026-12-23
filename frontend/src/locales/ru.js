@@ -6227,4 +6227,5 @@ export default {
   'Cancel workout': 'Отменить тренировку',
   'Devices at the top': 'Устройства вверху',
   'The watch or server sign beside the workout’s name.': 'Значок часов или сервера рядом с названием тренировки.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Перетащите, чтобы изменить порядок. Всё, что ниже «Больше», свёрнуто, а выключенное исчезает из меню.',
 }

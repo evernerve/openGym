@@ -6189,4 +6189,5 @@ export default {
   'Cancel workout': 'Hủy buổi tập',
   'Devices at the top': 'Thiết bị ở trên cùng',
   'The watch or server sign beside the workout’s name.': 'Biểu tượng đồng hồ hoặc máy chủ bên cạnh tên buổi tập.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Kéo để đổi thứ tự. Những mục dưới “Nhiều” được gập lại, còn mục bạn tắt sẽ biến mất khỏi menu.',
 };

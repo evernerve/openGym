@@ -6219,4 +6219,5 @@ export default {
   'Cancel workout': 'Atšaukti treniruotę',
   'Devices at the top': 'Įrenginiai viršuje',
   'The watch or server sign beside the workout’s name.': 'Laikrodžio arba serverio ženklas šalia treniruotės pavadinimo.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Vilkite, kad pakeistumėte tvarką. Kas yra po „Daugiau“, suskleista, o ką išjungiate, iš meniu dingsta.',
 }

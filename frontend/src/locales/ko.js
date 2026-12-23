@@ -6223,4 +6223,5 @@ export default {
   'Cancel workout': '운동 취소',
   'Devices at the top': '상단에 기기 표시',
   'The watch or server sign beside the workout’s name.': '운동 이름 옆의 시계 또는 서버 표시.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': '끌어서 순서를 바꾸세요. “많음” 아래 항목은 접히고, 끈 항목은 메뉴에서 사라집니다.',
 }

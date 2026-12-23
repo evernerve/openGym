@@ -6189,4 +6189,5 @@ export default {
   'Cancel workout': 'لغو تمرین',
   'Devices at the top': 'دستگاه‌ها در بالا',
   'The watch or server sign beside the workout’s name.': 'نشان ساعت یا سرور کنار نام تمرین.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'برای تغییر ترتیب بکشید. هر چه زیر «بیشتر» باشد جمع می‌شود و هر چه خاموش کنید از منو حذف می‌شود.',
 }

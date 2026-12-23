@@ -6163,4 +6163,5 @@ export default {
   'Cancel workout': 'Annuller træning',
   'Devices at the top': 'Enheder øverst',
   'The watch or server sign beside the workout’s name.': 'Ur- eller serversymbolet ved siden af træningens navn.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Træk for at ændre rækkefølgen. Det under “Mere” er foldet sammen, og det, du slår fra, forsvinder fra menuen.',
 }

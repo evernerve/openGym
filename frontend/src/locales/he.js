@@ -6130,4 +6130,5 @@ export default {
   'Cancel workout': 'ביטול האימון',
   'Devices at the top': 'מכשירים למעלה',
   'The watch or server sign beside the workout’s name.': 'סמל השעון או השרת לצד שם האימון.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'גוררים כדי לשנות את הסדר. מה שמתחת ל„יותר” מקופל, ומה שמכבים נעלם מהתפריט.',
 }

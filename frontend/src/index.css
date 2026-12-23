@@ -5112,3 +5112,4 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 .iconbtn.chev.added{color:var(--green)}
 .exname{display:block;max-width:100%;padding:8px 0;margin:-8px 0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:start;white-space:inherit;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .exname:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:6px}
+.lay-row.lay-line{background:var(--surface-2);color:var(--label-2);font-weight:600}

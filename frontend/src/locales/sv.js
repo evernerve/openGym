@@ -6270,4 +6270,5 @@ export default {
   'Cancel workout': 'Avbryt passet',
   'Devices at the top': 'Enheter överst',
   'The watch or server sign beside the workout’s name.': 'Klock- eller serversymbolen bredvid passets namn.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Dra för att ändra ordningen. Det som står under ”Mer” är hopfällt, och det du stänger av försvinner ur menyn.',
 }

@@ -6130,4 +6130,5 @@ export default {
   'Cancel workout': 'Peru treeni',
   'Devices at the top': 'Laitteet ylhäällä',
   'The watch or server sign beside the workout’s name.': 'Kellon tai palvelimen merkki treenin nimen vieressä.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Muuta järjestystä vetämällä. Kohdan ”Lisää” alla olevat on piilotettu sen taakse, ja pois kytketyt puuttuvat valikosta.',
 }

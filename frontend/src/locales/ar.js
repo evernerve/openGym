@@ -6278,4 +6278,5 @@ export default {
   'Cancel workout': 'إلغاء التمرين',
   'Devices at the top': 'الأجهزة في الأعلى',
   'The watch or server sign beside the workout’s name.': 'علامة الساعة أو الخادم بجانب اسم التمرين.',
+  'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'اسحب لتغيير الترتيب. ما تحت «أكثر» يُطوى، وما توقفه يختفي من القائمة.',
 }
