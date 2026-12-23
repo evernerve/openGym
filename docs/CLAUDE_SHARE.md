@@ -19,7 +19,9 @@ starts at once, without the check-in or weigh-in, whether or not the buttons are
 - The file holds the JSON object below and is named like `push-day.json`. Text around the object does
   no harm, so sharing Claude's whole answer as text works too. At most 256 KB.
 - With a `date` other than today it is saved for that day instead of started.
-- With a workout already running, or when the file does not fit, the paste sheet opens and shows it;
+- Opening the same file again works: a template it made is used again, not made twice, and while
+  that workout is running the app goes back to it.
+- With another workout already running, or when the file does not fit, the paste sheet opens and shows it;
   the running workout is not touched.
 - Android offers Colossus for every JSON, plain text and unnamed file, because apps label the same
   file differently. One without a workout in it only says so.
@@ -64,7 +66,8 @@ One JSON object anywhere in the answer:
 | `note` | why, shown before saving. Optional |
 | `date` | `YYYY-MM-DD`, only for a workout meant for one day |
 
-Exercises left out open as the template has them. Cardio and per-side exercises cannot be set.
+A `new` name that exists already is taken as that template when it holds exactly these exercises,
+and refused when it does not. Exercises left out open as the template has them. Cardio and per-side exercises cannot be set.
 Everything is checked before anything is saved: an unknown field, exercise, unit or set refuses the
 whole block, and the sheet offers the reasons to copy back. The template, its progression and the
 history are never changed. A new plan replaces the one still waiting.

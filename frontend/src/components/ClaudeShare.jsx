@@ -9,7 +9,7 @@ import { t } from '../lib/i18n.js'
 import { copyText } from '../lib/clipboard.js'
 import { exerciseNameText, fmtDate, fmtNum, todayISO } from '../lib/format.ts'
 import { exOr } from '../lib/exercises.ts'
-import { applyClaudePlan, problemsText, readClaudeAnswer, textForClaude } from '../lib/claude-share.ts'
+import { applyClaudePlan, isRunning, problemsText, readClaudeAnswer, textForClaude } from '../lib/claude-share.ts'
 import { onWorkoutFile } from '../lib/workout-file.js'
 import { beginWorkout } from '../sheets.jsx'
 import { startOrPreview } from './StartSheets.jsx'
@@ -90,7 +90,8 @@ export const pasteFromClaudeSheet = (given = '') => ui().openSheet(close => <Pas
 /**
  * A workout opened from a file or shared to the app: it runs at once, with no check-in or weigh-in
  * in between (the workout itself takes both later). One for another day is saved for that day; with a workout already running, or when it does
- * not fit, the sheet shows it instead, and nothing is replaced.
+ * not fit, the sheet shows it instead, and nothing is replaced. The running workout's own file goes
+ * back to it.
  */
 export function openWorkoutText(text) {
   const { S, update } = useStore.getState()
@@ -98,6 +99,8 @@ export function openWorkoutText(text) {
   const fits = p => !!applyClaudePlan(structuredClone(S), p).target
   // A rotation or a coach week decides what is next: this one was opened to train now, so today.
   if (plan && !plan.date && !fits(plan) && fits({ ...plan, date: todayISO() })) plan = { ...plan, date: todayISO() }
+  // Opened again while it runs: back to it, as it stands. beginWorkout resumes, it never replaces.
+  if (plan && S.active && isRunning(S, plan)) { ui().closeAll(); beginWorkout([], null); return }
   if (!plan || !fits(plan) || S.active) { pasteFromClaudeSheet(text); return }
   let saved
   update(s => { saved = applyClaudePlan(s, plan) })

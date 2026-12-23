@@ -84,6 +84,17 @@ describe('applyClaudePlan', () => {
     const [e] = buildSessionEntries({ ...S, active: { d: TODAY } }, S.routines[2])
     expect(e.sets.map(s => Math.round(s.w))).toEqual([20, 45, 45])
   })
+  it('uses the template a new one made before, and refuses the name with other exercises', () => {
+    const S = state()
+    const plan = { gymplan: 1, new: 'Pull', unit: 'kg', exercises: [{ id: '0025', sets: ['40x8'] }, { id: '0043', sets: ['60x5'] }] }
+    const first = applyClaudePlan(S, plan, NOW)
+    const again = applyClaudePlan(S, plan, NOW + 1000)
+    expect(again.created).toBe(false)
+    expect(again.routine.id).toBe(first.routine.id)
+    expect(again.target.ex).toEqual(first.target.ex)
+    expect(S.routines).toHaveLength(3)
+    expect(applyClaudePlan(S, { ...plan, exercises: plan.exercises.slice(0, 1) }, NOW).problems).toHaveLength(1)
+  })
   it('refuses anything that does not fit, whole, and says why', () => {
     const bad = [
       { ...PLAN, gymplan: 2 }, { ...PLAN, template: 'zz' }, { ...PLAN, new: 'Both' }, { ...PLAN, unit: undefined }, { ...PLAN, date: '2026-02-31' }, { ...PLAN, date: '2026-12-01' },

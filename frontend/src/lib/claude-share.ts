@@ -13,6 +13,7 @@ import { effectiveRoutines, modeOf, nextTrainingDay, isPerSide } from './history
 import { exOr } from './exercises.ts'
 import { isFailureSet, isWarmupRow } from './workout-model.ts'
 import { createRoutine } from './routine-write.ts'
+import { resolveExercise } from './log-workout.ts'
 import { planNextWorkout } from './next-workout.ts'
 import { isoOf, todayISO } from './format.ts'
 import type { NextProblem, NextSet, NextTarget } from './next-workout.ts'
@@ -222,7 +223,15 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
   // Worked on a copy, so a template made for a plan that then does not fit is not left behind.
   const draft = structuredClone(S)
   let routineId = String(p.template || '')
-  if (fresh) {
+  // The same file opened again: its template is there already, with these very exercises. That one
+  // is used. One of that name with other exercises is somebody else's, and refused below.
+  const again = fresh ? sameTemplate(draft, String(p.new), exercises.map(e => e.id)) : null
+  if (again) {
+    routineId = again.routine.id
+    exercises.forEach((e, i) => { e.id = again.ids[i]!; e.nth = again.ids.slice(0, i + 1).filter(x => x === e.id).length })
+  }
+  const making = fresh && !again
+  if (making) {
     const made = createRoutine(draft as Parameters<typeof createRoutine>[0], {
       name: String(p.new), unit: p.unit as 'kg' | 'lb',
       exercises: exercises.map(e => {
@@ -247,13 +256,35 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
     exercises: exercises.map((e, i) => {
       // An exercise the template holds twice: the first in the block is the first in the template.
       const places = (routine.ex || []).flatMap((c, k) => (c.id === e.id ? [k] : []))
-      const position = fresh ? i + 1 : places.length > 1 ? (places[e.nth - 1] ?? -1) + 1 : undefined
-      return { exercise: fresh ? routine.ex![i]!.id : e.id, sets: e.sets, ...(position ? { position } : {}) }
+      const position = making ? i + 1 : places.length > 1 ? (places[e.nth - 1] ?? -1) + 1 : undefined
+      return { exercise: making ? routine.ex![i]!.id : e.id, sets: e.sets, ...(position ? { position } : {}) }
     }),
   }, now)
   if (planned.problems) return { problems: planned.problems }
   Object.assign(S, draft)
-  return { routine, target: planned.target, created: fresh }
+  return { routine, target: planned.target, created: making }
+}
+
+/** The template of this name when it holds exactly these exercises (ids or names), in any order. */
+function sameTemplate(S: State, name: string, wanted: string[]): { routine: Routine; ids: string[] } | null {
+  const key = name.trim().toLowerCase()
+  const routine = (S.routines || []).find(r => r && String(r.name || '').trim().toLowerCase() === key)
+  if (!routine) return null
+  const ids = wanted.map(w => String(resolveExercise(S as Parameters<typeof resolveExercise>[0], w).id || ''))
+  const sorted = (list: string[]): string => JSON.stringify([...list].sort())
+  return sorted(ids) === sorted((routine.ex || []).map(c => c.id)) ? { routine, ids } : null
+}
+
+/** Whether the workout in progress is this plan's own: the same template with the same rows. */
+export function isRunning(S: State, plan: ClaudePlan): boolean {
+  const targets = (S as Record<string, unknown>).sessionTargets as Record<string, NextTarget> | undefined
+  const entries = ((S.active as { entries?: { sessionTarget?: { id?: string } }[] } | null)?.entries) || []
+  const id = entries.find(e => e?.sessionTarget?.id)?.sessionTarget?.id
+  const now = id ? targets?.[id] : undefined
+  if (!now) return false
+  const tried = applyClaudePlan(structuredClone(S), plan)
+  const key = (x: NextTarget): string => JSON.stringify([x.rid, x.unit, x.ex])
+  return !tried.problems && key(tried.target) === key(now)
 }
 
 /** The problems as a line each, to copy back to Claude. */

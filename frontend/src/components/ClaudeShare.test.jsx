@@ -114,6 +114,23 @@ describe('Claude on the Workout tab', () => {
     expect(button('Start workout')).toBeUndefined()
   })
 
+  it('goes back to the workout when its own file is opened again', () => {
+    const file = JSON.stringify({ gymplan: 1, new: 'File test', unit: 'kg', exercises: [{ id: '0025', sets: ['20x10w', '40x8'] }] })
+    const sheets = vi.fn(); useUI.setState({ openSheet: sheets })
+    openWorkoutText(file)
+    const S = useStore.getState().S
+    const [id, target] = Object.entries(S.sessionTargets)[0]
+    useStore.getState().update(s => { s.active = { id: 'a1', routineIds: [target.rid], entries: [{ id: '0025', sessionTarget: { id }, sets: [{ w: 40, r: 8, done: true }] }] } })
+    const before = structuredClone(useStore.getState().S.active)
+    openWorkoutText(file)
+    expect(sheets).not.toHaveBeenCalled()
+    expect(useStore.getState().S.active).toEqual(before)
+    expect(useStore.getState().S.routines.filter(r => r.name === 'File test')).toHaveLength(1)
+    openWorkoutText(answer(['62.5x8']))
+    expect(sheets).toHaveBeenCalledTimes(1)
+    expect(useStore.getState().S.active).toEqual(before)
+  })
+
   it('shows a file that does not fit with the reason to copy', async () => {
     openWorkoutText(answer(['60x8-10']))
     expect(m.started).toEqual([])
