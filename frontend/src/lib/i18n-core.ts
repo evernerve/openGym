@@ -82,6 +82,11 @@ export const getLang = (): string => lang
 export const dateLocale = (): string => DATE_LOCALES[lang] || 'en-GB'
 export const getVersion = (): number => version
 
+// The app's own English wording (lib/en-words.ts), set where the app starts (main.jsx). Anything else
+// that reads these texts, mcp/ and the tests included, gets the source strings.
+let english: ((s: string) => string) | null = null
+export const setEnglishWords = (fn: ((s: string) => string) | null): void => { english = fn }
+
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
 export function t(s: string, ...args: unknown[]): string {
   let v: string | PluralForms = dict[s] || s
@@ -91,6 +96,7 @@ export function t(s: string, ...args: unknown[]): string {
     const forms = v
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
+  if (english && v === s && baseLang(lang) === 'en') v = english(v)
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
   return v
 }

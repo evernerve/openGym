@@ -6,9 +6,9 @@ import { useStore } from '../store/useStore.js'
 import { effectiveRoutines, effectiveRoutineIds, nextTrainingDay, dayOverridden } from '../lib/history.ts'
 import { todayISO, isoOf, weekStartOf, weekDayOffset, DAYS, DAYN } from '../lib/format.ts'
 import { t, tn, dateLocale } from '../lib/i18n.js'
-import { dayOverrideSheet, starterPlanSheet, workoutDetailSheet } from '../sheets.jsx'
-import { startOrPreview, startPickerSheet } from '../components/StartSheets.jsx'
-import { daySessionsStatus, dayApart, nextSessionIds } from '../lib/day-sessions.js'
+import { dayOverrideSheet, starterPlanSheet, startFlow, workoutDetailSheet } from '../sheets.jsx'
+import { startOrPreview } from '../components/StartSheets.jsx'
+import { daySessionsStatus } from '../lib/day-sessions.js'
 import { deriveSessionName } from '../lib/session-merge.js'
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
@@ -19,7 +19,6 @@ import { workoutsLeft } from '../lib/week-left.js'
 import { scheduleModeOf } from '../lib/rotation.js'
 import { Button } from '../components/ui.jsx'
 import { tappable } from '../lib/use-sheet-keyboard.js'
-import { planDoneOn } from '../lib/today-done.js'
 import { newRoutine, PlanMenuButton, RoutineList } from './Plan.jsx'
 import { glyphOf } from '../lib/glyphs.js'
 import { dayNoteOf } from '../lib/day-notes.js'
@@ -30,7 +29,7 @@ import { SeasonDeco } from '../components/Seasonal.jsx'
 import { FastingLine } from '../components/SisterApps.jsx'
 
 // The Workout tab (/home, where the app opens): today's session, Start, and your routines.
-// The cards that were here are on Profile, weight and measurements on Measure.
+// The cards that were here are on Profile, weight and measurements on Stats.
 export default function Home() {
   const nav = useNavigate()
   const S = useStore(s => s.S)
@@ -114,18 +113,9 @@ export default function Home() {
     else if (todayRoutines.length) startOrPreview(effectiveRoutineIds(S, todayISO()))
     else dayOverrideSheet(todayISO())
   }
-  // The Start button: today's plan in one tap, or the picker when there is none, when it is done
-  // already (Discord, 12-2026), or on every tap (Settings → Workout → Start button, #930).
-  const onStart = () => {
-    const st = useStore.getState().S, iso = todayISO()
-    if (st.startPick === 'ask') { startPickerSheet(); return }
-    // A day trained separately (#908) starts its next session not done yet.
-    if (dayApart(st, iso)) {
-      const ids = nextSessionIds(st, iso)
-      if (ids) { startOrPreview(ids); return }
-    } else if (!planDoneOn(st, iso) && effectiveRoutines(st, iso).some(r => r.ex.length)) { startOrPreview(effectiveRoutineIds(st, iso)); return }
-    startPickerSheet()
-  }
+  // The Start button starts an empty workout, whatever is planned: today's session is the row
+  // above it and every template is in the list below. A running workout is never overwritten.
+  const onStart = () => { if (useStore.getState().S.active) nav('/workout'); else startFlow([]) }
   // A chip on the coach week's progress row starts that one routine, in any order. A session
   // already in progress wins, as on the today row — starting another would overwrite it.
   const progChip = programmeChip(S)
@@ -222,22 +212,11 @@ export default function Home() {
       </div>}
       {/* openNutrition's fasting window (lib/sister-nutrition.js), when this device is linked. */}
       <FastingLine />
-      {/* The row above starts today's plan in one tap, and so does the Start button under it —
-          which is the whole problem when you want something else. Both jump straight into
-          the planned session whenever there is one, so the Start screen (a freestyle session,
-          and your other routines) is only reachable on a day with nothing planned. The one other
-          way in, "Choose a different workout" on the weigh-in sheet, does not exist when the
-          weigh-in is switched off. This is that door, and it starts nothing on its own. */}
-      {!S.active && <Button variant="primary" className="home-start" icon="play" data-tour="start" onClick={onStart}>{t('Start')}</Button>}
-      {!S.active && <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
-        <Button size="sm" variant="ghost" className="dim" icon="swap" onClick={startPickerSheet}>
-          {t('Choose a different workout')}
-        </Button>
-        {/* Rotation mode has no week strip, and the today row starts what is planned, so a day
-            changed for today had no way back to its day sheet (#1974). This is that way. */}
-        {rotating && todayOvr && <Button size="sm" variant="ghost" className="dim" icon="calendar" onClick={() => dayOverrideSheet(todayISO())}>
-          {t('Change today’s plan')}
-        </Button>}
+      {!S.active && <Button variant="primary" className="home-start" icon="plus" data-tour="start" onClick={onStart}>{t('Start an empty workout')}</Button>}
+      {/* Rotation mode has no week strip, and the today row starts what is planned, so a day
+          changed for today had no way back to its day sheet (#1974). This is that way. */}
+      {!S.active && rotating && todayOvr && <div style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
+        <Button size="sm" variant="ghost" className="dim" icon="calendar" onClick={() => dayOverrideSheet(todayISO())}>{t('Change today’s plan')}</Button>
       </div>}
       <SeasonDeco spot="home-hero" />
     </div>

@@ -21,6 +21,11 @@ import { isOn } from './modules.js'
 
 export const PAGES = {
   home: [
+    { id: 'numbers', label: 'Your numbers' },
+    { id: 'weeks', label: 'Workouts per week' },
+    { id: 'weekmuscles', label: 'Muscles this week' },
+    { id: 'quote', label: 'Quote of the day' },
+    { id: 'tip', label: 'Tip of the day' },
     { id: 'recap', label: 'Your week' },
     { id: 'recovery', label: 'Recovery tips', needs: 'health' },
     { id: 'deload', label: 'Deload week' },

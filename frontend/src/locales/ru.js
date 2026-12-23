@@ -6163,4 +6163,10 @@ export default {
   "Hold each rep (s)": "Удержание в каждом повторе (с)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Каждый повтор: в позицию, удерживай {0} с, назад в покой. На тренировке подсказка считает за тебя.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Для реабилитации и контролируемой работы: замирай в позиции на каждом повторе. 0 = выкл.",
+  'Start an empty workout': 'Начать пустую тренировку',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Начинает пустую тренировку, упражнения добавляешь по ходу. Нажми, чтобы попробовать.',
+  'Muscles this week': 'Мышцы за эту неделю',
+  'Nothing trained yet this week.': 'На этой неделе ещё ничего не проработано.',
+  'Tip of the day': 'Совет дня',
+  'Quote of the day': 'Цитата дня',
 }

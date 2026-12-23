@@ -57,9 +57,8 @@ function askLeftovers(left, ids) {
 }
 
 /* ---------- the start picker (#930) ---------- */
-// Which workout to start, straight from the Start button (a long press, or every tap with
-// Settings → Workout → Start button → "Lets you pick"), and from Home's "Choose a different
-// workout": today's plan on top, every other routine below it (scheduled on another day or on
+// Which workout to start, from a long press on the Workout tab and from its menu's "Choose a
+// different workout": today's plan on top, every other routine below it (scheduled on another day or on
 // none), and a freestyle session last. One tap starts it, or opens its preview. Under it, a run
 // or a sauna for today (#1545): the day sheet's two rows, here too because a rotation shows no
 // week strip on Home to open that sheet from.

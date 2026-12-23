@@ -6091,4 +6091,10 @@ export default {
   "Hold each rep (s)": "各レップのキープ（秒）",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "各レップ：姿勢をとって{0}秒キープし、元に戻す。ワークアウト中はガイドが数えてくれます。",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "リハビリやコントロール重視の練習に：各レップでその姿勢で止まります。0でオフ。",
+  'Start an empty workout': '空のワークアウトを始める',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': '空のワークアウトを始めて、種目はその都度追加します。タップして試してみましょう。',
+  'Muscles this week': '今週の筋肉',
+  'Nothing trained yet this week.': '今週はまだ何も鍛えていません。',
+  'Tip of the day': '今日のヒント',
+  'Quote of the day': '今日の言葉',
 }

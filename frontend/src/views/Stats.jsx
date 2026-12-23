@@ -953,7 +953,7 @@ export default function Stats() {
   ].filter(Boolean)
   const statsLinks = linkRows.length > 0 && <div>
     <h4 className="sec">{t('More')}</h4>
-    <div className="sect-b stats-links" data-stats-links>{linkRows}</div>
+    <div className="sect-b stats-links" data-stats-links data-tour="measure-links">{linkRows}</div>
   </div>
 
   // The cards of Body and Lifts, ahead of the parts so the index knows which parts draw anything.
@@ -972,7 +972,7 @@ export default function Stats() {
       {S.bodyweight.length > 0 && <WeightRate S={S} />}
       {/* every weigh-in, week by week with its average (Discord 'Weight') */}
       {S.bodyweight.length > 0 && <div className="row" style={{ justifyContent: 'flex-end', marginTop: 4 }}>
-        <Button size="sm" variant="ghost" trailingIcon="chevronRight" onClick={weighInsSheet}>{t('All weigh-ins')}</Button>
+        <Button size="sm" variant="ghost" trailingIcon="chevronRight" data-tour="home-weighins" onClick={weighInsSheet}>{t('All weigh-ins')}</Button>
       </div>}
       <SeasonDeco spot="stats-web" />
     </div> },
@@ -1136,7 +1136,7 @@ export default function Stats() {
   }
 
   return <>
-    <div className="hdr"><SeasonDeco spot="stats-hdr" /><button className="iconbtn" data-back="/profile" data-tour="stats-back" onClick={() => nav('/profile')} aria-label={t('Profile')}><Icon name="chevronLeft" /></button><div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
+    <div className="hdr"><SeasonDeco spot="stats-hdr" /><div><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
       <div className="row" style={{ gap: 8 }}>
         <button className="iconbtn" onClick={reportSheet} aria-label={t('Performance report')} title={t('Performance report')}><Icon name="note" /></button>
       </div></div>

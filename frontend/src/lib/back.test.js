@@ -129,13 +129,13 @@ describe('makeBackHandler', () => {
 // Tab history is not a parent page: Android must be able to leave from any root tab,
 // even after earlier navigation has left entries below it in the WebView.
 describe('back from a root tab', () => {
-  it.each(['/home', '/profile', '/history', '/library', '/measure', '/history/', '/PROFILE', '/'])(
+  it.each(['/home', '/profile', '/history', '/library', '/stats', '/history/', '/PROFILE', '/'])(
     'arms exit on %s even when the WebView can go back', pathname => {
       expect(decideBack({ pathname, canGoBack: true, exitArmed: false })).toBe('arm-exit')
       expect(decideBack({ pathname, canGoBack: true, exitArmed: true })).toBe('exit')
     })
 
-  it.each(['/plan', '/plan/r/one', '/stats', '/settings', '/settings/workout', '/workout', '/coach'])(
+  it.each(['/plan', '/plan/r/one', '/measurements', '/settings', '/settings/workout', '/workout', '/coach'])(
     'still goes back from the child or workout page %s', pathname => {
       expect(decideBack({ pathname, canGoBack: true, exitArmed: false })).toBe('history')
     })

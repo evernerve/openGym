@@ -44,8 +44,8 @@ afterEach(() => {
 })
 
 describe('tapping the tab you are on', () => {
-  it.each(['Workout', 'History', 'Profile', 'Measure', 'Exercises'])('%s scrolls its page to the top, smoothly', async label => {
-    const path = { Workout: '/home', History: '/history', Profile: '/profile', Measure: '/measure', Exercises: '/library' }[label]
+  it.each(['Workout', 'History', 'Profile', 'Stats', 'Exercises'])('%s scrolls its page to the top, smoothly', async label => {
+    const path = { Workout: '/home', History: '/history', Profile: '/profile', Stats: '/stats', Exercises: '/library' }[label]
     await act(async () => router.navigate(path))
     const key = router.state.location.key
     at(3000)
@@ -89,8 +89,8 @@ it('a tap on another tab switches as before and does not scroll', async () => {
   expect(window.scrollTo).not.toHaveBeenCalled()
 })
 
-it('Stats lights Profile, and a tap there goes to Profile rather than up Stats', async () => {
-  await act(async () => router.navigate('/stats'))
+it('Tools lights Profile, and a tap there goes to Profile rather than up Tools', async () => {
+  await act(async () => router.navigate('/tools'))
   at(3000)
   await tap('Profile')
   expect(router.state.location.pathname).toBe('/profile')

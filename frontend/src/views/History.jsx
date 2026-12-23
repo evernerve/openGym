@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { t, tn } from '../lib/i18n.js'
-import { WorkoutRow, DayNoteRow, workoutDetailSheet, logPastWorkoutSheet, calendarSheet, menuSheet } from '../sheets.jsx'
+import { DayNoteRow, workoutDetailSheet, logPastWorkoutSheet, calendarSheet, menuSheet } from '../sheets.jsx'
 import { Button } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import EmptyState from '../components/EmptyState.jsx'
+import HistoryCard, { monthName } from '../components/HistoryCard.jsx'
+import { byMonth } from '../lib/history-cards.ts'
 import { dayNoteOf } from '../lib/day-notes.js'
 import { reportSheet } from '../components/ReportSheet.jsx'
 import { recoverySessionsOf } from '../lib/recovery-sessions.js'
@@ -30,13 +32,16 @@ export function historyRows(S) {
 // within a screen or so. A 400-workout history rendered every row (some 1500 components) on each
 // open. How far it had grown is kept for the session, so coming back (the back button, the edge
 // swipe) renders the same rows and the page lands where it was scrolled to.
-export const HISTORY_PAGE = 60
+export const HISTORY_PAGE = 30
 let grownTo = HISTORY_PAGE
 
 export default function History() {
   const nav = useNavigate()
   const S = useStore(s => s.S)
-  const rows = historyRows(S)
+  const rows = useMemo(() => historyRows(S), [S.workouts, S.dayNotes, S.recoverySessions, S.activities]) // eslint-disable-line react-hooks/exhaustive-deps
+  // How many workouts each month holds, over the whole log, not only the rows drawn so far.
+  const perMonth = useMemo(() => new Map(byMonth(rows).map(g => [g.month, g.rows.filter(r => r.w).length])), [rows])
+  const first = rows.find(r => r.w)?.w
   const [shown, setShown] = useState(() => Math.max(HISTORY_PAGE, grownTo))
   const end = useRef(null)
   const more = rows.length > shown
@@ -69,11 +74,14 @@ export default function History() {
       </div>
     </div>
     {rows.length > 0 && <Button icon="plus" data-tour="history-add" onClick={logPastWorkoutSheet} style={{ marginBottom: 12 }}>{t('Log a past workout')}</Button>}
-    {rows.length ? <><div className="list">{(more ? rows.slice(0, shown) : rows).map((r, i) => r.w
-      ? <WorkoutRow key={r.w.id} w={r.w} tour={i === 0 ? 'history-row' : undefined} onClick={() => workoutDetailSheet(r.w)} />
-      : r.rec ? <RecoveryRow key={'rec-' + r.rec.id} r={r.rec} />
-      : r.act ? <ActivityRow key={'act-' + r.act.id} a={r.act} />
-      : <DayNoteRow key={'note-' + r.d} iso={r.d} note={r.note} />)}</div>
+    {rows.length ? <>{byMonth(more ? rows.slice(0, shown) : rows).map(g => <section key={g.month} className="hmonth">
+      <div className="hmonth-h"><h2>{monthName(g.month)}</h2>{perMonth.get(g.month) > 0 && <span>{tn('{0} workout', '{0} workouts', perMonth.get(g.month))}</span>}</div>
+      <div className="list">{g.rows.map(r => r.w
+        ? <HistoryCard key={r.w.id} w={r.w} tour={r.w === first ? 'history-row' : undefined} onOpen={workoutDetailSheet} />
+        : r.rec ? <RecoveryRow key={'rec-' + r.rec.id} r={r.rec} />
+        : r.act ? <ActivityRow key={'act-' + r.act.id} a={r.act} />
+        : <DayNoteRow key={'note-' + r.d} iso={r.d} note={r.note} />)}</div>
+    </section>)}
       {more && <div ref={end} aria-hidden="true" style={{ height: 1 }} />}</>
       : <EmptyState icon="history" text={t('No workouts yet. Your first one will land here.')}>
         <Button variant="tinted" icon="plus" data-tour="history-add" onClick={logPastWorkoutSheet}>{t('Log a past workout')}</Button>

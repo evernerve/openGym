@@ -16,6 +16,8 @@ import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
+import { setEnglishWords } from './lib/i18n-core.ts'
+import { enWords } from './lib/en-words.ts'
 
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.
@@ -26,6 +28,9 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 // The web build lets people pinch to zoom; on iOS a focused small field must not zoom the page.
 if (!MOBILE) guardFocusZoom()
+
+// This app says template where the shared texts say routine (lib/en-words.ts).
+setEnglishWords(enWords)
 
 // Settings → Look & Home → Motion and Text size, before anything draws.
 applyDisplay()

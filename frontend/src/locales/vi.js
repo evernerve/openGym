@@ -6125,4 +6125,10 @@ export default {
   "Hold each rep (s)": "Giữ mỗi lần lặp (giây)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Mỗi lần lặp: vào tư thế, giữ {0} giây, trở về nghỉ. Khi tập, hướng dẫn sẽ đếm giúp bạn.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Cho phục hồi chức năng và tập có kiểm soát: dừng ở tư thế mỗi lần lặp. 0 là tắt.",
+  'Start an empty workout': 'Bắt đầu buổi tập trống',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Bắt đầu một buổi tập trống, bạn thêm bài tập trong lúc tập. Chạm để thử.',
+  'Muscles this week': 'Cơ bắp tuần này',
+  'Nothing trained yet this week.': 'Tuần này chưa tập gì.',
+  'Tip of the day': 'Mẹo trong ngày',
+  'Quote of the day': 'Câu nói trong ngày',
 };

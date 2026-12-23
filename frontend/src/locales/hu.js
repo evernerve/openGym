@@ -6162,4 +6162,10 @@ export default {
   "Hold each rep (s)": "Tartás ismétlésenként (mp)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Minden ismétlés: pozícióba, tartsd {0} mp-ig, vissza nyugalomba. Edzés közben egy útmutató számol helyetted.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Rehabilitációhoz és kontrollált munkához: minden ismétlésnél maradj a pozícióban. 0 = ki.",
+  'Start an empty workout': 'Üres edzés indítása',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Üres edzést indít, a gyakorlatokat menet közben adod hozzá. Koppints rá egy próbához.',
+  'Muscles this week': 'Izmok ezen a héten',
+  'Nothing trained yet this week.': 'Ezen a héten még semmit sem edzettél.',
+  'Tip of the day': 'A nap tippje',
+  'Quote of the day': 'A nap idézete',
 }

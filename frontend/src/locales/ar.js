@@ -6214,4 +6214,10 @@ export default {
   "Hold each rep (s)": "الثبات في كل تكرار (ث)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "كل تكرار: اتخذ الوضعية، اثبت {0} ث، ثم عُد للراحة. أثناء التمرين يعدّ الدليل عنك.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "لإعادة التأهيل والتمارين المضبوطة: توقف في الوضعية في كل تكرار. 0 يعني إيقاف.",
+  'Start an empty workout': 'ابدأ تمرينًا فارغًا',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'يبدأ تمرينًا فارغًا وتضيف التمارين أثناء التدريب. اضغط لتجربته.',
+  'Muscles this week': 'عضلات هذا الأسبوع',
+  'Nothing trained yet this week.': 'لم يُدرَّب شيء هذا الأسبوع بعد.',
+  'Tip of the day': 'نصيحة اليوم',
+  'Quote of the day': 'اقتباس اليوم',
 }

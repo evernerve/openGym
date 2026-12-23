@@ -6125,4 +6125,10 @@ export default {
   "Hold each rep (s)": "Výdrž v každém opakování (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Každé opakování: do pozice, výdrž {0} s, zpět do klidu. Při tréninku za tebe počítá průvodce.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "Pro rehabilitaci a kontrolovaný pohyb: v každém opakování zůstaň v pozici. 0 je vypnuto.",
+  'Start an empty workout': 'Začít prázdný trénink',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Začne prázdný trénink a cviky přidáváš průběžně. Klepni a vyzkoušej si to.',
+  'Muscles this week': 'Svaly tento týden',
+  'Nothing trained yet this week.': 'Tento týden zatím nic odcvičeno.',
+  'Tip of the day': 'Tip dne',
+  'Quote of the day': 'Citát dne',
 }

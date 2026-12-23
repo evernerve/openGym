@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // A tap on a page's own back button brings the page it goes to back where it was scrolled to, as
 // the edge swipe back (which presses that same button) and the system back already did. Its push
-// used to open the page at the top, so Profile scrolled down, then Stats and back,
+// used to open the page at the top, so Profile scrolled down, then Settings and back,
 // started over.
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -52,20 +52,20 @@ afterEach(() => {
 describe("a page's own back button", () => {
   it('brings Profile back where it was scrolled, not at the top', async () => {
     await scrolledTo(900)
-    await tap(document.querySelector('[data-tour="profile-stats"]'))
-    expect(window.location.hash).toBe('#/stats')
+    await tap(document.querySelector('[data-tour="settings-gear"]'))
+    expect(window.location.hash).toBe('#/settings')
     expect(scrolls.at(-1)).toEqual([0, 0])          // a page you open starts at the top
     await tap(await appear('#app [data-back]'))
     expect(window.location.hash).toBe('#/profile')
     expect(scrolls.at(-1)).toEqual([0, 900])
   })
 
-  it('takes Body measurements back to Measure, the tab it is opened from', async () => {
+  it('takes Body measurements back to Stats, the tab it is opened from', async () => {
     await go('#/measurements')
     const back = await appear('#app [data-back]')
-    expect(back.getAttribute('data-back')).toBe('/measure')
+    expect(back.getAttribute('data-back')).toBe('/stats')
     await tap(back)
-    expect(window.location.hash).toBe('#/measure')
+    expect(window.location.hash).toBe('#/stats')
   })
 
   it('a page opened at the top is remembered at the top, though no scroll event says so', async () => {

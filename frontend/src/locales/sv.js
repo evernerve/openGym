@@ -6206,4 +6206,10 @@ export default {
   "Hold each rep (s)": "Håll varje rep (s)",
   "Every rep: into position, hold {0} s, back to rest. The workout has a guide that counts it.": "Varje rep: in i positionen, håll {0} s, tillbaka till vila. Under passet räknar en guide åt dig.",
   "For rehab and control work: stop in the position on every rep. 0 is off.": "För rehab och kontrollerat arbete: stanna i positionen på varje rep. 0 är av.",
+  'Start an empty workout': 'Starta ett tomt pass',
+  'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Startar ett tomt pass, och du lägger till övningar efter hand. Tryck för en provrunda.',
+  'Muscles this week': 'Muskler den här veckan',
+  'Nothing trained yet this week.': 'Inget tränat än den här veckan.',
+  'Tip of the day': 'Dagens tips',
+  'Quote of the day': 'Dagens citat',
 }

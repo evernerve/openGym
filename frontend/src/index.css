@@ -1602,6 +1602,46 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .wmedia-add .icn{font-size:var(--fs-title3)}
 .wmedia-add:disabled{opacity:.5;cursor:default}
 .wmedia-note{margin:6px 2px 0;line-height:1.35}
+/* History by month (views/History.jsx, components/HistoryCard.jsx). */
+.hmonth{margin-bottom:20px}
+.hmonth-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 2px 8px}
+.hmonth-h h2{margin:0;font-size:var(--fs-title3);font-weight:600}
+.hmonth-h span{flex:none;font-size:var(--fs-footnote);color:var(--label-2)}
+.hcard{margin:0;padding:14px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 190px}
+.hcard:active{background:var(--press-fill)}
+.hcard-t{font-size:var(--fs-body);font-weight:600;overflow-wrap:anywhere}
+.hcard-d{margin-top:1px;font-size:var(--fs-footnote);color:var(--label-2)}
+.hcard-n{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:var(--fs-subhead);font-variant-numeric:tabular-nums}
+.hcard-n>span{display:inline-flex;align-items:center;gap:5px}
+.hcard-n .icn{color:var(--label-2)}
+.hcard-n .on .icn,.hcard-b .icn{color:var(--gold-ink)}
+.hcard-x{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:var(--fs-subhead);color:var(--label-2)}
+.hcard-h{color:var(--label);font-weight:600}
+.hcard-e{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcard-b{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.hcard-x .end{justify-content:flex-end;text-align:end}
+/* Profile's own cards (components/ProfileCards.jsx). */
+.kpis .tile.tap{cursor:pointer}
+.kpis .tile.tap:active{background:var(--press-fill)}
+.wbars{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;height:120px;margin-top:10px}
+.wbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.wbar-n{font-size:var(--fs-caption);color:var(--label-2);font-variant-numeric:tabular-nums}
+.wbar-f{width:100%;max-width:26px;height:calc(var(--h) * 100px);border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--acc) 45%,var(--surface))}
+.wbar.now .wbar-f{background:var(--acc)}
+.wbar.now .wbar-n{color:var(--label);font-weight:600}
+.wbars-plan{position:absolute;inset-inline:0;bottom:calc(var(--h) * 100px);border-top:1px dashed var(--label-3)}
+.wbars-x{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:5px;font-size:var(--fs-caption2);color:var(--label-2);text-align:center;white-space:nowrap}
+.wbars-x span{display:flex;justify-content:center}
+.week-muscles-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.week-muscles .sbar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "t t";gap:4px 8px;min-height:28px;padding:5px 0}
+.week-muscles .sbar-n{grid-area:n}
+.week-muscles .sbar-v{grid-area:v}
+.week-muscles .sbar-t{grid-area:t}
+.day-quote{margin-inline:0}
+.day-quote blockquote{margin:0;font-size:var(--fs-body);font-weight:500;line-height:1.4}
+.day-quote figcaption{margin-top:6px;font-size:var(--fs-footnote);color:var(--label-2)}
+.day-tip p{margin:8px 0 6px;line-height:1.4}
+.day-tip a{display:inline-block;padding-block:6px;color:var(--acc-ink)}
 .wrow-media{display:inline-flex;align-items:center;gap:3px;font-size:var(--fs-caption);color:var(--label-2);flex:none}
 .wrow-gym{display:flex;align-items:center;gap:4px;min-width:0}
 .wrow-gym .icn{flex:none;font-size:var(--fs-caption)}
@@ -2726,6 +2766,10 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 .bodymap.bm-mini{gap:2px;--bm-base:color-mix(in srgb,var(--label) 26%,var(--surface))}
 .bodymap.bm-mini .bm-v{flex:none;height:46px;width:auto;max-height:none}
 .bodymap.bm-mini .bm-ph{height:46px;width:44px}
+.bodymap.bm-mini .bm-pic{display:block;height:46px}
+/* Only read for its colours (MiniBodyMap.jsx): no room, and no fade to catch half way. */
+.bodymap.bm-mini .bm-probe{position:absolute;width:0;height:0;visibility:hidden}
+.bodymap.bm-mini .bm-probe path{transition:none}
 .bodymap.bm-mini .bm-sil{fill:color-mix(in srgb,var(--label) 34%,var(--surface))}
 .bodymap.bm-mini .bm-v path{stroke-width:3}
 /* The live session's body (#670, components/SessionMuscles.jsx): at the end of the exercise
