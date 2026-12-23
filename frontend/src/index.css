@@ -44,6 +44,7 @@
   --hair:      .5px;
 
   /* system palette (iOS dark values) */
+  --sky:#1f8fff; /* the blue accent; --blue is the system one, for icon tiles */
   --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a;
   --yellow:#ffd60a; --teal:#40c8e0; --indigo:#5e5ce6; --pink:#ff375f;
   --purple:#bf5af2; --mint:#63e6e2; --brown:#ac8e68; --grey:#8e8e93;
@@ -151,7 +152,9 @@
 :root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
-:root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
+/* Blue, what a new profile starts on (lib/accent.js NEW_ACCENT). White on the fill is 3.3:1, enough
+   for a button's 17px/600; as text it steps lighter on dark and darker on light, past 4.5:1. */
+:root[data-accent="sky"]   { --acc:var(--sky);    --acc-2:#0b6bd3; --on-acc:#fff; --acc-ink:#2f9bff }
 :root[data-accent="orange"]{ --acc:var(--orange); --acc-2:#c76b00; --on-acc:#000 }
 :root[data-accent="violet"]{ --acc:var(--purple); --acc-2:#8944ab; --on-acc:#fff }
 :root[data-accent="pink"]  { --acc:var(--pink);   --acc-2:#d70036; --on-acc:#fff }
@@ -163,7 +166,7 @@
    in both themes (redesign 1.4.5, P12). */
 :root[data-theme="light"][data-accent="brand"] { --acc-ink:#4a7a0e }
 :root[data-theme="light"][data-accent="lime"]  { --acc-ink:#1a7f37 }
-:root[data-theme="light"][data-accent="sky"]   { --acc-ink:#0062cc }
+:root[data-theme="light"][data-accent="sky"]   { --acc-ink:#0b6bd3 }
 :root[data-theme="light"][data-accent="orange"]{ --acc-ink:#a85200 }
 :root[data-theme="light"][data-accent="violet"]{ --acc-ink:#8944ab }
 :root[data-theme="light"][data-accent="pink"]  { --acc-ink:#d70036 }
@@ -199,7 +202,7 @@ input,textarea,[contenteditable]{caret-color:var(--acc-ink)}
    takes black text there; the darker light-theme ones keep the inks chosen above. */
 @media (prefers-contrast: more){
   :root{
-    --blue:#5cb8ff; --green:#4ad968; --red:#ff6165; --orange:#ffa056;
+    --sky:#5cb8ff; --blue:#5cb8ff; --green:#4ad968; --red:#ff6165; --orange:#ffa056;
     --yellow:#fedf43; --teal:#3bddec; --indigo:#a7aaff; --pink:#ff8ac4;
     --purple:#ea8dff; --mint:#54dfcb; --brown:#dba679; --grey:#aeaeb2;
     --label-2:rgba(235,235,245,.78); --label-3:rgba(235,235,245,.55); --label-4:rgba(235,235,245,.36);
@@ -208,7 +211,7 @@ input,textarea,[contenteditable]{caret-color:var(--acc-ink)}
   }
   :root:not([data-theme="light"]){ --on-acc:#000 }
   :root[data-theme="light"]{
-    --blue:#1e6ef4; --green:#008932; --red:#e9152d; --orange:#c55300;
+    --sky:#1e6ef4; --blue:#1e6ef4; --green:#008932; --red:#e9152d; --orange:#c55300;
     --yellow:#a16a00; --teal:#008198; --indigo:#564ade; --pink:#e7124d;
     --purple:#b02fc2; --mint:#008575; --brown:#956d51; --grey:#6c6c70;
     --label-2:rgba(60,60,67,.82); --label-3:rgba(60,60,67,.6); --label-4:rgba(60,60,67,.4);

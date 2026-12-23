@@ -43,8 +43,8 @@ The row at the top picks a preset for every module at once:
 - **Everything**: every module on.
 - **Custom** is what the row says once you flip a switch away from a preset.
 
-New profiles are asked once, on the first card after setup (the one that offers the tour). Everything
-is chosen until another one is tapped, so skipping straight on gives you every module.
+A new profile starts with the extras off: Effort, Form videos, Gym check-in, Motivation, Community and
+Seasonal themes. Nothing is asked at the start; each comes back with one switch here.
 
 ## Nothing is deleted
 

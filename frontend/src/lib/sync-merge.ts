@@ -962,6 +962,9 @@ export function mergeStates(a0: SyncDoc | null | undefined, b0: SyncDoc | null |
     else delete out.exWeights[id]
   }
   for (const f of ['exNotes', 'barWeights', 'exAliases', 'exShownName', 'programmes', 'modules', 'bandEx']) {
+    // Which modules show is a setting: on sign-in it is the preferred side's alone. A new guest
+    // copy has the extras off (lib/modules.js), and filling the gaps from it hid them in an account.
+    if (prefer && f === 'modules') continue
     if (n[f] || o[f]) out[f] = clone({ ...(o[f] || {}), ...(n[f] || {}) })
   }
   // The plate-loading choices (lib/plates.js) are stamped the same way: an exercise's loading and

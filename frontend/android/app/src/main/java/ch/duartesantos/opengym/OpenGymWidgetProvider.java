@@ -236,7 +236,7 @@ public class OpenGymWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    /** The app's accent (Settings → Look & Home), or its green when the snapshot has none. */
+    /** The app's accent (Settings → Look & Home), or its blue when the snapshot has none. */
     static int accentOf(JSONObject snap) {
         try {
             String hex = snap == null ? null : snap.optString("accent", null);
@@ -244,7 +244,7 @@ public class OpenGymWidgetProvider extends AppWidgetProvider {
         } catch (Exception e) {
             // the default below
         }
-        return 0xFFA3E635;
+        return 0xFF1F8FFF;
     }
 
     /**

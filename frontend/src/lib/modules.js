@@ -67,6 +67,12 @@ export const PRESETS = [
 ]
 export const PRESET = Object.fromEntries(PRESETS.map(p => [p.id, p]))
 
+/* What a new profile starts without (useStore freshState): the extras, each back with one switch on
+   the Modules page. Only these keys are written, so every other module is on as before, and a
+   profile that already exists is never touched. */
+export const NEW_PROFILE_OFF = ['effort', 'videos', 'checkin', 'motivation', 'community', 'seasonal']
+export const newProfileModules = () => Object.fromEntries(NEW_PROFILE_OFF.map(id => [id, false]))
+
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v)
 
 // Modules this build cannot have at all (lib/build-caps.js: the Coach, Integrations and Community

@@ -1,5 +1,5 @@
-// The first workout of a new profile asks once how it should look (S.layoutAsk, set by
-// freshState): one exercise per page, or the whole session as a list with its ticks. Both are
+// The first workout of a new profile asks once how it should look (S.layoutAsk; a new
+// profile starts on Compact and no longer sets it): one exercise per page, or the whole session as a list with its ticks. Both are
 // drawn small, so the choice is a picture rather than two words. Coming from another app the list
 // is often what people expect, and it used to hide behind ⋯ → Layout (Discord, 2026-11-24).
 // Asked once: the question goes the moment it opens, so a swipe down keeps the cards for good.

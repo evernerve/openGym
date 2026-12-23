@@ -8,15 +8,18 @@ vi.mock('../lib/api.js', () => ({ api: vi.fn() }))
 vi.mock('./useUI.js', () => ({ useUI: { getState: () => ({ toast: vi.fn() }) } }))
 
 import { freshState, DEF, restoredStateFor, restartedState, useStore } from './useStore.js'
+import { isOn, MODULE_IDS } from '../lib/modules.js'
+import { mergeStates } from '../lib/sync-merge.ts'
 
 describe('weigh-in default', () => {
   it('a fresh profile starts with the weigh-in off', () => {
     expect(freshState().weighIn).toBe(false)
   })
 
-  it('a fresh profile asks for a workout layout once, an existing one never (LayoutPick)', () => {
-    expect(freshState().layoutAsk).toBe(true)
-    expect(DEF.layoutAsk).toBeUndefined()
+  it('a fresh profile starts on the compact list without being asked, an existing one keeps Cards', () => {
+    expect(freshState().workoutView).toBe('compact')
+    expect(freshState().layoutAsk).toBeUndefined()
+    expect(DEF.workoutView).toBe('cards')
   })
 
   it('DEF keeps it on, so an existing profile without the key is not changed under it', () => {
@@ -26,6 +29,34 @@ describe('weigh-in default', () => {
     expect(S.weighIn).toBe(true)
     const off = restoredStateFor({ workouts: [], routines: [], bodyweight: [], customEx: [] }, { ...old, weighIn: false })
     expect(off.weighIn).toBe(false)
+  })
+})
+
+describe('a quiet start', () => {
+  const EXTRAS = ['effort', 'videos', 'checkin', 'motivation', 'community', 'seasonal']
+  const blank = { workouts: [], routines: [], bodyweight: [], customEx: [] }
+
+  it('a fresh profile starts with the extras off and everything else on', () => {
+    const S = freshState()
+    expect(MODULE_IDS.filter(id => !isOn(S, id)).sort()).toEqual([...EXTRAS].sort())
+    expect(S.recoveryHint).toBe(false)
+    expect(S.dailyForm).toBe(false)
+    expect(S.theme).toBe('system')
+  })
+
+  it('DEF leaves them on, so an existing profile keeps what it showed', () => {
+    const S = restoredStateFor(blank, { workouts: [{ id: 'w1' }], routines: [] })
+    expect(MODULE_IDS.every(id => isOn(S, id))).toBe(true)
+    expect(S.recoveryHint).not.toBe(false)
+    expect(S.theme).toBe('dark')
+  })
+
+  it('signing in after logging as a guest keeps the extras the account shows', () => {
+    const guest = { ...freshState(), _ts: 200, workouts: [{ id: 'g1', d: '2026-09-02', entries: [] }] }
+    const account = { ...JSON.parse(JSON.stringify(DEF)), _ts: 100, workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }] }
+    const out = mergeStates(account, guest, { prefer: 'a' })
+    expect(out.workouts).toHaveLength(2)
+    expect(EXTRAS.every(id => isOn(out, id))).toBe(true)
   })
 })
 

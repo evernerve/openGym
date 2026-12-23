@@ -58,7 +58,7 @@ describe('Home Done badge contrast', () => {
       const themeDecls = theme === 'light' ? light : dark
       const hover = rule(theme === 'light' ? ':root[data-theme="light"] .today-row:hover' : '.today-row:hover')
       const hoverPct = Number(hover.match(/var\(--surface-3\) (\d+)%\)/)[1]) / 100
-      for (const accent of ['brand', 'orange']) {
+      for (const accent of ['brand', 'orange', 'sky']) {
         const accentDecls = rule(`:root[data-accent="${accent}"]`)
         const exactDecls = theme === 'light' ? rule(`:root[data-theme="light"][data-accent="${accent}"]`) : ''
         const value = name => [exactDecls, accentDecls, themeDecls, dark].map(r => token(r, name)).find(Boolean)
