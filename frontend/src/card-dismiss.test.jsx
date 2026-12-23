@@ -15,7 +15,7 @@ import { RecapHomeCard } from './components/Recap.jsx'
 import { exercisePicker, workoutDetailSheet, calendarSheet } from './sheets.jsx'
 import Library from './views/Library.jsx'
 import MuscleExplorer from './components/MuscleExplorer.jsx'
-import Home from './views/Home.jsx'
+import Profile from './views/Profile.jsx'
 
 const { navSpy } = vi.hoisted(() => ({ navSpy: vi.fn() }))
 vi.mock('react-router-dom', () => ({ useNavigate: () => navSpy, useLocation: () => ({ pathname: '/', state: null, search: '' }), useSearchParams: () => [new URLSearchParams()] }))
@@ -55,7 +55,7 @@ beforeEach(() => {
 })
 afterEach(() => { act(() => { mounted.splice(0).forEach(r => r.unmount()) }); vi.useRealTimers() })
 
-describe('the recap card on Home', () => {
+describe('the recap card on Profile', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2026-10-26T09:00:00'))   // a Monday
@@ -87,10 +87,10 @@ describe('the recap card on Home', () => {
   })
 })
 
-describe('Home: the streak card and check-in', () => {
+describe('Profile: the streak card and check-in', () => {
   const mount = patch => {
     useStore.setState(s => ({ S: { ...s.S, routines: [], workouts: [bench(todayISO())], homeMuscleSets: true, ...patch } }))
-    return render(<Home />)
+    return render(<Profile />)
   }
   it('the weekly-sets line opens Stats → Lifts and not the calendar; the card opens the calendar', () => {
     const host = mount()
@@ -109,7 +109,7 @@ describe('Home: the streak card and check-in', () => {
     act(() => main.click())
     expect(navSpy).toHaveBeenCalledWith('/checkin')
   })
-  it('nothing on Home is a control inside a control', () => {
+  it('nothing on Profile is a control inside a control', () => {
     expect(nestedInteractive(mount())).toEqual([])
   })
 })
