@@ -11,7 +11,6 @@ import { exerciseNameFor, exerciseNameClass, dateLocale, t, tn } from '../lib/i1
 import { fmtDate, fmtDur, fmtVol } from '../lib/format.ts'
 import { workoutMediaCount } from './WorkoutMedia.jsx'
 import { workoutGymLabel } from '../lib/gym-inventory.ts'
-import { tappable } from '../lib/use-sheet-keyboard.js'
 import Icon from './Icon.jsx'
 
 function HistoryCard({ w, onOpen, onMenu, tour }) {
@@ -26,14 +25,15 @@ function HistoryCard({ w, onOpen, onMenu, tour }) {
     const e = viewEntry(S, { ...l.entry, sets: [l.best] })
     return setLabel(l.id, { ...e.sets[0], rir: undefined, rpe: undefined }, e.target, speedUnitOf(S), exUnitOf(S, l.id))
   }
-  return <div className="card hcard" data-tour={tour} {...tappable(() => onOpen(w))}>
+  return <div className="card tap-host hcard" data-tour={tour}>
     <div className="hcard-top">
-      <div>
-        <div className="hcard-t">{w.name || t('Workout')}</div>
-        <div className="hcard-d">{fmtDate(w.d, true)}{gym && <> · {gym}</>}</div>
-      </div>
+      {/* The name opens the workout, stretched over the whole card (.tap-main); the menu sits above it. */}
+      <button type="button" className="tap-main" aria-haspopup="dialog" onClick={() => onOpen(w)}>
+        <span className="hcard-t">{w.name || t('Workout')}</span>
+        <span className="hcard-d">{fmtDate(w.d, true)}{gym && <> · {gym}</>}</span>
+      </button>
       {onMenu && <button type="button" className="iconbtn" aria-haspopup="dialog" aria-label={t('Workout options')} title={t('Workout options')}
-        onClick={e => { e.stopPropagation(); onMenu(w) }}><Icon name="more" /></button>}
+        onClick={() => onMenu(w)}><Icon name="more" /></button>}
     </div>
     <div className="hcard-n">
       {ms >= 60000 && <span><Icon name="clock" />{fmtDur(ms)}</span>}

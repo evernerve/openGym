@@ -1609,10 +1609,10 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .hmonth-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 2px 8px}
 .hmonth-h h2{margin:0;font-size:var(--fs-title3);font-weight:600}
 .hmonth-h span{flex:none;font-size:var(--fs-footnote);color:var(--label-2)}
-.hcard{margin:0;padding:14px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 190px}
-.hcard:active{background:var(--press-fill)}
+.hcard{margin:0;padding:14px;content-visibility:auto;contain-intrinsic-size:auto 190px}
 .hcard-top{display:flex;align-items:flex-start;gap:8px}
-.hcard-top>div{flex:1;min-width:0}
+.hcard-top>.tap-main{flex:1;min-width:0}
+.hcard-top>.tap-main>span{display:block}
 .hcard-top .iconbtn{margin-top:-4px;margin-inline-end:-4px;background:none;color:var(--label-2)}
 .hcard-t{font-size:var(--fs-body);font-weight:600;overflow-wrap:anywhere}
 .hcard-d{margin-top:1px;font-size:var(--fs-footnote);color:var(--label-2)}

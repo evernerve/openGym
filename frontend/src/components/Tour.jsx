@@ -524,7 +524,7 @@ function Run({ at, flow = 'tour' }) {
   const showMe = () => {
     if (step.intercept) { go(1); return }
     const el = anchorRef.current || findAnchor(step.anchor)
-    if (el) el.click()
+    if (el) (el.querySelector('.tap-main') || el).click()
     else if (typeof step.go === 'string') nav(step.go, { replace: true })
   }
   const save = () => { if (commitPlan(madeRef.current)) go(1) }
