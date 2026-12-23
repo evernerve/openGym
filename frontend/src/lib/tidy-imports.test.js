@@ -102,6 +102,37 @@ describe('applyTidy', () => {
   })
 })
 
+describe('own exercises used in templates', () => {
+  const slot = (id, more) => ({ id, sets: 3, reps: 8, mode: 'reps', rest: 90, ...more })
+  const before = () => state(
+    [own('m', 'hack squat'), own('b', 'butterfly (lower grip)'), own('d', 'crunch (flying)'), own('k', 'odd thing')],
+    [],
+    { routines: [
+      { id: 'r1', name: 'Legs', ex: [slot('m', { w: 70, sg: 's1', warmupRows: [{ pct: 50, r: 5 }] }), slot('d', { sg: 's1' }), slot('b', { subs: ['m', 'd'] })] },
+      { id: 'r2', name: 'Untouched', ex: [slot('0025', { sg: 's2' }), slot('0047', { sg: 's2' })] },
+    ] })
+
+  it('keeps every slot with its plan, and only the deleted one leaves', () => {
+    const S = draft(before()), was = before()
+    applyTidy(S, suggestTidy(S))
+    const [legs, other] = S.routines
+    const { sg, ...squat } = was.routines[0].ex[0]
+    // the repeat goes to the built-in one with sets, rest, weight and warm-ups; its pair is gone, so the superset is too
+    expect(legs.ex.map(e => e.id)).toEqual(['0743', 'b'])
+    expect(legs.ex[0]).toMatchObject({ ...squat, id: '0743' })
+    expect(legs.ex[0].sg).toBeFalsy()
+    // a backup exercise follows the merge, and one that was deleted is no longer offered
+    expect(legs.ex[1].subs).toEqual(['0743'])
+    expect(other).toEqual(was.routines[1])
+  })
+  it('Undo puts the templates back', () => {
+    const S = draft(before())
+    const { undo } = applyTidy(S, suggestTidy(S))
+    undoTidy(S, undo)
+    expect(S.routines).toEqual(before().routines)
+  })
+})
+
 it('importing the same app again sends a merged exercise to where it went', () => {
   const S = draft(state([own('m', 'hack squat')], [wo('w1', '2026-01-01', ['m', set(70, 8)])]))
   applyTidy(S, suggestTidy(S))

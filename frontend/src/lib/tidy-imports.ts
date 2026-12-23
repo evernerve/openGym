@@ -151,6 +151,8 @@ function borrow(c: CustomExercise, from: Exercise): void {
   c.mv = MUSCLE_MODEL
 }
 
+type Bag = Record<string, unknown>
+
 /** Takes an exercise of your own out of the profile; what was logged with it keeps its name and muscles. */
 export function removeCustomEx(S: LogProfile, ex: CustomExercise): void {
   const snapshot = exerciseMuscleSnapshot(ex)
@@ -161,6 +163,15 @@ export function removeCustomEx(S: LogProfile, ex: CustomExercise): void {
   }
   S.customEx = list(S.customEx).filter(x => x.id !== ex.id)
   for (const r of list(S.routines)) {
+    // As a backup of another slot it goes too, with the plan it had there.
+    for (const e of list(r.ex) as Bag[]) {
+      if (!Array.isArray(e.subs) || !e.subs.includes(ex.id)) continue
+      e.subs = e.subs.filter(id => id !== ex.id)
+      if (!(e.subs as string[]).length) delete e.subs
+      const cfg = { ...(e.subCfg as Bag | undefined) }
+      delete cfg[ex.id]
+      if (Object.keys(cfg).length) e.subCfg = cfg; else delete e.subCfg
+    }
     if (!list(r.ex).some(e => e.id === ex.id)) continue
     r.ex = list(r.ex).filter(e => e.id !== ex.id)
     cleanupSg(r.ex)
@@ -169,7 +180,6 @@ export function removeCustomEx(S: LogProfile, ex: CustomExercise): void {
   S.favEx = list(S.favEx as string[]).filter(id => id !== ex.id)
 }
 
-type Bag = Record<string, unknown>
 type Workouts = NonNullable<LogProfile['workouts']>
 export interface TidyUndo { fields: Bag; workouts: Workouts; merged: string[] }
 export interface TidyResult { merged: number; borrowed: number; kept: number; deleted: number; undo: TidyUndo }
