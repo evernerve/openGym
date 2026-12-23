@@ -4,6 +4,16 @@
 import pt from './pt.js'
 
 export const PT_BR_OVERRIDES = {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Copiado. Agora cole na sua conversa com o Claude.",
+  "Copy for Claude": "Copiar para o Claude",
+  "Paste from Claude": "Colar do Claude",
+  "Copy Claude’s answer and paste it here.": "Copie a resposta do Claude e cole aqui.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Não há nenhum treino neste texto. Copie a resposta completa do Claude.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Este treino ainda não encaixa. Copie o motivo e envie ao Claude.",
+  "Copy the reason": "Copiar o motivo",
+  "Save as next workout": "Salvar como próximo treino",
+  "Saved. It’s ready on the Workout tab.": "Salvo. Está pronto na aba Treino.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Feito por alguém da comunidade, não por um treinador. Treine dentro dos seus limites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

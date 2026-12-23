@@ -1,5 +1,15 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "복사했습니다. 이제 Claude와의 채팅에 붙여넣으세요.",
+  "Copy for Claude": "Claude용으로 복사",
+  "Paste from Claude": "Claude에서 붙여넣기",
+  "Copy Claude’s answer and paste it here.": "Claude의 답변을 복사해 여기에 붙여넣으세요.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "이 텍스트에는 운동이 없습니다. Claude의 답변 전체를 복사하세요.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "이 운동은 아직 맞지 않습니다. 이유를 복사해 Claude에게 보내세요.",
+  "Copy the reason": "이유 복사",
+  "Save as next workout": "다음 운동으로 저장",
+  "Saved. It’s ready on the Workout tab.": "저장했습니다. 운동 탭에 준비되어 있습니다.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "코치가 아닌 커뮤니티의 누군가가 만들었어요. 무리하지 말고 자신의 한계 안에서 운동하세요.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -34,6 +34,10 @@ Give every entry a fresh `_ts` (ms) when you write it, or the newer copy on a de
 ```
 
 - `rid` + `d` (the profile's local day) bind it. Another routine or another day: nothing happens.
+- `until` (optional, `YYYY-MM-DD`) makes it good on any day from `d` to that one, until it is used:
+  a workout to do whenever the athlete next trains. An app from before this field uses it on `d` only.
+- `note` (optional) is why the planner chose these numbers. A workout pasted from
+  Claude (`frontend/src/lib/next-workout.ts`, docs/CLAUDE_SHARE.md) writes both.
 - `unit` is required, `kg` or `lb`; weights are converted to the profile's unit.
 - `ex[].slot` (0-based position in the routine) picks one occurrence of an exercise the routine
   holds twice; without it the first one.

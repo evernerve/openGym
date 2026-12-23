@@ -1,5 +1,15 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "কপি হয়েছে। এখন Claude-এর সঙ্গে চ্যাটে পেস্ট করুন।",
+  "Copy for Claude": "Claude-এর জন্য কপি করুন",
+  "Paste from Claude": "Claude থেকে পেস্ট করুন",
+  "Copy Claude’s answer and paste it here.": "Claude-এর উত্তর কপি করে এখানে পেস্ট করুন।",
+  "There is no workout in this text. Copy Claude’s whole answer.": "এই টেক্সটে কোনো ওয়ার্কআউট নেই। Claude-এর পুরো উত্তর কপি করুন।",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "এই ওয়ার্কআউট এখনো মানানসই নয়। কারণটি কপি করে Claude-কে পাঠান।",
+  "Copy the reason": "কারণটি কপি করুন",
+  "Save as next workout": "পরের ওয়ার্কআউট হিসেবে সংরক্ষণ করুন",
+  "Saved. It’s ready on the Workout tab.": "সংরক্ষিত। ওয়ার্কআউট ট্যাবে প্রস্তুত আছে।",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "কমিউনিটির কেউ এটা বানিয়েছেন, কোনো কোচ নন। নিজের সীমার মধ্যে থেকে ট্রেন করুন।",
   // --- Home: change today's plan in rotation mode (#1974) ---

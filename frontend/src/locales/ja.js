@@ -1,5 +1,15 @@
 // Japanese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "コピーしました。Claudeとのチャットに貼り付けてください。",
+  "Copy for Claude": "Claude用にコピー",
+  "Paste from Claude": "Claudeから貼り付け",
+  "Copy Claude’s answer and paste it here.": "Claudeの回答をコピーして、ここに貼り付けてください。",
+  "There is no workout in this text. Copy Claude’s whole answer.": "このテキストにはトレーニングがありません。Claudeの回答全体をコピーしてください。",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "このトレーニングはまだ使えません。理由をコピーしてClaudeに送ってください。",
+  "Copy the reason": "理由をコピー",
+  "Save as next workout": "次のトレーニングとして保存",
+  "Saved. It’s ready on the Workout tab.": "保存しました。トレーニングタブに用意できています。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "コミュニティの誰かが作ったもので、コーチではありません。無理のない範囲でトレーニングしてください。",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -27,7 +27,7 @@ import { deriveSessionName } from '../lib/session-merge.js'
 import { programmeChip } from '../lib/programmes.js'
 import { markUndone, undoMarks } from '../lib/sync-merge.ts'
 import {
-  scheduleModeOf, queueRecovery, rotationIds, saveRotation, startNewPass, startPass, stopPass,
+  scheduleModeOf, isNextWorkout, queueRecovery, rotationIds, saveRotation, startNewPass, startPass, stopPass,
   chooseRotation, chooseFixedWeek, sequenceOf, isSimpleSequence, segmentAt, REST,
 } from '../lib/rotation.js'
 import { groupRoutines, folderOpen, setFolderOpen } from '../lib/routine-folders.js'
@@ -210,7 +210,8 @@ function Schedule({ S, update, nav, mode }) {
      Every edit writes straight through saveRotation: an edit IS the save (and, for a queue
      somebody else wrote, the adoption), so there is no half-edited state to lose. `since` and
      `startsOn` carry over, so progress already logged survives a reorder. */
-  const liveQ = queueOf(S)
+  // A next workout pasted from Claude is no schedule: the week below stays what it is.
+  const liveQ = isNextWorkout(S.queue) ? null : queueOf(S)
   // A loop with rest days or a routine twice (#536) is edited as the whole saved sequence; its
   // pass is only the running segment of it. A simple loop shows its pass, as it always has.
   const fullSeq = sequenceOf(S)

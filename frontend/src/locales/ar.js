@@ -1,5 +1,15 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "تم النسخ. الصقه الآن في محادثتك مع Claude.",
+  "Copy for Claude": "نسخ لـ Claude",
+  "Paste from Claude": "لصق من Claude",
+  "Copy Claude’s answer and paste it here.": "انسخ رد Claude والصقه هنا.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "لا يوجد تمرين في هذا النص. انسخ رد Claude كاملًا.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "هذا التمرين غير مناسب بعد. انسخ السبب وأرسله إلى Claude.",
+  "Copy the reason": "نسخ السبب",
+  "Save as next workout": "حفظ كتمرين تالٍ",
+  "Saved. It’s ready on the Workout tab.": "تم الحفظ. ستجده جاهزًا في تبويب التمرين.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "صنعه شخص من المجتمع، وليس مدربًا. تمرّن في حدود قدرتك.",
   // --- Home: change today's plan in rotation mode (#1974) ---

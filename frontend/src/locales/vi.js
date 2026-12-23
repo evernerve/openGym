@@ -1,5 +1,15 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Đã sao chép. Giờ hãy dán vào cuộc trò chuyện với Claude.",
+  "Copy for Claude": "Sao chép cho Claude",
+  "Paste from Claude": "Dán từ Claude",
+  "Copy Claude’s answer and paste it here.": "Sao chép câu trả lời của Claude và dán vào đây.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Không có buổi tập nào trong văn bản này. Hãy sao chép toàn bộ câu trả lời của Claude.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Buổi tập này chưa phù hợp. Sao chép lý do và gửi cho Claude.",
+  "Copy the reason": "Sao chép lý do",
+  "Save as next workout": "Lưu làm buổi tập tiếp theo",
+  "Saved. It’s ready on the Workout tab.": "Đã lưu. Buổi tập đã sẵn sàng ở thẻ Buổi tập.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Do một người trong cộng đồng tạo, không phải huấn luyện viên. Hãy tập trong giới hạn của bạn.",
   // --- Home: change today's plan in rotation mode (#1974) ---

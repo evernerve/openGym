@@ -1,5 +1,15 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Kopyalandı. Şimdi Claude ile sohbetine yapıştır.",
+  "Copy for Claude": "Claude için kopyala",
+  "Paste from Claude": "Claude’dan yapıştır",
+  "Copy Claude’s answer and paste it here.": "Claude’un yanıtını kopyala ve buraya yapıştır.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Bu metinde antrenman yok. Claude’un yanıtının tamamını kopyala.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Bu antrenman henüz uymuyor. Nedeni kopyalayıp Claude’a gönder.",
+  "Copy the reason": "Nedeni kopyala",
+  "Save as next workout": "Sonraki antrenman olarak kaydet",
+  "Saved. It’s ready on the Workout tab.": "Kaydedildi. Antrenman sekmesinde hazır.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Bir koç değil, topluluktan biri hazırladı. Sınırlarını zorlamadan antrenman yap.",
   // --- Home: change today's plan in rotation mode (#1974) ---

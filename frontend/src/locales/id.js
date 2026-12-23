@@ -1,5 +1,15 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Tersalin. Sekarang tempelkan di obrolanmu dengan Claude.",
+  "Copy for Claude": "Salin untuk Claude",
+  "Paste from Claude": "Tempel dari Claude",
+  "Copy Claude’s answer and paste it here.": "Salin jawaban Claude dan tempelkan di sini.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Tidak ada latihan dalam teks ini. Salin seluruh jawaban Claude.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Latihan ini belum cocok. Salin alasannya dan kirim ke Claude.",
+  "Copy the reason": "Salin alasannya",
+  "Save as next workout": "Simpan sebagai latihan berikutnya",
+  "Saved. It’s ready on the Workout tab.": "Tersimpan. Sudah siap di tab Latihan.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Dibuat oleh seseorang dari komunitas, bukan pelatih. Berlatihlah sesuai batas kemampuanmu.",
   // --- Home: change today's plan in rotation mode (#1974) ---

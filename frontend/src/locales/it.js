@@ -2,6 +2,16 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Copiato. Ora incollalo nella tua chat con Claude.",
+  "Copy for Claude": "Copia per Claude",
+  "Paste from Claude": "Incolla da Claude",
+  "Copy Claude’s answer and paste it here.": "Copia la risposta di Claude e incollala qui.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "In questo testo non c’è nessun allenamento. Copia tutta la risposta di Claude.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Questo allenamento non va ancora bene. Copia il motivo e invialo a Claude.",
+  "Copy the reason": "Copia il motivo",
+  "Save as next workout": "Salva come prossimo allenamento",
+  "Saved. It’s ready on the Workout tab.": "Salvato. È pronto nella scheda Allenamento.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Creato da qualcuno della community, non da un coach. Allenati entro i tuoi limiti.",
   // --- Home: change today's plan in rotation mode (#1974) ---

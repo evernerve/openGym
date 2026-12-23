@@ -1,5 +1,15 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Nukopijuota. Dabar įklijuok į pokalbį su Claude.",
+  "Copy for Claude": "Kopijuoti Claude",
+  "Paste from Claude": "Įklijuoti iš Claude",
+  "Copy Claude’s answer and paste it here.": "Nukopijuok Claude atsakymą ir įklijuok čia.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Šiame tekste nėra treniruotės. Nukopijuok visą Claude atsakymą.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Ši treniruotė dar netinka. Nukopijuok priežastį ir nusiųsk Claude.",
+  "Copy the reason": "Kopijuoti priežastį",
+  "Save as next workout": "Išsaugoti kaip kitą treniruotę",
+  "Saved. It’s ready on the Workout tab.": "Išsaugota. Ji laukia skirtuke Treniruotė.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Sukūrė kažkas iš bendruomenės, ne treneris. Treniruokis neperžengdamas savo ribų.",
   // --- Home: change today's plan in rotation mode (#1974) ---

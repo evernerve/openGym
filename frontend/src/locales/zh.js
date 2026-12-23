@@ -1,5 +1,15 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "已复制。现在粘贴到你与 Claude 的对话中。",
+  "Copy for Claude": "复制给 Claude",
+  "Paste from Claude": "从 Claude 粘贴",
+  "Copy Claude’s answer and paste it here.": "复制 Claude 的回答并粘贴到这里。",
+  "There is no workout in this text. Copy Claude’s whole answer.": "这段文本里没有训练。请复制 Claude 的完整回答。",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "这个训练还不适用。复制原因并发给 Claude。",
+  "Copy the reason": "复制原因",
+  "Save as next workout": "保存为下次训练",
+  "Saved. It’s ready on the Workout tab.": "已保存。已在“训练”标签页准备好。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社区中的某位用户制作，而非教练。请在自己的能力范围内训练。",
   // --- Home: change today's plan in rotation mode (#1974) ---

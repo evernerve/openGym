@@ -1,5 +1,15 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Kimásolva. Most illeszd be a Claude-dal folytatott csevegésbe.",
+  "Copy for Claude": "Másolás Claude-nak",
+  "Paste from Claude": "Beillesztés Claude-tól",
+  "Copy Claude’s answer and paste it here.": "Másold ki Claude válaszát, és illeszd be ide.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Ebben a szövegben nincs edzés. Másold ki Claude teljes válaszát.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Ez az edzés még nem illik ide. Másold ki az okát, és küldd el Claude-nak.",
+  "Copy the reason": "Ok másolása",
+  "Save as next workout": "Mentés következő edzésként",
+  "Saved. It’s ready on the Workout tab.": "Mentve. Az Edzés lapon vár rád.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "A közösség egyik tagja készítette, nem edző. Edz a saját határaidon belül.",
   // --- Home: change today's plan in rotation mode (#1974) ---

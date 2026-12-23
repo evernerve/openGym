@@ -1,5 +1,15 @@
 // Finnish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Kopioitu. Liitä se nyt keskusteluusi Clauden kanssa.",
+  "Copy for Claude": "Kopioi Claudelle",
+  "Paste from Claude": "Liitä Claudelta",
+  "Copy Claude’s answer and paste it here.": "Kopioi Clauden vastaus ja liitä se tähän.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Tässä tekstissä ei ole treeniä. Kopioi Clauden koko vastaus.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Tämä treeni ei vielä sovi. Kopioi syy ja lähetä se Claudelle.",
+  "Copy the reason": "Kopioi syy",
+  "Save as next workout": "Tallenna seuraavaksi treeniksi",
+  "Saved. It’s ready on the Workout tab.": "Tallennettu. Se on valmiina Treeni-välilehdellä.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Tämän on tehnyt joku yhteisöstä, ei valmentaja. Treenaa omissa rajoissasi.",
   // --- Home: change today's plan in rotation mode (#1974) ---

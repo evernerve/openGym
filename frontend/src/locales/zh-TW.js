@@ -1,4 +1,14 @@
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "已複製。現在貼到你與 Claude 的對話中。",
+  "Copy for Claude": "複製給 Claude",
+  "Paste from Claude": "從 Claude 貼上",
+  "Copy Claude’s answer and paste it here.": "複製 Claude 的回答並貼到這裡。",
+  "There is no workout in this text. Copy Claude’s whole answer.": "這段文字裡沒有訓練。請複製 Claude 的完整回答。",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "這個訓練還不適用。複製原因並傳給 Claude。",
+  "Copy the reason": "複製原因",
+  "Save as next workout": "存為下次訓練",
+  "Saved. It’s ready on the Workout tab.": "已儲存。已在「訓練」分頁準備好。",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "由社群中的某位使用者製作，而非教練。請在自己的能力範圍內訓練。",
   // --- Home: change today's plan in rotation mode (#1974) ---

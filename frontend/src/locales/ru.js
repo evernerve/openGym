@@ -1,5 +1,15 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Скопировано. Теперь вставьте в чат с Claude.",
+  "Copy for Claude": "Скопировать для Claude",
+  "Paste from Claude": "Вставить от Claude",
+  "Copy Claude’s answer and paste it here.": "Скопируйте ответ Claude и вставьте его сюда.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "В этом тексте нет тренировки. Скопируйте ответ Claude целиком.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Эта тренировка пока не подходит. Скопируйте причину и отправьте её Claude.",
+  "Copy the reason": "Скопировать причину",
+  "Save as next workout": "Сохранить как следующую тренировку",
+  "Saved. It’s ready on the Workout tab.": "Сохранено. Тренировка ждёт на вкладке «Тренировка».",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Это сделал кто-то из сообщества, а не тренер. Тренируйся в пределах своих возможностей.",
   // --- Home: change today's plan in rotation mode (#1974) ---

@@ -1,5 +1,15 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "คัดลอกแล้ว วางลงในแชตของคุณกับ Claude ได้เลย",
+  "Copy for Claude": "คัดลอกให้ Claude",
+  "Paste from Claude": "วางจาก Claude",
+  "Copy Claude’s answer and paste it here.": "คัดลอกคำตอบของ Claude แล้ววางที่นี่",
+  "There is no workout in this text. Copy Claude’s whole answer.": "ไม่มีการฝึกในข้อความนี้ คัดลอกคำตอบทั้งหมดของ Claude",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "การฝึกนี้ยังใช้ไม่ได้ คัดลอกเหตุผลแล้วส่งให้ Claude",
+  "Copy the reason": "คัดลอกเหตุผล",
+  "Save as next workout": "บันทึกเป็นการฝึกครั้งถัดไป",
+  "Saved. It’s ready on the Workout tab.": "บันทึกแล้ว พร้อมอยู่ในแท็บการฝึก",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "สร้างโดยคนในคอมมูนิตี้ ไม่ใช่โค้ช ฝึกให้อยู่ในขีดจำกัดของตัวเอง",
   // --- Home: change today's plan in rotation mode (#1974) ---

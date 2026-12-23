@@ -1,5 +1,15 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Kopierat. Klistra nu in det i din chatt med Claude.",
+  "Copy for Claude": "Kopiera till Claude",
+  "Paste from Claude": "Klistra in från Claude",
+  "Copy Claude’s answer and paste it here.": "Kopiera Claudes svar och klistra in det här.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Det finns inget pass i den här texten. Kopiera hela Claudes svar.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Passet stämmer inte än. Kopiera orsaken och skicka den till Claude.",
+  "Copy the reason": "Kopiera orsaken",
+  "Save as next workout": "Spara som nästa pass",
+  "Saved. It’s ready on the Workout tab.": "Sparat. Det ligger redo på fliken Pass.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Gjort av någon i communityn, inte av en tränare. Träna inom dina gränser.",
   // --- Home: change today's plan in rotation mode (#1974) ---

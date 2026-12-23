@@ -5,6 +5,7 @@
 //   S.sessionTargets = {
 //     [id]: {
 //       rid: 'routine id', d: 'YYYY-MM-DD',          // which routine, on which local day
+//       until?: 'YYYY-MM-DD',                         // good on every day from d to this one, until used
 //       unit: 'kg' | 'lb',                            // what the weights below are in (required)
 //       by?: 'Coach Ana',                             // who set it, shown on the workout
 //       ex: [{ id: 'exercise id', slot?: 0,           // slot: its position in the routine, for
@@ -41,11 +42,14 @@ export const TARGET_MAX_ROWS = 20
 const MAX_W = 2000
 const BY_MAX = 40
 
+/** Is target `x` good on day `d`: its own day, or any day of its window when it has an `until`. */
+const onDay = (x, d) => x.d === d || (typeof x.until === 'string' && ISO.test(x.until) && typeof x.d === 'string' && x.d <= d && d <= x.until)
+
 /** The targets for routine `rid` on day `d` not used yet, newest first, with their ids. */
 export function targetsFor(S, rid, d) {
   const all = isMap(S?.sessionTargets) ? S.sessionTargets : {}
   return Object.entries(all)
-    .filter(([, x]) => isMap(x) && x.rid === rid && x.d === d && !x.used && !x.off)
+    .filter(([, x]) => isMap(x) && x.rid === rid && onDay(x, d) && !x.used && !x.off)
     .map(([id, x]) => ({ ...x, id }))
     .sort((a, b) => (b._ts || 0) - (a._ts || 0))
 }

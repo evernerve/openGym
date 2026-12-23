@@ -18,6 +18,7 @@ import { queueOf, queueView } from '../lib/queue.ts'
 import { workoutsLeft } from '../lib/week-left.js'
 import { scheduleModeOf } from '../lib/rotation.js'
 import { Button } from '../components/ui.jsx'
+import { ClaudeRow } from '../components/ClaudeShare.jsx'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { newRoutine, PlanMenuButton, RoutineList } from './Plan.jsx'
 import { glyphOf } from '../lib/glyphs.js'
@@ -220,6 +221,8 @@ export default function Home() {
       </div>}
       <SeasonDeco spot="home-hero" />
     </div>
+
+    <ClaudeRow />
 
     {/* Christmas (lib/seasonal.js): the advent calendar's card, 1 to 24 December, from the theme's chunk. */}
     <SeasonDeco spot="home-advent" />

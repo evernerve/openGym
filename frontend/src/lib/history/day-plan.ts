@@ -49,6 +49,8 @@ export function effectiveRoutineIds(S: State, iso: ISODate, today: ISODate = tod
   // The planner's weekday pointers stay hidden on the queue's day even when it has no session for
   // it (every remaining one pinned to another day): those sessions have their days.
   const own = q || queueLiveOn(S, iso, today) ? weekday.filter(id => !S.queue!.ids.includes(id)) : weekday
+  // A next workout pasted from Claude (next-workout.ts) is the whole day: nothing rides along.
+  if (q && S.queue!.nextWorkout === true) return [q]
   return q ? [q, ...own] : own
 }
 /**

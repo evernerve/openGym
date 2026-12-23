@@ -1,5 +1,15 @@
 // Spanish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Copiado. Ahora pégalo en tu chat con Claude.",
+  "Copy for Claude": "Copiar para Claude",
+  "Paste from Claude": "Pegar de Claude",
+  "Copy Claude’s answer and paste it here.": "Copia la respuesta de Claude y pégala aquí.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "No hay ningún entreno en este texto. Copia la respuesta completa de Claude.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Este entreno aún no encaja. Copia el motivo y envíaselo a Claude.",
+  "Copy the reason": "Copiar el motivo",
+  "Save as next workout": "Guardar como próximo entreno",
+  "Saved. It’s ready on the Workout tab.": "Guardado. Lo tienes listo en la pestaña Entreno.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lo ha hecho alguien de la comunidad, no un entrenador. Entrena dentro de tus límites.",
   // --- Home: change today's plan in rotation mode (#1974) ---

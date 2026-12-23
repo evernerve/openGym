@@ -1,6 +1,16 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  // --- Copy for Claude, paste from Claude (components/ClaudeShare.jsx) ---
+  "Copied. Now paste it in your chat with Claude.": "Kopieret. Indsæt det nu i din chat med Claude.",
+  "Copy for Claude": "Kopiér til Claude",
+  "Paste from Claude": "Indsæt fra Claude",
+  "Copy Claude’s answer and paste it here.": "Kopiér Claudes svar, og indsæt det her.",
+  "There is no workout in this text. Copy Claude’s whole answer.": "Der er ingen træning i denne tekst. Kopiér hele Claudes svar.",
+  "This workout doesn’t fit yet. Copy the reason and send it to Claude.": "Træningen passer ikke endnu. Kopiér årsagen, og send den til Claude.",
+  "Copy the reason": "Kopiér årsagen",
+  "Save as next workout": "Gem som næste træning",
+  "Saved. It’s ready on the Workout tab.": "Gemt. Den ligger klar på fanen Træning.",
   // --- Community: someone else's routine or exercise says it is community-made (Discord 12-11) ---
   "Made by someone in the community, not by a coach. Train within your limits.": "Lavet af en fra fællesskabet, ikke af en træner. Træn inden for dine grænser.",
   // --- Home: change today's plan in rotation mode (#1974) ---
