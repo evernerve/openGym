@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { favIds, isFav, toggleFav, sortFavouritesFirst, sortYoursFirst, usageOf } from './favourites.js'
+import { favIds, isFav, toggleFav, sortFavouritesFirst, sortYoursFirst, usageOf, yoursAndRest } from './favourites.js'
 
 const ex = id => ({ id, n: id })
 
@@ -24,6 +24,15 @@ describe('favourites', () => {
     const list = ['a', 'b', 'c', 'd', 'e'].map(ex)
     const S = { favEx: ['d', 'b', 'zzz-not-listed'] }
     expect(sortFavouritesFirst(list, S).map(e => e.id)).toEqual(['b', 'd', 'a', 'c', 'e'])
+  })
+
+  it('sets what is yours apart: favourites, then the most used, then your own unused ones', () => {
+    const list = ['own', 'a', 'b', 'c', 'd'].map(ex)
+    const S = { favEx: ['d'], customEx: [{ id: 'own' }], routines: [{ ex: [{ id: 'a' }, { id: 'c' }] }], workouts: [{ entries: [{ id: 'c' }, { id: 'd' }] }] }
+    const { yours, rest } = yoursAndRest(list, S)
+    expect(yours.map(e => e.id)).toEqual(['d', 'c', 'a', 'own'])
+    expect(rest.map(e => e.id)).toEqual(['b'])
+    expect(yoursAndRest(list, {})).toEqual({ yours: [], rest: list })
   })
 
   it('returns the very same list when there are no favourites', () => {

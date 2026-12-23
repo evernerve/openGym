@@ -14,6 +14,7 @@ import { currentDbLoad, historyAs, volumeFactor, workoutAs } from './dumbbells.t
 //            that is the thing improving
 //   time   — the longest completed hold, in seconds (metric 'sec')
 //   cardio — the minutes logged that session (metric 'min')
+// Two more curves come with rep work: the session's volume and its most reps in one set.
 // The mode is the one the exercise was logged in most recently; a session logged in another
 // mode still appears in the list (its sets are labelled by their own target) but gets no point
 // and no value, so the curve never mixes seconds with kilos.
@@ -51,7 +52,7 @@ export function exerciseHistory(S, exId, { limit = HISTORY_SESSIONS } = {}) {
   })
   logged.sort((a, b) => workoutAt(a.w) - workoutAt(b.w))
 
-  const empty = { mode: modeOf({ id: exId }), metric: 'weight', best: 0, prId: null, total: 0, sessions: [], points: [], e1rmPoints: [] }
+  const empty = { mode: modeOf({ id: exId }), metric: 'weight', best: 0, prId: null, total: 0, sessions: [], points: [], e1rmPoints: [], volumePoints: [], repPoints: [] }
   if (!logged.length) return empty
 
   const mode = logged[logged.length - 1].mode
@@ -66,7 +67,7 @@ export function exerciseHistory(S, exId, { limit = HISTORY_SESSIONS } = {}) {
   }
 
   let best = 0, prId = null
-  const sessions = [], points = [], e1rmPoints = []
+  const sessions = [], points = [], e1rmPoints = [], volumePoints = [], repPoints = []
   logged.forEach(({ w, en, mode: m, rows, warm }) => {
     const same = m === mode
     const value = same ? valueOf({ en, rows }) : null
@@ -77,9 +78,14 @@ export function exerciseHistory(S, exId, { limit = HISTORY_SESSIONS } = {}) {
     if (value != null && (metric === 'weight' ? beatsWeight(exId, value, best) : value > best)) { best = value; prId = w.id }
     if (value != null && value > 0) points.push({ t, d: w.d, y: value, e1rm })
     if (e1rm != null) e1rmPoints.push({ t, d: w.d, y: e1rm })
+    const volume = m === 'reps' ? entryVolume(warm.length ? [...warm, ...rows] : rows, en) : null
+    if (volume > 0) volumePoints.push({ t, d: w.d, y: volume })
+    // The most reps in one set of the session, whatever was on the bar.
+    const reps = m === 'reps' ? Math.max(0, ...rows.map(completedRepsOf)) : 0
+    if (reps > 0) repPoints.push({ t, d: w.d, y: reps })
     sessions.push({
       id: w.id, d: w.d, t, mode: m, target: en.target || null, sets: rows, value, e1rm,
-      volume: m === 'reps' ? entryVolume(warm.length ? [...warm, ...rows] : rows, en) : null,
+      volume,
     })
   })
   // The "first reached" rule only holds for records above zero: a bodyweight session with
@@ -89,7 +95,7 @@ export function exerciseHistory(S, exId, { limit = HISTORY_SESSIONS } = {}) {
   return {
     mode, metric, best, prId, total: sessions.length,
     sessions: sessions.slice(-limit).reverse().map(s => ({ ...s, pr: s.id === prId })),
-    points, e1rmPoints,
+    points, e1rmPoints, volumePoints, repPoints,
   }
 }
 

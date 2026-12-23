@@ -23,7 +23,7 @@ vi.mock('../store/useStore.js', () => {
   return { useStore }
 })
 vi.mock('react-router-dom', () => ({ useNavigate: () => () => {} }))
-vi.mock('../sheets.jsx', () => ({ exerciseDetailSheet: vi.fn(), addToRoutineSheet: vi.fn(), customExSheet: vi.fn() }))
+vi.mock('../sheets.jsx', () => ({ exerciseDetailSheet: vi.fn(), addToRoutineSheet: vi.fn(), customExSheet: vi.fn(), menuSheet: vi.fn() }))
 
 const mounted = []
 function render() {
@@ -161,6 +161,32 @@ describe('Library header count', () => {
     const narrow = cssSource.match(/@media \(max-width:360px\)\{\.hdr\.lib-hdr>\.sub\.lib-count\{([^}]*)\}\}/)?.[1] || ''
     expect(narrow).toContain('white-space:normal')
     expect(narrow).toContain('overflow:visible')
+  })
+})
+
+describe('Library, yours first', () => {
+  const logged = id => ({ id: 'w-' + id, d: '2026-11-01', entries: [{ id, sets: [] }] })
+  it('groups favourites, then what you use the most, above the rest', () => {
+    const [a, b, c] = [EXDB[40], EXDB[60], EXDB[80]]
+    mocks.S.favEx = [c.id]
+    mocks.S.workouts = [logged(a.id), logged(b.id), { ...logged(b.id), id: 'w2' }]
+    const host = render()
+    expect([...host.querySelectorAll('.lib-group')].map(h => h.textContent)).toEqual(['Your exercises', 'All exercises'])
+    expect(names(host).slice(0, 4)).toEqual([c.n, b.n, a.n, EXDB[0].n])
+  })
+  it('has no headings for a new profile or during a search', () => {
+    expect(render().querySelector('.lib-group')).toBeNull()
+    mocks.S.favEx = [EXDB[3].id]
+    const host = render()
+    const input = host.querySelector('.search input')
+    act(() => { Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(input, 'press'); input.dispatchEvent(new Event('input', { bubbles: true })) })
+    expect(host.querySelector('.lib-group')).toBeNull()
+  })
+  it('keeps By muscle and Ladders in the ⋯ menu', async () => {
+    const { menuSheet } = await import('../sheets.jsx')
+    const host = render()
+    act(() => host.querySelector('[data-lib-menu]').click())
+    expect(menuSheet.mock.calls.at(-1)[0].items.map(i => i.label)).toEqual(['By muscle', 'Ladders'])
   })
 })
 

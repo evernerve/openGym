@@ -23,6 +23,10 @@ function renderTop() {
   return host
 }
 
+const tab = (host, name) => act(() => { [...host.querySelectorAll('.expage-tabs button')].find(b => b.textContent === name).click() })
+const charts = host => [...host.querySelectorAll('.expage-chart')].map(c => c.dataset.chart)
+const chart = (host, key) => host.querySelector(`.expage-chart[data-chart="${key}"]`)
+const bestOf = (host, key) => Number(chart(host, key).textContent.match(/Best:\s*([\d.]+) % BW/)?.[1])
 const EX = Object.keys(EXIDX).find(id => (EXIDX[id].bp || '') !== 'cardio' && !EXIDX[id].custom)
 const DAY = 86400000
 const T0 = Date.UTC(2026, 2, 2, 9)
@@ -43,7 +47,7 @@ afterEach(() => {
   act(() => { mounted.splice(0).forEach(root => root.unmount()) })
 })
 
-describe('exercise history sheet', () => {
+describe('exercise page: History, Charts and Records', () => {
   it('shows an empty state instead of a chart when nothing was logged', () => {
     exerciseHistorySheet(EX)
     const host = renderTop()
@@ -67,9 +71,12 @@ describe('exercise history sheet', () => {
     expect(rows[2].textContent).toContain('Volume 600 kg')
     // the record was set in the middle session and only that one carries the badge
     expect(rows.map(r => !!r.querySelector('.pr'))).toEqual([false, true, false])
-    expect(host.querySelector('.chart svg')).toBeTruthy()
-    expect(host.textContent).toContain('Best:')
-    expect(host.textContent).toContain('70 kg')
+    expect(rows[1].textContent).toContain('70 kg')
+    tab(host, 'Charts')
+    expect(charts(host)).toEqual(['e1rm', 'top', 'volume', 'reps'])
+    expect(chart(host, 'top').querySelector('.chart svg')).toBeTruthy()
+    expect(chart(host, 'top').textContent).toContain('Best: 70 kg')
+    expect(chart(host, 'volume').textContent).toContain('Best: 600 kg')
   })
 
   it('marks each session with a set record, including more reps at the same load', () => {
@@ -105,29 +112,29 @@ describe('exercise history sheet', () => {
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [session(0, [{ w: 60, r: 5, done: true }]), session(2, [{ w: 70, r: 5, done: true }])] } }))
     exerciseHistorySheet(EX)
     const none = renderTop()
-    expect([...none.querySelectorAll('.seg button')].map(b => b.textContent)).not.toContain('Bodyweight')
+    tab(none, 'Charts')
+    expect(charts(none)).not.toContain('bodyweight')
 
     useUI.setState({ sheets: [] })
     useStore.setState(s => ({ S: { ...s.S, workouts: [rel(0, 60, 80), rel(2, 80, 80)] } }))
     exerciseHistorySheet(EX)
     const host = renderTop()
-    const btn = [...host.querySelectorAll('.seg button')].find(b => b.textContent === 'Bodyweight')
-    expect(btn).toBeTruthy()
-    act(() => { btn.click() })
-    expect(host.textContent).toMatch(/Best:\s*\d+(\.\d+)? % BW/)
+    tab(host, 'Charts')
+    expect(bestOf(host, 'bodyweight')).toBeGreaterThan(0)
     expect(host.textContent).toContain('Estimated 1RM as a share of body weight, per workout')
   })
 
-  it('gives a bare bodyweight exercise a Max reps / Bodyweight toggle, counting body weight as the load', () => {
+  it('gives a bare bodyweight exercise a Max reps and a Bodyweight curve, counting body weight as the load', () => {
     const bare = (i, r) => ({ ...session(i, [{ w: 0, r, done: true }]), bw: 80,
       entries: [{ id: EX, target: { mode: 'reps', bodyweight: true }, sets: [{ w: 0, r, done: true }] }] })
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [bare(0, 5), bare(2, 10)] } }))
     exerciseHistorySheet(EX)
     const host = renderTop()
-    expect([...host.querySelectorAll('.seg button')].map(b => b.textContent)).toEqual(['Max reps', 'Bodyweight'])
-    act(() => { [...host.querySelectorAll('.seg button')].find(b => b.textContent === 'Bodyweight').click() })
+    tab(host, 'Charts')
+    expect(charts(host)).toEqual(['top', 'bodyweight'])
+    expect(chart(host, 'top').querySelector('h4').textContent).toBe('Max reps')
     // 80 kg moved for 10 reps estimates above body weight, so the best is over 100 % BW.
-    const best = Number(host.textContent.match(/Best:\s*([\d.]+) % BW/)?.[1])
+    const best = bestOf(host, 'bodyweight')
     expect(best).toBeGreaterThan(100)
   })
 
@@ -137,8 +144,8 @@ describe('exercise history sheet', () => {
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [at(0, 30), at(2, 10)] } }))
     exerciseHistorySheet(AS)
     const host = renderTop()
-    act(() => { [...host.querySelectorAll('.seg button')].find(b => b.textContent === 'Bodyweight').click() })
-    const best = Number(host.textContent.match(/Best:\s*([\d.]+) % BW/)?.[1])
+    tab(host, 'Charts')
+    const best = bestOf(host, 'bodyweight')
     // The heaviest set, not an extrapolated 1RM: 70 of 80 kg is 87.5 %, so it can never pass 100.
     expect(best).toBeCloseTo(87.5, 1)
     expect(host.textContent).toContain('Heaviest set as a share of body weight, per workout')
@@ -150,27 +157,45 @@ describe('exercise history sheet', () => {
     useStore.setState(s => ({ S: { ...s.S, bodyweight: [], workouts: [high(0, 100), high(2, 120)] } }))
     exerciseHistorySheet(EX)
     const host = renderTop()
-    expect([...host.querySelectorAll('.seg button')].map(b => b.textContent)).toEqual(['Top set', 'Bodyweight'])
-    act(() => { [...host.querySelectorAll('.seg button')].find(b => b.textContent === 'Bodyweight').click() })
-    expect(Number(host.textContent.match(/Best:\s*([\d.]+) % BW/)?.[1])).toBeCloseTo(150, 1)
+    tab(host, 'Charts')
+    expect(charts(host)).toEqual(['top', 'volume', 'reps', 'bodyweight'])
+    expect(bestOf(host, 'bodyweight')).toBeCloseTo(150, 1)
     expect(host.textContent).toContain('Heaviest set as a share of body weight, per workout')
   })
 
-  it('is reachable from the exercise detail sheet once there is history', () => {
-    exerciseDetailSheet(EXIDX[EX])
-    const before = renderTop()
-    expect([...before.querySelectorAll('button')].some(b => b.textContent === 'History')).toBe(false)
-
-    useStore.setState(s => ({ S: { ...s.S, workouts: [session(0, [{ w: 60, r: 5, done: true }])] } }))
-    useUI.setState({ sheets: [] })
+  it('is one tap from About on the same page, and says so when nothing is logged', () => {
     exerciseDetailSheet(EXIDX[EX])
     const host = renderTop()
-    const btn = [...host.querySelectorAll('button')].find(b => b.textContent === 'History')
-    expect(btn).toBeTruthy()
-    act(() => { btn.click() })
-    expect(useUI.getState().sheets).toHaveLength(2)
-    const top = renderTop()
-    expect(top.querySelectorAll('.list .item')).toHaveLength(1)
+    expect(host.querySelector('.expage-tabs .on').textContent).toBe('About')
+    tab(host, 'History')
+    expect(host.textContent).toContain('No sessions logged yet')
+    act(() => useStore.setState(s => ({ S: { ...s.S, workouts: [session(0, [{ w: 60, r: 5, done: true }])] } })))
+    expect(host.querySelectorAll('.list .item')).toHaveLength(1)
+    expect(useUI.getState().sheets).toHaveLength(1)
+  })
+
+  it('shows ten sessions, and more on a tap', () => {
+    useStore.setState(s => ({ S: { ...s.S, workouts: Array.from({ length: 14 }, (_, i) => session(i, [{ w: 60, r: 5, done: true }])) } }))
+    exerciseHistorySheet(EX)
+    const host = renderTop()
+    expect(host.querySelectorAll('.list .item')).toHaveLength(10)
+    act(() => { [...host.querySelectorAll('button')].find(b => b.textContent === 'Show more').click() })
+    expect(host.querySelectorAll('.list .item')).toHaveLength(14)
+    expect([...host.querySelectorAll('button')].some(b => b.textContent === 'Show more')).toBe(false)
+  })
+
+  it('Records names each best with the day it was set', () => {
+    useStore.setState(s => ({ S: { ...s.S, workouts: [
+      session(0, [{ w: 60, r: 10, done: true }]), session(2, [{ w: 80, r: 3, done: true }]), session(4, [{ w: 80, r: 3, done: true }]),
+    ] } }))
+    exerciseHistorySheet(EX)
+    const host = renderTop()
+    tab(host, 'Records')
+    const rec = k => host.querySelector(`[data-record="${k}"]`).textContent
+    expect(rec('top')).toMatch(/80 kg$/)
+    expect(rec('volume')).toMatch(/600 kg$/)
+    expect(rec('reps')).toMatch(/10 reps$/)
+    expect(rec('e1rm')).toContain('kg')
   })
 
   it('shows the rep-record table with what the best e1RM says is possible, and trophies on record sets', () => {
@@ -180,6 +205,8 @@ describe('exercise history sheet', () => {
     ] } }))
     exerciseHistorySheet(EX)
     const host = renderTop()
+    const marks = host.querySelectorAll('.list .setrec-mark')
+    tab(host, 'Records')
     const rows = [...host.querySelectorAll('.reptable tbody tr')]
     expect(rows).toHaveLength(12)
     expect(rows[0].querySelector('th').textContent).toBe('1')
@@ -188,7 +215,6 @@ describe('exercise history sheet', () => {
     // 11 reps: nothing done, but 70 × 5 says possible.
     expect(rows[10].textContent).toMatch(/11 × [\d.]+ kg/)
     // The newer session beat the older one's load: its first set wears the trophy.
-    const marks = host.querySelectorAll('.list .setrec-mark')
     expect(marks.length).toBeGreaterThan(0)
     expect(marks[0].getAttribute('aria-label')).toContain('Heaviest yet')
   })

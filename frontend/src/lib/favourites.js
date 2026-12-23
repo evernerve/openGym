@@ -41,6 +41,18 @@ export function sortYoursFirst(list, S, usage) {
   return [0, 1, 2].flatMap(g => list.filter(e => group(e) === g))
 }
 
+/**
+ * The Exercises tab while browsing: what is yours (favourites, then the exercises you log or plan or
+ * made yourself, the most used first) apart from the rest of the catalogue, which keeps its order.
+ */
+export function yoursAndRest(list, S, usage = usageOf(S)) {
+  const fav = new Set(favIds(S))
+  const own = new Set((S?.customEx || []).map(c => c?.id))
+  const mine = e => fav.has(e.id) || own.has(e.id) || usage[e.id] > 0
+  const used = list.filter(e => mine(e) && !fav.has(e.id)).sort((a, b) => (usage[b.id] || 0) - (usage[a.id] || 0))
+  return { yours: [...list.filter(e => fav.has(e.id)), ...used], rest: list.filter(e => !mine(e)) }
+}
+
 /** How often each exercise sits in a routine or a logged workout: id -> count. */
 export function usageOf(S) {
   const u = {}

@@ -20,20 +20,18 @@ import { withDayApart } from './lib/day-sessions.js'
 import { isoRun, ltrRun } from './lib/bidi.js'
 import { workoutKcal } from './lib/active-energy.js'
 import { fmtDate, fmtClock, fmtDateRange, fmtNum, cleanNum, fmtPlate, exerciseNameText, fmtVol, fmtWeight, fmtDur, durPart, todayISO, isoOf, uid, exCount, routineCount, setsWorkCount, DAYN, DAYS, weekOrder, weekStartOf, weekKey, weekDayOffset, MONTHS_LONG, ACCENTS, fmtAgo, fmtDaysAgo, capFirst } from './lib/format.ts'
-import { fmtSec, lastEntryFor, bestWeightFor, bestWeightForEntry, buildSets, effectiveRoutineIds, dayOverridden, workoutDay, workoutVolume, bandCountOf, sessionVolume, countsWarmups, setsDone, setsDoneActive, setUnitsTotal, lastBW, sessionSections, setLabel, defaultConfig, pickedExerciseConfig, cleanupSg, modeOf, effortOf, EFFORT, capEffort, stepEffort, isBw, isPerSide, sideReps, workSetsDone, applyIntensifierPlan, MAX_PLANNED_WARMUPS, NOTE_MAX, exLine, fmtMetres } from './lib/history.ts'
+import { fmtSec, bestWeightForEntry, buildSets, effectiveRoutineIds, dayOverridden, workoutDay, workoutVolume, bandCountOf, sessionVolume, countsWarmups, setsDone, setsDoneActive, setUnitsTotal, lastBW, sessionSections, setLabel, defaultConfig, pickedExerciseConfig, cleanupSg, modeOf, effortOf, EFFORT, capEffort, stepEffort, isBw, isPerSide, sideReps, workSetsDone, applyIntensifierPlan, MAX_PLANNED_WARMUPS, NOTE_MAX, exLine, fmtMetres } from './lib/history.ts'
 import { usesBar, hasBarOverride, isNoBar, barTypeWeight, ownBarDefault, barPicks, withBarDefault, withStandardBars, defaultBarWeight, BAR_TYPES } from './lib/bar.ts'
 import { plateSizesFor, isPlateSize, isStandardPlate, withoutPlateSize, DEFAULT_PAIRS, pairsOf, ownsPlates, withPlatePairs, withStandardPlates, withLoadKind, loadKindFor, baseWeightFor, dropGrid } from './lib/plates.ts'
 import { toScale, rirOf, EFFORT_PRESETS, effortColor } from './lib/effort.ts'
 import { beep, vibrate } from './lib/sound.js'
-import { t, tn, dateLocale, instrFor, instrTranslated, descFor, exerciseNameFor, exerciseNameClass, getLang, useLang } from './lib/i18n.js'
+import { t, tn, dateLocale, descFor, exerciseNameFor, exerciseNameClass } from './lib/i18n.js'
 import { nameIn, said } from './lib/a11y-name.js'
 import { nav, closeThenNav, navToWorkout } from './lib/nav.js'
 import { buildStarterPlan, starterPlanDays, starterPlanOptions, AWAY_PLANS } from './lib/starter.js'
-import OwnExerciseMedia from './components/OwnExerciseMedia.jsx'
 import Media, { Thumb } from './components/Media.jsx'
 import CustomMediaField from './components/CustomMediaField.jsx'
 import WorkoutMediaSection, { workoutMediaCount } from './components/WorkoutMedia.jsx'
-import { FormVideosSection } from './components/SetVideo.jsx'
 import { workoutSetVideos } from './lib/set-videos.js'
 import { mediaOf, normalizeMediaRef, cleanUrl, workoutMediaOf } from './lib/media-refs.js'
 import { syncMedia } from './lib/media-sync.js'
@@ -47,16 +45,15 @@ import { freeSwapConfig } from './lib/swap-plan.ts'
 import { replaceSlotExercise } from './lib/routines.ts'
 import KitChips from './components/KitChips.jsx'
 import { normalizeAliases } from './lib/exercise-aliases.js'
-import ExerciseAliasesEditor, { ExerciseAliasesField, ExerciseAliasesLink } from './components/ExerciseAliases.jsx'
 import { SG_NAME_MAX } from './lib/superset-meta.js'
 import { cleanCircuit, defaultCircuit, RUNWALK, RUNWALK_WARM, applyProgramAdvances, withoutAdvances } from './lib/circuit.js'
 import { modeName, MODE_HINT } from './lib/circuit-copy.js'
 import { REST_MAX, fmtRest, restWheelValue, fmtDuration } from './lib/duration.js'
 import Icon from './components/Icon.jsx'
-import CommunityBits from './components/CommunityBits.jsx'
+import ExercisePage from './components/ExercisePage.jsx'
+import { ExerciseAliasesField, ExerciseAliasesLink } from './components/ExerciseAliases.jsx'
 import './views/Community.css'
 import { SeasonDeco } from './components/Seasonal.jsx'
-import { useNfcSupported, nfcExerciseSheet } from './components/Nfc.jsx'
 import { usesBands, withBandEx, setBandsOf, toggleSetBand, bandText, bandsOf } from './lib/bands.js'
 import { BandChips } from './components/Bands.jsx'
 import { Button, Slider, Switch, Segmented, SelectRow, Row, TextField, NumberField, MultiSelectRow, Check, openSelectSheet } from './components/ui.jsx'
@@ -69,7 +66,7 @@ import { sameMuscleFirst, swapMuscleOf } from './lib/similar-exercises.js'
 import { suggestedSubstitutes, relatedSubstitutes } from './lib/exercise-substitutes.js'
 import { backupSuggestions } from './lib/backup-suggestions.js'
 import { refusalsFor, markUsed } from './lib/session-targets.js'
-import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX, placesOf, onlyPlace } from './lib/gym-split.js'
+import { isGymSplit, brandAt, withExGym, currentGymId, cleanBrand, BRAND_MAX } from './lib/gym-split.js'
 import { exerciseMuscleSnapshot, loadOfWorkouts, rankOf, MUSCLES, MUSCLE_NAME, muscleWeightsOf, muscleGroupsOf, hasExplicitMuscleMetadata, inMuscleOrder, canonicalMuscle, MUSCLE_MODEL } from './lib/muscles.ts'
 import { mergeImport, importHasWeighIn, measurementImportPlan } from './lib/import-csv.js'
 import { addWeighIn, editWeighIn, removeWeighIn, restoreWeighIn, readingsOf, readingTime, allReadings, defaultTimeFor, cleanTime, timeOf, dailyModeOf, weighInSource, readingAt, DEFAULT_TIME } from './lib/weigh-ins.js'
@@ -80,15 +77,12 @@ import ImportChoices, { freshChoices, choicesChanged } from './components/Import
 import { buildPlanBundle, buildProgrammeBundle, parsePlan, mergePlan } from './lib/plan-share.js'
 import PrintPlanSheet from './components/PrintPlanSheet.jsx'
 import { printWorkout } from './lib/report-print.js'
-import { estimate1RM, best1RM, is1RMRecord, REP_CAP, formulaOf, FORMULA_NAMES } from './lib/onerm.ts'
+import { best1RM, is1RMRecord, formulaOf } from './lib/onerm.ts'
 import { setTrendOn, setTrendsFor, lastTimeBefore, trendGlyph, trendLabel } from './lib/set-trend.js'
 import { mergeExercise, undoMerge, mergePreview, mergeBlocked } from './lib/exercise-merge.js'
 import { setNoteOf, withSetNote, SET_NOTE_MAX } from './lib/set-notes.js'
 import { setTagOf, setTagName } from './lib/set-tags.js'
-import { StrengthLevelBlock } from './components/StrengthLevel.jsx'
-import { exerciseHistory } from './lib/exercise-history.js'
-import { relativeSeries } from './lib/relative-strength.js'
-import { isBellEx, dbLoadOf, dbLoadFor, withDbLoad, entryDbLoad, currentDbLoad, isOneArm, isGoblet, dumbbellsOf, ownsDumbbells, withDumbbells, ownsNoDumbbells, withNoDumbbells, presetWeights, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList, ownedWeightsFor, stepOwned } from './lib/dumbbells.ts'
+import { isBellEx, dbLoadOf, dbLoadFor, entryDbLoad, isOneArm, isGoblet, dumbbellsOf, ownsDumbbells, withDumbbells, ownsNoDumbbells, withNoDumbbells, presetWeights, cleanWeights, canHaveStack, stackOf, withStack, stackFromStep, stackCountTo, parseWeightList, ownedWeightsFor, stepOwned } from './lib/dumbbells.ts'
 import { nextStep } from './lib/weight-step.js'
 import { mergeSlotEdit } from './lib/slot-edit.ts'
 import { policyFor, profileRule, defaultIncrement, weightIncrement, POLICIES_FOR, POLICY_NAME, POLICY_DESC, MAX_BW_SETS, MAX_TRIPLE_SETS, DENSITY_FLOOR, dupReps } from './lib/progression.ts'
@@ -102,7 +96,7 @@ import { loadHealth, healthCaps } from './lib/health-sync.js'
 import { vitalsReadable } from './lib/health-caps.ts'
 import { speedUnitOf, toSpeed, fromSpeed } from './lib/speed.js'
 import { clampIncline, inclineFits, INCLINE_MAX, INCLINE_STEP, clampLevel, levelFits, LEVEL_MAX } from './lib/incline.js'
-import { savedEntryRecords, repRecordTable, liveRecordsOn } from './lib/set-records.js'
+import { savedEntryRecords, liveRecordsOn } from './lib/set-records.js'
 import { RecordBadge } from './components/SetRecord.jsx'
 import { sessionPrs, buildCompletedWorkout, sessionEnd, deviceZone } from './lib/finish-workout.ts'
 import { reopenRecord, saveReopen, readReopen, canReopen, applyReopen } from './lib/forgotten-workout.js'
@@ -113,8 +107,6 @@ import { entryTimes } from './lib/exercise-time.js'
 import { saveSessionAsRoutine, routineFromSession, routineAdditions, addToRoutine, slotFromEntry } from './lib/session-routines.js'
 import { routineOffers, applyRoutineOffer, offersMoreThanAdditions } from './lib/routine-update.ts'
 import { shareRoutineSheet } from './components/RoutineShare.jsx'
-import { youtubeSearchUrl } from './lib/youtube.js'
-import { openExternal } from './components/CustomMedia.jsx'
 import { repeatSessionEntries } from './lib/session-repeat.js'
 import { swapActiveExercise } from './lib/active-exercise-swap.js'
 import WarmupConfig from './components/WarmupConfig.jsx'
@@ -1007,7 +999,7 @@ export const goalSheet = () => ui().openSheet(close => <GoalSheet close={close} 
 // and 10 at the other. Per exercise, not per plan, so it writes straight to S.exGym like the
 // weight unit below. Only with gyms set up (Settings → Equipment): without one there is nothing
 // to split by. The brand is for the gym the numbers are read for now (the running session's).
-function GymSplitRow({ ex }) {
+export function GymSplitRow({ ex }) {
   const st = useStore(s => s.S)
   const gyms = gymsOf(st)
   const gymId = currentGymId(st)
@@ -1047,7 +1039,7 @@ function GymSplitRow({ ex }) {
 // An exercise's own weight unit (#657, lib/ex-unit.js): lb dumbbells next to kg plates. Per
 // exercise, not per plan, so it writes straight to S.exUnit like the plate loading below it.
 // `onChange` hears the old and the new state's unit, for a sheet that holds numbers in it.
-function ExUnitRow({ ex, onChange }) {
+export function ExUnitRow({ ex, onChange }) {
   const st = useStore(s => s.S)
   const pin = exUnitPin(st, ex.id)
   const set = v => {
@@ -1084,7 +1076,7 @@ function ExUnitRow({ ex, onChange }) {
 // exercise into "added weight", i.e. a single stack) — the default kind is derived from the
 // same thing the workout screen derives it from, so what the editor shows as chosen is what
 // the rows do. Without one, the equipment alone decides.
-function BarWeightEditor({ ex, cfg, extra }) {
+export function BarWeightEditor({ ex, cfg, extra }) {
   // In the exercise's own unit (#657): a pinned barbell's bar is 45 lb on a kg profile.
   const st = exView(useStore(s => s.S), ex.id)
   const bar = usesBar(ex)
@@ -1168,7 +1160,7 @@ function BarWeightEditor({ ex, cfg, extra }) {
 // default, how every set before this was counted), one bell, or both together. `value` is the
 // meaning in force and `onChange` stores a pick; the caller decides where (the routine's slot or
 // the exercise's own default). The line under it says what the pick does to the numbers.
-function DbLoadPicker({ ex, cfg, value, onChange }) {
+export function DbLoadPicker({ ex, cfg, value, onChange }) {
   const one = isOneArm({ ...(cfg || {}), id: ex.id })
   const goblet = isGoblet({ id: ex.id })
   return <>
@@ -1214,7 +1206,7 @@ function WeightListPaste({ unit, onAdd }) {
 // selects, for this exercise everywhere. With a list, progression, deloads, warm-ups, drops and the
 // + and − buttons land on these instead of on the increment, like the dumbbell list (#376). Tap a
 // weight to take it off, the field adds one, and the quick fill writes an even stack to edit from.
-function StackEditor({ ex }) {
+export function StackEditor({ ex }) {
   // Listed in the exercise's own unit (#657), and kept in it: the stack carries its unit.
   const st = exView(useStore(s => s.S), ex.id)
   const unit = st.unit === 'lb' ? 'lb' : 'kg'
@@ -1471,36 +1463,6 @@ function BarDefaultsSheet({ close }) {
 export const barDefaultsSheet = () => ui().openSheet(close => <BarDefaultsSheet close={close} />)
 
 /* ============================ exercise detail ============================ */
-// Estimated 1RM for one exercise (issue #18): what the log already implies, plus a calculator
-// for a set you have not done — so the number is reachable before there is any history.
-function OneRM({ ex }) {
-  const st = exView(useStore(s => s.S), ex.id)
-  const best = best1RM(st, ex.id)
-  const [w, setW] = useState(best ? best.w : (st.exWeights[ex.id] || {}).w || 20)
-  const [r, setR] = useState(best ? best.r : 5)
-  const est = estimate1RM(w, r, formulaOf(st))
-  return <>
-    <h4 className="sec">{t('Estimated 1RM')}</h4>
-    {best && <div className="small" style={{ marginBottom: 8 }}>
-      {t('From your log:')} <b className="accent">{fmtNum(best.est)} {st.unit}</b>
-      <span className="dim"> · {t('{0} × {1} on {2}', fmtWeight(best.w, st.unit), best.r, fmtDate(best.d, true))}</span>
-    </div>}
-    <div className="row cfgrow" style={{ marginBottom: 10 }}>
-      <Stepper label={t('Weight ({0})', st.unit)} of={t('Estimated 1RM')} value={w} step={2.5} onChange={setW} />
-      <Stepper label={t('Reps')} of={t('Estimated 1RM')} value={r} step={1} decimal={false} onChange={setR} />
-    </div>
-    <div className="row between" style={{ marginBottom: 4 }}>
-      <span className="muted small">{t('Estimate')}</span>
-      <b className="accent" style={{ fontSize: 'var(--fs-title3)' }}>{est === null ? '–' : fmtNum(est) + ' ' + st.unit}</b>
-    </div>
-    <div className="small dim">{est === null
-      ? t('Enter a weight and 1–{0} reps. Beyond that it’s basically guesswork.', REP_CAP)
-      : formulaOf(st) === 'weighted'
-        ? t('A blend of seven formulas: calculated from one set, not a tested max.')
-        : t('{0} formula: calculated from one set, not a tested max.', FORMULA_NAMES[formulaOf(st)])}</div>
-  </>
-}
-
 // A muscle the catalogue credits with nothing (a bench press's biceps, #359) is not one it trains,
 // so it is not shown as a tag either; "By muscle" already leaves the exercise out.
 const trainedBy = ex => {
@@ -1574,7 +1536,7 @@ export function detailTags(ex) {
 
 // The star beside an exercise's name: the detail sheet and the sheet a picked exercise opens in
 // (adding one mid-workout, #1006), so a favourite can be made right where you meet the exercise.
-function FavButton({ id }) {
+export function FavButton({ id }) {
   const fav = useStore(s => isFav(s.S, id))
   const flipFav = () => {
     let on = false
@@ -1587,106 +1549,10 @@ function FavButton({ id }) {
   </button>
 }
 
-function ExerciseDetail({ ex, close }) {
-  useLang() // the description and steps arrive in their own chunk the first time a sheet asks
-  // The best and last time in the exercise's own weight unit (#657).
-  const st = exView(useStore(s => s.S), ex.id)
-  const last = lastEntryFor(st, ex.id)
-  const best = bestWeightFor(st, ex.id, currentDbLoad(st, ex.id))
-  const nfcOK = useNfcSupported()
-  // Merge into… is offered for your own exercise, or a catalogue one with something logged or
-  // planned to move.
-  const canMerge = !ex.missing && (isCustomEx(ex) || (() => { const p = mergePreview(st, ex.id, null); return p.workouts + p.routines > 0 })())
-  const [showOther, setShowOther] = useState(false)
-  return <>
-    <div className="row between" style={{ gap: 8, alignItems: 'flex-start' }}>
-      <h3 className={'exdetail-name ' + exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
-      <FavButton id={ex.id} />
-    </div>
-    <Media ex={ex} />
-    <div className="row" style={{ gap: 6, flexWrap: 'wrap', margin: '10px 0' }}>
-      {detailTags(ex).map(tg => {
-        if (tg.other) {
-          if (!showOther) {
-            return <button key={tg.key} type="button" className="tag" onClick={() => setShowOther(true)}>{tg.label}</button>
-          }
-          return [
-            ...tg.other.map((m, i) => <span key={tg.key + '-o-' + i} className="tag dim">{m.label} {m.pct}</span>),
-            <button key={tg.key + '-close'} type="button" className="tag" onClick={() => setShowOther(false)} aria-label={t('Close')}>×</button>,
-          ]
-        }
-        return <span key={tg.key} className={'tag' + (tg.acc ? ' acc' : '')}>{tg.icon && <Icon name={tg.icon} />}{tg.label}</span>
-      })}
-    </div>
-    <ExerciseAliasesEditor key={ex.id} ex={ex} />
-    {/* Your own photo or video on a built-in exercise (#259, #534): shown instead of the animation
-        or beside it, private to your account (components/OwnExerciseMedia.jsx). */}
-    <OwnExerciseMedia ex={ex} />
-    {descFor(ex) && <div className="exnote">{descFor(ex)}</div>}
-    {/* One line of text that wraps as a sentence: as a flex row, the last session became a
-        separate column beside "Best: 105 kg" once it wrapped (design review 1.4.5). */}
-    {best > 0 && <div className="small ex-best"><Icon name="trophy" style={{ fontSize: 14, color: 'var(--gold-ink)' }} />{t('Best:')} <b className="accent" style={{ whiteSpace: 'nowrap' }}>{fmtWeight(best, st.unit)}</b>{last ? <span className="muted">{` · ${t('last')} ${fmtDate(last.d)}: ${last.sets.map(s => setLabel(ex.id, s, last.target, speedUnitOf(st))).join(', ')}`}</span> : ''}</div>}
-    <Button variant="primary" icon="plus" style={{ margin: '10px 0 4px' }} onClick={() => addToRoutineSheet(ex)}>{t('Add to my plan')}</Button>
-    {last && <Button icon="history" style={{ marginTop: 4 }} onClick={() => exerciseHistorySheet(ex.id)}>{t('History')}</Button>}
-    <FormVideosSection exId={ex.id} />
-    {/* A sticker on the machine that jumps to this exercise in a workout (components/Nfc.jsx). */}
-    {nfcOK && !ex.missing && <Button icon="nfc" style={{ marginTop: 4 }} onClick={() => nfcExerciseSheet(ex)}>{t('Write NFC sticker for this exercise')}</Button>}
-    {/* Edit is an ordinary button with the others; Delete waits at the very end, apart (P6). */}
-    {isCustomEx(ex) && <Button icon="pencil" style={{ marginTop: 8 }} onClick={() => { close(); customExSheet(ex) }}>{t('Edit')}</Button>}
-    {/* The same exercise on another machine or at another gym, with a history of its own
-        (lib/exercise-copy.ts): it opens in the edit form, ready for its own name. */}
-    {!ex.missing && <Button icon="copy" style={{ marginTop: isCustomEx(ex) ? 4 : 8 }} onClick={() => { close(); duplicateExercise(ex) }}>
-      {isCustomEx(ex) ? t('Duplicate') : t('Make a custom copy')}</Button>}
-    {modeOf({ id: ex.id }) === 'reps' && <>
-      <div data-tour="ex-unit"><h4 className="sec">{t('Weight unit')}</h4>
-      <ExUnitRow ex={ex} /></div>
-      <GymSplitRow ex={ex} />
-      <h4 className="sec">{t('Plate loading')}</h4>
-      <BarWeightEditor ex={ex} extra={t('You still log the total weight. This only feeds the plate line under each set.')} />
-      {canHaveStack(ex) && <><h4 className="sec">{t('Weight stack')}</h4><StackEditor ex={ex} /></>}
-    </>}
-    {/* The exercise's own default meaning of its weight (S.dbLoad), stamped like the loading
-        above. A routine can still pick its own on the exercise's settings. */}
-    {isBellEx(ex) && <>
-      <h4 className="sec">{t('Weight means')}</h4>
-      <DbLoadPicker ex={ex} value={dbLoadFor(st, ex.id)}
-        onChange={v => update(s => { s.dbLoad = withDbLoad(s.dbLoad, ex.id, v) })} />
-    </>}
-    {/* Beginner to Elite for the main lifts, from the best estimated 1RM against body weight
-        (lib/strength-level.js). Hidden without a weigh-in. */}
-    <StrengthLevelBlock exId={ex.id} />
-    {/* No one-rep max on an assistance machine: the load is the help you were given, so the
-        calculator would answer "your 1RM is 23 kg" about a number that gets smaller as you get
-        stronger (issue #232). Cardio has none for the same kind of reason. */}
-    {!isCardio(ex) && !isAssisted(ex) && <OneRM ex={ex} />}
-    {instrFor(ex).length > 0 &&<><h4 className="sec">{t('How to')}{getLang() !== 'en' && !instrTranslated(ex) && <span className="dim" style={{ textTransform: 'none', letterSpacing: 0 }}> · {t('instructions in English')}</span>}</h4><ol className="steps-list">{instrFor(ex).map((s, i) => <li key={i}>{s}</li>)}</ol></>}
-    {/* A YouTube search for the exercise, opened after the tap and only then (lib/youtube.js). A
-        video link of the exercise's own stays first, in the media above. */}
-    {youtubeSearchUrl(ex) && <Button variant="ghost" icon="play" style={{ marginTop: 6 }} onClick={() => openExternal(youtubeSearchUrl(ex))}>{t('Watch on YouTube')}</Button>}
-    {/* The community library: where a copy came from, and tips from people on this server. */}
-    <CommunityBits ex={ex} />
-    {/* The catalogue is community-edited (catalogue/README.md): a wrong muscle, a clumsy step or a
-        missing translation is one tap from an issue that already names the exercise. */}
-    {!isCustomEx(ex) && !ex.missing && <a className="small dim exfix-link" target="_blank" rel="noopener"
-      href={'https://github.com/DuarteSantos8/openGym/issues/new?template=exercise.yml&exercise=' + encodeURIComponent(ex.id + ', ' + ex.n)}>
-      <Icon name="pencil" /> {t('Suggest a fix for this exercise')}</a>}
-    {/* The end of the sheet: what makes this exercise go away. Merge into… (#656,
-        lib/exercise-merge.js) moves its history and plans onto another and then deletes or hides
-        it, so it sits here with Delete, above it, rather than between History and the settings
-        (1.4.5 features pass). Delete stays the last row, red and on its own (P6). Both ask. */}
-    {canMerge && <div className="sect-b ex-del">
-      <button type="button" className="lrow tap" onClick={() => mergeExerciseFlow(ex, close)}>
-        <Icon name="merge" className="ex-del-i ex-merge-i" /><span className="lrow-m"><span className="lrow-t">{t('Merge into…')}</span></span>
-      </button>
-    </div>}
-    {isCustomEx(ex) && <div className="sect-b ex-del">
-      <button type="button" className="lrow tap danger" onClick={() => deleteCustomEx(ex, close)}>
-        <Icon name="trash" className="ex-del-i" /><span className="lrow-m"><span className="lrow-t">{t('Delete exercise')}</span></span>
-      </button>
-    </div>}
-  </>
-}
-export const exerciseDetailSheet = ex => ui().openSheet(close => <ExerciseDetail ex={ex} close={close} />)
+// The page itself is components/ExercisePage.jsx: About, History, Charts, Records and a ⋯ menu.
+export const exerciseDetailSheet = ex => ui().openSheet(close => <ExercisePage ex={ex} close={close} />)
+/** The same page, open on what you did before: reachable mid-workout (issue #43). */
+export const exerciseHistorySheet = exId => ui().openSheet(close => <ExercisePage ex={exOr(exId)} close={close} tab="history" />)
 
 /** A copy of `ex` among your own exercises (lib/exercise-copy.ts), then its edit form to name it. */
 export function duplicateExercise(ex) {
@@ -1697,128 +1563,6 @@ export function duplicateExercise(ex) {
   customExSheet(EXIDX[copy.id] || copy, undefined, undefined, true)
   return copy
 }
-
-/* ============================ exercise history ============================ */
-// What you did on this exercise before, reachable mid-workout (issue #43): the curve first,
-// then the last sessions set by set, so the question "what did I do last month" is answered
-// without leaving the workout for Stats. Derived once per log change — the sheet re-renders on
-// every store tick while a session runs, and LineChart drops its hover whenever `points`
-// changes identity, so a series rebuilt per render would lose the tooltip under your finger.
-function ExerciseHistory({ exId }) {
-  // The exercise's sets, chart, best and 1RM in its own weight unit (#657); the volume line of a
-  // session is this exercise's own, so it follows the same unit.
-  const full = exView(useStore(s => s.S), exId)
-  // An exercise kept per gym (#988) can show one gym or brand at a time, or all of them.
-  const places = useMemo(() => (isGymSplit(full, exId) ? placesOf(full, exId) : []), [full.workouts, full.exGym, exId])
-  const [place, setPlace] = useState('')
-  const placeOn = places.some(p => p.key === place) ? place : ''
-  const st = useMemo(() => onlyPlace(full, exId, placeOn), [full, exId, placeOn])
-  const ex = exOr(exId)
-  const h = useMemo(() => exerciseHistory(st, exId), [st.workouts, exId, st.volumeWarmups])
-  const [curve, setCurve] = useState('top')
-  // Against body weight, as in Stats: the estimated 1RM (body weight included for bodyweight and
-  // assisted work) as a % of the body weight then. Only for rep work, and only once two sessions
-  // have a body weight to compare with.
-  const formula = formulaOf(st)
-  // The 1RM estimate refuses sets above ~12 reps (lib/onerm.js REP_CAP), so a calf raise or a leg
-  // press done for 15-20 has none; its curve then follows the heaviest set instead (as Stats does),
-  // when that one varies. An assistance machine has no 1RM either, and is always the heaviest set.
-  const { pts: rel, top: relTop } = useMemo(() => {
-    if (h.metric !== 'weight' && h.metric !== 'reps') return { pts: [], top: false }
-    const toPct = p => ({ t: p.t, d: p.d, y: p.y * 100, assisted: p.assisted })
-    const est = relativeSeries(st, exId, { basis: 'e1rm', formula })
-    if (est.length >= 2) return { pts: est.map(toPct), top: est.some(p => p.assisted) }
-    const top = relativeSeries(st, exId, { basis: 'top', formula })
-    const varies = top.length >= 2 && top.some(p => Math.abs(p.y - top[0].y) > 1e-9)
-    return varies ? { pts: top.map(toPct), top: true } : { pts: [], top: false }
-  }, [st.workouts, st.bodyweight, st.dbLoad, exId, h.metric, formula])
-  const canRel = rel.length >= 2
-  const onRel = curve === 'bodyweight' && canRel
-  const onE1 = !onRel && curve === 'e1rm' && h.e1rmPoints.length > 0
-  const unit = h.metric === 'weight' ? st.unit : h.metric === 'reps' ? t('reps') : h.metric === 'sec' ? 's' : h.metric === 'm' ? 'm' : t('min')
-  const e1Best = useMemo(() => Math.max(0, ...h.e1rmPoints.map(p => p.y)), [h])
-  const relBest = useMemo(() => Math.max(0, ...rel.map(p => p.y)), [rel])
-  const curveOpts = []
-  if (h.e1rmPoints.length > 0 && h.metric === 'weight') curveOpts.push({ value: 'top', label: t('Top set') }, { value: 'e1rm', label: t('Est. 1RM') })
-  if (canRel) {
-    if (!curveOpts.length) curveOpts.push({ value: 'top', label: h.metric === 'reps' ? t('Max reps') : t('Top set') })
-    curveOpts.push({ value: 'bodyweight', label: t('Bodyweight') })
-  }
-  if (!h.total) return <>
-    <h3 className={exerciseNameClass(ex)}>{exerciseNameFor(ex)}</h3>
-    <div className="empty"><div className="ico"><Icon name="history" /></div>{t('No sessions logged yet')}</div>
-  </>
-  // Records per rep count (gm-live 1.4.5, lib/set-records.js): the heaviest for 1 to 12 reps with
-  // its date, and greyed beside it what the best estimated 1RM says is possible for that many.
-  const repTable = h.metric === 'weight' ? repRecordTable(st, exId, { as: currentDbLoad(st, exId), formula }) : []
-  // The trophies each set of a session earned, against the sessions before it.
-  const recsOf = s => {
-    if (!liveRecordsOn(st)) return []
-    const wk = st.workouts.find(x => x.id != null && x.id === s.id)
-    return wk && s.mode === 'reps' ? savedEntryRecords(st, wk, { id: exId, sets: s.sets }, { as: currentDbLoad(st, exId), formula }) : []
-  }
-  const tail = s => [
-    s.volume > 0 && t('Volume') + ' ' + fmtVol(s.volume, st.unit),
-    s.e1rm != null && t('Est. 1RM') + ' ' + fmtNum(s.e1rm) + ' ' + st.unit,
-  ].filter(Boolean).join(' · ')
-  return <>
-    <h3 className={exerciseNameClass(ex)} style={{ marginBottom: 2 }}>{exerciseNameFor(ex)}</h3>
-    <div className="muted small" style={{ marginBottom: 10 }}>{t('Exercise history')} · {tn('{0} session', '{0} sessions', h.total)}</div>
-    {/* Only reps work with a load produces an estimate, so the toggle is absent for the rest. */}
-    {places.length > 1 && <div className="chips" style={{ marginBottom: 8 }}>
-      <button type="button" className={'chip nocap' + (!placeOn ? ' on' : '')} aria-pressed={!placeOn} onClick={() => setPlace('')}>{t('All gyms')}</button>
-      {places.map(p => <button key={p.key} type="button" className={'chip nocap' + (placeOn === p.key ? ' on' : '')} aria-pressed={placeOn === p.key} onClick={() => setPlace(p.key)}>
-        <Icon name="mapPin" />{p.label || t('My gym')}</button>)}
-    </div>}
-    {curveOpts.length > 1 && <Segmented className="seg-range" value={onRel ? 'bodyweight' : onE1 ? 'e1rm' : 'top'} onChange={setCurve} options={curveOpts} />}
-    <div className="chart" style={{ marginTop: 8 }}>
-      <LineChart points={onRel ? rel : onE1 ? h.e1rmPoints : h.points} h={140} unit={onRel ? '% BW' : onE1 ? st.unit : unit} color="var(--blue)" ariaLabel={exerciseNameFor(ex)} />
-    </div>
-    <div className="small row" style={{ margin: '6px 0 4px', gap: 5 }}>
-      <Icon name="trophy" style={{ fontSize: 14, color: 'var(--gold-ink)' }} />
-      {t('Best:')} <b className="accent">{onRel ? fmtNum(relBest) + ' % BW' : fmtNum(onE1 ? e1Best : h.best) + ' ' + (onE1 ? st.unit : unit)}</b>
-    </div>
-    {onRel && <div className="small dim">{relTop ? t('Heaviest set as a share of body weight, per workout') : t('Estimated 1RM as a share of body weight, per workout')}</div>}
-    {repTable.length > 0 && <RepRecords rows={repTable} unit={st.unit} assisted={isAssisted(exId)} />}
-    <FormVideosSection exId={exId} />
-    <h4 className="sec">{h.sessions.length < h.total ? t('Last {0} sessions', h.sessions.length) : t('Sessions')}</h4>
-    <div className="list">
-      {h.sessions.map(s => {
-        const recs = recsOf(s)
-        // The session badge summarizes the same records as its set trophies. Keep the
-        // metric-based marker for modes without set records and when they are turned off.
-        const pr = liveRecordsOn(st) && s.mode === 'reps' ? recs.some(kinds => kinds.length > 0) : s.pr
-        return <div key={s.id} className="item" style={{ alignItems: 'flex-start' }}>
-          <div className="grow">
-            <div className="tt">{fmtDate(s.d, true)} {pr && <span className="pr"><Icon name="trophy" />PR</span>}</div>
-            <div className="ss">{s.sets.map((x, j) => <Fragment key={j}>{j > 0 && '  ·  '}{setLabel(exId, x, s.target, speedUnitOf(st))}{recs[j]?.length > 0 && <RecordBadge kinds={recs[j]} assisted={isAssisted(exId)} />}</Fragment>)}</div>
-            {tail(s) && <div className="small dim" style={{ marginTop: 3 }}>{tail(s)}</div>}
-          </div>
-          {s.value != null && s.value > 0 && <b className="accent nocap" style={{ whiteSpace: 'nowrap' }}>{fmtNum(s.value)} {unit}</b>}
-        </div>
-      })}
-    </div>
-  </>
-}
-// The rep-record table of the history sheet. Rows with nothing logged and nothing estimated stay
-// out; "possible" is shown only where it is more than what you have done.
-function RepRecords({ rows, unit, assisted }) {
-  const shown = rows.filter(r => r.best || r.possible)
-  if (!shown.length) return null
-  return <>
-    <h4 className="sec">{t('Rep records')}</h4>
-    <table className="reptable">
-      <thead><tr><th scope="col">{t('Reps')}</th><th scope="col">{t('Best')}</th><th scope="col">{!assisted && t('Possible')}</th></tr></thead>
-      <tbody>{shown.map(r => <tr key={r.r}>
-        <th scope="row">{r.r}</th>
-        <td>{r.best ? <><b>{fmtNum(r.best.w)} {unit}</b> <span className="dim">{fmtDate(r.best.d, true)}</span></> : <span className="dim">–</span>}</td>
-        <td className="dim">{!assisted && r.possible && (!r.best || r.possible > r.best.w) ? isoRun(`${r.r} × ${fmtNum(r.possible)} ${unit}`) : ''}</td>
-      </tr>)}</tbody>
-    </table>
-    {!assisted && shown.some(r => r.possible) && <div className="small dim" style={{ marginTop: 4 }}>{t('Possible: what your best estimated 1RM says you could do for that many reps.')}</div>}
-  </>
-}
-export const exerciseHistorySheet = exId => ui().openSheet(close => <ExerciseHistory exId={exId} close={close} />)
 
 /* ============================ add to routine ============================ */
 // One routine or several (#1466, thanks @devcoons, whose #1134 had the idea of copying an

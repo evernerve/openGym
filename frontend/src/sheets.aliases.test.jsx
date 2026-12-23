@@ -28,11 +28,16 @@ const type = (el, value) => act(() => {
 const field = () => host.querySelector('input[aria-describedby]')
 const click = text => act(() => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text).click())
 
+// Setting an exercise up sits in its page's ⋯ menu (components/ExercisePage.jsx).
+const menu = text => {
+  render(); act(() => host.querySelector('[data-tour="ex-unit"]').click()); render()
+  act(() => [...host.querySelectorAll('.menu-item')].find(el => el.querySelector('.tt').textContent === text).click()); render()
+}
 const link = () => host.querySelector('.exalias-link')
 const openNames = () => act(() => link().click())
 
-it('stays one quiet line until asked: no field on the detail sheet, "Add another name" opens it (#624)', () => {
-  exerciseDetailSheet(CATALOGUE.find(e => e.id === '1162')); render()
+it('stays one quiet line until asked: no field at first, "Add another name" opens it (#624)', () => {
+  exerciseDetailSheet(CATALOGUE.find(e => e.id === '1162')); menu('Other names')
   expect(field()).toBeNull()
   expect(link().textContent.trim()).toBe('Add another name')
   openNames()
@@ -42,7 +47,7 @@ it('stays one quiet line until asked: no field on the detail sheet, "Add another
 it('saves, reopens and clears built-in aliases without creating a custom exercise or touching history', () => {
   const ex = CATALOGUE.find(e => e.id === '1162')
   const before = structuredClone(useStore.getState().S)
-  exerciseDetailSheet(ex); render()
+  exerciseDetailSheet(ex); menu('Other names')
   openNames()
   type(field(), ' OHP, Military press, ohp '); click('Save names')
   expect(useStore.getState().S.exAliases[ex.id]).toEqual(['OHP', 'Military press'])
@@ -51,7 +56,7 @@ it('saves, reopens and clears built-in aliases without creating a custom exercis
   // Saved, it folds back into one line that says what it is called.
   expect(field()).toBeNull()
   expect(link().textContent.trim()).toBe('Also called OHP, Military press')
-  exerciseDetailSheet(ex); render()
+  exerciseDetailSheet(ex); menu('Other names')
   openNames()
   expect(field().value).toBe('OHP, Military press')
   type(field(), ''); click('Save names')
@@ -78,14 +83,14 @@ it('a custom exercise saved without opening the field keeps the names it had', (
   expect(useStore.getState().S.customEx[0].aliases).toEqual(['Old name'])
 })
 it('leaves unsaved edits out of state', () => {
-  exerciseDetailSheet(CATALOGUE.find(e => e.id === '1162')); render()
+  exerciseDetailSheet(CATALOGUE.find(e => e.id === '1162')); menu('Other names')
   openNames()
   type(field(), 'Unsaved name')
   expect(useStore.getState().S.exAliases).toEqual({})
 })
 it('picks which name the exercise is shown by, and back to its own (#903)', () => {
   const ex = CATALOGUE.find(e => e.id === '1162')
-  exerciseDetailSheet(ex); render()
+  exerciseDetailSheet(ex); menu('Other names')
   expect(host.querySelector('[aria-label="Shown as"]')).toBeNull()   // nothing to pick from yet
   openNames()
   type(field(), 'OHP, Military press'); click('Save names')
