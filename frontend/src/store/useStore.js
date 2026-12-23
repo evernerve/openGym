@@ -366,6 +366,9 @@ export function freshState() {
   // recovery tips and the daily check-in, which have switches of their own.
   s.modules = newProfileModules()
   s.recoveryHint = false
+  // The workout's header is the name, the clock and Finish; the exercise chips and the muscle map
+  // come back with their switches (Settings → During a workout → Workout controls).
+  s.wc = { ...(s.wc || {}), exerciseChips: false, muscleMap: false }
   s.dailyForm = false
   return s
 }

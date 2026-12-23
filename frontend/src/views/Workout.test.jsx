@@ -2451,8 +2451,8 @@ describe('workout compact view', () => {
     expect(container.querySelector('[data-testid="workout-swipe-surface"]')).toBeNull()
     expect(units().length).toBe(2)
     expect(container.querySelectorAll('[role="checkbox"]').length).toBe(3)
-    // The unit header and its "Set current" chip are part of list mode, kept in compact.
-    expect(units()[0].textContent).toContain('Current')
+    // The table has no header line per exercise; Set current is in the exercise's ⋯ menu.
+    expect(container.querySelector('.wl-hd')).toBeNull()
   })
 
   it('strips the progression line, tags and last-time recap that list mode shows', async () => {
@@ -2465,10 +2465,31 @@ describe('workout compact view', () => {
 
     expect(container.querySelector('.progline')).toBeNull()
     expect(container.textContent).not.toContain('Best:')
-    expect(container.textContent).not.toContain('Last time')
+    expect(container.querySelector('.refline')).toBeNull()
     // The sets card and the ⋯ menu button survive — nothing is truly unreachable.
     expect(container.querySelector('.setrow')).toBeTruthy()
     expect(container.querySelector('button[aria-label^="More"]')).toBeTruthy()
+  })
+
+  describe('the last time column', () => {
+    const was = sets => ({ workoutView: 'compact', workouts: [{ d: '2026-08-27', entries: [{ id: 'plain-bench', target: { mode: 'reps' }, sets }] }] })
+    const cells = () => [...container.querySelectorAll('.setrow .lastv')]
+
+    it('shows each set beside the same set last time, and a dash where there was none', async () => {
+      await mount([exercise('plain-bench', [false, false])], 0, was([{ w: 57.5, r: 9, done: true }]))
+      expect(cells().map(c => c.textContent)).toEqual(['57.5×9', '–'])
+    })
+
+    it('takes last time over on a tap, without ticking the set', async () => {
+      await mount([exercise('plain-bench', [false])], 0, was([{ w: 57.5, r: 9, done: true }]))
+      await act(async () => { cells()[0].dispatchEvent(new dom.Event('click', { bubbles: true })) })
+      expect(mocks.S.active.entries[0].sets[0]).toMatchObject({ w: 57.5, r: 9, done: false })
+    })
+
+    it('is only in compact', async () => {
+      await mount([exercise('plain-bench', [false])], 0, { ...was([{ w: 57.5, r: 9, done: true }]), workoutView: 'list' })
+      expect(cells()).toEqual([])
+    })
   })
 
   it('keeps those same elements in list mode (the strip is compact-only)', async () => {
@@ -2534,10 +2555,9 @@ describe('the plan line', () => {
     expect(line()).toBe('Plan: 3 × 8–12')
   })
 
-  it('stays in compact view, where the last-time recap and progression line go', async () => {
+  it('leaves the compact table, whose rows are the plan (the ⋯ menu says it)', async () => {
     await mount([planned()], 0, { workoutView: 'compact' })
-    expect(line()).toBe('Plan: 2 × 10')
-    expect(container.textContent).not.toContain('Last time')
+    expect(line()).toBeUndefined()
   })
 
   it('sits next to a "Last time" that reads this routine\'s own last session (#216)', async () => {
@@ -2690,7 +2710,8 @@ describe('collapsing completed workout exercises', () => {
     expect(fold.getAttribute('aria-expanded')).toBe('true')
     await click(fold)
     expect(units()[0].querySelector('.wl-summary')).toBeTruthy()
-    // Set current still brings it back as the one you are on
+    // Set current still brings it back as the one you are on (in compact, on the opened exercise)
+    if (workoutView === 'compact') await click(units()[0].querySelector('button.wl-summary'))
     await setCurrent(0)
     expect(units()[0].querySelectorAll('.setrow').length).toBe(2)
     // unticking and ticking again is not new progress: the marker stays

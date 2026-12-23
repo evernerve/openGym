@@ -44,12 +44,17 @@ function mount(entries, patch = {}) {
 const shown = () => container.querySelector('.whdr [data-session-volume]')?.textContent ?? null
 
 describe('session volume in the workout header', () => {
-  for (const view of ['cards', 'list', 'compact', 'focus']) {
+  for (const view of ['cards', 'list', 'focus']) {
     it(`shows the work done so far in ${view}`, () => {
       mount([entry(BENCH, [warm(40, 5, true), work(60, 5, true), work(60, 5, false)])], { workoutView: view })
       expect(shown()).toBe('300 kg')
     })
   }
+
+  it('leaves the compact header to the name, the clock and Finish; the summary has it', () => {
+    mount([entry(BENCH, [work(60, 5, true)])], { workoutView: 'compact' })
+    expect(shown()).toBeNull()
+  })
 
   it('is there before the first set, and follows each tick', () => {
     mount([entry(BENCH, [work(60, 5, false), work(60, 5, false)])])

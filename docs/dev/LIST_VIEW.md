@@ -8,7 +8,7 @@ same active session and completion pipeline.
 |---|---|
 | `cards` | One unit at a time, `Prev` / `Next` + swipe. The original flow. |
 | `list` | Every unit stacked and scrollable. Each non-current unit has a **Set current** chip in its header; completion still auto-advances the current marker, starts rest and can open the top-weight sheet. Blocks render with the `compact` `ExerciseBlock` prop (smaller). |
-| `compact` | `list`, with each `ExerciseBlock` also rendered `dense`: no media, no tag chips (Cardio / per-side / target / equipment / **Best:**), no note lines, no "Last time …" recap, no bar-and-plates chip, no progression-guidance line, no "Make superset with previous/next". Just the name, the ⋯ menu and the set rows. |
+| `compact` | The set table, and what a new profile starts with. Every exercise stacked and rendered `dense`: name, ⋯ menu, set rows, rest, Add set. A **Last time** column (`lib/last-set.ts`) shows the same set last time; a tap takes its numbers over. The − and + are on a number pad (`components/NumberPad.jsx`) that replaces the phone's keyboard for set fields. The rest runs as a bar under the set it follows (`components/SetRestBar.jsx`); the docked bar steps aside while that one is on screen. Completed sets are green. The plan and Set current are in the ⋯ menu, and the header leaves out the volume. |
 | `focus` | One set at a time with large load/reps controls, nullable RPE, Complete/Skip actions, and a set pager. Supersets show one member at a time in round order. Existing Prev/Next and horizontal swipe still move between exercise units. |
 
 Focus keeps its visible-set pointer in component state only. It starts at the first incomplete

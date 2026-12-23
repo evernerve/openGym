@@ -42,6 +42,7 @@ describe('a quiet start', () => {
     expect(S.recoveryHint).toBe(false)
     expect(S.dailyForm).toBe(false)
     expect(S.theme).toBe('system')
+    expect(S.wc).toMatchObject({ exerciseChips: false, muscleMap: false })
   })
 
   it('DEF leaves them on, so an existing profile keeps what it showed', () => {
