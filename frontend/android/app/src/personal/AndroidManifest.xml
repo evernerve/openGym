@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Raef's Colossus (app/build.gradle, flavour "personal"): openGym Offline plus an updater. INTERNET
+     and the installer permission are for that updater alone (InstallPlugin); the page itself is kept
+     off the network by PageNetworkPlugin. scripts/android/check-personal.sh checks the APK. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <application>
+        <service android:name=".WatchListenerService" tools:node="remove" />
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" tools:node="remove" />
+    </application>
+</manifest>

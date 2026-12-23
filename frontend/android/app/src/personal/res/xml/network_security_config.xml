@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This build talks to GitHub and nobody else (docs/COLOSSUS_UPDATES.md): https only, and only the
+     system's own certificates. The other builds also reach home servers (src/main). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

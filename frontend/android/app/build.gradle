@@ -11,7 +11,9 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // 20000 + n since 1.4.7: always above the Wear OS app's code (n + 10000), see wear/build.gradle (#1687).
-        versionCode 20059
+        // A Colossus release (.github/workflows/colossus-release.yml, -PcolossusBuild=3) is 100000 + its
+        // number, so each one is newer than the last and than any test build: Android refuses to go back.
+        versionCode project.hasProperty('colossusBuild') ? 100000 + (project.property('colossusBuild') as int) : 20059
         versionName "1.4.7"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -82,6 +84,9 @@ android {
     // Its own applicationId and name, so it sits next to the normal app; the page hides everything
     // that needs a network (lib/build-caps.js: sync, the Coach, YouTube, webhooks, WebDAV...).
     // Same code as F-Droid otherwise: no Play services, no ML Kit, no Garmin, 180 px animations.
+    // "personal" is Raef's Colossus: the offline build plus an updater (docs/COLOSSUS_UPDATES.md). Same
+    // package as "offline", so it installs over it and keeps the workouts. It has INTERNET, but the
+    // page may not use it (PageNetworkPlugin): only the updater does, for this repository's releases.
     flavorDimensions = ["channel"]
     productFlavors {
         sideload {
@@ -107,18 +112,26 @@ android {
             buildConfigField "String", "CHANNEL", '"offline"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
+        personal {
+            dimension = "channel"
+            applicationIdSuffix ".offline"
+            buildConfigField "String", "CHANNEL", '"personal"'
+            buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
+        }
     }
     // The Wear OS link (WatchBridgePlugin, WatchListenerService) talks to the watch through the
     // Wearable Data Layer of Google Play services: in the APK and the Play build only. The F-Droid
-    // build has its own WatchBridgePlugin that answers "no watch" (src/fdroid).
+    // build has its own WatchBridgePlugin that answers "no watch" (src/nogms).
     // The Garmin link (GarminLink, src/ciq) is Garmin's Connect IQ Mobile SDK, which is not open
     // source: in the APK and the Play build only, beside the Wear OS link. The F-Droid build's
     // WatchBridgePlugin answers "no Garmin" too (docs/GARMIN.md, "Licence and builds").
     sourceSets {
-        sideload.java.srcDirs += ['src/gms/java', 'src/ciq/java']
+        sideload.java.srcDirs += ['src/gms/java', 'src/ciq/java', 'src/updater/java']
         play.java.srcDirs += ['src/gms/java', 'src/ciq/java']
         // openGym Offline answers "no watch, no Garmin, no packs, no updater" like F-Droid.
-        offline.java.srcDirs += ['src/fdroid/java']
+        fdroid.java.srcDirs += ['src/nogms/java']
+        offline.java.srcDirs += ['src/fdroid/java', 'src/nogms/java']
+        personal.java.srcDirs += ['src/updater/java', 'src/nogms/java']
     }
     // Plan B for Google Play's background-location review (docs/APP_STORES.md): with
     // -PplayWithoutBackgroundLocation the Play build leaves out ACCESS_BACKGROUND_LOCATION, so no
@@ -188,7 +201,7 @@ androidComponents {
 // which win over main's).
 def fdroidDroppedPlugins = ['@capacitor-mlkit/barcode-scanning']
 configurations.configureEach { c ->
-    if (c.name.toLowerCase().contains('fdroid') || c.name.toLowerCase().contains('offline')) {
+    if (['fdroid', 'offline', 'personal'].any { c.name.toLowerCase().contains(it) }) {
         c.exclude module: 'capacitor-mlkit-barcode-scanning'
     }
 }
@@ -208,8 +221,9 @@ def fdroidPluginList = tasks.register('fdroidCapacitorPlugins') {
 }
 android.sourceSets.fdroid.assets.srcDir(fdroidAssetsDir)
 android.sourceSets.offline.assets.srcDir(fdroidAssetsDir)
+android.sourceSets.personal.assets.srcDir(fdroidAssetsDir)
 tasks.configureEach { t ->
-    if (t.name ==~ /(merge|generate)(Fdroid|Offline)\w*Assets|lintVitalAnalyze(Fdroid|Offline)\w*|.*(Fdroid|Offline)\w*Lint\w*/) t.dependsOn fdroidPluginList
+    if (t.name ==~ /(merge|generate)(Fdroid|Offline|Personal)\w*Assets|lintVitalAnalyze(Fdroid|Offline|Personal)\w*|.*(Fdroid|Offline|Personal)\w*Lint\w*/) t.dependsOn fdroidPluginList
 }
 
 // The asset packs themselves, generated on the release machine only (settings.gradle).

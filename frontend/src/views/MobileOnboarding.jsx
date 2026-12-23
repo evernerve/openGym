@@ -14,6 +14,7 @@ import { normalizeServerUrl } from '../lib/remote.js'
 import { loadCfAccess, saveCfAccess } from '../lib/cf-access.js'
 import { useSheetKeyboard } from '../lib/use-sheet-keyboard.js'
 import { useOfflineBuild } from '../lib/use-offline-build.js'
+import { updaterBuild } from '../lib/build-caps.js'
 import { serverConfig } from '../lib/api.js'
 import { oidcOn, oidcLabel } from '../lib/oidc.js'
 
@@ -191,7 +192,7 @@ export default function MobileOnboarding() {
     <div className="narrow" style={wrap}>
       {head}
       {offline ? <>
-        <div className="muted" style={{ marginBottom: 34 }}>{t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}</div>
+        <div className="muted" style={{ marginBottom: 34 }}>{updaterBuild() ? t('No account, no cloud. Back it up anytime in Data & backup.') : t('openGym Offline has no internet permission. Your training stays on this phone, full stop.')}</div>
         <Button variant="primary" icon="lock" onClick={() => chooseLocalMode()}>{t('Let’s go')}</Button>
         <div className="dim small" style={{ marginTop: 26, lineHeight: 1.5 }}>
           {t('Back it up now and then in Settings, Data & backup. A file on your phone is the only copy there is.')}

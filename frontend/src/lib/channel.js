@@ -6,14 +6,16 @@
 //   'offline'  openGym Offline: the F-Droid build without the INTERNET permission, its own package
 //              next to the normal app. Nobody updates it from inside; lib/build-caps.js hides
 //              everything that would need a network
+//   'personal' Raef's Colossus: 'offline' in everything, but it installs its own updates from
+//              this repository's releases (docs/COLOSSUS_UPDATES.md)
 //   'appstore' the iPhone app, updated by the App Store
 //   'web'      the browser, updated with its server
 // Android says which build it is (ChannelPlugin.java, the build flavour). An APK from before the
 // plugin existed is a sideloaded one: the Play build never shipped without it.
 import { MOBILE } from './mobile.js'
-import { setOfflineBuild } from './build-caps.js'
+import { setOfflineBuild, setUpdaterBuild } from './build-caps.js'
 
-const NATIVE = new Set(['play', 'fdroid', 'offline'])
+const NATIVE = new Set(['play', 'fdroid', 'offline', 'personal'])
 
 // The Android answer also says whether this build may ask for background location: a Play build
 // made with -PplayWithoutBackgroundLocation (app/build.gradle, Google Play's plan B) can't, so it
@@ -45,9 +47,10 @@ export async function gymReminderBuilt() {
   return (await channelInfo()).gymReminder
 }
 
-// The in-app updater is for the sideloaded APK only.
+// The in-app updater is for the APKs installed by hand: the sideloaded one and Raef's.
 export async function selfUpdates() {
-  return (await getChannel()) === 'sideload'
+  const c = await getChannel()
+  return c === 'sideload' || c === 'personal'
 }
 
 /** Whether the native (ML Kit) barcode scanner is in this build. The F-Droid build and openGym
@@ -56,14 +59,16 @@ export async function selfUpdates() {
 export async function nativeScanner() {
   if (!MOBILE) return false
   const c = await getChannel()
-  return c !== 'fdroid' && c !== 'offline'
+  return c !== 'fdroid' && c !== 'offline' && c !== 'personal'
 }
 
 /** Asks the shell once which build this is and sets lib/build-caps.js from it. main.jsx waits
  *  for it (briefly) before the first render, so no screen ever shows a sync button first. */
 export async function initBuildCaps() {
   if (!MOBILE) return false
-  const offline = (await getChannel()) === 'offline'
+  const channel = await getChannel()
+  const offline = channel === 'offline' || channel === 'personal'
+  setUpdaterBuild(channel === 'personal')
   setOfflineBuild(offline)
   return offline
 }

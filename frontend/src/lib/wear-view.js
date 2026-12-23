@@ -3,7 +3,7 @@
 // tells the lifter what to do next.
 //
 //   wear:    { supported, paired, installed, reachable, watches: [{ id, name, connected, installed, reachable }] }
-//   channel: where this copy of the app came from (lib/channel.js): 'sideload' | 'play' | 'fdroid' | 'offline'
+//   channel: where this copy of the app came from (lib/channel.js): 'sideload' | 'play' | 'fdroid' | 'offline' | 'personal'
 //
 // The Data Layer only links a watch app to a phone app with the same package name and the same
 // signing key. So the watch app has to come from where the phone app came from: Google Play for
@@ -22,7 +22,7 @@ export function wearView (wear, channel) {
   const watches = Array.isArray(wear.watches) ? wear.watches.filter(w => w && typeof w === 'object') : []
   const base = { watches, getApp: false }
   // F-Droid's builds carry nothing from Google Play services, which is the only way to a Wear OS watch.
-  if (channel === 'fdroid' || channel === 'offline') return { ...base, watches: [], key: 'build' }
+  if (channel === 'fdroid' || channel === 'offline' || channel === 'personal') return { ...base, watches: [], key: 'build' }
   if (!wear.paired && !wear.installed) return { ...base, key: 'no-watch' }
   if (!wear.installed) return { ...base, key: channel === 'play' ? 'get-app-play' : 'get-app-apk', getApp: channel !== 'play' }
   return { ...base, key: wear.reachable ? 'on-watch' : 'on-watch-away' }

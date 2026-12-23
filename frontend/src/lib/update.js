@@ -11,6 +11,8 @@
 
 import { logRequest } from './net-log.js'
 import { MOBILE } from './mobile.js'
+import { updaterBuild } from './build-caps.js'
+import { nativeFetch } from './capacitor-fetch.js'
 import { APK_VARIANTS, APK_VARIANT } from './apk-variant.js'
 
 // Which repository's releases update this build: Colossus's own, never openGym's, whose app is another one.
@@ -57,14 +59,32 @@ export function compareSemver(a, b) {
  */
 // One request per app session: Settings is opened often, GitHub does not need to hear
 // about it every time. The promise is cached, a failure is not.
+// `fresh` asks again all the same: someone tapped "Check for updates".
 let cached = null
 export function resetUpdateCheck() { cached = null }
-export async function checkForUpdate() {
+export async function checkForUpdate({ fresh = false } = {}) {
+  if (fresh) cached = null
   if (!cached) cached = fetchLatest().catch(e => { cached = null; throw e })
   return cached
 }
+
+// Colossus releases (docs/COLOSSUS_UPDATES.md) are tagged colossus-<openGym version>-<number>, and
+// only the number counts: it goes up with every release while the version stays openGym's. An app
+// built from one knows its number as build metadata, "1.4.7+3"; any other build is number 0.
+const BUILD_TAG = /^colossus-(\d+\.\d+\.\d+)-(\d+)$/
+export function colossusUpdate(tag, installed = __APP_VERSION__) {
+  const m = BUILD_TAG.exec(tag || '')
+  if (!m) return null
+  const have = /\+(\d+)$/.exec(installed)
+  return { latestVersion: `${m[1]}+${m[2]}`, hasUpdate: Number(m[2]) > (have ? Number(have[1]) : 0) }
+}
+// What changed, as the release says it: its "- " lines, without Markdown's marks.
+export const releaseNotes = body => String(body || '').split(/\r?\n/).map(l => /^\s*[-*]\s+(.+)$/.exec(l)?.[1].replace(/[*`]/g, '').trim()).filter(Boolean).slice(0, 8)
+
 async function fetchLatest() {
-  const res = await fetch(LATEST_URL, { headers: { Accept: 'application/vnd.github+json' } })
+  // Raef's Colossus keeps its page off the network (PageNetworkPlugin): it asks natively.
+  const personal = updaterBuild()
+  const res = await (personal ? nativeFetch : fetch)(LATEST_URL, { headers: { Accept: 'application/vnd.github+json' } })
   // 404: the repository has no published release yet
   if (res.status === 404) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   if (!res.ok) throw new Error(`GitHub API ${res.status}`)
@@ -73,7 +93,8 @@ async function fetchLatest() {
   if (!latestVersion) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   const hasUpdate = compareSemver(latestVersion, __APP_VERSION__) > 0
   const { apk, hash, sums } = pickApk(latest.assets || [])
-  return { hasUpdate, latestVersion, apkUrl: apk?.browser_download_url || null, hashUrl: hash?.browser_download_url || null,
+  const own = personal ? colossusUpdate(latest.tag_name) || { hasUpdate: false, latestVersion: __APP_VERSION__ } : { hasUpdate, latestVersion }
+  return { ...own, notes: releaseNotes(latest.body), apkUrl: apk?.browser_download_url || null, hashUrl: hash?.browser_download_url || null,
     apkApiUrl: apk?.url || null, hashApiUrl: hash?.url || null,
     apkName: apk?.name || null, sumsUrl: sums?.browser_download_url || null, sumsApiUrl: sums?.url || null }
 }

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { checkForUpdate, sha256, resetUpdateCheck, fetchChecksum, pickApk, APK_VARIANT, apkKind, updateRepo } from './update.js'
+import { colossusUpdate, releaseNotes, checkForUpdate, sha256, resetUpdateCheck, fetchChecksum, pickApk, APK_VARIANT, apkKind, updateRepo } from './update.js'
+import { setUpdaterBuild } from './build-caps.js'
 
 // __APP_VERSION__ is defined at build time by vite.config.js (reads package.json).
 // In the test environment vitest applies the same define, so it's available here.
@@ -8,6 +9,37 @@ describe('updateRepo', () => {
   it('is openGym\'s own repository, or the one the build names (a fork\'s)', () => {
     expect(updateRepo({})).toBe('evernerve/openGym')
     expect(updateRepo({ VITE_UPDATE_REPO: 'someone/openGym' })).toBe('someone/openGym')
+  })
+})
+
+describe('Colossus releases', () => {
+  it('go by their number, not by openGym\'s version', () => {
+    expect(colossusUpdate('colossus-1.4.7-3', '1.4.7+2')).toEqual({ latestVersion: '1.4.7+3', hasUpdate: true })
+    expect(colossusUpdate('colossus-1.4.7-10', '1.4.7+9').hasUpdate).toBe(true)
+    expect(colossusUpdate('colossus-1.4.7-3', '1.4.7+3').hasUpdate).toBe(false)
+    expect(colossusUpdate('colossus-1.5.0-3', '1.4.7+4').hasUpdate).toBe(false)
+    expect(colossusUpdate('colossus-1.4.7-1', '1.4.7').hasUpdate).toBe(true)   // a test build
+  })
+  it('no other tag is one', () => {
+    for (const tag of ['v1.5.0', 'colossus-3', 'colossus-1.4.7', '', undefined]) expect(colossusUpdate(tag, '1.4.7')).toBe(null)
+  })
+  it('say what changed in their "- " lines', () => {
+    expect(releaseNotes('- **Faster** tabs\r\n- New `Stats`\n\nInstall Colossus.apk')).toEqual(['Faster tabs', 'New Stats'])
+    expect(releaseNotes(null)).toEqual([])
+  })
+  it('the personal build is offered its APK and checksum; asking afresh asks GitHub again', async () => {
+    const name = 'Colossus-1.4.7-900000.apk', original = globalThis.fetch
+    globalThis.fetch = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ tag_name: 'colossus-1.4.7-900000', body: '- One',
+      assets: [name, name + '.sha256'].map(n => ({ name: n, browser_download_url: 'https://x/' + n })) }) }))
+    setUpdaterBuild(true); resetUpdateCheck()
+    try {
+      const info = await checkForUpdate()
+      expect(info).toMatchObject({ hasUpdate: true, latestVersion: '1.4.7+900000', apkUrl: 'https://x/' + name, hashUrl: 'https://x/' + name + '.sha256', notes: ['One'] })
+      await checkForUpdate()
+      expect(globalThis.fetch).toHaveBeenCalledTimes(1)
+      await checkForUpdate({ fresh: true })
+      expect(globalThis.fetch).toHaveBeenCalledTimes(2)
+    } finally { globalThis.fetch = original; setUpdaterBuild(false); resetUpdateCheck() }
   })
 })
 

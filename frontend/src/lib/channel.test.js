@@ -59,6 +59,18 @@ describe('install channel', () => {
     caps.setOfflineBuild(false)
   })
 
+  it('Raef\'s Colossus is openGym Offline that updates itself', async () => {
+    h.answer = { channel: 'personal' }
+    const { getChannel, selfUpdates, nativeScanner, initBuildCaps } = await import('./channel.js')
+    const caps = await import('./build-caps.js')
+    expect(await getChannel()).toBe('personal')
+    expect(await selfUpdates()).toBe(true)
+    expect(await nativeScanner()).toBe(false)
+    expect(await initBuildCaps()).toBe(true)
+    expect([caps.offlineBuild(), caps.updaterBuild()]).toEqual([true, true])
+    caps.setOfflineBuild(false)
+  })
+
   it('the APK and the Play build scan with ML Kit', async () => {
     let m = await import('./channel.js')
     expect(await m.nativeScanner()).toBe(true)
@@ -121,9 +133,8 @@ describe('install channel', () => {
     const main = new URL('src/main/java/ch/duartesantos/opengym/', app)
     expect(existsSync(new URL('WatchBridgePlugin.java', main))).toBe(false)
     expect(existsSync(new URL('WatchListenerService.java', main))).toBe(false)
-    const fd = new URL('src/fdroid/java/ch/duartesantos/opengym/', app)
-    for (const f of ['FlavorPlugins.java', 'AnimationPacksPlugin.java', 'WatchBridgePlugin.java']) {
-      const src = readFileSync(new URL(f, fd), 'utf8')
+    for (const f of ['fdroid/java/ch/duartesantos/opengym/FlavorPlugins.java', 'nogms/java/ch/duartesantos/opengym/AnimationPacksPlugin.java', 'nogms/java/ch/duartesantos/opengym/WatchBridgePlugin.java']) {
+      const src = readFileSync(new URL('src/' + f, app), 'utf8')
       expect(src).not.toMatch(/import com\.google|InstallPlugin/)
     }
     const manifest = readFileSync(new URL('src/fdroid/AndroidManifest.xml', app), 'utf8')

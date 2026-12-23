@@ -346,7 +346,7 @@ Android: the link only starts once that page was opened).
    License Agreement and Application Developer Agreement; the Maven POM says so too). It is in the
    builds that already carry closed platform code: the GitHub APK and Play build (beside Google Play
    services) and the App Store build. The F-Droid flavour has none of it: its `WatchBridgePlugin`
-   (src/fdroid) answers `garmin: false` and `garminStatus` `state: "build"`, and
+   (src/nogms) answers `garmin: false` and `garminStatus` `state: "build"`, and
    `scripts/android/check-fdroid.sh` fails on `connectiq` / `com.garmin` in its classpath or
    manifest. Nothing of Garmin's is in the repository: Gradle and Xcode fetch it. NOTICE.md says so.
    Whether AGPL distribution next to it needs an explicit additional permission (as for the app

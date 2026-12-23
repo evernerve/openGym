@@ -20,6 +20,7 @@ export const OFFLINE_OFF_MODULES = ['coach', 'integrations', 'community']
 export const OFFLINE_OFF_CARDS = ['hevy', 'strava', 'webdav', 'calendar', 'webhook', 'coach', 'mcp', 'opennutrition']
 
 let offline = false
+let updater = false
 const subs = new Set()
 
 /** Whether this is openGym Offline, the build without the INTERNET permission. */
@@ -35,6 +36,12 @@ export function setOfflineBuild(v) {
   setUnavailableModules(v ? OFFLINE_OFF_MODULES : [])
   subs.forEach(fn => { try { fn() } catch { /* a listener's own trouble */ } })
 }
+
+/** Whether this is Raef's Colossus: offline like the above, except that it can fetch its own update
+ *  from GitHub when asked (docs/COLOSSUS_UPDATES.md). So it may not claim to have no internet permission. */
+export const updaterBuild = () => updater
+
+export function setUpdaterBuild(v) { updater = !!v }
 
 export function subscribeBuildCaps(fn) {
   subs.add(fn)
