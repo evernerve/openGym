@@ -4595,6 +4595,8 @@ export const PT_BR_OVERRIDES = {
   'Starts an empty workout, and you add exercises as you go. Tap it for a practice run.': 'Começa um treino vazio e você vai adicionando exercícios. Toque para um teste.',
   'Muscles this week': 'Músculos nesta semana',
   'Nothing trained yet this week.': 'Nada treinado nesta semana ainda.',
+  'Muscles this month': 'Músculos neste mês',
+  'Nothing trained yet this month.': 'Nada treinado neste mês ainda.',
   'Tip of the day': 'Dica do dia',
   'Quote of the day': 'Frase do dia',
   'based on openGym by Duarte Santos': 'baseado no openGym, de Duarte Santos',

@@ -1,7 +1,7 @@
-// Profile: how far you have come, how this week looks, a line and a tip for the day, then the cards
+// Profile: how far you have come, how this week or month looks, a line and a tip for the day, then the cards
 // that used to fill Home (components/PageLayout.jsx, page 'home', so an arrangement made before
 // carries over) and the way to Tools, the Coach and Settings.
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { streakInfo } from '../lib/streak.ts'
@@ -28,7 +28,8 @@ import { coachAvailable } from '../lib/coach.js'
 import { DEMO } from '../lib/demo.js'
 import { MOBILE } from '../lib/mobile.js'
 import { Row, Section } from '../components/ui.jsx'
-import { NumbersCard, WeeksCard, WeekMusclesCard, QuoteCard, TipCard } from '../components/ProfileCards.jsx'
+import { NumbersCard, PeriodToggle, WorkoutBarsCard, MusclesCard, QuoteCard, TipCard } from '../components/ProfileCards.jsx'
+import { readPeriod, writePeriod } from '../lib/profile-summary.ts'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
 
 export default function Profile() {
@@ -46,6 +47,9 @@ export default function Profile() {
   // The streak with its best run and freezes (lib/streak.js), read back from the workouts.
   const todayKey = todayISO()
   const streak = useMemo(() => streakInfo(S, todayKey), [S.workouts, S.weekStart, S.streakRule, S.recoverySessions, S.recoveryStreak, S.activities, S.activityStreak, todayKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  // The week or the month, for the numbers, the bars and the muscles together.
+  const [period, setPeriod] = useState(readPeriod)
+  const pickPeriod = p => { writePeriod(p); setPeriod(p) }
   const english = baseLang(getLang()) === 'en'
   // Settings → Modules (lib/modules.js): what a module switched off hides here.
   const on = id => isOn(S, id)
@@ -69,11 +73,12 @@ export default function Profile() {
         party banner are buttons of their own beside it, not inside a card that is a button. */}
     {/* The cards below the plan are yours to arrange: Customize at the end of the page
         (components/PageLayout.jsx). Each keeps its own rule for when it has something to say. */}
+    {S.workouts.length > 0 && <PeriodToggle period={period} onChange={pickPeriod} />}
     <Arranged page="home" S={S} items={[
-      // What you have done so far, and this week of it (components/ProfileCards.jsx).
-      { id: 'numbers', node: <NumbersCard S={S} streak={streak} tally={tally} /> },
-      { id: 'weeks', node: <WeeksCard S={S} planned={plannedPerWeek} /> },
-      { id: 'weekmuscles', node: <WeekMusclesCard S={S} onOpen={() => nav('/stats?section=lifts')} /> },
+      // What you have done so far, and this week or month of it (components/ProfileCards.jsx).
+      { id: 'numbers', node: <NumbersCard S={S} streak={streak} tally={tally} period={period} /> },
+      { id: 'weeks', node: <WorkoutBarsCard S={S} period={period} planned={plannedPerWeek} /> },
+      { id: 'weekmuscles', node: <MusclesCard S={S} period={period} onOpen={() => nav('/stats?section=lifts')} /> },
       // One of each a day (lib/daily-lines.ts). English only.
       { id: 'quote', node: english && <QuoteCard /> },
       { id: 'tip', node: english && <TipCard /> },

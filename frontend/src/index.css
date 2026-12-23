@@ -1255,6 +1255,7 @@ body.chips-dragging *{cursor:inherit}
 .lrow:has(.seg-inline){flex-wrap:wrap}
 .lrow:has(.seg-inline) .lrow-m{min-width:min(150px,100%)}
 .seg-range{margin-bottom:10px}
+.profile-period{margin-bottom:12px}
 /* More choices than a phone row holds (Stats → Exercise progress can offer five): each segment as
    wide as its label, the row scrolling sideways inside its track, the chosen one lifted in place.
    Squeezed into fifths, "Top set" broke onto two lines and "Bodyweight" ran out of the track.
