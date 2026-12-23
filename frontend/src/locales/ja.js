@@ -6097,4 +6097,5 @@ export default {
   'Nothing trained yet this week.': '今週はまだ何も鍛えていません。',
   'Tip of the day': '今日のヒント',
   'Quote of the day': '今日の言葉',
+  'based on openGym by Duarte Santos': 'Duarte Santos の openGym をもとに作成',
 }

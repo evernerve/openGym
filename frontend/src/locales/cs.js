@@ -6131,4 +6131,5 @@ export default {
   'Nothing trained yet this week.': 'Tento týden zatím nic odcvičeno.',
   'Tip of the day': 'Tip dne',
   'Quote of the day': 'Citát dne',
+  'based on openGym by Duarte Santos': 'založeno na openGym od Duarteho Santose',
 }

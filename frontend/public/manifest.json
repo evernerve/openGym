@@ -1,6 +1,6 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
+  "name": "Colossus",
+  "short_name": "Colossus",
   "description": "Personal gym & body weight tracker",
   "start_url": "./",
   "scope": "./",

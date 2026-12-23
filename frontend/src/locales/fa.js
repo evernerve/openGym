@@ -6131,4 +6131,5 @@ export default {
   'Nothing trained yet this week.': 'این هفته هنوز چیزی تمرین نشده.',
   'Tip of the day': 'نکتهٔ روز',
   'Quote of the day': 'جملهٔ روز',
+  'based on openGym by Duarte Santos': 'بر پایهٔ openGym از Duarte Santos',
 }

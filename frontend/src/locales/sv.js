@@ -6212,4 +6212,5 @@ export default {
   'Nothing trained yet this week.': 'Inget tränat än den här veckan.',
   'Tip of the day': 'Dagens tips',
   'Quote of the day': 'Dagens citat',
+  'based on openGym by Duarte Santos': 'baserad på openGym av Duarte Santos',
 }

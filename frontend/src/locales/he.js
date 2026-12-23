@@ -6072,4 +6072,5 @@ export default {
   'Nothing trained yet this week.': 'עדיין לא אומן כלום השבוע.',
   'Tip of the day': 'הטיפ היומי',
   'Quote of the day': 'הציטוט היומי',
+  'based on openGym by Duarte Santos': 'מבוסס על openGym מאת Duarte Santos',
 }

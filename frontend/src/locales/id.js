@@ -6130,4 +6130,5 @@ export default {
   'Nothing trained yet this week.': 'Belum ada yang dilatih minggu ini.',
   'Tip of the day': 'Tips hari ini',
   'Quote of the day': 'Kutipan hari ini',
+  'based on openGym by Duarte Santos': 'berdasarkan openGym karya Duarte Santos',
 };

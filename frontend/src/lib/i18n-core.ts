@@ -82,10 +82,11 @@ export const getLang = (): string => lang
 export const dateLocale = (): string => DATE_LOCALES[lang] || 'en-GB'
 export const getVersion = (): number => version
 
-// The app's own English wording (lib/en-words.ts), set where the app starts (main.jsx). Anything else
+// This app's own wording (lib/en-words.ts, lib/app-name.ts), set where the app starts (main.jsx). Anything else
 // that reads these texts, mcp/ and the tests included, gets the source strings.
-let english: ((s: string) => string) | null = null
-export const setEnglishWords = (fn: ((s: string) => string) | null): void => { english = fn }
+type ShownWords = (text: string, key: string, english: boolean) => string
+let shown: ShownWords | null = null
+export const setShownWords = (fn: ShownWords | null): void => { shown = fn }
 
 // Translate a source string; {0},{1}… are replaced with args (also on the English fallback).
 export function t(s: string, ...args: unknown[]): string {
@@ -96,7 +97,7 @@ export function t(s: string, ...args: unknown[]): string {
     const forms = v
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
-  if (english && v === s && baseLang(lang) === 'en') v = english(v)
+  if (shown) v = shown(v, s, v === s && baseLang(lang) === 'en')
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
   return v
 }
@@ -132,7 +133,7 @@ export function tn(one: string, other: string, n: number, ...rest: unknown[]): s
   if (forms && typeof forms === 'object') {
     const form = forms[pluralCategory(n)] || forms.other || forms.many || forms.one
     if (form) {
-      let v = form
+      let v = shown ? shown(form, other, false) : form
       const args = [n, ...rest]
       for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
       return v

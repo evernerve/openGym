@@ -6072,4 +6072,5 @@ export default {
   'Nothing trained yet this week.': 'Tällä viikolla ei ole vielä treenattu mitään.',
   'Tip of the day': 'Päivän vinkki',
   'Quote of the day': 'Päivän lause',
+  'based on openGym by Duarte Santos': 'perustuu Duarte Santosin openGymiin',
 }

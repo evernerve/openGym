@@ -6220,4 +6220,5 @@ export default {
   'Nothing trained yet this week.': 'لم يُدرَّب شيء هذا الأسبوع بعد.',
   'Tip of the day': 'نصيحة اليوم',
   'Quote of the day': 'اقتباس اليوم',
+  'based on openGym by Duarte Santos': 'مبني على openGym من Duarte Santos',
 }

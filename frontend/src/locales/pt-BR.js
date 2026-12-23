@@ -4564,6 +4564,7 @@ export const PT_BR_OVERRIDES = {
   'Nothing trained yet this week.': 'Nada treinado nesta semana ainda.',
   'Tip of the day': 'Dica do dia',
   'Quote of the day': 'Frase do dia',
+  'based on openGym by Duarte Santos': 'baseado no openGym, de Duarte Santos',
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

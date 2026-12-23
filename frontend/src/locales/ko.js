@@ -6165,4 +6165,5 @@ export default {
   'Nothing trained yet this week.': '이번 주에는 아직 훈련한 부위가 없어요.',
   'Tip of the day': '오늘의 팁',
   'Quote of the day': '오늘의 한마디',
+  'based on openGym by Duarte Santos': 'Duarte Santos의 openGym 기반',
 }

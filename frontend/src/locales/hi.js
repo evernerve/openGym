@@ -6165,4 +6165,5 @@ export default {
   'Nothing trained yet this week.': 'इस हफ़्ते अभी कुछ ट्रेन नहीं हुआ।',
   'Tip of the day': 'आज की टिप',
   'Quote of the day': 'आज का विचार',
+  'based on openGym by Duarte Santos': 'Duarte Santos के openGym पर आधारित',
 }

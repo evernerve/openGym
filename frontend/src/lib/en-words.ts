@@ -4,6 +4,8 @@
 //
 // Only the text itself: names and numbers are filled in afterwards, so a routine somebody called
 // "Morning routine" keeps its name.
+import { withAppName } from './app-name.ts'
+
 const cache = new Map<string, string>()
 export function enWords(s: string): string {
   let v = cache.get(s)
@@ -14,3 +16,7 @@ export function enWords(s: string): string {
   }
   return v
 }
+
+/** What the app shows for a text: this app's name in every language, its own words in English. */
+export const shownWords = (text: string, key: string, english: boolean): string =>
+  withAppName(english ? enWords(text) : text, key)

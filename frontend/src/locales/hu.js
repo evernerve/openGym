@@ -6168,4 +6168,5 @@ export default {
   'Nothing trained yet this week.': 'Ezen a héten még semmit sem edzettél.',
   'Tip of the day': 'A nap tippje',
   'Quote of the day': 'A nap idézete',
+  'based on openGym by Duarte Santos': 'Duarte Santos openGym alkalmazására épül',
 }

@@ -6161,4 +6161,5 @@ export default {
   'Nothing trained yet this week.': 'Šią savaitę dar nieko netreniruota.',
   'Tip of the day': 'Dienos patarimas',
   'Quote of the day': 'Dienos citata',
+  'based on openGym by Duarte Santos': 'sukurta pagal Duarte Santos openGym',
 }

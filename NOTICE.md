@@ -1,5 +1,9 @@
 # Third-party notices
 
+This repository holds Colossus, a modified version of openGym for private, non-commercial use. It was
+changed from openGym 1.4.7 in December 2026: its look, its layout, its name and its app ID. It is not
+published by, or connected with, openGym's author.
+
 openGym — Copyright (C) 2026 Duarte Santos.
 openGym's own code is licensed under the **GNU AGPL v3.0** (see [LICENSE](LICENSE)).
 

@@ -6165,4 +6165,5 @@ export default {
   'Nothing trained yet this week.': 'Bu hafta henüz hiçbir şey çalışılmadı.',
   'Tip of the day': 'Günün ipucu',
   'Quote of the day': 'Günün sözü',
+  'based on openGym by Duarte Santos': 'Duarte Santos’un openGym uygulamasına dayanır',
 }

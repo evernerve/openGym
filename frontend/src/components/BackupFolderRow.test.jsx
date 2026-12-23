@@ -34,7 +34,7 @@ const tap = async el => { await act(async () => { el.click() }) }
 describe('BackupFolderRow', () => {
   it('shows the default folder, and nothing to go back to', async () => {
     await mount()
-    expect(rowWith('Backup folder').textContent).toContain('Documents/openGym')
+    expect(rowWith('Backup folder').textContent).toContain('Documents/Colossus')
     expect(rowWith('Use default folder')).toBeUndefined()
   })
 
@@ -44,7 +44,7 @@ describe('BackupFolderRow', () => {
     await tap(rowWith('Backup folder'))
     expect(rowWith('Backup folder').textContent).toContain('Sync')
     await tap(rowWith('Use default folder'))
-    expect(rowWith('Backup folder').textContent).toContain('Documents/openGym')
+    expect(rowWith('Backup folder').textContent).toContain('Documents/Colossus')
     expect(rowWith('Use default folder')).toBeUndefined()
   })
 
@@ -61,7 +61,7 @@ describe('BackupFolderRow', () => {
     expect(host.querySelector('.backup-lost')).toBeNull()
     await act(async () => { m.listeners.forEach(fn => fn({ lost: true, lostLabel: 'Sync' })) })
     expect(host.querySelector('.backup-lost').textContent).toContain('openGym can no longer write to “Sync”')
-    expect(rowWith('Backup folder').textContent).toContain('Documents/openGym')
+    expect(rowWith('Backup folder').textContent).toContain('Documents/Colossus')
     await tap(rowWith('Use default folder'))
     expect(host.querySelector('.backup-lost')).toBeNull()
   })

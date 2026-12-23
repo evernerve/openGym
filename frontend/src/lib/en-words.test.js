@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { enWords } from './en-words.ts'
-import { t, tn, setEnglishWords, _setLangState } from './i18n-core.ts'
+import { enWords, shownWords } from './en-words.ts'
+import { t, tn, setShownWords, _setLangState } from './i18n-core.ts'
 
 describe('the words English shows', () => {
-  beforeEach(() => setEnglishWords(enWords))
-  afterEach(() => setEnglishWords(null))
+  beforeEach(() => setShownWords(shownWords))
+  afterEach(() => setShownWords(null))
   it('is only on where the app sets it', () => {
-    setEnglishWords(null)
+    setShownWords(null)
     expect(t('Routines')).toBe('Routines')
   })
   it('calls a routine a template', () => {

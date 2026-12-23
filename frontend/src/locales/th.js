@@ -6176,4 +6176,5 @@ export default {
   'Nothing trained yet this week.': 'สัปดาห์นี้ยังไม่ได้ฝึกอะไร',
   'Tip of the day': 'เคล็ดลับประจำวัน',
   'Quote of the day': 'คำคมประจำวัน',
+  'based on openGym by Duarte Santos': 'พัฒนาจาก openGym โดย Duarte Santos',
 }

@@ -6131,4 +6131,5 @@ export default {
   'Nothing trained yet this week.': 'Tuần này chưa tập gì.',
   'Tip of the day': 'Mẹo trong ngày',
   'Quote of the day': 'Câu nói trong ngày',
+  'based on openGym by Duarte Santos': 'dựa trên openGym của Duarte Santos',
 };

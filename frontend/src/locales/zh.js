@@ -6165,4 +6165,5 @@ export default {
   'Nothing trained yet this week.': '本周还没有训练。',
   'Tip of the day': '今日提示',
   'Quote of the day': '今日一句',
+  'based on openGym by Duarte Santos': '基于 Duarte Santos 的 openGym',
 }
