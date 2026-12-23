@@ -3178,7 +3178,7 @@ describe('workout controls: the more menu and the set menu', () => {
   it('opens a per-set menu from the set number with drop, burst and remove', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note', 'Make it a warm-up set', 'Tempo', 'Rest after this set', 'Colour tag', 'Remove this set'])
+    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Make it a warm-up set', 'Drop set', 'Taken to failure', 'Rest after this set', 'Copy this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Remove this set'])
     expect(item('Make it a warm-up set').icon).toBe('sunrise')
 
     await act(async () => { item('Drop set').onClick() })
@@ -3959,15 +3959,15 @@ describe('the workout screen chrome (v1.3.11)', () => {
 
   // v1.4.4 ("the ⋯ menu has a lot lot lot"): the five reached for at the gym on show, the rest in
   // one More fold, grouped, and Remove on its own at the end.
-  it('groups the exercise menu: five on show, the rest under More, and Remove on its own', async () => {
+  it('groups the exercise menu: what you reach for on show, the rest under More, and Remove on its own', async () => {
     await mount([exercise('plain-bench', [false]), exercise('plain-row', [false])])
     await openMore()
     const groupsOf = sections => sections.map(g => g.more ? ['More', groupsOf(g.more)] : [g.title, g.items.filter(Boolean).map(it => it.label)])
     expect(groupsOf(lastMenu().sections)).toEqual([
-      [undefined, ['Add note', 'Swap exercise', 'Add warm-up set', 'Rest timer', 'History']],
+      [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Make superset with next', 'Exercise settings']],
       ['More', [
-        ['Exercise', ['Exercise settings', 'Plate loading', 'How to do it']],
-        ['Order and supersets', ['Make superset with next', 'Move up', 'Move down']],
+        ['Exercise', ['History', 'Plate loading', 'How to do it']],
+        ['Order and supersets', ['Move up', 'Move down']],
         ['This session', ['Film a set', 'Don’t count for progression']],
       ]],
       [undefined, ['Remove exercise']],
@@ -3981,7 +3981,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await openMore()
     const today = lastMenu().sections[0].items.filter(Boolean)
     const name = exerciseNameText(EXIDX['0047'])
-    expect(today.map(it => it.label)).toEqual(['Add note', 'Swap exercise', 'Swap to ' + name, 'Add warm-up set', 'Rest timer', 'History'])
+    expect(today.map(it => it.label)).toEqual(['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Swap to ' + name, 'Exercise settings'])
     expect(item('Swap to ' + name).sub).toBe('Planned backup, same sets and reps')
     item('Swap to ' + name).onClick()
     expect(mocks.swapActiveWorkoutToBackup).toHaveBeenCalledWith(0, '0047')
@@ -4024,12 +4024,12 @@ describe('the workout screen chrome (v1.3.11)', () => {
     expect(item('Rest timer')).toBeUndefined()
   })
 
-  it('groups the set menu: effort and what goes on top first, the phase and rest under More, Remove on its own', async () => {
+  it('groups the set menu: the kind of set and its rest first, the rest under More, Remove on its own', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await click(container.querySelector('button[aria-label="Set 1"]'))
     expect(lastMenu().sections.map(g => g.more ? ['More', menuItemsOf({ sections: g.more }).map(it => it.label)] : g.items.filter(Boolean).map(it => it.label))).toEqual([
-      ['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note'],
-      ['More', ['Make it a warm-up set', 'Tempo', 'Rest after this set', 'Colour tag']],
+      ['Make it a warm-up set', 'Drop set', 'Taken to failure', 'Rest after this set'],
+      ['More', ['Copy this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag']],
       ['Remove this set'],
     ])
   })
@@ -4125,7 +4125,6 @@ describe('a set\'s own form video (v1.4.4)', () => {
     await click(container.querySelector('button[aria-label="Set 2"]'))
     const film = label('Film this set')
     expect(film.sub).toBe('Check your form later')
-    expect(lastMenuOf().sections[0].items.filter(Boolean).map(it => it.label)).toContain('Film this set')
     film.onClick()
     expect(filmMocks.filmSetSheet).toHaveBeenCalledWith({ entry: 0, set: 1 }, 'Film Set 2')
   })

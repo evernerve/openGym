@@ -147,4 +147,16 @@ describe('a weight typed into one set of a pyramid', () => {
     expect(S.active.entries[0].sets.map(s => s.w)).toEqual([70, 95, 100, 110])
     expect(S.active.entries[1].sets.map(s => s.w)).toEqual([62.5, 62.5, 62.5])
   })
+  it('reps reach the open sets at that weight, except one typed by hand', () => {
+    mount([entry(SQUAT, [work(70), work(85)]), entry(BENCH, [work(60), work(60), work(60)])])
+    const inputs = u => [...container.querySelectorAll('.wl-unit')[u].querySelectorAll('.stp input')].filter((_, i) => i % 2 === 1)
+    const was = useStore.getState().S.active.entries[0].sets[1].r
+    type(inputs(0)[0], '12')
+    type(inputs(1)[1], '6')
+    type(inputs(1)[0], '12')
+    const S = useStore.getState().S
+    expect(S.active.entries[0].sets.map(s => s.r)).toEqual([12, was])
+    // Set 2 was typed itself and keeps its 6. Set 3 only follows, so it takes the last change above it.
+    expect(S.active.entries[1].sets.map(s => s.r)).toEqual([12, 6, 12])
+  })
 })

@@ -18,7 +18,7 @@ import { bestsFor, lastRowFor, oddValues } from '../lib/typo-check.js'
 import { usesBar } from '../lib/bar.ts'
 import { loadKindFor, baseWeightFor, inventoryFor, rowLoad, sameLoad, plateDelta, dropGrid } from '../lib/plates.ts'
 import { plateText } from '../lib/plate-text.js'
-import { effectiveRoutines, effectiveRoutineIds, dayOverridden, lastEntryFor, bestWeightFor, bestWeightForEntry, freestyleConfig, pickedExerciseConfig, setsDoneActive, setUnitsTotal, supersetUnits, unitOf, setLabel, modeOf, isBw, isPerSide, repStep, EFFORT, effortOf, warmupEffortOn, stepEffort, capEffort, cascadeWeight, liveReramp, insertWarmupRow, barFloor, makeWarmupAt, canBeWarmup, makeWorkAt, removeRowAt, removeLastSet, setSpanAt, copyRowAt, copySpanAt, insertRowAt, pairAdjacent, unpairSuperset, cleanupSg, applyIntensifierPlan, pinnedNoteFor, exNoteFor, setsRepsOf, entryPlan, sessionVolume } from '../lib/history.ts'
+import { effectiveRoutines, effectiveRoutineIds, dayOverridden, lastEntryFor, bestWeightFor, bestWeightForEntry, freestyleConfig, pickedExerciseConfig, setsDoneActive, setUnitsTotal, supersetUnits, unitOf, setLabel, modeOf, isBw, isPerSide, repStep, EFFORT, effortOf, warmupEffortOn, stepEffort, capEffort, cascadeWeight, cascadeReps, liveReramp, insertWarmupRow, barFloor, makeWarmupAt, canBeWarmup, makeWorkAt, removeRowAt, removeLastSet, setSpanAt, copyRowAt, copySpanAt, insertRowAt, pairAdjacent, unpairSuperset, cleanupSg, applyIntensifierPlan, pinnedNoteFor, exNoteFor, setsRepsOf, entryPlan, sessionVolume } from '../lib/history.ts'
 import { cleanNum, fmtNum, fmtPlate, fmtVol, fmtWeight, exerciseNameText, fmtDate, fmtDaysAgo, todayISO, exCount, DAYN, capFirst } from '../lib/format.ts'
 import { speedUnitOf, toSpeed, fromSpeed } from '../lib/speed.js'
 import { byDistance, withCardioBy, distUnitOf, distLabel, toDist, fromDist, distanceKmOf, settleSpeed } from '../lib/distance.js'
@@ -318,6 +318,12 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // stays right. The done tick goes through onToggleSide → toggle() instead, so ticking a side
   // still fires the rest timer / auto-advance / workout-complete flow.
   const setSide = (i, side, field, v) => {
+    if (field === 'r') return update(s => inEntryUnit(s, entryIdx, e => {
+      const row = setSideField(e.sets[i], side, field, v)
+      row.sides[side].repsOrigin = WEIGHT_ORIGIN_MANUAL
+      e.sets[i] = markWarmupEdited(row, field)
+      if (!isPyramid(e.target)) e.sets = cascadeReps(e.sets, i, v, side)
+    }), true)
     if (field !== 'w') return mutSet(i, row => markWarmupEdited(setSideField(row, side, field, v), field))
     update(s => inEntryUnit(s, entryIdx, e => {
       const prev = e.sets[i]?.sides?.[side]?.w
@@ -638,10 +644,10 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // Everything about this exercise that is not a set you are logging right now lives behind one
   // button. What used to be a row of buttons in the header, a chip under the bar, a strip of
   // three under the sets and four more below the card is a single list you open once a session.
-  // Since v1.4.4 it leads with the handful you reach for at the gym (note, swap, warm-up, rest,
-  // history) and folds the rest under one More row (MenuSheet's `more`): the exercise's
-  // settings, the how-to, the order of the session and the progression toggle. Remove stays
-  // last, on its own.
+  // It leads with the handful you reach for at the gym, in Strong's order (note, warm-up, rest,
+  // swap, superset, settings) and folds the rest under one More row (MenuSheet's `more`): the
+  // history, the how-to, the order of the session and the progression toggle. Remove stays last,
+  // on its own.
   // The exercise's own rest, or the default it falls back to (lib/supersetFlow.js restSecFor).
   const ownRest = ownExerciseRest(entry.target)
   const restSub = ownRest === 0 ? t('No timer') : ownRest ? fmtRest(ownRest) : t('Default ({0})', fmtRest(S.restSec))
@@ -665,28 +671,30 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     sections: [
       { items: [
         { icon: 'note', label: entry.note ? t('Edit note') : t('Add note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
+        { icon: 'sunrise', label: t('Add warm-up set'), onClick: onAddWarmup },
+        onRest && { icon: 'timer', label: t('Rest timer'), sub: restSub, onClick: onRest },
         onSwap && { icon: 'swap', label: t('Swap exercise'), onClick: onSwap, disabled: busy },
         // The slot's planned backups (#649), one tap each: the machine is taken, the plan says what next.
         ...(onSwapBackup ? backups.map(b => ({ icon: 'swap', label: t('Swap to {0}', exerciseNameText(b)), sub: entry.target?.subCfg?.[b.id] ? t('Planned backup, with its own plan') : t('Planned backup, same sets and reps'), onClick: () => onSwapBackup(b.id), disabled: busy })) : []),
-        { icon: 'sunrise', label: t('Add warm-up set'), onClick: onAddWarmup },
-        // Today's warm-ups as the routine's own from now on (#525, lib/warmup-ramp.js).
-        onKeepWarmups && { icon: 'sunrise', label: t('Keep these warm-ups'), sub: t('Saved in the routine, scaled to your work weight'), onClick: onKeepWarmups },
-        onRest && { icon: 'timer', label: t('Rest timer'), sub: restSub, onClick: onRest },
-        { icon: 'history', label: t('History'), sub: last ? t('Last time') + ' ' + fmtDate(last.d) : undefined, onClick: () => exerciseHistorySheet(entry.id) },
-        // The Coach on this exercise, for the rest of this workout (components/WorkoutCoachSheet.jsx).
-        onAskCoach && { icon: 'sparkles', label: t('Ask the Coach'), sub: t('It hurts, it’s taken, no time, feeling great'), onClick: onAskCoach },
+        // The other neighbour is under More, so the list stays short.
+        onPairNext && { icon: 'link', label: t('Make superset with next'), onClick: onPairNext },
+        !onPairNext && onPairPrev && { icon: 'link', label: t('Make superset with previous'), onClick: onPairPrev },
+        onProgressionSettings && { icon: 'slider', label: t('Exercise settings'), sub: guidance ? t(guidance.policyLabel) : t('Sets, reps, rest, progression'), onClick: onProgressionSettings },
       ] },
       { more: [
         { title: t('Exercise'), items: [
-          onProgressionSettings && { icon: 'slider', label: t('Exercise settings'), sub: guidance ? t(guidance.policyLabel) : t('Sets, reps, rest, progression'), onClick: onProgressionSettings },
+          { icon: 'history', label: t('History'), sub: last ? t('Last time') + ' ' + fmtDate(last.d) : undefined, onClick: () => exerciseHistorySheet(entry.id) },
+          // The Coach on this exercise, for the rest of this workout (components/WorkoutCoachSheet.jsx).
+          onAskCoach && { icon: 'sparkles', label: t('Ask the Coach'), sub: t('It hurts, it’s taken, no time, feeling great'), onClick: onAskCoach },
+          // Today's warm-ups as the routine's own from now on (#525, lib/warmup-ramp.js).
+          onKeepWarmups && { icon: 'sunrise', label: t('Keep these warm-ups'), sub: t('Saved in the routine, scaled to your work weight'), onClick: onKeepWarmups },
           plateLoading && { icon: 'plate', label: t('Plate loading'), sub: loadSummary, onClick: () => barWeightSheet(entry.id, cfg) },
           { icon: 'info', label: t('How to do it'), onClick: () => exerciseDetailSheet(ex) },
           youtubeSearchUrl(ex) && { icon: 'play', label: t('Watch on YouTube'), sub: t('Opens a search for good form'), onClick: () => openExternal(youtubeSearchUrl(ex)) },
           routineUpdate && { icon: 'clipboard', label: t('Update routine'), sub: routineUpdate.sub, onClick: routineUpdate.run },
         ] },
         { title: t('Order and supersets'), items: [
-          onPairPrev && { icon: 'link', label: t('Make superset with previous'), onClick: onPairPrev },
-          onPairNext && { icon: 'link', label: t('Make superset with next'), onClick: onPairNext },
+          onPairNext && onPairPrev && { icon: 'link', label: t('Make superset with previous'), onClick: onPairPrev },
           onMoveUp && { icon: 'chevronUp', label: t('Move up'), onClick: onMoveUp, disabled: busy || !canMoveUp },
           onMoveDown && { icon: 'chevronDown', label: t('Move down'), onClick: onMoveDown, disabled: busy || !canMoveDown },
         ] },
@@ -779,53 +787,56 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     const noteHere = setNoteOf(entry.sets[spanStart])
     const tagHere = setTagOf(entry.sets[spanStart])
     const tagItem = { icon: 'palette', label: t('Colour tag'), sub: tagHere ? `${tagHere.shape} ${setTagName(tagHere.id)}` : t('Your own code for this set'), onClick: () => tagSheet(spanStart, warm ? t('Warm-up') : t('Set {0}', setNumOf(s, i))) }
+    const burstItem = !warm && mode === 'reps' && !isDropSet(s) && (isClusterSet(s)
+      ? { icon: 'bolt', label: t('One more mini-set'), sub: t('+ Mini-set'), onClick: () => addBurstRow(i) }
+      : { icon: 'bolt', label: t('Rest-pause burst'), sub: t('+ Burst'), onClick: () => addBurstRow(i) })
+    // Your own form video (v1.4.4): filmed from here, and once there is one the same row plays it.
+    const videoItem = videosOn && (video
+      ? { icon: 'play', label: t('Watch your video'), sub: video.dur != null ? fmtClip(video.dur) : undefined, onClick: () => setVideoAt(spanStart) }
+      : { icon: 'camera', label: t('Film this set'), sub: t('Check your form later'), onClick: () => filmSet(i) })
+    // A word about this one set (lib/set-notes.js), kept with the workout.
+    const noteItem = { icon: 'note', label: noteHere ? t('Edit note') : t('Note'), sub: noteHere || t('A word about this set'), onClick: () => setNoteSheet(entryIdx, spanStart, warm ? t('Warm-up') : t('Set {0}', setNumOf(s, i))) }
     menuSheet({
       title: warm ? t('Warm-up') : sideTag ? t('Set {0} ({1})', setNumOf(s, i), sideTag) : t('Set {0}', setNumOf(s, i)),
       subtitle: setLabel(entry.id, s, entry.target, speedUnit),
-      // What you do to a set mid-workout comes first (failure, a drop or a burst on top, a copy);
-      // the phase and the set's own rest are rarer and fold under More (v1.4.4). Remove stays last.
+      // What kind of set it is comes first, and its rest: warm-up, drop set, failure, as in Strong.
+      // What is rarer folds under More, unless the set already has it. Remove stays last.
       sections: [
         { items: [
+          // A warm-up logged as a work set (or the other way round) changes phase here. Reps sets
+          // only, the kind a warm-up is added as; one work set always stays. A per-side set keeps
+          // its two sides either way (#575), so it goes back and forth like any other.
+          !warm && mode === 'reps' && canBeWarmup(s) && entry.sets.some((x, j) => j !== i && !isWarmupRow(x)) && { icon: 'sunrise', label: t('Make it a warm-up set'), onClick: () => setPhaseAt(i, true) },
+          warm && mode === 'reps' && { icon: 'dumbbell', label: t('Count it as a working set'), onClick: () => setPhaseAt(i, false) },
+          !warm && mode === 'reps' && !isRestPauseSet(s) && { icon: 'arrowDown', label: t('Drop set'), sub: isDropSet(s) ? t('+ Drop') : undefined, on: isDropSet(s), onClick: () => addDropRow(i) },
           // Taken to failure: a toggle with its check, like the menu's other on/off rows. It counts
           // as RIR 0 wherever effort is read, unless a rating was logged on the set. A timed
           // per-side pair is one set, so both halves get it.
-          !warm && mode !== 'cardio' && { icon: 'gauge', label: t('Taken to failure'), sub: t('Nothing left in the tank'), on: isFailureSet(s), onClick: () => toggleFailureAt(i) },
+          !warm && mode !== 'cardio' && { icon: 'gauge', label: t('Taken to failure'), on: isFailureSet(s), onClick: () => toggleFailureAt(i) },
           // Cardio's effort lives here, not in a column (the third one is the incline): RPE only,
           // whatever the profile logs, since reps in reserve mean nothing on a treadmill. Stored as
           // `rpe` on the set, which the fatigue model already reads (recovery.js via rirOf). A timed
           // hold gets the same row (Discord, "RIR/RPE for timed holds?"): no reps to count down
           // from, but how hard 60 s of plank felt is worth logging.
           !warm && (cardio || mode === 'time') && { icon: 'gauge', label: t('How hard it felt'), sub: s.rpe != null ? t(EFFORT.rpe.hd) + ' ' + fmtNum(s.rpe) : t('Not rated yet'), onClick: () => effortPickerSheet('rpe', s.rpe ?? null, nv => onField(i, 'rpe', nv), { cardio: true }) },
-          !warm && mode === 'reps' && !isRestPauseSet(s) && { icon: 'arrowDown', label: t('Drop set'), sub: t('+ Drop'), onClick: () => addDropRow(i) },
-          !warm && mode === 'reps' && !isDropSet(s) && (isClusterSet(s)
-            ? { icon: 'bolt', label: t('One more mini-set'), sub: t('+ Mini-set'), onClick: () => addBurstRow(i) }
-            : { icon: 'bolt', label: t('Rest-pause burst'), sub: t('+ Burst'), onClick: () => addBurstRow(i) }),
-          onCopySetAt && { icon: 'copy', label: t('Copy this set'), onClick: () => onCopySetAt(i) },
-          // Your own form video (v1.4.4). Up here rather than under More: it is filmed while the
-          // set happens, one tap from the number; once there is one, the same row plays it.
-          !videosOn ? null : video
-            ? { icon: 'play', label: t('Watch your video'), sub: video.dur != null ? fmtClip(video.dur) : undefined, onClick: () => setVideoAt(spanStart) }
-            : { icon: 'camera', label: t('Film this set'), sub: t('Check your form later'), onClick: () => filmSet(i) },
-          // A word about this one set (lib/set-notes.js), kept with the workout.
-          { icon: 'note', label: noteHere ? t('Edit note') : t('Note'), sub: noteHere || t('A word about this set'), onClick: () => setNoteSheet(entryIdx, spanStart, warm ? t('Warm-up') : t('Set {0}', setNumOf(s, i))) },
-          // A colour of your own for this set (lib/set-tags.js): up here once the set has one, under
-          // More until then, so the menu stays as it was for everyone who never uses it.
+          isRestPauseSet(s) && burstItem,
+          // Just this set's rest, this session (#609): a long one before the top set, none after a light one.
+          !editing && { icon: 'timer', label: t('Rest after this set'), sub: ownRestHere == null ? t('Default ({0})', fmtRest(setRestDefault(i))) : ownRestHere === 0 ? t('No timer') : fmtRest(ownRestHere), onClick: () => openSetRest(i) },
+          video && videoItem,
+          noteHere && noteItem,
           tagHere && tagItem,
         ] },
         { more: [{ items: [
-          // A warm-up logged as a work set (or the other way round) changes phase here. Reps sets
-          // only, the kind a warm-up is added as; one work set always stays. A per-side set keeps
-          // its two sides either way (#575), so it goes back and forth like any other.
-          !warm && mode === 'reps' && canBeWarmup(s) && entry.sets.some((x, j) => j !== i && !isWarmupRow(x)) && { icon: 'sunrise', label: t('Make it a warm-up set'), onClick: () => setPhaseAt(i, true) },
-          warm && mode === 'reps' && { icon: 'dumbbell', label: t('Count it as a working set'), onClick: () => setPhaseAt(i, false) },
+          onCopySetAt && { icon: 'copy', label: t('Copy this set'), onClick: () => onCopySetAt(i) },
+          !noteHere && noteItem,
+          !video && videoItem,
+          !isRestPauseSet(s) && burstItem,
           // Just this set's tempo, this session (#572): a slow first set, a paused one at the end.
           !warm && mode === 'reps' && { icon: 'stopwatch', label: t('Tempo'), sub: tempoOf(entry.target, entry.sets[spanStart]) || t('None'), onClick: () => tempoSheet({
             title: t('Tempo for this set'), value: tempoOf(entry.target, entry.sets[spanStart]),
             clearLabel: normalizeTempo(entry.target?.tempo) ? t('Like the exercise ({0})', normalizeTempo(entry.target.tempo)) : t('No tempo'),
             onDone: v => setTempoAt(spanStart, v),
           }) },
-          // Just this set's rest, this session (#609): a long one before the top set, none after a light one.
-          !editing && { icon: 'timer', label: t('Rest after this set'), sub: ownRestHere == null ? t('Default ({0})', fmtRest(setRestDefault(i))) : ownRestHere === 0 ? t('No timer') : fmtRest(ownRestHere), onClick: () => openSetRest(i) },
           !tagHere && tagItem,
         ] }] },
         { items: [
@@ -1709,6 +1720,11 @@ function ActiveWorkout() {
       // or last time's per-set loads stay their own.
       e.sets = cascadeWeight(e.sets, i, v, undefined, e.target?.backoffStep, { prev })
       rerampOpen(useStore.getState().S, e, i)
+    }
+    // Reps follow the same way, on the open sets at this weight. A pyramid plans each set's own.
+    if (field === 'r') {
+      e.sets[i].repsOrigin = WEIGHT_ORIGIN_MANUAL
+      if (!isPyramid(e.target)) e.sets = cascadeReps(e.sets, i, v)
     }
     // A warm-up you changed is yours from now on ("Your last session" carries it, #525).
     e.sets[i] = markWarmupEdited(e.sets[i], field)

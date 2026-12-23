@@ -20,7 +20,7 @@ type Tick = { at: number; len: number }
 // what was logged, so the key never reaches S.workouts — an unfinished row goes back to recording
 // its plan, exactly as it did before any of this.
 //
-// weightOrigin is the same kind of bookkeeping (#209): it marks a load typed by hand so a later
+// weightOrigin (and repsOrigin, for reps) is the same kind of bookkeeping (#209): it marks a load typed by hand so a later
 // edit of an earlier set does not cascade over it. Once the session is over there is nothing left
 // to cascade, and every load in history is simply the one logged. Kept, it would ride into the
 // saved workout, the server copy and every backup as a field nothing reads — on the row and on
@@ -30,12 +30,12 @@ type Tick = { at: number; len: number }
 // it always was.
 function finishedRow(set: SetRow): SetRow {
   if (!set) return set
-  const sideMarked = isSideSet(set) && (set.sides.L.weightOrigin != null || set.sides.R.weightOrigin != null)
+  const sideMarked = isSideSet(set) && [set.sides.L, set.sides.R].some(sd => sd.weightOrigin != null || sd.repsOrigin != null)
   // A set's own rest (#609) was for this session only, so it isn't kept with the workout.
-  if (set.planSec == null && set.weightOrigin == null && set.restSec === undefined && !sideMarked) return set
-  const { planSec, weightOrigin, restSec: _ownRest, ...rest } = set
+  if (set.planSec == null && set.weightOrigin == null && set.repsOrigin == null && set.restSec === undefined && !sideMarked) return set
+  const { planSec, weightOrigin, repsOrigin, restSec: _ownRest, ...rest } = set
   if (sideMarked) {
-    const side = ({ weightOrigin: _, ...kept }: SetRow) => kept
+    const side = ({ weightOrigin: _, repsOrigin: _r, ...kept }: SetRow) => kept
     rest.sides = { ...rest.sides, L: side(rest.sides!.L!), R: side(rest.sides!.R!) }
   }
   return planSec == null || rest.done ? rest : { ...rest, sec: planSec as number }

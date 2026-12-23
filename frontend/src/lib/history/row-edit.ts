@@ -1,6 +1,6 @@
 // Editing a session's rows: a weight edit cascading down the later sets, and taking a set out,
 // copying it, or putting it back.
-import { isWarmupRow, syncSideAggregate, isSideSet, WEIGHT_ORIGIN_MANUAL } from '../workout-model.ts'
+import { isWarmupRow, syncSideAggregate, isSideSet, clustersOf, WEIGHT_ORIGIN_MANUAL } from '../workout-model.ts'
 import { backoffAt } from '../backoff.js'
 import type { SetRow } from '../../types/model.ts'
 import type { Side } from '../../types/training.ts'
@@ -67,6 +67,32 @@ export function cascadeWeight(rows: SetRow[], from: number, value: number | null
   return next
 }
 
+const sameLoad = (a: unknown, b: unknown): boolean => (Number(a) || 0) === (Number(b) || 0)
+
+/**
+ * The same for reps: the open work sets after the edited one take its reps, whatever they held
+ * before (last time's 8/8/7 is not a plan). Only sets at the same weight, so a ramp's 10/8/6 stays
+ * as it is, and never a set that is ticked, that you typed reps into yourself (`repsOrigin`), that
+ * goes for max, or whose reps are the sum of its bursts. A cleared field changes nothing below it.
+ */
+export function cascadeReps(rows: SetRow[], from: number, value: number | null | undefined, side?: Side | null): SetRow[] {
+  const source = rows[from]
+  if (!source || value == null || isWarmupRow(source) || source.max || clustersOf(source).length) return rows.slice()
+  const follows = (from: SetRow, to: SetRow): boolean => !to.done && to.repsOrigin !== WEIGHT_ORIGIN_MANUAL && !clustersOf(to).length && sameLoad(from.w, to.w)
+  return rows.map((row, j) => {
+    if (j <= from || isWarmupRow(row) || row.max || clustersOf(row).length) return row
+    if (isSideSet(source)) {
+      if (!isSideSet(row)) return row
+      const sides = { ...row.sides }
+      for (const key of (side ? [side] : ['L', 'R']) as Side[]) {
+        if (follows(source.sides[key], sides[key])) sides[key] = { ...sides[key], r: value }
+      }
+      return syncSideAggregate({ ...row, sides })
+    }
+    return !isSideSet(row) && follows(source, row) ? { ...row, r: value } : row
+  })
+}
+
 /** The rows one set takes up at `i`: a timed per-side hold is an L row and an R row that read
  *  as one set number (addSet pushes them as a pair), so taking one out takes its partner too.
  *  Anything else is the row alone. Returns [start, count]. */
@@ -79,11 +105,11 @@ export function setSpanAt(rows: SetRow[], i: number): [number, number] {
 
 
 // What a copied set leaves behind (v1.3.11, swipe right or "Copy this set"): the tick and when it
-// happened, a hold's set-aside plan, the manual-weight marker (the copy follows a weight change
+// happened, a hold's set-aside plan, the typed-by-hand markers (the copy follows a change
 // above it like any inherited row) and the drop/burst sub-rows, which belong to the set that was
 // actually done, and so does the set's form video (lib/set-videos.js). Weight, reps, time,
 // speed, effort, the warm-up phase, a pyramid's Max and the side layout all come along.
-const NOT_COPIED = ['done', 'at', 'planSec', 'weightOrigin', 'type', 'drops', 'clusters', 'media']
+const NOT_COPIED = ['done', 'at', 'planSec', 'weightOrigin', 'repsOrigin', 'type', 'drops', 'clusters', 'media']
 const bare = (src: SetRow): SetRow => {
   const out = { ...src }
   for (const k of NOT_COPIED) delete out[k]

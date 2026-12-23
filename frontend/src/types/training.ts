@@ -12,6 +12,7 @@ export interface SideRow extends SetRow {
   done: boolean
   /** 'manual' once the user changed this side's load by hand. */
   weightOrigin?: string
+  repsOrigin?: string
   drops?: Drop[]
   clusters?: Cluster[]
 }

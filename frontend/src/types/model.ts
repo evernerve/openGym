@@ -61,6 +61,8 @@ export interface SetRow {
   edited?: boolean
   /** 'manual' once the load was changed by hand, so a weight cascade leaves it (lib/history/row-edit.ts). */
   weightOrigin?: string
+  /** The same for reps typed by hand (cascadeReps). */
+  repsOrigin?: string
   [key: string]: unknown
 }
 
