@@ -11,7 +11,7 @@ import { exerciseNameText, fmtDate, fmtNum, todayISO } from '../lib/format.ts'
 import { exOr } from '../lib/exercises.ts'
 import { applyClaudePlan, problemsText, readClaudeAnswer, textForClaude } from '../lib/claude-share.ts'
 import { onWorkoutFile } from '../lib/workout-file.js'
-import { startFlow } from '../sheets.jsx'
+import { beginWorkout } from '../sheets.jsx'
 import { startOrPreview } from './StartSheets.jsx'
 import { Button } from './ui.jsx'
 
@@ -88,8 +88,8 @@ function PasteFromClaude({ close, given = '' }) {
 export const pasteFromClaudeSheet = (given = '') => ui().openSheet(close => <PasteFromClaude close={close} given={given} />)
 
 /**
- * A workout opened from a file or shared to the app: it runs at once, the way tapping its routine
- * does. One for another day is saved for that day; with a workout already running, or when it does
+ * A workout opened from a file or shared to the app: it runs at once, with no check-in or weigh-in
+ * in between (the workout itself takes both later). One for another day is saved for that day; with a workout already running, or when it does
  * not fit, the sheet shows it instead, and nothing is replaced.
  */
 export function openWorkoutText(text) {
@@ -102,7 +102,8 @@ export function openWorkoutText(text) {
   let saved
   update(s => { saved = applyClaudePlan(s, plan) })
   if (!saved?.target) return
-  if (isForToday(saved.target)) startFlow([saved.routine.id])
+  // Whatever sheet was left open would lie over the workout.
+  if (isForToday(saved.target)) { ui().closeAll(); beginWorkout([saved.routine.id], null) }
   else toast(t('Saved for {0}.', fmtDate(saved.target.d)))
 }
 

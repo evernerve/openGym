@@ -14,7 +14,7 @@ Settings → Workout → **Buttons for Claude** hides both buttons.
 ## As a file (Android)
 
 Claude can also hand over a file. Tap it and choose Colossus, or share it to Colossus: the workout
-starts at once, whether or not the buttons are shown.
+starts at once, without the check-in or weigh-in, whether or not the buttons are shown.
 
 - The file holds the JSON object below and is named like `push-day.json`. Text around the object does
   no harm, so sharing Claude's whole answer as text works too. At most 256 KB.

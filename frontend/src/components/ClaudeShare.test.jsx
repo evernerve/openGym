@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const m = vi.hoisted(() => ({ copied: [], started: [], file: null }))
 vi.mock('../lib/workout-file.js', () => ({ onWorkoutFile: async cb => { m.file = cb; return () => {} } }))
-vi.mock('../sheets.jsx', async load => ({ ...(await load()), startFlow: ids => m.started.push(ids) }))
+vi.mock('../sheets.jsx', async load => ({ ...(await load()), beginWorkout: ids => m.started.push(ids) }))
 vi.mock('../lib/clipboard.js', () => ({ copyText: async v => { m.copied.push(v); return true } }))
 vi.mock('./StartSheets.jsx', () => ({ startOrPreview: ids => m.started.push(ids), startPickerSheet: () => {}, previewSheet: () => {} }))
 
@@ -33,7 +33,7 @@ const paste = async text => {
 
 beforeEach(() => {
   m.copied = []; m.started = []; toasts = []; close = vi.fn()
-  useUI.setState({ openSheet: render => { sheet = render; return { close } }, toast: x => toasts.push(x) })
+  useUI.setState({ closeAll: () => {}, openSheet: render => { sheet = render; return { close } }, toast: x => toasts.push(x) })
   useStore.setState(s => ({ user: null, S: { ...s.S, unit: 'kg', routines: [{ id: 'r1', name: 'Push', ex: [{ id: '0025', sets: 3, reps: 8, weight: 60 }] }], workouts: [], week: {}, dayPlan: {}, active: null, queue: null, rotation: null, scheduleMode: null, sessionTargets: {} } }))
   host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host)
 })
