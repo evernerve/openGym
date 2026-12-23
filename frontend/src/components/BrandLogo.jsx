@@ -1,22 +1,25 @@
 import { APP_NAME } from '../lib/app-name.ts'
+import { MARK_BLUE, MARK_BOX, MARK_PATH } from '../lib/brand-mark.js'
 
-// The openGym logo, as in assets/logo: the mark (five plain rectangles on a 352×174 grid, square
-// corners, brand green) and the lockup (mark, then "open" plus "Gym" in brand green). Brand colours,
-// not the accent: the accent is the user's, the logo is not. Never mirrored in RTL.
+// The Colossus logo: the mark (lib/brand-mark.js) and the name. The mark keeps its own blue: the
+// accent is the user's, the logo is not. Never mirrored in RTL.
 
-const RECTS = [[80, 242, 352, 28], [80, 199, 36, 114], [131, 169, 47, 174], [334, 169, 47, 174], [396, 199, 36, 114]]
-
-/** The mark alone, `height` px high (width follows, 352:174). `color` only for a one-colour use. */
-export function BrandMark({ height = 24, color = '#a3e635', className, style }) {
+/** The mark alone, `height` px high (width follows). `color` only for a one-colour use. */
+export function BrandMark({ height = 24, color = MARK_BLUE, className, style }) {
+  const [, , w, h] = MARK_BOX
   return (
-    <svg className={className} viewBox="80 169 352 174" width={height * 352 / 174} height={height}
+    <svg className={className} viewBox={MARK_BOX.join(' ')} width={height * w / h} height={height}
       fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>
-      {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
+      <path d={MARK_PATH} />
     </svg>
   )
 }
 
-/** The name as a wordmark at `size` px type, in the text colour (index.css .brand-lockup). */
+/** The mark above the name at `size` px type (index.css .brand-lockup). */
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
-  return <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>{APP_NAME}</Tag>
+  return (
+    <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
+      <BrandMark height={size * 2.2} />{APP_NAME}
+    </Tag>
+  )
 }

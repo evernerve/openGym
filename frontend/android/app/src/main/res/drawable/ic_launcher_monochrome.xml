@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Written by scripts/app-icons.mjs: the glyph of resources/icon.svg, for themed icons. -->
+<!-- Written by scripts/app-icons.mjs: the mark alone, for themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -8,6 +8,6 @@
     <group android:translateX="128" android:translateY="128">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M80,242h352v28h-352zM80,199h36v114h-36zM131,169h47v174h-47zM334,169h47v174h-47zM396,199h36v114h-36z" />
+            android:pathData="M139.8,222L90.6,181.3L152.9,195zM178.6,166.5L158.5,106L204.1,150.6zM241,140L256,78L271,140zM307.9,150.6L353.5,106L333.4,166.5zM359.1,195L421.4,181.3L372.2,222zM150,262a106,106 0 0 1 212,0L362,344L318,418L282,418L282,314L334,280L334,250L178,250L178,280L230,314L230,418L194,418L150,344z" />
     </group>
 </vector>

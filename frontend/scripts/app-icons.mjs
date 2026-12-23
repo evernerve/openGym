@@ -1,23 +1,13 @@
 #!/usr/bin/env node
-/* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg.
+/* Every icon of the app, drawn from the mark in src/lib/brand-mark.js and the colours in
+ * src/lib/app-icon-variants.js: the launcher icon and its alternates (Settings, App icon), the web
+ * app's icons, the notification badge and status bar icon, and the launch screens.
  *
- * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
- * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
- * every machine, which the test checks. A variant with `art` (Halloween) is a hand-made SVG
- * instead, drawn by the small renderer below (rect, circle, line, polyline, polygon, one radial
- * gradient). Written per variant:
- *   resources/icons/<id>.svg                                  the source (the glyph ones only)
- *   public/app-icons/<id>.png                                 112 px preview for the settings row
- *   ios/App/App/Assets.xcassets/AppIcon-<Name>.appiconset/    1024 px, opaque (Apple refuses alpha)
- *   android/app/src/main/res/mipmap-<dpi>/ic_launcher_<id>{,_round,_foreground}.png
- *   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_<id>{,_round}.xml
- *   android/app/src/main/res/values/app_icons.xml             the adaptive icons' background colours
- *   android/app/src/main/res/drawable/ic_launcher_monochrome.xml  the glyph alone, for Android 13's
- *                                                             themed icons (Material You, #311); every
- *                                                             adaptive icon names it, the default too
- * The default icon keeps the files @capacitor/assets made for it (docs/MOBILE.md); only its
- * preview comes from here.
+ * It draws the mark itself (4x4 to 8x8 samples per pixel for the edges) and writes the PNGs with
+ * node:zlib: no sharp or resvg to install, and the same bytes on every machine, which the test
+ * checks. A variant with `art` (Halloween) is a hand-made SVG instead, drawn by the small renderer
+ * below (rect, circle, line, polyline, polygon, one radial gradient). files() lists what is written.
+ * The iPhone's own default icon and launch screen are not: this app is Android only.
  *
  * Usage: node scripts/app-icons.mjs            write everything
  *        node scripts/app-icons.mjs --check    exit 1 when a committed file differs from a fresh draw */
@@ -26,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { APP_ICON_VARIANTS } from '../src/lib/app-icon-variants.js'
+import { MARK_BLUE, MARK_INK, MARK_PATH, MARK_POLYS } from '../src/lib/brand-mark.js'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const RES = 'android/app/src/main/res'
@@ -35,17 +26,28 @@ export const DENSITIES = { ldpi: 0.75, mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, 
 export const PREVIEW = 112
 export const IOS_SIZE = 1024
 
-/** The glyph's rectangles, in the 512 grid of resources/icon.svg: one source for every icon. */
-export function glyph(svg = readFileSync(join(ROOT, 'resources/icon.svg'), 'utf8')) {
-  const g = svg.match(/<g[^>]*>([\s\S]*?)<\/g>/)?.[1] || ''
-  return [...g.matchAll(/<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"/g)]
-    .map(m => m.slice(1, 5).map(Number))
-}
+/** The mark's polygons, in the 512 grid: one source for every icon. */
+export const glyph = () => MARK_POLYS
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
 
+// Where a horizontal line at `gy` runs inside the polygons, as [from, to] pairs (even-odd).
+function crossings(polys, gy) {
+  const out = []
+  for (const p of polys) {
+    const xs = []
+    for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+      const [xi, yi] = p[i], [xj, yj] = p[j]
+      if ((yi > gy) !== (yj > gy)) xs.push((xj - xi) * (gy - yi) / (yj - yi) + xi)
+    }
+    xs.sort((a, b) => a - b)
+    for (let i = 0; i + 1 < xs.length; i += 2) out.push([xs[i], xs[i + 1]])
+  }
+  return out
+}
+
 /** One icon `size` px square: the background, the glyph on it, optionally cut to a circle. */
-export function draw(v, size, { round = false, rects = glyph() } = {}) {
+export function draw(v, size, { round = false, polys = glyph() } = {}) {
   if (v.art) return drawArt(readFileSync(join(ROOT, v.art), 'utf8'), size, { round })
   const k = size <= 256 ? 8 : 4
   const bg = rgb(v.bg), fg = rgb(v.fg)
@@ -56,7 +58,7 @@ export function draw(v, size, { round = false, rects = glyph() } = {}) {
   const spans = []
   for (let s = 0; s < size * k; s++) {
     const gy = (s + 0.5) / k * scale
-    spans.push(rects.filter(([, ry, , rh]) => gy >= ry && gy < ry + rh).map(([rx, , rw]) => [rx, rx + rw]))
+    spans.push(crossings(polys, gy))
   }
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let inside = 0, on = 0
@@ -80,6 +82,47 @@ export function draw(v, size, { round = false, rects = glyph() } = {}) {
     if (round) out[o + 3] = Math.round(255 * inside / (k * k))
   }
   return png(size, size, out, ch)
+}
+
+/** A launch screen: the mark in the middle of the icon's dark. */
+export function drawSplash(w, h) {
+  const bg = rgb(MARK_INK), fg = rgb(MARK_BLUE)
+  const out = Buffer.alloc(w * h * 3)
+  for (let i = 0; i < w * h; i++) for (let c = 0; c < 3; c++) out[i * 3 + c] = bg[c]
+  const size = Math.round(Math.min(w, h) * 0.34)
+  const x0 = Math.round((w - size) / 2), y0 = Math.round((h - size) / 2)
+  mask(size, (x, y, a) => {
+    for (let c = 0; c < 3; c++) out[((y0 + y) * w + x0 + x) * 3 + c] = Math.round(bg[c] + (fg[c] - bg[c]) * a)
+  })
+  return png(w, h, out, 3)
+}
+
+/** The notification badge: white on nothing, Android keeps only its shape. */
+export function drawBadge(size) {
+  const out = Buffer.alloc(size * size * 4, 255)
+  for (let i = 0; i < size * size; i++) out[i * 4 + 3] = 0
+  mask(size, (x, y, a) => { out[(y * size + x) * 4 + 3] = Math.round(255 * a) }, STAT_VIEW)
+  return png(size, size, out, 4)
+}
+
+// The square around the mark alone, for the badge and the status bar icon: [x, y, side].
+const STAT_VIEW = [80, 72, 352]
+
+// Calls put(x, y, coverage) for every pixel the mark touches in a `size` px square.
+function mask(size, put, [vx, vy, side] = [0, 0, 512]) {
+  const k = 8, scale = side / size
+  for (let y = 0; y < size; y++) {
+    const rows = Array.from({ length: k }, (_, s) => crossings(glyph(), vy + (y + (s + 0.5) / k) * scale))
+    if (!rows.some(r => r.length)) continue
+    for (let x = 0; x < size; x++) {
+      let on = 0
+      for (const row of rows) for (let sx = 0; sx < k; sx++) {
+        const gx = vx + (x + (sx + 0.5) / k) * scale
+        if (row.some(([a, b]) => gx >= a && gx < b)) on++
+      }
+      if (on) put(x, y, on / (k * k))
+    }
+  }
 }
 
 // --- the hand-made icons: a renderer for the little SVG they are allowed to use ---
@@ -220,12 +263,10 @@ export function pngInfo(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), alpha: buf[25] === 6 || buf[25] === 4 }
 }
 
-const svgOf = (v, rects) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- openGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
+const svgOf = v => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <!-- Colossus app icon "${v.id}", written by scripts/app-icons.mjs from src/lib/brand-mark.js. -->
   <rect width="512" height="512" fill="${v.bg}"/>
-  <g fill="${v.fg}">
-${rects.map(([x, y, w, h]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('\n')}
-  </g>
+  <path fill="${v.fg}" d="${MARK_PATH}"/>
 </svg>
 `
 
@@ -247,8 +288,8 @@ const adaptive = id => `<?xml version="1.0" encoding="utf-8"?>
 // its shape counts. The glyph's rectangles in the 512 grid, placed in the 108 dp layer the way the
 // foregrounds above are (inset 16.7%: 512 units across the middle 72 dp, so a 768 unit viewport
 // with 128 units of margin), so the themed icon is the same size as the coloured one.
-export const monochrome = rects => `<?xml version="1.0" encoding="utf-8"?>
-<!-- Written by scripts/app-icons.mjs: the glyph of resources/icon.svg, for themed icons. -->
+export const monochrome = () => `<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/app-icons.mjs: the mark alone, for themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -257,10 +298,36 @@ export const monochrome = rects => `<?xml version="1.0" encoding="utf-8"?>
     <group android:translateX="128" android:translateY="128">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="${rects.map(([x, y, w, h]) => `M${x},${y}h${w}v${h}h${-w}z`).join('')}" />
+            android:pathData="${MARK_PATH}" />
     </group>
 </vector>
 `
+
+// The status bar's icon. The file keeps its old name, which the Java around it uses.
+const statusIcon = () => `<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/app-icons.mjs: the mark for the status bar, an alpha mask, so white. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="${STAT_VIEW[2]}"
+    android:viewportHeight="${STAT_VIEW[2]}">
+    <group android:translateX="${-STAT_VIEW[0]}" android:translateY="${-STAT_VIEW[1]}">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="${MARK_PATH}" />
+    </group>
+</vector>
+`
+
+// The launch screens, by resource folder: the sizes the project came with.
+const SPLASH = { ldpi: [240, 320], mdpi: [320, 480], hdpi: [480, 800], xhdpi: [720, 1280], xxhdpi: [960, 1600], xxxhdpi: [1280, 1920] }
+function splashes() {
+  const out = [['drawable', 320, 480], ['drawable-night', 320, 240]]
+  for (const [dpi, [a, b]] of Object.entries(SPLASH)) for (const night of ['', 'night-']) {
+    out.push([`drawable-port-${night}${dpi}`, a, b], [`drawable-land-${night}${dpi}`, b, a])
+  }
+  return out
+}
 
 const iosContents = `{
   "images" : [
@@ -279,26 +346,41 @@ const iosContents = `{
 `
 
 /** Every file this script owns, as [path relative to frontend/, () => contents]: drawn on demand. */
-export function files(rects = glyph()) {
+export function files() {
   const out = []
   const colors = []
   for (const v of APP_ICON_VARIANTS) {
-    out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW, { rects })])
-    if (v.id === 'default') continue
-    if (!v.art) out.push([`resources/icons/${v.id}.svg`, () => svgOf(v, rects)])
+    out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW)])
+    if (v.id === 'default') {
+      out.push(['resources/icon.svg', () => svgOf(v)])
+      out.push(['public/icon-180.png', () => draw(v, 180)])
+      out.push(['public/icon-512.png', () => draw(v, 512)])
+      out.push(['public/badge-96.png', () => drawBadge(96)])
+      for (const [dpi, f] of Object.entries(DENSITIES)) {
+        const launcher = Math.round(48 * f), layer = Math.round(108 * f)
+        out.push([`${RES}/mipmap-${dpi}/ic_launcher.png`, () => draw(v, launcher)])
+        out.push([`${RES}/mipmap-${dpi}/ic_launcher_round.png`, () => draw(v, launcher, { round: true })])
+        out.push([`${RES}/mipmap-${dpi}/ic_launcher_foreground.png`, () => draw(v, layer)])
+        out.push([`${RES}/mipmap-${dpi}/ic_launcher_background.png`, () => draw(v, layer, { polys: [] })])
+      }
+      for (const [dir, w, h] of splashes()) out.push([`${RES}/${dir}/splash.png`, () => drawSplash(w, h)])
+      out.push([`${RES}/drawable/ic_stat_dumbbell.xml`, statusIcon])
+      continue
+    }
+    if (!v.art) out.push([`resources/icons/${v.id}.svg`, () => svgOf(v)])
     const set = `ios/App/App/Assets.xcassets/${v.ios}.appiconset`
     out.push([`${set}/Contents.json`, () => iosContents])
-    out.push([`${set}/icon-1024.png`, () => draw(v, IOS_SIZE, { rects })])
+    out.push([`${set}/icon-1024.png`, () => draw(v, IOS_SIZE)])
     for (const [dpi, f] of Object.entries(DENSITIES)) {
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}.png`, () => draw(v, Math.round(48 * f), { rects })])
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_round.png`, () => draw(v, Math.round(48 * f), { rects, round: true })])
-      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_foreground.png`, () => draw(v, Math.round(108 * f), { rects })])
+      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}.png`, () => draw(v, Math.round(48 * f))])
+      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_round.png`, () => draw(v, Math.round(48 * f), { round: true })])
+      out.push([`${RES}/mipmap-${dpi}/ic_launcher_${v.id}_foreground.png`, () => draw(v, Math.round(108 * f))])
     }
     out.push([`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}.xml`, () => adaptive(v.id)])
     out.push([`${RES}/mipmap-anydpi-v26/ic_launcher_${v.id}_round.xml`, () => adaptive(v.id)])
     colors.push(`    <color name="ic_launcher_${v.id}_background">${v.bg}</color>`)
   }
-  out.push([`${RES}/drawable/ic_launcher_monochrome.xml`, () => monochrome(rects)])
+  out.push([`${RES}/drawable/ic_launcher_monochrome.xml`, () => monochrome()])
   out.push([`${RES}/values/app_icons.xml`, () => `<?xml version="1.0" encoding="utf-8"?>
 <!-- Written by scripts/app-icons.mjs: behind each alternate launcher icon. -->
 <resources>

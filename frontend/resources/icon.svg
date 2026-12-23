@@ -1,13 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- App-icon source == the PWA icon (public/icon-512.png), geometry traced 1:1 so the
-       native app, the home-screen PWA and the website favicon all show the same icon.
-       Generate platform icons + splash via `npx @capacitor/assets generate` — docs/MOBILE.md. -->
-  <rect width="512" height="512" fill="#0c0e12"/>
-  <g fill="#a3e635">
-    <rect x="80" y="242" width="352" height="28"/>
-    <rect x="80" y="199" width="36" height="114"/>
-    <rect x="131" y="169" width="47" height="174"/>
-    <rect x="334" y="169" width="47" height="174"/>
-    <rect x="396" y="199" width="36" height="114"/>
-  </g>
+  <!-- Colossus app icon "default", written by scripts/app-icons.mjs from src/lib/brand-mark.js. -->
+  <rect width="512" height="512" fill="#0b1220"/>
+  <path fill="#1f8fff" d="M139.8,222L90.6,181.3L152.9,195zM178.6,166.5L158.5,106L204.1,150.6zM241,140L256,78L271,140zM307.9,150.6L353.5,106L333.4,166.5zM359.1,195L421.4,181.3L372.2,222zM150,262a106,106 0 0 1 212,0L362,344L318,418L282,418L282,314L334,280L334,250L178,250L178,280L230,314L230,418L194,418L150,344z"/>
 </svg>
