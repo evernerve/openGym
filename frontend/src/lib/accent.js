@@ -23,6 +23,8 @@ import { ACCENTS, ACCENT_INK } from './format.ts'
 //   before accents existed, a server document, a backup, another profile, junk. Every loaded copy
 //   is laid over useStore's DEF, whose accent is this, so a profile that never picked one keeps the
 //   iOS green it always had and nothing changes under anyone on an update (accent.migration.test.js).
+//   The exception is an imported backup: it starts over here, so without a pick it turns blue
+//   (accentPicked, useStore importBackup).
 export const NEW_ACCENT = 'sky'
 export const DEFAULT_ACCENT = 'lime'
 export const CUSTOM = 'custom'
@@ -49,6 +51,18 @@ export function sanitizeAccent(s) {
   }
   if ('accent' in s && !(typeof s.accent === 'string' && KEY.test(s.accent))) s.accent = DEFAULT_ACCENT
   return s
+}
+
+/**
+ * Whether a backup's colour was somebody's choice. The old green is also what every older copy
+ * holds without a choice, so on its own it says nothing: only the stamp a change of the setting
+ * leaves (sync-merge.ts `edited`) makes it one. Any other colour was picked.
+ */
+export function accentPicked(s) {
+  const k = s?.accent
+  if (typeof k !== 'string' || !KEY.test(k)) return false
+  if (k === CUSTOM) return !!cleanHex(s.accentCustom)
+  return k !== DEFAULT_ACCENT || Number(s.edited?.accent) > 0
 }
 
 /** The choice to draw: a known preset key, 'custom' with a usable colour, or the default. */
