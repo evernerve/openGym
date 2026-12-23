@@ -32,7 +32,7 @@ public class AccentThemeTest {
         int onWhite = OpenGymWidgetProvider.readableOn(brand, white);
         assertTrue(OpenGymWidgetProvider.contrast(onWhite, white) >= 3.0);
         assertEquals(brand, OpenGymWidgetProvider.readableOn(brand, card));
-        assertEquals(0xFF0A84FF, OpenGymWidgetProvider.readableOn(0xFF0A84FF, white));   // blue already reads
+        assertEquals(0xFF1F8FFF, OpenGymWidgetProvider.readableOn(0xFF1F8FFF, white));   // blue already reads
     }
 
     @Test

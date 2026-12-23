@@ -22,8 +22,9 @@ const blank = () => ({ workouts: [], routines: [], bodyweight: [], customEx: [] 
 const KEY = 'gym_state_v1'
 
 describe('the two defaults', () => {
-  it('a new profile gets the brand green, everything that never picked keeps the old one', () => {
-    expect(NEW_ACCENT).toBe('brand')
+  it('a new profile gets blue, everything that never picked keeps the old green', () => {
+    expect(NEW_ACCENT).toBe('sky')
+    expect(ACCENTS.sky).toBe('#1f8fff')
     expect(DEFAULT_ACCENT).toBe('lime')
     expect(ACCENTS.brand).toBe('#a3e635')
     expect(ACCENTS.lime).toBe('#30d158')
@@ -40,10 +41,10 @@ describe('the two defaults', () => {
 })
 
 describe('a fresh install (no data at all)', () => {
-  it('freshState and a start over wear the brand green', () => {
-    expect(freshState().accent).toBe('brand')
-    expect(accentValue(freshState())).toBe('brand')
-    expect(restartedState({ lang: 'de', accent: 'sky' }).accent).toBe('brand')
+  it('freshState and a start over wear blue', () => {
+    expect(freshState().accent).toBe('sky')
+    expect(accentValue(freshState())).toBe('sky')
+    expect(restartedState({ lang: 'de', accent: 'pink' }).accent).toBe('sky')
   })
 })
 
@@ -52,8 +53,8 @@ describe('a copy saved on this device before 1.4.5', () => {
   afterEach(() => localStorage.clear())
   const boot = async () => (await import('../store/useStore.js')).useStore.getState().S
 
-  it('nothing saved: the brand green', async () => {
-    expect((await boot()).accent).toBe('brand')
+  it('nothing saved: blue', async () => {
+    expect((await boot()).accent).toBe('sky')
   })
   it('saved without an accent (from before accents existed): the old green', async () => {
     localStorage.setItem(KEY, JSON.stringify({ unit: 'kg', workouts: [{ id: 'w1' }], routines: [] }))
@@ -124,22 +125,22 @@ describe('a copy that arrives from elsewhere', () => {
 
 describe('a backup imported on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('a backup from before 1.4.5 keeps its old green, a fresh one its brand green', () => {
+  it('a backup from before 1.4.5 keeps its old green, a fresh one its blue', () => {
     useStore.setState({ S: freshState(), user: null, ready: true })
     useStore.getState().importBackup({ unit: 'kg', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [] })
     expect(useStore.getState().S.accent).toBe('lime')
     useStore.getState().importBackup({ ...freshState(), workouts: [{ id: 'w2', d: '2026-09-02', entries: [] }] })
-    expect(useStore.getState().S.accent).toBe('brand')
+    expect(useStore.getState().S.accent).toBe('sky')
   })
 })
 
 describe('another account on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('starts its new profile on the brand green, and the account’s own copy brings its accent', () => {
+  it('starts its new profile on blue, and the account’s own copy brings its accent', () => {
     localStorage.setItem('gym_owner', 'user-1')
     useStore.setState({ S: { ...clone(DEF), accent: 'pink', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }] }, user: { id: 'user-1' } })
     useStore.getState().setUser({ id: 'user-2', name: 'Two' })
-    expect(useStore.getState().S.accent).toBe('brand')
+    expect(useStore.getState().S.accent).toBe('sky')
     expect(restoredStateFor(useStore.getState().S, { workouts: [{ id: 'w9' }] }).accent).toBe('lime')
   })
 })

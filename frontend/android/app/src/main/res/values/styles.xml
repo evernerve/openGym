@@ -43,11 +43,11 @@
         <item name="android:textColorHighlight">#6630d158</item>
     </style>
     <style name="Accent.Sky" parent="">
-        <item name="colorAccent">#0a84ff</item>
-        <item name="colorControlActivated">#0a84ff</item>
-        <item name="android:colorAccent">#0a84ff</item>
-        <item name="android:colorControlActivated">#0a84ff</item>
-        <item name="android:textColorHighlight">#660a84ff</item>
+        <item name="colorAccent">#1f8fff</item>
+        <item name="colorControlActivated">#1f8fff</item>
+        <item name="android:colorAccent">#1f8fff</item>
+        <item name="android:colorControlActivated">#1f8fff</item>
+        <item name="android:textColorHighlight">#661f8fff</item>
     </style>
     <style name="Accent.Orange" parent="">
         <item name="colorAccent">#ff9f0a</item>

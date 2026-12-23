@@ -33,6 +33,7 @@ import { DEFAULT_TEMPLATE_ID } from '../lib/structuralBalanceTemplates.js'
 
 import { WC_DEFAULT } from '../lib/workout-controls.js'
 import { sanitizeAccent, NEW_ACCENT } from '../lib/accent.js'
+import { newProfileModules } from '../lib/modules.js'
 import { registerExerciseAliases } from '../lib/exercise-aliases.js'
 import { pushSupported, disablePush } from '../lib/push.js'
 
@@ -95,8 +96,8 @@ const gainedWorkoutMedia = (prev, next) => {
 export const DEF = {
   unit: 'kg', restSec: 90, restPauseSec: 15, sound: true, soundOnSilent: false, vibrateOnSilent: false, timerFlash: false, timedSetOvertime: false, keepAwake: true, lang: 'en',
   // accent: the old iOS green on purpose. A loaded copy that never picked one (saved before accents,
-  // a server document, a backup) keeps the green it always had; a new profile starts on the
-  // brand's green instead (freshState, lib/accent.js NEW_ACCENT).
+  // a server document, a backup) keeps the green it always had; a new profile starts on
+  // blue instead (freshState, lib/accent.js NEW_ACCENT).
   theme: 'dark', accent: 'lime', body: 'male', targetW: null,
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
@@ -351,14 +352,21 @@ export function freshState() {
   // Exercise animations: Small (v1.3.11), a thumbnail beside the exercise name that a tap opens,
   // so the first set is on screen without scrolling. DEF stays 'full' for a profile saved before.
   s.gifSize = 'mini'
-  // The streak's freeze rule is asked once on Home (components/StreakRule.jsx). Only the ask is
+  // The streak's freeze rule is asked once on Home (components/StreakRule.jsx), when Motivation is on. Only the ask is
   // set here, not a rule: a profile without S.streakRule counts as it always did (lib/streak-rule.js).
   s.streakRuleAsk = true
-  // The first workout asks once how it should look, one exercise per page or the whole list
-  // (components/LayoutPick.jsx). DEF has no mark: a profile from before never gets asked.
-  s.layoutAsk = true
-  // The brand's green (1.4.5). DEF stays on the old green, so only a copy made here gets this.
+  // Every exercise on one page, just names and set rows; ⋯ → Layout and Settings → Workout switch
+  // it. DEF stays on Cards for a profile saved before.
+  s.workoutView = 'compact'
+  // Blue, in the phone's own light or dark. DEF stays on the old green and dark, so only a copy
+  // made here gets these.
   s.accent = NEW_ACCENT
+  s.theme = 'system'
+  // A quiet start: the extras are off until switched on in Settings → Modules, and so are the
+  // recovery tips and the daily check-in, which have switches of their own.
+  s.modules = newProfileModules()
+  s.recoveryHint = false
+  s.dailyForm = false
   return s
 }
 

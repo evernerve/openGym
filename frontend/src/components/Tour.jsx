@@ -288,8 +288,8 @@ function useCardKeys(cardRef, onEscape, trap = true) {
 /* "Want a 1-minute tour?" after the first setup, or "Finish the tour?" once after it was closed
    halfway. A small card in the middle; either answer is remembered.
    The first one also asks how much app this profile wants (Settings → Modules, lib/modules.js):
-   three presets, Everything chosen until another is tapped, so a new profile that skips straight
-   on has every module, like an existing one. A tap applies it at once; both buttons keep it. */
+   three presets, none chosen until one is tapped, so a new profile that skips straight on keeps
+   its quiet start (NEW_PROFILE_OFF). A tap applies it at once; both buttons keep it. */
 function Question({ kind, at }) {
   const cardRef = useRef(null)
   const resume = kind === 'resume'
