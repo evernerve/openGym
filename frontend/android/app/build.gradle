@@ -20,6 +20,17 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Test builds only, never a release: one fixed debug key, so a test build from GitHub installs
+    // over the last one and keeps its workouts. Without it every build machine makes up its own and
+    // Android refuses the update. Not a secret: this is the standard debug alias and password.
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
