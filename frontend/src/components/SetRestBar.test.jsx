@@ -3,7 +3,7 @@ import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import SetRestBar, { restIsAt } from './SetRestBar.jsx'
-import NumberPad, { nextField } from './NumberPad.jsx'
+import NumberPad, { nextField, typeInto } from './NumberPad.jsx'
 import { NumberField } from './ui.jsx'
 import { useUI } from '../store/useUI.js'
 
@@ -62,6 +62,20 @@ describe('the number pad', () => {
     expect(fields()[0].value).toBe('7.5')
     expect(onInput.mock.calls.map(c => c[0])).toEqual(['7', '7.', '7.5'])
   })
+  // On Android a selection brings up the Cut / Copy / Paste bar over the row.
+  it('marks the number for replacing instead of selecting it', async () => {
+    await render(<Table onChange={() => {}} />)
+    const f = host.querySelector('.num')
+    await focus(f)
+    expect(f.dataset.fresh).toBe('1')
+    expect(f.selectionStart).toBe(f.selectionEnd)
+    typeInto(f, '5')
+    expect(f.value).toBe('5')
+    expect(f.dataset.fresh).toBeUndefined()
+    typeInto(f, '2')
+    expect(f.value).toBe('52')
+  })
+
   it('steps with the row’s own steppers', async () => {
     await render(<Table onChange={() => {}} />)
     await focus(fields()[0])

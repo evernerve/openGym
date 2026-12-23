@@ -5015,6 +5015,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .setrest.paused .setrest-fill{opacity:.14}
 body.rest-inline #timer.rest{display:none}
 /* The number pad, docked where the phone's keyboard would be. */
+/* The number a field opens on, until the first key replaces it (components/NumberPad.jsx). */
+.workout-list.dense .stp .num[data-fresh]{background:rgba(31,143,255,.28);background:color-mix(in srgb,var(--acc) 28%,transparent);border-radius:8px;caret-color:transparent}
 .numpad{position:fixed;inset-inline:0;bottom:0;z-index:61;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
   padding:10px 10px calc(10px + var(--sab));background:var(--surface-raised);box-shadow:inset 0 var(--hair) 0 var(--raised-line),0 -10px 30px -14px rgba(0,0,0,.55);
   touch-action:manipulation;-webkit-user-select:none;user-select:none}

@@ -5,6 +5,10 @@
 // It edits the focused field the way a keyboard would, an input event on the field itself, so
 // NumberField's own reading of what is typed decides everything. − and + press the row's own
 // steppers, which are in the page but not drawn in this layout (index.css .dense).
+//
+// The number a field opens on is replaced by the first key. NumberField does that by selecting it,
+// but on a phone a selection brings up Android's Cut / Copy / Paste bar over the row. So here the
+// caret goes to the end and the field is only marked (data-fresh, drawn as a tint).
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../lib/i18n.js'
 import { localiseNumber } from '../lib/number-input.js'
@@ -19,10 +23,18 @@ export function nextField(el, root = document) {
   return all.slice(all.indexOf(el) + 1).find(x => !x.closest('.setrow.done, .subrow.done')) || null
 }
 
-/** Put `text` in at the caret, or with null take one character (or the selection) away. */
+/** The next key replaces the whole number, without a selection to show for it. */
+export function markFresh(el) {
+  el.setSelectionRange(el.value.length, el.value.length)
+  el.dataset.fresh = '1'
+}
+
+/** Put `text` in at the caret, or with null take one character (or the selection) away. A fresh field is replaced whole. */
 export function typeInto(el, text) {
-  let from = el.selectionStart ?? el.value.length
-  const to = el.selectionEnd ?? from
+  const fresh = !!el.dataset.fresh
+  delete el.dataset.fresh
+  let from = fresh ? 0 : el.selectionStart ?? el.value.length
+  const to = fresh ? el.value.length : el.selectionEnd ?? from
   if (text == null && from === to) from = Math.max(0, from - 1)
   el.setRangeText(text ?? '', from, to, 'end')
   el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: text == null ? 'deleteContentBackward' : 'insertText', data: text }))
@@ -32,11 +44,19 @@ export default function NumberPad() {
   const [el, setEl] = useState(null)
   const pad = useRef(null)
   useEffect(() => {
-    const into = e => setEl(isField(e.target) ? e.target : null)
-    const out = e => { if (!isField(e.relatedTarget)) setEl(null) }
-    document.addEventListener('focusin', into)
-    document.addEventListener('focusout', out)
-    return () => { document.removeEventListener('focusin', into); document.removeEventListener('focusout', out) }
+    // On the window, so it runs after NumberField's own focus handler has selected the number.
+    const into = e => { const f = isField(e.target); if (f) markFresh(e.target); setEl(f ? e.target : null) }
+    const out = e => { delete e.target.dataset?.fresh; if (!isField(e.relatedTarget)) setEl(null) }
+    // A hardware keyboard replaces it too: a real selection, for the one key that does.
+    const key = e => {
+      if (!e.target.dataset?.fresh || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.key.length === 1 || e.key === 'Backspace') e.target.select()
+      if (e.key !== 'Shift') delete e.target.dataset.fresh
+    }
+    window.addEventListener('focusin', into)
+    window.addEventListener('focusout', out)
+    window.addEventListener('keydown', key, true)
+    return () => { window.removeEventListener('focusin', into); window.removeEventListener('focusout', out); window.removeEventListener('keydown', key, true) }
   }, [])
   // The field stays clear of the pad.
   useEffect(() => {
@@ -48,7 +68,7 @@ export default function NumberPad() {
   }, [el])
   if (!el) return null
   const steps = [...(el.closest('.stp')?.children || [])].filter(x => x.tagName === 'BUTTON')
-  const step = b => { b?.click(); requestAnimationFrame(() => { if (document.activeElement === el) el.select() }) }
+  const step = b => { b?.click(); requestAnimationFrame(() => { if (document.activeElement === el) markFresh(el) }) }
   const next = () => { const to = nextField(el); if (to) to.focus({ preventScroll: true }); else el.blur() }
   const digit = d => <button key={d} type="button" onClick={() => typeInto(el, d)}>{d}</button>
   const point = localiseNumber('0.5')[1]
