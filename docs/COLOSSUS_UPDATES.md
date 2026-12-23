@@ -22,15 +22,15 @@ Only the `personal` build has the updater. It is openGym Offline in everything e
 Raef chose public releases on 2026-12-23. Each carries NOTICE.md and LICENSE: the exercise animations
 are licensed, not free.
 
-1. Push the commit to its pull request and wait for a green **Tests** run.
-2. Tag it with the next number, with what changed as `- ` lines in the tag's message, and push the tag:
+Run the **Tests** workflow by hand on the branch, with the next number and what changed as `- ` lines:
 
-   ```bash
-   git tag -a colossus-1.4.7-3 -m "- Faster tab switching" && git push origin colossus-1.4.7-3
-   ```
+```bash
+gh api -X POST repos/evernerve/openGym/actions/workflows/test.yml/dispatches -f ref=<branch> \
+  -f 'inputs[release]=3' -f 'inputs[notes]=- Faster tab switching'
+```
 
-The tag is openGym's version from `package.json`, then the release number. `colossus-release.yml` builds
-the `personal` debug APK, checks it (`scripts/android/check-personal.sh`) and publishes it.
+When every test has passed, `colossus-release.yml` builds the `personal` debug APK, checks it
+(`scripts/android/check-personal.sh`) and publishes it as `colossus-<openGym version>-<number>`.
 
 - The number must go up. The version code is 100000 + the number, and Android refuses a lower one: a
   test build from the Tests workflow (20059) no longer installs over a release.

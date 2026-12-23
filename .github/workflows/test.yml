@@ -17,6 +17,13 @@ on:
   push:
     branches: [main, stores, watch, 'ci-*']
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Publish this commit as Colossus release number (empty: only test)'
+        required: false
+      notes:
+        description: 'What changed in it, one "- " line each'
+        required: false
 
 permissions:
   contents: read
@@ -616,3 +623,14 @@ jobs:
             for (const [k, v] of Object.entries(n)) console.log(k.padEnd(10), v.result)
             const bad = Object.entries(n).filter(([, v]) => !["success", "skipped"].includes(v.result))
             if (bad.length) { console.log("::error::" + bad.map(([k, v]) => k + ": " + v.result).join(", ")); process.exit(1) }'
+
+  # Raef's Colossus as a public GitHub release (docs/COLOSSUS_UPDATES.md), only when asked for by number.
+  colossus-release:
+    needs: tests-ok
+    if: github.event_name == 'workflow_dispatch' && inputs.release != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/colossus-release.yml
+    with:
+      number: ${{ inputs.release }}
+      notes: ${{ inputs.notes }}
