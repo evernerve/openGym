@@ -33,9 +33,10 @@ export function bestSetOf(entry: Entry): SetRow | null {
   return best
 }
 
-/** One line per exercise with something done in it, in the order it was trained. */
-export function cardLines(w: Workout): CardLine[] {
-  const prs = new Set(Array.isArray(w.prs) ? w.prs.map(String) : [])
+/** One line per exercise with something done in it, in the order it was trained. `records`: the
+ *  exercises it set a record in (imported-records.ts recordsOf), else the ones saved with it. */
+export function cardLines(w: Workout, records: string[] = Array.isArray(w.prs) ? w.prs : []): CardLine[] {
+  const prs = new Set(records.map(String))
   return (w.entries || []).flatMap(entry => {
     const rows = metricRowsForEntry(entry, metricModeForEntry(entry) || 'reps')
     if (!rows.length) return []

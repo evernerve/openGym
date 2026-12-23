@@ -3,6 +3,7 @@
 import { memo, useMemo } from 'react'
 import { useStore } from '../store/useStore.js'
 import { cardLines } from '../lib/history-cards.ts'
+import { recordsOf } from '../lib/imported-records.ts'
 import { setLabel, sessionVolume, workoutDuration } from '../lib/history.ts'
 import { viewEntry, exUnitOf } from '../lib/ex-unit.js'
 import { speedUnitOf } from '../lib/speed.js'
@@ -16,9 +17,10 @@ import Icon from './Icon.jsx'
 
 function HistoryCard({ w, onOpen, tour }) {
   const S = useStore(s => s.S)
-  const lines = useMemo(() => cardLines(w), [w])
+  const records = recordsOf(S, w)
+  const lines = useMemo(() => cardLines(w, records), [w, records])
   const ms = workoutDuration(w), vol = sessionVolume(w, S)
-  const prs = Array.isArray(w.prs) ? w.prs.length : 0
+  const prs = records.length
   const media = workoutMediaCount(w), gym = workoutGymLabel(S, w)
   // The set as its exercise shows it: a lift kept in lb reads in lb (lib/ex-unit.js).
   const best = l => {
