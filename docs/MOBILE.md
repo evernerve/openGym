@@ -616,7 +616,7 @@ the link is under 110 bytes) with one NDEF URI record. Two kinds, chosen in the 
 The same tap within 4 s, or any tap within 1.2 s of the last, is dropped (`tagDebouncer`). A link
 that opens the app before it is set up (cold start, sign-in) waits until it is (`useNfcTagLinks`).
 `opengym://nfc?...`, `opengym://checkin`, `opengym://start` and `opengym://exercise/<id>` are read
-too. Machine stickers come from an exercise's details → **Write NFC sticker for this exercise**.
+too. Machine stickers come from an exercise's page → ⋯ → **Write NFC sticker for this exercise**.
 
 - **Why an https link:** that is what a phone reads with the app closed. Android routes it to the
   app by the `NDEF_DISCOVERED` filter on `MainActivity` (scheme https, host opengym.ch, path

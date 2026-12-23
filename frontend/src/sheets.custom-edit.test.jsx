@@ -32,6 +32,11 @@ const renderTop = () => {
   const sheet = useUI.getState().sheets.at(-1)
   return render(sheet.render(() => useUI.getState().closeSheet(sheet.id)))
 }
+// Setting an exercise up sits in its page's ⋯ menu (components/ExercisePage.jsx).
+const openMenu = () => { const host = renderTop(); act(() => host.querySelector('[data-tour="ex-unit"]').click()); return renderTop() }
+const items = host => [...host.querySelectorAll('.menu-item .tt')].map(e => e.textContent)
+const item = (host, text) => [...host.querySelectorAll('.menu-item')].find(e => e.querySelector('.tt').textContent === text)
+const choose = text => { const el = item(openMenu(), text); act(() => el.click()) }
 const buttons = host => [...host.querySelectorAll('button')].map(b => b.textContent.trim())
 const click = (host, sel, text) => {
   const el = [...host.querySelectorAll(sel)].find(e => e.textContent.trim() === text)
@@ -64,16 +69,15 @@ describe('a custom exercise stored without the flag', () => {
     const ex = legacy()
     seed(ex)
     exerciseDetailSheet(ex)
-    const host = renderTop()
-    // Delete is the red row at the end of the sheet since 1.4.5 (P6)
-    expect(buttons(host)).toEqual(expect.arrayContaining(['Edit', 'Delete exercise']))
+    // Delete is the red row at the end of the menu
+    expect(items(openMenu())).toEqual(expect.arrayContaining(['Edit', 'Delete exercise']))
   })
 
   it('Edit opens the form filled in with it', () => {
     const ex = legacy()
     seed(ex)
     exerciseDetailSheet(ex)
-    click(renderTop(), 'button', 'Edit')
+    choose('Edit')
     const form = renderTop()
     expect(form.textContent).toContain('Edit custom exercise')
     expect(form.querySelector('input.input').value).toBe('My row')
@@ -87,8 +91,7 @@ describe('a custom exercise stored without the flag', () => {
       workouts: [{ d: '2026-09-01', entries: [{ id: 'cx1', sets: [{ r: 8, w: 40, done: true }] }] }],
     })
     exerciseDetailSheet(ex)
-    // a red row at the end of the sheet since 1.4.5 (P6), still with its confirmation
-    click(renderTop(), 'button', 'Delete exercise')
+    choose('Delete exercise')
     click(renderTop(), 'button', 'Delete')   // the confirmation
     expect(S().customEx).toEqual([])
     expect(S().routines[0].ex.map(e => e.id)).toEqual(['0027'])

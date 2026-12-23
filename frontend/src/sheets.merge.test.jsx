@@ -25,6 +25,11 @@ const renderTop = () => {
   return host
 }
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text)
+// Setting an exercise up sits in its page's ⋯ menu (components/ExercisePage.jsx).
+const openMenu = () => { const host = renderTop(); act(() => host.querySelector('[data-tour="ex-unit"]').click()); return renderTop() }
+const items = host => [...host.querySelectorAll('.menu-item .tt')].map(e => e.textContent)
+const item = (host, text) => [...host.querySelectorAll('.menu-item')].find(e => e.querySelector('.tt').textContent === text)
+const choose = text => { const el = item(openMenu(), text); act(() => el.click()) }
 const custom = { id: 'cfn', n: 'Bench Press (Barbell)', bp: 'chest', eq: 'barbell', custom: true }
 const workout = { id: 'w1', d: '2026-09-01', start: 1, name: 'Push', prs: [], entries: [{ id: 'cfn', target: { mode: 'reps' }, sets: [{ w: 70, r: 8, done: true }] }] }
 
@@ -41,8 +46,7 @@ afterEach(() => { act(() => { mounted.splice(0).forEach(r => r.unmount()) }); re
 describe('Merge into… (#656)', () => {
   it('moves the history after a preview, and Undo brings it back', () => {
     exerciseDetailSheet(custom)
-    const detail = renderTop()
-    act(() => button(detail, 'Merge into…').click())
+    choose('Merge into…')
     // the picker: find the catalogue bench press and pick it
     const picker = renderTop()
     const input = picker.querySelector('input')
@@ -68,18 +72,14 @@ describe('Merge into… (#656)', () => {
 
   it('is not offered for a catalogue exercise you never used', () => {
     exerciseDetailSheet(EXIDX['0043'])
-    expect(button(renderTop(), 'Merge into…')).toBeUndefined()
+    expect(item(openMenu(), 'Merge into…')).toBeUndefined()
   })
 
-  it('sits at the end of the sheet with Delete, Delete last (1.4.5 features pass)', () => {
+  it('sits at the end of the menu with Delete, Delete last (1.4.5 features pass)', () => {
     exerciseDetailSheet(custom)
-    const detail = renderTop()
-    const all = [...detail.querySelectorAll('button')]
-    const merge = button(detail, 'Merge into…'), del = button(detail, 'Delete exercise')
-    expect(merge.closest('.ex-del')).not.toBeNull()
-    expect(all.indexOf(merge)).toBeGreaterThan(all.indexOf(button(detail, 'Edit')))
-    expect(all.indexOf(del)).toBe(all.length - 1)
-    expect(all.indexOf(merge)).toBe(all.length - 2)
-    expect(merge.classList.contains('danger')).toBe(false)
+    const host = openMenu()
+    expect(items(host).slice(-2)).toEqual(['Merge into…', 'Delete exercise'])
+    expect(item(host, 'Merge into…').classList.contains('danger')).toBe(false)
+    expect(item(host, 'Delete exercise').classList.contains('danger')).toBe(true)
   })
 })

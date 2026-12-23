@@ -97,7 +97,7 @@ describe('workout detail', () => {
     act(() => { row.querySelector('.tap-main').click() })
     expect(useUI.getState().sheets).toHaveLength(2)
     const history = mountTopSheet()
-    expect(history.textContent).toContain('Exercise history')
+    expect(history.querySelector('[role="tab"][aria-selected="true"], .seg .on')?.textContent).toBe('History')
     expect(history.textContent).toContain('60×5')
   })
 

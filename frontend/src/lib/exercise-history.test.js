@@ -88,6 +88,13 @@ describe('exerciseHistory', () => {
     expect(h.prId).toBe('w1')
   })
 
+  it('adds a volume and a most-reps curve for rep work, warm-ups left out', () => {
+    const S = { workouts: [session(0, [{ ...work(40, 12), phase: 'warmup' }, work(60, 5), work(50, 10)]), session(2, [work(70, 5)])] }
+    const h = exerciseHistory(S, 'bench')
+    expect(h.volumePoints.map(p => [p.d, p.y])).toEqual([[iso(0), 800], [iso(2), 350]])
+    expect(h.repPoints.map(p => [p.d, p.y])).toEqual([[iso(0), 10], [iso(2), 5]])
+  })
+
   it('plots reps for an exercise that was never loaded', () => {
     const S = { workouts: [session(0, [work(0, 8)]), session(1, [work(0, 10), work(0, 9)])] }
     const h = exerciseHistory(S, 'bench')

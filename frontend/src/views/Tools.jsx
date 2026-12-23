@@ -106,7 +106,7 @@ function PercentCard({ S, lifts, unit, formula }) {
       ? t('Your best estimate, from {0} × {1}.', isoRun(fmtNum(L.best.w) + ' ' + unit), L.best.r) + (spread ? ' ' + t('The formulas say {0}.', isoRun(fmtNum(spread.low) + '–' + fmtNum(spread.high) + ' ' + unit)) : '')
       : t('Rounded down to what your plates can load.')}</div>
     <table className="reptable tools-table">
-      <thead><tr><th scope="col">%</th><th scope="col">{t('Load')}</th><th scope="col">{t('About')}</th></tr></thead>
+      <thead><tr><th scope="col">%</th><th scope="col">{t('Load')}</th><th scope="col">{t('Approx.')}</th></tr></thead>
       <tbody>{rows.map(r => <tr key={r.pct}>
         <th scope="row">{r.pct}%</th>
         <td><b>{fmtNum(r.w)} {unit}</b></td>

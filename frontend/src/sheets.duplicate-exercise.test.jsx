@@ -28,7 +28,9 @@ const renderTop = () => {
   const sheet = useUI.getState().sheets.at(-1)
   return render(sheet.render(() => useUI.getState().closeSheet(sheet.id)))
 }
-const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text)
+// Setting an exercise up sits in its page's ⋯ menu (components/ExercisePage.jsx).
+const openMenu = () => { const host = renderTop(); act(() => host.querySelector('[data-tour="ex-unit"]').click()); return renderTop() }
+const item = (host, text) => [...host.querySelectorAll('.menu-item')].find(e => e.querySelector('.tt').textContent === text)
 
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -44,9 +46,9 @@ afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) 
 describe('duplicate an exercise', () => {
   it('makes a custom copy of a catalogue exercise, opens it to rename, with no history', () => {
     exerciseDetailSheet(EXIDX[BENCH])
-    const host = renderTop()
-    expect(button(host, 'Duplicate')).toBeUndefined()
-    act(() => button(host, 'Make a custom copy').click())
+    const host = openMenu()
+    expect(item(host, 'Duplicate')).toBeUndefined()
+    act(() => item(host, 'Make a custom copy').click())
     const copy = S().customEx.at(-1)
     expect(copy).toMatchObject({ custom: true, bp: 'chest', eq: 'barbell', mediaFrom: BENCH })
     expect(copy.n).toMatch(/ 2$/)
@@ -63,9 +65,9 @@ describe('duplicate an exercise', () => {
 
   it('shows the original animation still for the copy, by reference', () => {
     exerciseDetailSheet(EXIDX[BENCH])
-    const h0 = renderTop()
-    expect(button(h0, 'Make a custom copy')).toBeTruthy()
-    act(() => button(h0, 'Make a custom copy').click())
+    const h0 = openMenu()
+    expect(item(h0, 'Make a custom copy')).toBeTruthy()
+    act(() => item(h0, 'Make a custom copy').click())
     const copy = EXIDX[S().customEx.at(-1).id]
     const img = render(<Thumb ex={copy} />).querySelector('img.thumb')
     expect(img.getAttribute('src')).toBe(imgSrc(EXIDX[BENCH], figureOf(S())))
@@ -75,9 +77,9 @@ describe('duplicate an exercise', () => {
     const ref = { kind: 'image', hash: 'a'.repeat(64), mime: 'image/webp', size: 10, width: 4, height: 3, at: 1 }
     useStore.getState().update(s => { s.customEx = [{ id: 'c1', n: 'Hack squat', custom: true, bp: 'upper legs', eq: 'machine', tg: 'quads', media: ref }] })
     exerciseDetailSheet(EXIDX.c1)
-    const host = renderTop()
-    expect(button(host, 'Make a custom copy')).toBeUndefined()
-    act(() => button(host, 'Duplicate').click())
+    const host = openMenu()
+    expect(item(host, 'Make a custom copy')).toBeUndefined()
+    act(() => item(host, 'Duplicate').click())
     expect(S().customEx).toHaveLength(2)
     expect(S().customEx[1]).toMatchObject({ n: 'Hack squat 2', bp: 'upper legs', eq: 'machine', media: ref })
     expect(S().customEx[0].n).toBe('Hack squat')

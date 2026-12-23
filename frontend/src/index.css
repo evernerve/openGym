@@ -430,10 +430,6 @@ button.conn:active{filter:brightness(1.12)}
 .hdr.lib-hdr{flex-wrap:wrap;align-items:center;row-gap:0}
 .hdr.lib-hdr>.sub.lib-count{flex:1 0 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:360px){.hdr.lib-hdr>.sub.lib-count{white-space:normal;overflow:visible;text-overflow:clip}}
-/* With the Community button (LIBRARY=on) three buttons share the row: at 360 px "By muscle" broke
-   in two and Ladders ran off the screen (full QA 146). Each keeps one line, and the row wraps. */
-.hdr.lib-hdr .lib-hdr-btns{flex-wrap:wrap;row-gap:6px;min-width:0}
-.hdr.lib-hdr .lib-hdr-btns .btn{white-space:nowrap}
 
 .iconbtn{
   width:36px;height:36px;border-radius:50%;flex:none;
@@ -3930,6 +3926,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 [dir="rtl"] *{letter-spacing:0}
 .exfix-link{display:inline-flex;align-items:center;gap:5px;margin:14px 0 4px;color:var(--label-3);text-decoration:none}
 .list .similar-label{margin:16px 2px 6px;grid-column:1/-1}
+/* the Exercises tab's two groups, and the exercise page (components/ExercisePage.jsx) */
+.list .lib-group{margin:16px 2px 6px;grid-column:1/-1}
+.expage{min-height:calc(90vh - 56px)}   /* no jump between a short tab and a long one */
+.expage-btns{flex:none;gap:4px}
+.expage-tabs{margin:12px 0 14px}
+.expage-chart{margin-bottom:20px}
+.expage-chart h4{margin:0 0 6px;font-size:var(--fs-callout);font-weight:600}
 
 /* The edge swipe back (lib/edge-swipe-back.js): the page follows the finger, the one it goes
    back to slides in underneath with a shade over it. The sliding page's own ground reaches the
@@ -5107,3 +5110,5 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 /* Solid behind the pinned header: a blur is worked out again on every frame of a scroll. */
 .whdr.stick:has(~ .workout-list.dense){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .iconbtn.chev.added{color:var(--green)}
+.exname{display:block;max-width:100%;padding:8px 0;margin:-8px 0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:start;white-space:inherit;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.exname:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:6px}

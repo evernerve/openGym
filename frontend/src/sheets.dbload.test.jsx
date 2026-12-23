@@ -25,6 +25,10 @@ function render(sheet) {
 const S = () => useStore.getState().S
 const segButton = (host, text) => [...host.querySelectorAll('.seg button')].find(b => b.textContent.trim() === text)
 const button = (host, text) => [...host.querySelectorAll('button')].find(b => b.textContent.trim() === text)
+// Setting an exercise up sits in its page's ⋯ menu (components/ExercisePage.jsx).
+const openMenu = () => { const host = render(useUI.getState().sheets.at(-1)); act(() => host.querySelector('[data-tour="ex-unit"]').click()); return render(useUI.getState().sheets.at(-1)) }
+const item = (host, text) => [...host.querySelectorAll('.menu-item')].find(e => e.querySelector('.tt').textContent === text)
+const choose = text => { const el = item(openMenu(), text); act(() => el.click()) }
 
 describe('weight means', () => {
   beforeEach(() => {
@@ -35,8 +39,9 @@ describe('weight means', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(([root, host]) => { root.unmount(); host.remove() }) }) })
 
-  it('the detail sheet sets the exercise default, stamped, and shows As entered until then', () => {
+  it('Weight and equipment sets the exercise default, stamped, and shows As entered until then', () => {
     exerciseDetailSheet(BENCH)
+    choose('Weight and equipment')
     const host = render(useUI.getState().sheets.at(-1))
     expect(host.textContent).toContain('Weight means')
     expect(segButton(host, 'As entered').classList.contains('on')).toBe(true)
@@ -50,6 +55,7 @@ describe('weight means', () => {
 
   it('is not offered for a barbell', () => {
     exerciseDetailSheet(SQUAT)
+    choose('Weight and equipment')
     const host = render(useUI.getState().sheets.at(-1))
     expect(host.textContent).not.toContain('Weight means')
   })
