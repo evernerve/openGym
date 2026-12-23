@@ -97,7 +97,9 @@ export function t(s: string, ...args: unknown[]): string {
     const forms = v
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
-  if (shown) v = shown(v, s, v === s && baseLang(lang) === 'en')
+  // A record can lack a field a screen puts through t(), like an own exercise with no equipment:
+  // that shows nothing, it does not take the screen down.
+  if (shown && typeof v === 'string') v = shown(v, s, v === s && baseLang(lang) === 'en')
   for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i] as string)
   return v
 }
