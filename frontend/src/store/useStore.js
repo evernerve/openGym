@@ -32,7 +32,7 @@ import { RTL_LANGS } from '../lib/i18n-core.ts'
 import { DEFAULT_TEMPLATE_ID } from '../lib/structuralBalanceTemplates.js'
 
 import { WC_DEFAULT } from '../lib/workout-controls.js'
-import { sanitizeAccent, NEW_ACCENT } from '../lib/accent.js'
+import { accentPicked, sanitizeAccent, NEW_ACCENT } from '../lib/accent.js'
 import { newProfileModules } from '../lib/modules.js'
 import { registerExerciseAliases } from '../lib/exercise-aliases.js'
 import { pushSupported, disablePush } from '../lib/push.js'
@@ -96,8 +96,8 @@ const gainedWorkoutMedia = (prev, next) => {
 export const DEF = {
   unit: 'kg', restSec: 90, restPauseSec: 15, sound: true, soundOnSilent: false, vibrateOnSilent: false, timerFlash: false, timedSetOvertime: false, keepAwake: true, lang: 'en',
   // accent: the old iOS green on purpose. A loaded copy that never picked one (saved before accents,
-  // a server document, a backup) keeps the green it always had; a new profile starts on
-  // blue instead (freshState, lib/accent.js NEW_ACCENT).
+  // a server document) keeps the green it always had; a new profile starts on blue instead
+  // (freshState, lib/accent.js NEW_ACCENT), and so does an imported backup (importBackup).
   theme: 'dark', accent: 'lime', body: 'male', targetW: null,
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
@@ -1768,6 +1768,7 @@ export const useStore = create((set, get) => {
       const server = read?.state || null
       const now = Math.max(Date.now(), highestStamp(cur) + 1, highestStamp(server) + 1, highestStamp(backup) + 1)
       const next = sanitizeAccent(Object.assign(clone(DEF), backup))
+      if (!accentPicked(backup)) next.accent = NEW_ACCENT
       if (next.unit) next.unitSet = { at: now, convert: true }
       // A workout running here lives on this device only: no backup and no server copy holds it,
       // so the import keeps it (in the backup's unit). Only with none running does a backup taken

@@ -125,12 +125,34 @@ describe('a copy that arrives from elsewhere', () => {
 
 describe('a backup imported on this device', () => {
   afterEach(() => { localStorage.clear(); useStore.setState({ S: clone(DEF), user: null, ready: false }) })
-  it('a backup from before 1.4.5 keeps its old green, a fresh one its blue', () => {
+  const imported = backup => {
     useStore.setState({ S: freshState(), user: null, ready: true })
-    useStore.getState().importBackup({ unit: 'kg', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [] })
-    expect(useStore.getState().S.accent).toBe('lime')
-    useStore.getState().importBackup({ ...freshState(), workouts: [{ id: 'w2', d: '2026-09-02', entries: [] }] })
+    useStore.getState().importBackup({ unit: 'kg', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [], ...backup })
+    return useStore.getState().S
+  }
+  it('no colour was ever picked: blue', () => {
+    expect(imported({}).accent).toBe('sky')
+    expect(imported({ accent: 'lime' }).accent).toBe('sky')
+    expect(imported({ accent: 'lime', edited: { restSec: 5 } }).accent).toBe('sky')
+    expect(imported({ accent: '"><x>' }).accent).toBe('sky')
+    expect(imported({ accent: 'custom', accentCustom: 'nope' }).accent).toBe('sky')
+  })
+  it('a colour that was picked stays, the classic green too', () => {
+    expect(imported({ accent: 'violet' }).accent).toBe('violet')
+    expect(imported({ accent: 'sky' }).accent).toBe('sky')
+    expect(imported({ accent: 'lime', edited: { accent: 5 } }).accent).toBe('lime')
+    expect(accentValue(imported({ accent: 'custom', accentCustom: '#123456' }))).toBe('#123456')
+  })
+  it('the classic green picked in Settings is still there after a backup and an import', () => {
+    useStore.setState({ S: freshState(), user: null, ready: true })
+    useStore.getState().update(s => { s.accent = 'lime' })
+    expect(imported(clone(useStore.getState().S)).accent).toBe('lime')
+  })
+  it('merged into what is here: blue as well', () => {
+    useStore.setState({ S: { ...freshState(), workouts: [{ id: 'w2', d: '2026-09-02', entries: [] }] }, user: null, ready: true })
+    useStore.getState().importBackup({ unit: 'kg', accent: 'lime', workouts: [{ id: 'w1', d: '2026-09-01', entries: [] }], routines: [] }, { mergeWith: { device: true } })
     expect(useStore.getState().S.accent).toBe('sky')
+    expect(useStore.getState().S.workouts).toHaveLength(2)
   })
 })
 
