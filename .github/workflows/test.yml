@@ -537,14 +537,22 @@ jobs:
           add-job-summary: on-failure
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: frontend
+      # The Colossus to try on a phone carries the last release's number, never a new one: Android
+      # installs it over that release and over any older build, and the next release over it.
+      - name: The last Colossus release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft | not) | .tag_name' | sed -nE 's/^colossus-.*-([0-9]+)$/\1/p' | sort -n | tail -1)
+          [ -z "$last" ] || echo "APP_BUILD=$last" >> "$GITHUB_ENV"
       - name: Phone bundle + cap sync
         run: npm run build:mobile
         working-directory: frontend
       # The Wear OS watch app too (wear/, docs/WEAR_OS.md): its JVM tests (the sync protocol, the
       # codec contract with the phone, the redesign's rules) and a release compile.
-      - name: JVM unit tests, sideload APK, play flavour compiles, F-Droid APK, openGym Offline APK, Raef's Colossus, Wear OS
+      - name: JVM unit tests, sideload APK, play flavour compiles, F-Droid APK, openGym Offline APK, Wear OS
         working-directory: frontend/android
-        run: ./gradlew --no-daemon testSideloadDebugUnitTest assembleSideloadDebug compilePlayDebugJavaWithJavac assembleFdroidRelease assembleOfflineDebug assemblePersonalDebug :wear:testDebugUnitTest :wear:compileReleaseKotlin
+        run: ./gradlew --no-daemon testSideloadDebugUnitTest assembleSideloadDebug compilePlayDebugJavaWithJavac assembleFdroidRelease assembleOfflineDebug :wear:testDebugUnitTest :wear:compileReleaseKotlin
       # The build F-Droid makes from this source (unsigned here, as on F-Droid's server): nothing
       # from Google Play services, Firebase or ML Kit in it.
       - name: F-Droid build is free of Google Play services
@@ -553,8 +561,17 @@ jobs:
       - name: openGym Offline has no network
         run: scripts/android/check-offline.sh
       # Raef's Colossus (flavour "personal"): installs over the one on the phone, updates itself.
+      - name: Raef's Colossus
+        working-directory: frontend/android
+        run: ./gradlew --no-daemon assemblePersonalDebug ${APP_BUILD:+-PcolossusBuild="$APP_BUILD"}
       - name: Raef's Colossus can update
-        run: scripts/android/check-personal.sh frontend/android/app/build/outputs/apk/personal/debug/*.apk
+        run: scripts/android/check-personal.sh frontend/android/app/build/outputs/apk/personal/debug/*.apk ${APP_BUILD:+"$APP_BUILD"}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: colossus-apk
+          path: frontend/android/app/build/outputs/apk/personal/debug/*.apk
+          retention-days: 7
+          if-no-files-found: error
       # For trying it on a phone: a debug build (its own package, ch.duartesantos.opengym.offline.test),
       # with the repository's 180 px animations only, kept a week.
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
