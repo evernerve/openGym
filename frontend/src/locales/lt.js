@@ -6225,4 +6225,5 @@ export default {
   'W': 'A',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Pažymėk pratimus, kuriuos darai vieną po kito.',
+  'Add warm-up sets': 'Pridėti apšilimo serijas',
 }

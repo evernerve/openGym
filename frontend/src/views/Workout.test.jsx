@@ -3019,6 +3019,21 @@ describe('workout controls: the more menu and the set menu', () => {
     expect(mocks.confirmSheet).toHaveBeenCalled()
   })
 
+  it('the exercise menu adds the whole warm-up block at once, then one row at a time', async () => {
+    const bench = exercise('0025', [false], { target: { mode: 'reps', reps: 5, weight: 100 }, sets: [{ w: 100, r: 5, done: false }] })
+    await mount([bench])
+    const more = () => act(async () => { container.querySelector('button[aria-label="More"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
+    await more()
+    await act(async () => { item('Add warm-up sets').onClick() })
+    const sets = mocks.S.active.entries[0].sets
+    expect(sets.length).toBeGreaterThan(2)
+    expect(sets.at(-1).w).toBe(100)
+    expect(sets.slice(0, -1).every((s, i) => s.phase === 'warmup' && s.w < sets[i + 1].w)).toBe(true)
+    await more()
+    expect(item('Add warm-up set')).toBeTruthy()
+    expect(item('Add warm-up sets')).toBeFalsy()
+  })
+
   it('Compact: letters for the kind of set, drops on a row of their own, a superset without a box around it', async () => {
     const sets = [{ w: 20, r: 5, done: false, phase: 'warmup' }, { w: 50, r: 5, done: false, failure: true }, { w: 50, r: 5, done: false, type: 'dropset', drops: [{ w: 40, r: 5 }] }]
     await mount([exercise('0025', [], { sg: 'a', sets }), exercise('0047', [false], { sg: 'a' })], 0, { active: { workoutView: 'compact' } })

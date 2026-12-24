@@ -6229,4 +6229,5 @@ export default {
   'W': 'I',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Arka arkaya yaptığın egzersizleri işaretle.',
+  'Add warm-up sets': 'Isınma setlerini ekle',
 }

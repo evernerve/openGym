@@ -6195,4 +6195,5 @@ export default {
   'W': 'گ',
   'D': 'د',
   'Tick the exercises you do back to back.': 'تمرین‌هایی را که پشت سر هم انجام می‌دهی علامت بزن.',
+  'Add warm-up sets': 'افزودن ست‌های گرم‌کردن',
 }

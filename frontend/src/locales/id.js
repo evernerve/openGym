@@ -6194,4 +6194,5 @@ export default {
   'W': 'P',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Centang latihan yang kamu lakukan berurutan.',
+  'Add warm-up sets': 'Tambah set-set pemanasan',
 };

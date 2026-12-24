@@ -6233,4 +6233,5 @@ export default {
   'W': 'Р',
   'D': 'Д',
   'Tick the exercises you do back to back.': 'Отметь упражнения, которые делаешь подряд.',
+  'Add warm-up sets': 'Добавить разминочные подходы',
 }

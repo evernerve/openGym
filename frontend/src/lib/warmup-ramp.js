@@ -193,6 +193,18 @@ export function warmupBlock(S, cfg, rows, { grid, floor = 0, unit = 'kg' } = {})
 }
 
 /**
+ * The whole block for an exercise that has no warm-ups yet, for "Add warm-up sets" in its menu: the
+ * slot's own rows, else the generator's, whatever the setting says, since it was asked for by hand.
+ * Empty when there is nothing to ramp to (no weight, a hold, cardio) or a warm-up is there already;
+ * the menu then adds one row at a time.
+ */
+export function warmupsToAdd(S, cfg, rows, opts) {
+  if (modeOf(cfg) !== 'reps' || (rows || []).some(isWarmupRow)) return []
+  const mode = warmupModeOf(cfg) === 'own' && ownRowsOf(cfg).length ? 'own' : 'auto'
+  return warmupBlock(S, { ...cfg, warmup: mode }, rows, opts) || []
+}
+
+/**
  * `rows` with the warm-up block a generated or saved source asks for in front of the work rows,
  * replacing whatever warm-ups they had. Unchanged for every other source.
  */

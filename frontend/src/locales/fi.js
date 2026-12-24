@@ -6136,4 +6136,5 @@ export default {
   'W': 'L',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Merkitse liikkeet, jotka teet peräkkäin.',
+  'Add warm-up sets': 'Lisää lämmittelysarjat',
 }

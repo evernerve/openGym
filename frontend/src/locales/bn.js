@@ -6308,4 +6308,5 @@ export default {
   'W': 'ও',
   'D': 'ড',
   'Tick the exercises you do back to back.': 'যে ব্যায়ামগুলো পরপর করেন সেগুলোতে টিক দিন।',
+  'Add warm-up sets': 'ওয়ার্ম-আপ সেটগুলো যোগ করুন',
 }

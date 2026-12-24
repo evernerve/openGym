@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { autoRungs, rungRows, warmupSource, warmupBlock, isCompoundEx, ownRowsFromSession, cleanOwnRow, ownRowsOf, withWarmupBlock, warmupAutoOf, rampOf } from './warmup-ramp.js'
+import { autoRungs, rungRows, warmupSource, warmupBlock, isCompoundEx, ownRowsFromSession, cleanOwnRow, ownRowsOf, withWarmupBlock, warmupAutoOf, rampOf, warmupsToAdd } from './warmup-ramp.js'
 import { snapDown, rungWeight } from './warmup-snap.js'
 import { liveReramp, rerampWarmups } from './history.ts'
 import { buildPlannedEntry, buildSessionEntries, buildSessionEntry } from './session-start.js'
@@ -179,6 +179,24 @@ describe('your own warm-up ramp (#1423)', () => {
     expect(rampOf(state({ warmupRamp: [{ wp: 'x' }, null] }))).toEqual([])
     expect(rampOf(state())).toEqual([])
     expect(warm(planned(state({ warmupAuto: 'all', warmupRamp: 'nope' }), cfg(SQUAT)).sets).length).toBe(4)
+  })
+})
+
+describe('the whole block from the exercise menu', () => {
+  const opts = { grid: 2.5, floor: 20, unit: 'kg' }
+  const work = [{ w: 100, r: 5, done: false }]
+  it('builds the ramp with the setting off, on a weight the gym can load', () => {
+    expect(warmupsToAdd({ warmupAuto: 'off' }, { id: '0025', mode: 'reps' }, work, opts).map(r => [r.w, r.r]))
+      .toEqual([[20, 10], [40, 5], [60, 3], [80, 1]])
+  })
+  it('uses the slot’s own rows when it has them', () => {
+    const cfg = { id: '0025', mode: 'reps', warmup: 'own', warmupRows: [{ wp: 50, r: 8 }] }
+    expect(warmupsToAdd({}, cfg, work, opts).map(r => [r.w, r.r])).toEqual([[50, 8]])
+  })
+  it('has nothing to add with a warm-up there already, no weight, or a hold', () => {
+    expect(warmupsToAdd({}, { id: '0025', mode: 'reps' }, [{ w: 40, r: 5, phase: 'warmup', warmup: true }, ...work], opts)).toEqual([])
+    expect(warmupsToAdd({}, { id: '0025', mode: 'reps' }, [{ w: 0, r: 5 }], opts)).toEqual([])
+    expect(warmupsToAdd({}, { id: '0025', mode: 'time' }, [{ w: 100, sec: 30 }], opts)).toEqual([])
   })
 })
 

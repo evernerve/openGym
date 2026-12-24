@@ -6240,4 +6240,5 @@ export default {
   'W': 'W',
   'D': 'D',
   'Tick the exercises you do back to back.': 'ติ๊กท่าที่คุณทำต่อเนื่องกัน',
+  'Add warm-up sets': 'เพิ่มเซ็ตวอร์มอัปทั้งหมด',
 }

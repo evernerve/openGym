@@ -6239,4 +6239,5 @@ export default {
   'W': 'R',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Spunta gli esercizi che fai uno dopo l’altro.',
+  'Add warm-up sets': 'Aggiungi serie di riscaldamento',
 }

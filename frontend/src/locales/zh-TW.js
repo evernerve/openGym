@@ -6222,4 +6222,5 @@ export default {
   'W': '熱',
   'D': '遞',
   'Tick the exercises you do back to back.': '勾選連續進行的動作。',
+  'Add warm-up sets': '新增全部熱身組',
 }

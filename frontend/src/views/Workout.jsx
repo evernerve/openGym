@@ -69,7 +69,7 @@ import { progressionGuidance } from '../lib/progression-copy.js'
 import { rpeAs } from '../lib/programmes.js'
 import { buildPlannedEntry, buildSessionEntry, plannedConfigOf, builtOutOfProgression } from '../lib/session-start.js'
 import { routineChangesFromEntry, updateRoutineFromEntry, routineSlotIndex, ownWarmupsChange, keepOwnWarmups, replaceSlotExercise } from '../lib/routines.ts'
-import { ownRowsLine } from '../lib/warmup-ramp.js'
+import { ownRowsLine, warmupsToAdd } from '../lib/warmup-ramp.js'
 import { useCoachGate } from '../lib/use-coach-gate.js'
 // Opened in the same tick as the menu closes, like every other sheet from that menu: a sheet that
 // opened a moment later (after a dynamic import) took the menu's history entry with it on close.
@@ -229,7 +229,7 @@ function LadderNext ({ entry, next }) {
   </div>
 }
 
-function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSuperset, onSetRowRef, onProgressionSettings, onRest, onSetCurrent, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, busy }) {
+function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSuperset, warmups, onAddWarmups, onSetRowRef, onProgressionSettings, onRest, onSetCurrent, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, busy }) {
   // The block reads the state as its exercise sees it (lib/ex-unit.js): in the exercise's own
   // weight unit when it has one (#657), so its rows, steppers, plates, owned weights, "last time"
   // and records all speak that unit. Every change goes through inEntryUnit or the parent's
@@ -676,7 +676,9 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     // Which of these show, and in what order, is the person's own (lib/menu-layout.ts).
     const items = {
       note: { icon: 'note', label: entry.note ? t('Edit note') : t('Add note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
-      warmup: { icon: 'sunrise', label: t('Add warm-up set'), onClick: onAddWarmup },
+      warmup: warmups?.length > 1
+        ? { icon: 'sunrise', label: t('Add warm-up sets'), sub: ownRowsLine(warmups, t('Bar')), onClick: onAddWarmups }
+        : { icon: 'sunrise', label: t('Add warm-up set'), onClick: onAddWarmup },
       rest: onRest && { icon: 'timer', label: t('Rest timer'), sub: restSub, onClick: onRest },
       // The slot's planned backups (#649) go with it, one tap each: the machine is taken, the plan says what next.
       swap: [
@@ -1809,6 +1811,11 @@ function ActiveWorkout() {
     mutEntry(idx, e => { e.sets = removeLastSet(e.sets) })
     if (open && !editing && (useStore.getState().S.active?.entries?.[idx]?.sets || []).every(x => x.done)) exerciseDoneByRemoval(idx)
   }
+  const warmupsFor = (e, V = exView(S, e.id), cfg = { ...(e.target || {}), id: e.id }) =>
+    warmupsToAdd(V, cfg, e.sets, { grid: dropGrid(V, cfg), floor: barFloor(V, e.id), unit: V.unit })
+  // The exercise menu's: the whole block at once. Its rows keep their share of the work weight, so
+  // they follow it until they are done. The set menus add one row, on addWarmup below.
+  const addWarmups = idx => mutEntry(idx, e => { e.sets = [...warmupsFor(e), ...e.sets] })
   const addWarmup = idx => mutEntry(idx, e => {
     const m = modeOf({ ...(e.target || {}), id: e.id })
     const V = exView(S, e.id)
@@ -1993,6 +2000,7 @@ function ActiveWorkout() {
     onAddSet: () => addSet(idx),
     onRemoveSet: () => removeSet(idx),
     onAddWarmup: () => addWarmup(idx),
+    warmups: warmupsFor(A.entries[idx]), onAddWarmups: () => addWarmups(idx),
     onKeepWarmups: keepWarmupsFor(idx),
     // Only with the Coach set up and agreed to, live (not a past workout), and something left to do.
     onAskCoach: coachGate.ok && hasConsent(S) && !editing && (A.entries[idx]?.sets || []).some(x => !isWarmupRow(x) && !x.done)

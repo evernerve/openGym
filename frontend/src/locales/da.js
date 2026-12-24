@@ -6169,4 +6169,5 @@ export default {
   'W': 'O',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Sæt flueben ved de øvelser, du laver lige efter hinanden.',
+  'Add warm-up sets': 'Tilføj opvarmningssæt',
 }

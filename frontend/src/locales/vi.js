@@ -6195,4 +6195,5 @@ export default {
   'W': 'K',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Đánh dấu các bài bạn tập liền nhau.',
+  'Add warm-up sets': 'Thêm các hiệp khởi động',
 };

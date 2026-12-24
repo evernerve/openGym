@@ -6276,4 +6276,5 @@ export default {
   'W': 'U',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Bocka i övningarna du gör direkt efter varandra.',
+  'Add warm-up sets': 'Lägg till uppvärmningsset',
 }

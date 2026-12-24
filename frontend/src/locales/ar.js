@@ -6284,4 +6284,5 @@ export default {
   'W': 'إ',
   'D': 'ت',
   'Tick the exercises you do back to back.': 'حدّد التمارين التي تؤديها متتالية.',
+  'Add warm-up sets': 'إضافة مجموعات إحماء',
 }

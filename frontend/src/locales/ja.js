@@ -6161,4 +6161,5 @@ export default {
   'W': 'W',
   'D': 'D',
   'Tick the exercises you do back to back.': '続けて行う種目にチェックを入れてください。',
+  'Add warm-up sets': 'ウォームアップセットをまとめて追加',
 }

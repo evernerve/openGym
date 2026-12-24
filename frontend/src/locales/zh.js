@@ -6229,4 +6229,5 @@ export default {
   'W': '热',
   'D': '递',
   'Tick the exercises you do back to back.': '勾选连续进行的动作。',
+  'Add warm-up sets': '添加全部热身组',
 }

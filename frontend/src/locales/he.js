@@ -6136,4 +6136,5 @@ export default {
   'W': 'ח',
   'D': 'ד',
   'Tick the exercises you do back to back.': 'סמן את התרגילים שאתה עושה ברצף.',
+  'Add warm-up sets': 'הוסף סטים של חימום',
 }

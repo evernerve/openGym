@@ -6232,4 +6232,5 @@ export default {
   'W': 'B',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Pipáld ki azokat a gyakorlatokat, amelyeket egymás után végzel.',
+  'Add warm-up sets': 'Bemelegítő sorozatok hozzáadása',
 }

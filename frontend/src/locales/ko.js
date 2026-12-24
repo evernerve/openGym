@@ -6229,4 +6229,5 @@ export default {
   'W': 'W',
   'D': 'D',
   'Tick the exercises you do back to back.': '연달아 하는 운동에 체크하세요.',
+  'Add warm-up sets': '워밍업 세트 모두 추가',
 }

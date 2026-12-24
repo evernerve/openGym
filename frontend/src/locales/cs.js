@@ -6195,4 +6195,5 @@ export default {
   'W': 'Z',
   'D': 'D',
   'Tick the exercises you do back to back.': 'Zaškrtni cviky, které děláš hned po sobě.',
+  'Add warm-up sets': 'Přidat zahřívací série',
 }

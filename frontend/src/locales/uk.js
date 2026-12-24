@@ -6226,4 +6226,5 @@ export default {
   'W': 'Р',
   'D': 'Д',
   'Tick the exercises you do back to back.': 'Познач вправи, які робиш поспіль.',
+  'Add warm-up sets': 'Додати розминкові підходи',
 }

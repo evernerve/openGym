@@ -6229,4 +6229,5 @@ export default {
   'W': 'वा',
   'D': 'ड्',
   'Tick the exercises you do back to back.': 'जो एक्सरसाइज़ आप लगातार करते हैं, उन पर टिक लगाएँ।',
+  'Add warm-up sets': 'वार्म-अप सेट जोड़ें (सभी)',
 }
