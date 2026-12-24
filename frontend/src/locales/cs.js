@@ -6190,4 +6190,6 @@ export default {
   'Devices at the top': 'Zařízení nahoře',
   'The watch or server sign beside the workout’s name.': 'Symbol hodinek nebo serveru vedle názvu tréninku.',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Pořadí změníš přetažením. Co je pod „Více“, je sbalené, a co vypneš, z nabídky zmizí.',
+  'Countdown': 'Odpočet',
+  'Set done': 'Série hotová',
 }

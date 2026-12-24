@@ -6156,4 +6156,6 @@ export default {
   'Devices at the top': '上部にデバイスを表示',
   'The watch or server sign beside the workout’s name.': 'ワークアウト名の横に出る時計やサーバーのマーク。',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'ドラッグで並べ替えます。「多い」より下は折りたたまれ、オフにしたものはメニューに出ません。',
+  "Countdown": "カウントダウン",
+  "Set done": "セット完了",
 }

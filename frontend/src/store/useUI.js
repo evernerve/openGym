@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { uid } from '../lib/format.ts'
-import { beep, chime, vibrate, alertBuzz } from '../lib/sound.js'
+import { beep, chime, playMoment, vibrate, alertBuzz } from '../lib/sound.js'
 import { restSoundOf } from '../lib/rest-sounds.js'
 import { toneFor, REST_KINDS } from '../lib/user-sounds.js'
 import { api } from '../lib/api.js'
@@ -197,7 +197,7 @@ const runWork = (set, get) => {
       if (done) done(wk.total - left, { chimed: seenLive && !wk.alerted, endedAt: Math.min(Date.now(), wk.endsAt - Math.min(0, left) * 1000) })
       return
     }
-    if (left <= 3) { beep(snd, 660, 0.1); if (seenLive) cues.count(left) }
+    if (left <= 3) { playMoment(snd, useStore.getState().S, 'count'); if (seenLive) cues.count(left) }
     set({ work: { ...wk, left } })
   }
   // Each tick aims at the next whole second before the end, from where the clock is now: a late
@@ -290,7 +290,7 @@ const runRest = (set, get) => {
       set({ timer: { ...tm, left: 0, ready: true } })
       return
     }
-    if (left <= 3) beep(snd, 660, 0.1)
+    if (left <= 3) playMoment(snd, useStore.getState().S, 'count')
     if (seenLive) cues.restLeft(left, tm.total)
     set({ timer: { ...tm, left } })
   }
@@ -775,7 +775,7 @@ const runCountIn = (set, get) => {
     if (left > 0) {
       // The moment this number came up; a tick that is late by more than a moment says nothing.
       const live = visible && now - (ci.endsAt - left * 1000) < 1500
-      if (live) { beep(snd, 660, 0.12); vibrate(60); cues.count(left) }
+      if (live) { playMoment(snd, useStore.getState().S, 'count'); vibrate(60); cues.count(left) }
       set({ countIn: { ...ci, left }, autoSay: live ? String(left) : get().autoSay })
       return
     }

@@ -26,7 +26,9 @@ import { cleanNum, fmtNum, fmtPlate, fmtVol, fmtWeight, exerciseNameText, fmtDat
 import { speedUnitOf, toSpeed, fromSpeed } from '../lib/speed.js'
 import { byDistance, withCardioBy, distUnitOf, distLabel, toDist, fromDist, distanceKmOf, settleSpeed } from '../lib/distance.js'
 import { clampIncline, inclineFrom, INCLINE_STEP, clampLevel, levelFrom, cardioCol } from '../lib/incline.js'
-import { beep, vibrate, unlock, prepareAudio } from '../lib/sound.js'
+import { beep, playMoment, vibrate, unlock, prepareAudio } from '../lib/sound.js'
+import { BEEP_MOMENTS, momentSound, recordingOf } from '../lib/recordings.ts'
+import { REST_KINDS, toneFor } from '../lib/user-sounds.js'
 import { t, tn, exerciseNameFor, exerciseNameClass } from '../lib/i18n.js'
 import { nameIn, said } from '../lib/a11y-name.js'
 import { api, beacon } from '../lib/api.js'
@@ -2445,7 +2447,11 @@ function ActiveWorkout() {
     const kinds = entryRecords(e, recordBaseline(sessionHistory(st), e.id, { as: entryDbLoad(e), formula }), formula)[i] || []
     if (!kinds.length) return
     vibrate([40, 60, 40, 60, 120])
-    if (recordSoundOn(st)) { beep(st.sound, 1320, 0.1, 0.14); beep(st.sound, 1760, 0.22, 0.26) }
+    if (recordSoundOn(st)) {
+      // after the tick's own sound, however long the one picked is
+      const after = recordingOf(momentSound(st, 'done'))?.sec ?? 0.14
+      beep(st.sound, 1320, 0.1, after); beep(st.sound, 1760, 0.22, after + 0.12)
+    }
     // Spoken cues (Settings → Timer alerts → Voice): the style's line for a record, or a clip.
     cues.record()
   }
@@ -2472,7 +2478,7 @@ function ActiveWorkout() {
       if (e.sets[i].done && !editing) {
         // A set logged while paused (#976): you are back, and so is the clock.
         if (isPaused(s.active)) resumeWorkout(s.active)
-        if (!quiet) { beep(S.sound, 1040, 0.12); vibrate(30) }
+        if (!quiet) { playMoment(S.sound, S, 'done'); vibrate(30) }
         // The unit that owns the ticked set — not the marked one. Since !92 the marker no longer
         // follows a finished exercise, and in list mode any exercise can be worked on, so judging
         // the marker's unit here declared the workout complete after one set elsewhere.
@@ -3203,7 +3209,9 @@ export function _resetHintQuiet() { lastTouchAt = 0 }
 export default function Workout() {
   const active = useStore(s => s.S.active)
   const sounds = useStore(s => !!s.S.sound)
-  // The audio context is made while the phone is idle, not inside the first set's tap.
-  useEffect(() => { if (active) prepareAudio(sounds) }, [!!active, sounds]) // eslint-disable-line react-hooks/exhaustive-deps
+  // The audio context is made while the phone is idle, not inside the first set's tap, and the
+  // recorded sounds this workout can play are fetched and decoded then too.
+  const soundIds = useStore(s => [...BEEP_MOMENTS.map(m => momentSound(s.S, m)), toneFor(s.S, 'rest'), toneFor(s.S, 'hold'), ...REST_KINDS.map(k => toneFor(s.S, 'rest', k))].join(' '))
+  useEffect(() => { if (active) prepareAudio(sounds, soundIds.split(' ')) }, [!!active, sounds, soundIds]) // eslint-disable-line react-hooks/exhaustive-deps
   return active ? <ActiveWorkout /> : <StartChooser />
 }

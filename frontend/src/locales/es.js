@@ -6224,4 +6224,6 @@ export default {
   'Devices at the top': 'Dispositivos arriba',
   'The watch or server sign beside the workout’s name.': 'El símbolo del reloj o del servidor junto al nombre del entrenamiento.',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Arrastra para cambiar el orden. Lo que está debajo de «Más» queda plegado, y lo que desactivas desaparece del menú.',
+  "Countdown": "Cuenta atrás",
+  "Set done": "Serie hecha",
 }

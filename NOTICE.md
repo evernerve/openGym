@@ -169,6 +169,16 @@ by the Capawesome Team (Robin Genz), a Capacitor wrapper around Google's ML Kit,
 available at <https://www.apache.org/licenses/LICENSE-2.0> and in the package's own `LICENSE` file.
 The decoded string is what openGym keeps; the photo itself is never stored.
 
+## Workout sounds
+
+The recorded sounds for the countdown, the end of a rest, a finished set and a finished workout
+(`frontend/public/sounds/`) come from [Freesound](https://freesound.org). They are not AGPL. All but
+one are **CC0 1.0**. `rest-round-bell.wav` is
+["Boxing Bell.wav"](https://freesound.org/people/Benboncan/sounds/66951/) by **Benboncan**, under
+[**CC BY 4.0**](https://creativecommons.org/licenses/by/4.0/), trimmed and changed in loudness and
+format; the app names the author beside the sound in Settings. Every file's source, author and
+licence is in [`frontend/public/sounds/SOURCES.md`](frontend/public/sounds/SOURCES.md).
+
 ## Garmin watches: the Connect IQ Mobile SDK
 
 The phone's link to the openGym Garmin watch app (docs/GARMIN.md) uses Garmin's **Connect IQ

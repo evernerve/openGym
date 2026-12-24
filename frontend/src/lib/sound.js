@@ -20,6 +20,7 @@
 // rendering silence for the rest of the page, and under 'playback' keeps the phone's audio
 // session busy. (Suspending does NOT hand the phone back to a paused music app — see 1.)
 import { REST_SOUNDS } from './rest-sounds.js'
+import { BEEP, momentSound, recordingOf, recordingUrl } from './recordings.ts'
 
 let audioCtx = null
 let idleTm = null
@@ -171,12 +172,84 @@ export function playUserTone(enabled, tone) {
   return playOwn(m[1]).then(() => true, () => false)
 }
 
-// `kind` is a REST_SOUNDS id; `true` (the old "classic" switch) still means the classic beeps;
-// 'u:<hash>' a sound of one's own, with the chime when that cannot be played.
+// The recorded sounds (lib/recordings.ts): fetched and decoded once per context, then kept, since
+// a tick that has to wait for its file comes late. prepareAudio loads the ones a workout will need.
+const recBuffers = new Map()
+let recCtx = null
+function loadRecording(id) {
+  const ctx = ctxFor()
+  if (recCtx !== ctx) { recCtx = ctx; recBuffers.clear() }
+  let p = recBuffers.get(id)
+  if (!p) {
+    p = (async () => {
+      const res = await fetch(recordingUrl(id))
+      if (!res.ok) throw new Error('sound ' + res.status)
+      const bytes = await res.arrayBuffer()
+      return new Promise((resolve, reject) => { const d = ctx.decodeAudioData(bytes, resolve, reject); if (d && d.then) d.then(resolve, reject) })
+    })()
+    recBuffers.set(id, p)
+    p.catch(() => { if (recBuffers.get(id) === p) recBuffers.delete(id) })   // offline: try again next time
+  }
+  return p
+}
+function playBuffer(buf) {
+  const ctx = wake()
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  src.connect(ctx.destination)
+  src.start(ctx.currentTime)
+  sleepAfter(buf.duration)
+  return src
+}
+
+/** Plays a recording from Settings, cutting off the one before it: some run for over three seconds. */
+let previewed = null
+let previewRun = 0
+export async function previewRecording(id) {
+  const run = ++previewRun
+  try { previewed?.stop() } catch (e) { /* already over */ }
+  previewed = null
+  try {
+    wake()
+    const buf = await loadRecording(id)
+    if (run === previewRun) previewed = playBuffer(buf)
+    return true
+  } catch (e) { return false }
+}
+
+// The countdown, a ticked set and a finished workout: the recording picked for it, or the beeps
+// they always were. Those also stand in when the file is not there within a moment: a countdown
+// tick half a second late says the wrong second.
+const LATE_MS = 300
+export const MOMENT_BEEPS = {
+  count: [[660, 0.1, 0]],
+  done: [[1040, 0.12, 0]],
+  finish: [[880, 0.15, 0], [1100, 0.15, 0.18], [1320, 0.3, 0.36]],
+}
+const momentBeeps = moment => { for (const [freq, dur, when] of MOMENT_BEEPS[moment]) beep(true, freq, dur, when) }
+export function playMoment(enabled, S, moment, { patience = LATE_MS } = {}) {
+  if (!enabled) return Promise.resolve()
+  const id = momentSound(S, moment)
+  if (id === BEEP) { momentBeeps(moment); return Promise.resolve() }
+  let timer
+  try {
+    wake()   // inside the tap, before anything is awaited
+    const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('late')), patience) })
+    return Promise.race([loadRecording(id), late]).then(playBuffer).catch(() => momentBeeps(moment)).finally(() => clearTimeout(timer))
+  } catch (e) { clearTimeout(timer); momentBeeps(moment); return Promise.resolve() }
+}
+
+// `kind` is a REST_SOUNDS id or a recording's (the chime when its file cannot be had); `true` (the
+// old "classic" switch) still means the classic beeps; 'u:<hash>' a sound of one's own, with the
+// chime when that cannot be played.
 export function chime(enabled, kind) {
   if (!enabled) return
   if (typeof kind === 'string' && USER_TONE.test(kind)) {
     playUserTone(true, kind).then(ok => { if (!ok) chime(true, 'chime') })
+    return
+  }
+  if (recordingOf(kind)) {
+    try { wake(); loadRecording(kind).then(playBuffer).catch(() => chime(true, 'chime')) } catch (e) { chime(true, 'chime') }
     return
   }
   const id = kind === true ? 'classic' : kind
@@ -195,12 +268,17 @@ export function chime(enabled, kind) {
  * first set ticked in a session took a quarter second longer on a slow phone, most of it the
  * context being made inside the tap). It starts suspended, as any context made outside a tap
  * does; unlock() on the first tap resumes it as before. Nothing plays and nothing is asked of
- * the phone's audio session until then.
+ * the phone's audio session until then. `ids`: the sounds to have ready; only recordings load.
  */
-export function prepareAudio(enabled) {
+export function prepareAudio(enabled, ids = []) {
   if (!enabled || typeof window === 'undefined' || !(window.AudioContext || window.webkitAudioContext)) return
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 200))
-  idle(() => { try { if (!audioCtx || audioCtx.state === 'closed') ctxFor() } catch (e) { /* */ } })
+  idle(() => {
+    try {
+      if (!audioCtx || audioCtx.state === 'closed') ctxFor()
+      for (const id of new Set(ids)) if (recordingOf(id)) loadRecording(id).catch(() => {})   // offline: the beeps stand in
+    } catch (e) { /* */ }
+  })
 }
 
 export function unlock(enabled) {

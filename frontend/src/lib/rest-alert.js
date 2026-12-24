@@ -16,7 +16,7 @@ import { t } from './i18n-core.ts'
 import { argb } from './format.ts'
 import { accentPair } from './accent.js'
 import { MOBILE, nativePlatform } from './mobile.js'
-import { REST_SOUNDS } from './rest-sounds.js'
+import { isRestSound } from './rest-sounds.js'
 
 export const REST_ALERT_ID = 42
 export const REST_CHANNEL_ID = 'rest-over'
@@ -50,9 +50,9 @@ export function buildCues(cues) {
 
 export function buildRestAlert({ at, title, countdownTitle, totalSec, accent, sound = true, classic = false, tone = null, vibrate = true, alarmBuzz = false, lightScreen = true, cues = null, countdown = true, now = Date.now() } = {}) {
   if (typeof at !== 'number' || !(at > now)) return null
-  // Settings → Sound (#306): one of lib/sound.js REST_SOUNDS; without one, `classic` decides, as before.
+  // Settings → Sound (#306): one of lib/sound.js REST_SOUNDS or a recording; without one, `classic` decides, as before.
   // 'u:<hash>': a sound of one's own (lib/user-sounds.js), which the native side plays from its file.
-  const kind = Object.hasOwn(REST_SOUNDS, tone) || /^u:[0-9a-f]{64}$/.test(tone || '') ? tone : classic === true ? 'classic' : 'chime'
+  const kind = isRestSound(tone) || /^u:[0-9a-f]{64}$/.test(tone || '') ? tone : classic === true ? 'classic' : 'chime'
   const totalMs = Math.max(1000, Math.round((totalSec > 0 ? totalSec : (at - now) / 1000) * 1000))
   const colors = accentColors(accent)
   return {

@@ -209,7 +209,10 @@ export const SEARCH = [
   { page: 'advanced', title: 'Move, swap and remove buttons below the exercise', icon: 'swap', tint: 'var(--teal)', kw: 'move swap remove replace workout controls' },
   // Timer alerts
   { page: 'alerts', title: 'Play a sound', icon: 'speaker', tint: 'var(--pink)', kw: 'sound sounds audio beep chime volume' },
-  { page: 'alerts', title: 'Sound', icon: 'bell', tint: 'var(--pink)', kw: 'classic timer sound beep chime tone bell whistle soft ringtone custom rest end', opts: ['Chime (louder)', 'Classic beeps', 'Bell', 'Beep-beep', 'Whistle', 'Soft'], when: c => c.sound },
+  { page: 'alerts', title: 'Countdown', icon: 'timer', tint: 'var(--pink)', kw: 'sound 3 2 1 last seconds rest metronome beep', when: c => c.sound },
+  { page: 'alerts', title: 'Set done', icon: 'check', tint: 'var(--pink)', kw: 'sound tick check chime beep', when: c => c.sound },
+  { page: 'alerts', title: 'Workout finished', icon: 'trophy', tint: 'var(--pink)', kw: 'sound finish trumpets fanfare crowd', when: c => c.sound },
+  { page: 'alerts', title: 'End of a rest', icon: 'bell', tint: 'var(--pink)', kw: 'classic boxing gong timer sound beep chime tone bell whistle soft ringtone custom rest end', opts: ['Chime (louder)', 'Classic beeps', 'Bell', 'Beep-beep', 'Whistle', 'Soft'], when: c => c.sound },
   { page: 'alerts', title: 'Play even on silent', icon: 'speaker', tint: 'var(--orange)', kw: 'silent mute ring switch iphone music', when: c => c.sound && c.playOnSilent },
   { page: 'alerts', title: 'Vibrate', icon: 'vibrate', tint: 'var(--indigo)', kw: 'vibrate vibration haptic haptics buzz' },
   { page: 'alerts', title: 'Vibrate on silent too', icon: 'vibrate', tint: 'var(--indigo)', kw: 'alarm silent vibrate android', when: c => c.mobile && c.android && c.canVibrate && c.vibrate },

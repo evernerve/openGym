@@ -6224,4 +6224,6 @@ export default {
   'Devices at the top': 'ऊपर डिवाइस',
   'The watch or server sign beside the workout’s name.': 'वर्कआउट के नाम के पास घड़ी या सर्वर का निशान।',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'क्रम बदलने के लिए खींचें। “अधिक” के नीचे की चीज़ें सिमटी रहती हैं, और जो आप बंद करते हैं वह मेन्यू से हट जाता है।',
+  "Countdown": "काउंटडाउन",
+  "Set done": "सेट पूरा",
 }

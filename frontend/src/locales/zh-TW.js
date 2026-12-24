@@ -6217,4 +6217,6 @@ export default {
   'Devices at the top': '頂部顯示裝置',
   'The watch or server sign beside the workout’s name.': '訓練名稱旁的手錶或伺服器標誌。',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': '拖曳可變更順序。「較多」下方的項目會收合，關閉的項目不會出現在選單中。',
+  "Countdown": "倒數計時",
+  "Set done": "完成一組",
 }

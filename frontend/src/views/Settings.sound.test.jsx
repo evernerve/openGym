@@ -2,8 +2,9 @@
 import React, { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import Settings, { RestSoundSheet } from './Settings.jsx'
-import { chime, unlock } from '../lib/sound.js'
+import Settings, { MomentSoundSheet, RestSoundSheet } from './Settings.jsx'
+import { chime, playMoment, previewRecording, unlock } from '../lib/sound.js'
+import { recordingsFor } from '../lib/recordings.ts'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
@@ -49,7 +50,7 @@ vi.mock('../sheets.jsx', () => ({
 // unlock is spied on so the Sounds switch can be checked for its tap-time side effect.
 vi.mock('../lib/sound.js', async importOriginal => {
   const real = await importOriginal()
-  return { ...real, unlock: vi.fn(), chime: vi.fn() }
+  return { ...real, unlock: vi.fn(), chime: vi.fn(), playMoment: vi.fn(), previewRecording: vi.fn() }
 })
 
 globalThis.__APP_VERSION__ ??= 'test'
@@ -86,7 +87,7 @@ describe('Settings — play sounds when the phone is on silent', () => {
     expect(row).toBeTruthy()
     expect(row.querySelector('.lrow-s').textContent).toBe('Music playing on this phone stops during a workout and does not resume by itself.iPhone only')
     const rows = [...host.querySelectorAll('.lrow')]
-    expect(rows.indexOf(row)).toBe(rows.indexOf(rowTitled('Sound')) + 1)
+    expect(rows.indexOf(row)).toBe(rows.indexOf(rowTitled('Workout finished')) + 1)
   })
 
   it('is not offered where the browser has no audio session API', () => {
@@ -202,25 +203,25 @@ describe('Settings — vibrate', () => {
 })
 
 describe('Settings — which sound', () => {
-  it('shows the chime by default and Classic beeps for classicChime, only while sound is on', () => {
+  it('shows the boxing bell by default and Classic beeps for classicChime, only while sound is on', () => {
     mount()
-    expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('Chime (louder)')
+    expect(rowTitled('End of a rest').querySelector('.lrow-v').textContent).toBe('Boxing bell, fast')
     mocks.S.classicChime = true
     mount()
-    expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('Classic beeps')
+    expect(rowTitled('End of a rest').querySelector('.lrow-v').textContent).toBe('Classic beeps')
     mocks.S.sound = false
     mount()
-    expect(rowTitled('Sound')).toBeUndefined()
+    expect(rowTitled('End of a rest')).toBeUndefined()
   })
 
   // #306: a few sounds to pick from, each heard as it is picked.
   it('names the picked sound on the row; an older app\'s classic switch still reads as Classic', () => {
     mocks.S.restSound = 'whistle'
     mount()
-    expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('Whistle')
+    expect(rowTitled('End of a rest').querySelector('.lrow-v').textContent).toBe('Whistle')
     mocks.S.classicChime = true
     mount()
-    expect(rowTitled('Sound').querySelector('.lrow-v').textContent).toBe('Classic beeps')
+    expect(rowTitled('End of a rest').querySelector('.lrow-v').textContent).toBe('Classic beeps')
   })
 
   it('the sheet lists every sound, ticks the current one, and plays and stores each one tapped', () => {
@@ -228,10 +229,15 @@ describe('Settings — which sound', () => {
     // the mocked store does not re-render on its own: render again to read the new tick
     const render = () => act(() => root.render(<RestSoundSheet close={close} />))
     render()
-    expect([...host.querySelectorAll('.lrow-t')].map(e => e.textContent)).toEqual(['Chime (louder)', 'Classic beeps', 'Bell', 'Beep-beep', 'Whistle', 'Soft', 'Add a sound',   // and a sound of your own (v1.4.5)
+    expect([...host.querySelectorAll('.lrow-t')].map(e => e.textContent)).toEqual([...recordingsFor('rest').map(r => r.name), 'Chime (louder)', 'Classic beeps', 'Bell', 'Beep-beep', 'Whistle', 'Soft', 'Add a sound',   // and a sound of your own (v1.4.5)
       // and one for each kind of rest (#165)
       'After a warm-up set', 'Between working sets', 'Between superset rounds', 'Before the next exercise'])
-    expect(rowTitled('Chime (louder)').querySelector('.lrow-k')).toBeTruthy()
+    expect(rowTitled('Boxing bell, fast').querySelector('.lrow-k')).toBeTruthy()
+    expect(rowTitled('Boxing bell, fast').querySelector('.lrow-s').textContent).toBe('Benboncan, CC BY 4.0')
+
+    act(() => { rowTitled('Ship bell').click() })
+    expect(mocks.S).toMatchObject({ restSound: 'rest-ship-bell', classicChime: false })
+    expect(previewRecording).toHaveBeenLastCalledWith('rest-ship-bell')
 
     act(() => { rowTitled('Bell').click() })
     expect(mocks.S).toMatchObject({ restSound: 'bell', classicChime: false })
@@ -239,7 +245,7 @@ describe('Settings — which sound', () => {
     expect(unlock).toHaveBeenCalled()
     render()
     expect(rowTitled('Bell').querySelector('.lrow-k')).toBeTruthy()
-    expect(rowTitled('Chime (louder)').querySelector('.lrow-k')).toBeNull()
+    expect(rowTitled('Boxing bell, fast').querySelector('.lrow-k')).toBeNull()
     expect(close).not.toHaveBeenCalled()
 
     // Classic keeps the old switch in step, so an app from before #306 plays it too
@@ -258,13 +264,31 @@ describe('Settings — which sound', () => {
     const close = vi.fn()
     const render = () => act(() => root.render(<RestKindSheet kind="exercise" close={close} />))
     render()
-    expect(rowTitled('Same as the rest (Chime (louder))').querySelector('.lrow-k')).toBeTruthy()
+    expect(rowTitled('Same as the rest (Boxing bell, fast)').querySelector('.lrow-k')).toBeTruthy()
     act(() => { rowTitled('Whistle').click() })
     expect(mocks.S.restSoundByKind).toEqual({ exercise: 'whistle' })
     expect(chime).toHaveBeenLastCalledWith(true, 'whistle')
     render()
     expect(rowTitled('Whistle').querySelector('.lrow-k')).toBeTruthy()
-    act(() => { rowTitled('Same as the rest (Chime (louder))').click() })
+    act(() => { rowTitled('Same as the rest (Boxing bell, fast)').click() })
     expect('restSoundByKind' in mocks.S).toBe(false)
+  })
+
+  it('has a row and a sheet of its own for the countdown, a ticked set and a finished workout', () => {
+    mocks.S.doneSound = 'done-clack'
+    mount()
+    const value = title => rowTitled(title).querySelector('.lrow-v').textContent
+    expect([value('Countdown'), value('Set done'), value('Workout finished')]).toEqual(['Woodblock metronome', 'Quick clack', 'Trumpets and crowd'])
+
+    const render = () => act(() => root.render(<MomentSoundSheet moment="done" close={vi.fn()} />))
+    render()
+    expect([...host.querySelectorAll('.lrow-t')].map(e => e.textContent)).toEqual([...recordingsFor('done').map(r => r.name), 'Classic beeps'])
+    expect(rowTitled('Quick clack').querySelector('.lrow-k')).toBeTruthy()
+    act(() => { rowTitled('Oven ding').click() })
+    expect(mocks.S.doneSound).toBe('done-oven-ding')
+    expect(previewRecording).toHaveBeenLastCalledWith('done-oven-ding')
+    act(() => { rowTitled('Classic beeps').click() })
+    expect(mocks.S.doneSound).toBe('beep')
+    expect(playMoment).toHaveBeenLastCalledWith(true, expect.objectContaining({ doneSound: 'beep' }), 'done')
   })
 })
