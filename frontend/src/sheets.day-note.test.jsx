@@ -135,12 +135,12 @@ describe('where a noted day shows', () => {
     install({ dayNotes: notes })
     calendarSheet('2026-09-01')
     const host = mountTopSheet()
-    const cell = [...host.querySelectorAll('.cal-d')].find(b => b.textContent === '14')
+    const cell = host.querySelector('.cal-d[data-day="2026-09-14"]')
     expect(cell.className).toContain('noted')
     expect(cell.querySelector('i').className).toBe('noted')
     expect(cell.getAttribute('title')).toBe('Sick · Flu')
     expect(host.querySelector('.cal-legend').textContent).toContain('Day note')
-    // a month without notes has no legend entry for them
+    // without notes there is no legend entry for them
     install()
     useUI.setState({ sheets: [] })
     calendarSheet('2026-09-01')

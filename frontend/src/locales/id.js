@@ -6218,5 +6218,15 @@ export default {
   'Duration, weight and records': 'Durasi, berat, dan rekor',
   'Exercises and best sets': 'Latihan dan set terbaik',
   'Only in Compact': 'Hanya di tampilan ringkas',
-  'Only in List and Cards': 'Hanya di Daftar dan Kartu'
+  'Only in List and Cards': 'Hanya di Daftar dan Kartu',
+  "Large titles": "Judul besar",
+  "Pull down to reach the top": "Tarik ke bawah untuk menjangkau bagian atas",
+  "App theme": "Tema aplikasi",
+  "Plain": "Polos",
+  "Graphite": "Grafit",
+  "Midnight": "Tengah malam",
+  "Ocean": "Samudra",
+  "Forest": "Hutan",
+  "Plum": "Prem",
+  "Ember": "Bara",
 };

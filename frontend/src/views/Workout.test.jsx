@@ -3209,7 +3209,7 @@ describe('workout controls: the more menu and the set menu', () => {
   it('opens a per-set menu from the set number with drop, burst and remove', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Warm-up set', 'Failure', 'Drop set', 'Rest after this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Customize', 'Remove this set'])
+    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Warm-up set', 'Failure', 'Drop set', 'Rest after this set', 'Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Remove this set'])
     expect(item('Warm-up set').icon).toBe('sunrise')
 
     await act(async () => { item('Drop set').onClick() })
@@ -4000,7 +4000,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     expect(groupsOf(lastMenu().sections)).toEqual([
       [undefined, ['Add note', 'Add warm-up sets', 'Rest timer', 'Swap exercise', 'Superset', 'Exercise settings']],
       ['More', [
-        [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Don’t count for progression', 'Customize']],
+        [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Don’t count for progression']],
       ]],
       [undefined, ['Remove exercise']],
     ])
@@ -4061,7 +4061,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await click(container.querySelector('button[aria-label="Set 1"]'))
     expect(lastMenu().sections.map(g => g.more ? ['More', menuItemsOf({ sections: g.more }).map(it => it.label)] : g.items.filter(Boolean).map(it => it.label))).toEqual([
       ['Warm-up set', 'Failure', 'Drop set', 'Rest after this set'],
-      ['More', ['Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag', 'Customize']],
+      ['More', ['Note', 'Film this set', 'Rest-pause burst', 'Tempo', 'Colour tag']],
       ['Remove this set'],
     ])
   })

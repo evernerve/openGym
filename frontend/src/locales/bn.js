@@ -6332,5 +6332,15 @@ export default {
   'Duration, weight and records': 'সময়, ওজন ও রেকর্ড',
   'Exercises and best sets': 'ব্যায়াম ও সেরা সেট',
   'Only in Compact': 'শুধু কমপ্যাক্টে',
-  'Only in List and Cards': 'শুধু তালিকা ও কার্ডে'
+  'Only in List and Cards': 'শুধু তালিকা ও কার্ডে',
+  "Large titles": "বড় শিরোনাম",
+  "Pull down to reach the top": "উপরের অংশ নাগালে আনতে নিচে টানুন",
+  "App theme": "অ্যাপের থিম",
+  "Plain": "সাদামাটা",
+  "Graphite": "গ্রাফাইট",
+  "Midnight": "মধ্যরাত",
+  "Ocean": "সমুদ্র",
+  "Forest": "অরণ্য",
+  "Plum": "আলুবোখারা",
+  "Ember": "অঙ্গার",
 }

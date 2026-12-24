@@ -131,7 +131,7 @@ export default function Home() {
     ? [...loggedToday].sort((a, b) => (a.start || 0) - (b.start || 0)) : null
 
   return <div className="narrow">
-    <div className="hdr">
+    <div className="hdr tab-hdr">
       <SeasonDeco spot="header-bats" />
       <div><h1>{t('Workout')}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
       <PlanMenuButton />

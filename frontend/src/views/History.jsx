@@ -58,16 +58,16 @@ export default function History() {
   }, [more, shown])
   // The calendar beside it; everything else that reads or adds to the log is one menu.
   const openMenu = () => menuSheet({
-    title: t('History'),
+    custom: 'history', title: t('History'),
     items: [
-      { icon: 'figureRun', label: t('Log an activity'), sub: t('A run, a ride, a match'), onClick: () => activitySheet({ day: todayISO() }) },
-      { icon: 'sparkles', label: t('Log recovery'), sub: t('Sauna, ice bath, massage, mobility'), onClick: () => recoverySheet() },
-      { icon: 'clipboard', label: t('Journal'), sub: t('Every note you wrote, in one place.'), onClick: () => nav('/journal') },
-      { icon: 'note', label: t('Performance report'), disabled: !S.workouts.length, onClick: reportSheet },
+      { id: 'activity', icon: 'figureRun', label: t('Log an activity'), sub: t('A run, a ride, a match'), onClick: () => activitySheet({ day: todayISO() }) },
+      { id: 'recovery', icon: 'sparkles', label: t('Log recovery'), sub: t('Sauna, ice bath, massage, mobility'), onClick: () => recoverySheet() },
+      { id: 'journal', icon: 'clipboard', label: t('Journal'), sub: t('Every note you wrote, in one place.'), onClick: () => nav('/journal') },
+      { id: 'report', icon: 'note', label: t('Performance report'), disabled: !S.workouts.length, onClick: reportSheet },
     ],
   })
   return <>
-    <div className="hdr">
+    <div className="hdr tab-hdr">
       <div><h1>{t('History')}</h1><div className="sub">{tn('{0} workout', '{0} workouts', S.workouts.length)}</div></div>
       <div className="row" style={{ gap: 8 }}>
         <button className="iconbtn" onClick={() => calendarSheet()} aria-label={t('Calendar')} title={t('Calendar')}><Icon name="calendar" /></button>

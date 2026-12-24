@@ -6273,5 +6273,15 @@ export default {
   'Duration, weight and records': 'Dauer, Gewicht und Rekorde',
   'Exercises and best sets': 'Übungen und beste Sätze',
   'Only in Compact': 'Nur in Kompakt',
-  'Only in List and Cards': 'Nur in Liste und Karten'
+  'Only in List and Cards': 'Nur in Liste und Karten',
+  "Large titles": "Große Titel",
+  "Pull down to reach the top": "Herunterziehen, um oben alles zu erreichen",
+  "App theme": "App-Design",
+  "Plain": "Schlicht",
+  "Graphite": "Graphit",
+  "Midnight": "Mitternacht",
+  "Ocean": "Ozean",
+  "Forest": "Wald",
+  "Plum": "Pflaume",
+  "Ember": "Glut",
 }

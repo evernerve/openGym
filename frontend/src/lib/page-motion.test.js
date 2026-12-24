@@ -6,13 +6,19 @@ it('slides a settings page in from the right and its parent back in from the lef
   expect(pageMotion('/settings/workout', '/settings', 'POP')).toBe('pop')
 })
 
-it('keeps the fade for tabs, fresh loads, siblings and back into a deeper page', () => {
-  expect(pageMotion(null, '/settings', 'POP')).toBe('fade')
-  expect(pageMotion('/', '/settings', 'PUSH')).toBe('fade')
-  expect(pageMotion('/settings/workout', '/settings/data', 'PUSH')).toBe('fade')
-  expect(pageMotion('/settings', '/settings/workout', 'POP')).toBe('fade')
-  expect(pageMotion('/settings/account', '/settings', 'PUSH')).toBe('fade')
-  expect(pageMotion('/settingsx', '/settings', 'POP')).toBe('fade')
+it('brings a tab from the side it has in the bar', () => {
+  expect(pageMotion('/history', '/library', 'PUSH')).toBe('next')
+  expect(pageMotion('/stats', '/home', 'PUSH')).toBe('prev')
+  expect(pageMotion('/settings/workout', '/history', 'PUSH')).toBe('next')   // from inside another tab
+  expect(pageMotion('/history', '/settings/workout', 'POP')).toBe('prev')
+})
+
+it('slides any other page by where it lies in the history, and a fresh load not at all', () => {
+  expect(pageMotion(null, '/settings', 'POP')).toBe('none')
+  expect(pageMotion('/profile', '/settings', 'PUSH')).toBe('push')
+  expect(pageMotion('/settings', '/profile', 'PUSH')).toBe('pop')
+  expect(pageMotion('/settings/workout', '/settings/data', 'PUSH')).toBe('push')
+  expect(pageMotion('/settings/account', '/settings', 'PUSH')).toBe('pop')
 })
 
 // Settings → Reminders on Android in the light theme (Discord, 1.4.3): the page that slid in kept
@@ -40,5 +46,5 @@ it('a page that slid in keeps no background or shadow once the slide is over', a
 it('a workout rises over any screen, and leaves the one below in place', () => {
   expect(pageMotion('/home', '/workout', 'PUSH')).toBe('up')
   expect(pageMotion('/workout', '/history', 'POP')).toBe('none')
-  expect(pageMotion(null, '/workout', 'POP')).toBe('fade')
+  expect(pageMotion(null, '/workout', 'POP')).toBe('none')
 })

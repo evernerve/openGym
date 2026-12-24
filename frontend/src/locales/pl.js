@@ -6253,5 +6253,15 @@ export default {
   'Duration, weight and records': 'Czas, ciężar i rekordy',
   'Exercises and best sets': 'Ćwiczenia i najlepsze serie',
   'Only in Compact': 'Tylko w widoku kompaktowym',
-  'Only in List and Cards': 'Tylko w liście i kartach'
+  'Only in List and Cards': 'Tylko w liście i kartach',
+  "Large titles": "Duże tytuły",
+  "Pull down to reach the top": "Pociągnij w dół, aby sięgnąć góry",
+  "App theme": "Motyw aplikacji",
+  "Plain": "Prosty",
+  "Graphite": "Grafit",
+  "Midnight": "Północ",
+  "Ocean": "Ocean",
+  "Forest": "Las",
+  "Plum": "Śliwka",
+  "Ember": "Żar",
 }

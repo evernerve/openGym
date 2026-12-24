@@ -6264,5 +6264,15 @@ export default {
   'Duration, weight and records': 'เวลา น้ำหนัก และสถิติ',
   'Exercises and best sets': 'ท่าและเซตที่ดีที่สุด',
   'Only in Compact': 'เฉพาะแบบย่อ',
-  'Only in List and Cards': 'เฉพาะรายการและการ์ด'
+  'Only in List and Cards': 'เฉพาะรายการและการ์ด',
+  "Large titles": "ชื่อหน้าขนาดใหญ่",
+  "Pull down to reach the top": "ดึงลงเพื่อให้เอื้อมถึงด้านบน",
+  "App theme": "ธีมของแอป",
+  "Plain": "เรียบง่าย",
+  "Graphite": "กราไฟต์",
+  "Midnight": "เที่ยงคืน",
+  "Ocean": "มหาสมุทร",
+  "Forest": "ป่า",
+  "Plum": "พลัม",
+  "Ember": "ถ่านไฟ",
 }

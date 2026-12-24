@@ -6249,5 +6249,15 @@ export default {
   'Duration, weight and records': 'Trukmė, svoris ir rekordai',
   'Exercises and best sets': 'Pratimai ir geriausios serijos',
   'Only in Compact': 'Tik kompaktiškame rodinyje',
-  'Only in List and Cards': 'Tik sąraše ir kortelėse'
+  'Only in List and Cards': 'Tik sąraše ir kortelėse',
+  "Large titles": "Dideli pavadinimai",
+  "Pull down to reach the top": "Patraukite žemyn, kad pasiektumėte viršų",
+  "App theme": "Programėlės tema",
+  "Plain": "Paprasta",
+  "Graphite": "Grafitas",
+  "Midnight": "Vidurnaktis",
+  "Ocean": "Vandenynas",
+  "Forest": "Miškas",
+  "Plum": "Slyva",
+  "Ember": "Žarija",
 }

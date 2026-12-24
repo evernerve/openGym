@@ -56,7 +56,7 @@ export default function Profile() {
   const showCoach = on('coach') && coachAvailable(config, user, { demo: DEMO, mobile: MOBILE, coachMode })
 
   return <div className="narrow profile">
-    <div className="hdr">
+    <div className="hdr tab-hdr">
       <SeasonDeco spot="header-bats" />
       <div><h1>{user ? t('Hi {0}', user.name) : t('Profile')}</h1><div className="sub">{tn('{0} workout total', '{0} workouts total', S.workouts.length)}</div></div>
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>

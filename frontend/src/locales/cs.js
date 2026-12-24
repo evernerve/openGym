@@ -6219,5 +6219,15 @@ export default {
   'Duration, weight and records': 'Doba, váha a rekordy',
   'Exercises and best sets': 'Cviky a nejlepší série',
   'Only in Compact': 'Jen v kompaktním zobrazení',
-  'Only in List and Cards': 'Jen v seznamu a kartách'
+  'Only in List and Cards': 'Jen v seznamu a kartách',
+  "Large titles": "Velké nadpisy",
+  "Pull down to reach the top": "Stažením dolů dosáhnete nahoru",
+  "App theme": "Motiv aplikace",
+  "Plain": "Základní",
+  "Graphite": "Grafit",
+  "Midnight": "Půlnoc",
+  "Ocean": "Oceán",
+  "Forest": "Les",
+  "Plum": "Švestka",
+  "Ember": "Žhavý uhlík",
 }

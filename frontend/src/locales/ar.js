@@ -6308,5 +6308,15 @@ export default {
   'Duration, weight and records': 'المدة والوزن والأرقام القياسية',
   'Exercises and best sets': 'التمارين وأفضل المجموعات',
   'Only in Compact': 'في العرض المضغوط فقط',
-  'Only in List and Cards': 'في القائمة والبطاقات فقط'
+  'Only in List and Cards': 'في القائمة والبطاقات فقط',
+  "Large titles": "عناوين كبيرة",
+  "Pull down to reach the top": "اسحب للأسفل للوصول إلى الأعلى",
+  "App theme": "سمة التطبيق",
+  "Plain": "بسيط",
+  "Graphite": "جرافيت",
+  "Midnight": "منتصف الليل",
+  "Ocean": "محيط",
+  "Forest": "غابة",
+  "Plum": "برقوق",
+  "Ember": "جمر",
 }

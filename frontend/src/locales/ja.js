@@ -6185,5 +6185,15 @@ export default {
   'Duration, weight and records': '時間、重量、記録',
   'Exercises and best sets': '種目とベストセット',
   'Only in Compact': 'コンパクト表示のみ',
-  'Only in List and Cards': 'リストとカードのみ'
+  'Only in List and Cards': 'リストとカードのみ',
+  "Large titles": "大きなタイトル",
+  "Pull down to reach the top": "下に引いて上部に手を届かせる",
+  "App theme": "アプリのテーマ",
+  "Plain": "プレーン",
+  "Graphite": "グラファイト",
+  "Midnight": "ミッドナイト",
+  "Ocean": "オーシャン",
+  "Forest": "フォレスト",
+  "Plum": "プラム",
+  "Ember": "エンバー",
 }

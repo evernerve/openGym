@@ -15,7 +15,7 @@ const PARENT = {
   measurements: 'stats', 'progress-photos': 'stats', 'structural-balance': 'stats', muscles: 'library', community: 'library',
   tools: 'profile', settings: 'profile', checkin: 'profile', trainer: 'profile', assistants: 'profile',
 }
-const ROOTS = ['profile', 'history', 'home', 'library', 'stats']
+export const ROOTS = ['profile', 'history', 'home', 'library', 'stats']
 // Not pages to come back to by a tab: the workout has its own bar, the others their own way in and out.
 const PASSING = ['workout', 'trainer', 'checkin']
 

@@ -6160,5 +6160,15 @@ export default {
   'Duration, weight and records': 'Kesto, paino ja ennätykset',
   'Exercises and best sets': 'Liikkeet ja parhaat sarjat',
   'Only in Compact': 'Vain tiiviissä näkymässä',
-  'Only in List and Cards': 'Vain luettelossa ja korteissa'
+  'Only in List and Cards': 'Vain luettelossa ja korteissa',
+  "Large titles": "Suuret otsikot",
+  "Pull down to reach the top": "Vedä alas, niin yletyt ylös",
+  "App theme": "Sovelluksen teema",
+  "Plain": "Pelkistetty",
+  "Graphite": "Grafiitti",
+  "Midnight": "Keskiyö",
+  "Ocean": "Valtameri",
+  "Forest": "Metsä",
+  "Plum": "Luumu",
+  "Ember": "Hiillos",
 }

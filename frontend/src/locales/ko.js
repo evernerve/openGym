@@ -6253,5 +6253,15 @@ export default {
   'Duration, weight and records': '시간, 무게, 기록',
   'Exercises and best sets': '운동과 최고 세트',
   'Only in Compact': '간략 보기에서만',
-  'Only in List and Cards': '목록과 카드에서만'
+  'Only in List and Cards': '목록과 카드에서만',
+  "Large titles": "큰 제목",
+  "Pull down to reach the top": "아래로 당겨 위쪽에 닿기",
+  "App theme": "앱 테마",
+  "Plain": "기본",
+  "Graphite": "그래파이트",
+  "Midnight": "미드나이트",
+  "Ocean": "오션",
+  "Forest": "포레스트",
+  "Plum": "플럼",
+  "Ember": "엠버",
 }

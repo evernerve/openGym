@@ -2,6 +2,8 @@
 // from a workout's Layout menu (components/LayoutOptions.jsx). Saved as S.look, only what was changed;
 // most of it is drawn by index.css from the attributes lookAttrs puts on <html>.
 export const LOOK_DEFAULT = Object.freeze({
+  bigTitle: true,     // each tab's title on a line of its own under its buttons, as in Strong
+  reach: true,        // pulling a tab down at its top brings it to the thumb (lib/reach.js)
   boxes: true,        // Home, Stats, Profile, Settings: cards as boxes, or blended with the page
   wkBoxes: false,     // the same for the List and Cards layouts of a workout (Compact never has any)
   lines: true,        // a thin line where a box would have ended
@@ -44,6 +46,8 @@ export const setLook = (S: any, k: keyof typeof LOOK_DEFAULT, v: boolean | strin
 export function lookAttrs(S: any): Record<string, string | null> {
   const l = lookOf(S)
   return {
+    'data-title': l.bigTitle ? null : 'small',
+    'data-reach': l.reach ? null : 'off',
     'data-boxes': l.boxes ? null : 'off',
     'data-wk-boxes': l.wkBoxes ? null : 'off',
     'data-lines': l.lines ? null : 'off',

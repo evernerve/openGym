@@ -142,17 +142,17 @@ export function PlanMenuButton() {
   const openMenu = () => {
     const has = planHasRoutines(S)
     menuSheet({
-      title: t('Plan options'),
+      custom: 'plan', title: t('Plan options'),
       subtitle: has ? null : t('Add an exercise to a routine first. An empty plan has nothing to share.'),
       items: [
-        { icon: 'swap', label: t('Choose a different workout'), onClick: startPickerSheet },
-        { icon: 'share', label: t('Export plan file'), sub: t('A small file a friend can import into their own openGym. Routines only, none of your workouts or weigh-ins.'), disabled: !has, onClick: exportPlanFile },
-        { icon: 'note', label: t('Print / Save as PDF'), disabled: !has, onClick: printWholePlan },
-        { icon: 'download', label: t('Import a plan file'), onClick: () => fileRef.current?.click() },
-        { icon: 'qr', label: t('Scan a QR code'), sub: t('A routine from a friend’s phone, the website or the poster by the squat rack.'), onClick: () => import('../components/ScanCode.jsx').then(m => m.scanQrCode()) },
-        { icon: 'clipboard', label: t('Load starter plan'), onClick: starterPlanSheet },
-        { icon: 'history', label: t('Routine from a past workout'), disabled: !routineSources(S.workouts, 1).length, onClick: () => routineFromWorkoutSheet(id => nav('/plan/r/' + id)) },
-        { icon: 'calendar', label: t('Programmes'), sub: t('Your routines as a block of weeks, with starter programmes to try.'), onClick: () => nav('/plan/programmes') },
+        { id: 'choose', icon: 'swap', label: t('Choose a different workout'), onClick: startPickerSheet },
+        { id: 'export', icon: 'share', label: t('Export plan file'), sub: t('A small file a friend can import into their own openGym. Routines only, none of your workouts or weigh-ins.'), disabled: !has, onClick: exportPlanFile },
+        { id: 'print', icon: 'note', label: t('Print / Save as PDF'), disabled: !has, onClick: printWholePlan },
+        { id: 'import', icon: 'download', label: t('Import a plan file'), onClick: () => fileRef.current?.click() },
+        { id: 'scan', icon: 'qr', label: t('Scan a QR code'), sub: t('A routine from a friend’s phone, the website or the poster by the squat rack.'), onClick: () => import('../components/ScanCode.jsx').then(m => m.scanQrCode()) },
+        { id: 'starter', icon: 'clipboard', label: t('Load starter plan'), onClick: starterPlanSheet },
+        { id: 'past', icon: 'history', label: t('Routine from a past workout'), disabled: !routineSources(S.workouts, 1).length, onClick: () => routineFromWorkoutSheet(id => nav('/plan/r/' + id)) },
+        { id: 'programmes', icon: 'calendar', label: t('Programmes'), sub: t('Your routines as a block of weeks, with starter programmes to try.'), onClick: () => nav('/plan/programmes') },
       ],
     })
   }

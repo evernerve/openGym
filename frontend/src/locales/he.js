@@ -6160,5 +6160,15 @@ export default {
   'Duration, weight and records': 'משך, משקל ושיאים',
   'Exercises and best sets': 'תרגילים והסטים הטובים ביותר',
   'Only in Compact': 'רק בתצוגה הקומפקטית',
-  'Only in List and Cards': 'רק ברשימה ובכרטיסים'
+  'Only in List and Cards': 'רק ברשימה ובכרטיסים',
+  "Large titles": "כותרות גדולות",
+  "Pull down to reach the top": "משיכה למטה כדי להגיע לחלק העליון",
+  "App theme": "ערכת הנושא של האפליקציה",
+  "Plain": "פשוט",
+  "Graphite": "גרפיט",
+  "Midnight": "חצות",
+  "Ocean": "אוקיינוס",
+  "Forest": "יער",
+  "Plum": "שזיף",
+  "Ember": "גחלת",
 }

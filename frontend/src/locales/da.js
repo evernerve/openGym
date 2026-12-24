@@ -6193,5 +6193,15 @@ export default {
   'Duration, weight and records': 'Varighed, vægt og rekorder',
   'Exercises and best sets': 'Øvelser og bedste sæt',
   'Only in Compact': 'Kun i Kompakt',
-  'Only in List and Cards': 'Kun i Liste og Kort'
+  'Only in List and Cards': 'Kun i Liste og Kort',
+  "Large titles": "Store titler",
+  "Pull down to reach the top": "Træk ned for at nå toppen",
+  "App theme": "Apptema",
+  "Plain": "Enkel",
+  "Graphite": "Grafit",
+  "Midnight": "Midnat",
+  "Ocean": "Hav",
+  "Forest": "Skov",
+  "Plum": "Blomme",
+  "Ember": "Glød",
 }

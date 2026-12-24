@@ -7,7 +7,7 @@ import SwipeRow from '../components/SwipeRow.jsx'
 import SetRestBar from '../components/SetRestBar.jsx'
 import { restAfterLine } from '../lib/rest-line.ts'
 import { arrangeMenu } from '../lib/menu-layout.ts'
-import { menuLayoutSheet } from '../components/MenuLayoutSheet.jsx'
+import SlideRows from '../components/SlideRows.jsx'
 import NumberPad from '../components/NumberPad.jsx'
 import { lastSetsFor } from '../lib/last-set.ts'
 import { useNavigate } from 'react-router-dom'
@@ -247,6 +247,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   const swipeHint = useUI(s => (s.swipeHint?.idx === entryIdx ? s.swipeHint : null))
   const setFlash = useUI(s => (s.setFlash?.idx === entryIdx ? s.setFlash : null))
   const optsId = useId()
+  const rowsRef = useRef(null)
   const entry = S.active.entries[entryIdx]
   // The set whose form video plays under its row (SetVideo.jsx), by index; one at a time.
   const [videoAt, setVideoAt] = useState(null)
@@ -714,13 +715,13 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     }
     const { top, more } = arrangeMenu(S, 'ex', items)
     menuSheet({
-      title: exerciseNameFor(ex),
+      custom: 'ex', title: exerciseNameFor(ex),
       // The Compact table has no line for the plan, so its menu says it.
       subtitle: dense ? planLine : undefined,
       titleClass: exerciseNameClass(ex),
       sections: [
         { items: top },
-        { more: [{ items: [...more, { icon: 'slider', label: t('Customize'), onClick: () => menuLayoutSheet('ex') }] }] },
+        { more: [{ items: more }] },
         { items: [
           onRemoveExercise && { icon: 'trash', label: t('Remove exercise'), onClick: onRemoveExercise, danger: true, disabled: busy },
         ] },
@@ -850,11 +851,11 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       keep: swipeOn ? [] : ['copy'],
     })
     menuSheet({
-      title: warm ? t('Warm-up') : sideTag ? t('Set {0} ({1})', setNumOf(s, i), sideTag) : t('Set {0}', setNumOf(s, i)),
+      custom: 'set', title: warm ? t('Warm-up') : sideTag ? t('Set {0} ({1})', setNumOf(s, i), sideTag) : t('Set {0}', setNumOf(s, i)),
       subtitle: setLabel(entry.id, s, entry.target, speedUnit),
       sections: [
         { items: top },
-        { more: [{ items: [...more, { icon: 'slider', label: t('Customize'), onClick: () => menuLayoutSheet('set') }] }] },
+        { more: [{ items: more }] },
         { items: [
           { icon: 'trash', label: t('Remove this set'), danger: true, disabled: !editing && entry.sets.length <= setSpanAt(entry.sets, i)[1], onClick: () => onRemoveSetAt(i) },
         ] },
@@ -1113,7 +1114,8 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* The skill ladder (lib/ladders.js): the next rung, and one tap to put it in the routine. */}
     {plan?.kind === 'ladder' && plan.next && EXIDX[plan.next] && <LadderNext entry={entry} next={plan.next} />}
     </>}
-    <div className="card wk-sets" style={{ marginTop: 12, marginBottom: 0 }}>
+    <div className="card wk-sets" ref={rowsRef} style={{ marginTop: 12, marginBottom: 0 }}>
+      <SlideRows of={rowsRef} rows={entry.sets} />
       {/* the header carries the same eff3/timed sizing as the rows, or the labels drift off their
           columns; over L/R rows it also has to skip the side badge that sits in front of the weight cell */}
       <div className={'sethead' + (col3 ? ' eff3' : '') + (timed ? ' timed' : '') + (perSide ? ' per-side' : '') + (plain ? ' plain' : '')}><span className="n-sp" />{lastSets && <span className="lastv-sp">{t('Last time')}</span>}<span className="w-sp">{col1.hd}</span>{col2 && <span className={col2.dec ? 'r-sp dec' : 'r-sp'}>{cardio && !editing
@@ -1132,7 +1134,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
         const [spanStart, spanCount] = setSpanAt(entry.sets, i)
         const pairHead = spanCount === 2 && spanStart === i
         const pairTail = spanCount === 2 && spanStart !== i
-        return <div key={i}>
+        return <div key={i} data-slide>
           {isFirstWarmup && !dense && <div className="setph">{t('Warm-up')}</div>}
           {!warm && warmBefore && !dense && <div className="setsep" />}
           {/* A pyramid's Max set: the reps are what you managed, not a number to hit. */}
@@ -2216,28 +2218,29 @@ function ActiveWorkout() {
     }
   }
   const openViewMenu = () => menuSheet({
+    custom: 'workout', title: t('Workout options'),
     sections: [
       { items: [
-        { icon: 'gear', accent: true, chevron: true, label: t('Workout settings'),
+        { id: 'settings', icon: 'gear', accent: true, chevron: true, label: t('Workout settings'),
           sub: [S.restSec > 0 ? t('{0} rest', fmtRest(S.restSec)) : t('No rest timer'), S.sound ? t('Sound') : t('Silent')].join(' · '),
           onClick: workoutSettingsSheet },
       ] },
       { items: [
-        canPause(A) && { icon: paused ? 'play' : 'pause', label: paused ? t('Resume workout') : t('Pause workout'),
+        canPause(A) && { id: 'pause', icon: paused ? 'play' : 'pause', label: paused ? t('Resume workout') : t('Pause workout'),
           sub: paused ? undefined : t('The clock and the rest wait for you'), onClick: togglePause },
-        A.backfill && A.entries.length > 0 && { icon: 'checkCircle', label: t('Mark all sets done'), onClick: markAllDone },
-        { icon: 'plusCircle', label: t('Add exercise'), onClick: addExercise },
-        units.length > 1 && !working && { icon: 'grip', label: t('Reorder exercises'), onClick: () => openOrder(null) },
-        { icon: 'note', label: A.note ? t('Edit session note') : t('Add session note'), onClick: sessionNoteSheet },
-        { icon: 'layout', label: t('Layout'), sub: LAYOUT_LABEL[workoutView] || LAYOUT_LABEL.cards, onClick: openLayoutMenu },
+        A.backfill && A.entries.length > 0 && { id: 'markAll', icon: 'checkCircle', label: t('Mark all sets done'), onClick: markAllDone },
+        { id: 'add', icon: 'plusCircle', label: t('Add exercise'), onClick: addExercise },
+        units.length > 1 && !working && { id: 'order', icon: 'grip', label: t('Reorder exercises'), onClick: () => openOrder(null) },
+        { id: 'note', icon: 'note', label: A.note ? t('Edit session note') : t('Add session note'), onClick: sessionNoteSheet },
+        { id: 'layout', icon: 'layout', label: t('Layout'), sub: LAYOUT_LABEL[workoutView] || LAYOUT_LABEL.cards, onClick: openLayoutMenu },
       ] },
       { more: [{ items: [
-        !editing && { icon: 'clipboard', label: t('Add routine'), sub: t('Bring another routine into this session'), onClick: addRoutineToSessionSheet },
-        { icon: 'pencil', label: t('Rename workout'), onClick: renameWorkoutSheet },
-        !A.backfill && !editing && setsLeft > 0 && { icon: 'checkCircle', label: t('Mark all sets done'), sub: t('Logging after training? Ticks the rest in one go'), onClick: askMarkAllDone },
-        showLinkSign(A, editing, tourSandbox) && { icon: 'link', label: t('Devices'), onClick: openDevices },
-        gymSwitchable && { icon: 'house', label: t('Gym'), sub: gymNow ? gymLabel(gymNow) : t('Pick a gym'), onClick: openGymMenu },
-        noProgSwitchable && { icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('Every exercise in this workout'), on: sessionNoProg(A), onClick: toggleSessionNoProg },
+        !editing && { id: 'routine', icon: 'clipboard', label: t('Add routine'), sub: t('Bring another routine into this session'), onClick: addRoutineToSessionSheet },
+        { id: 'rename', icon: 'pencil', label: t('Rename workout'), onClick: renameWorkoutSheet },
+        !A.backfill && !editing && setsLeft > 0 && { id: 'tickAll', icon: 'checkCircle', label: t('Mark all sets done'), sub: t('Logging after training? Ticks the rest in one go'), onClick: askMarkAllDone },
+        showLinkSign(A, editing, tourSandbox) && { id: 'devices', icon: 'link', label: t('Devices'), onClick: openDevices },
+        gymSwitchable && { id: 'gym', icon: 'house', label: t('Gym'), sub: gymNow ? gymLabel(gymNow) : t('Pick a gym'), onClick: openGymMenu },
+        noProgSwitchable && { id: 'noProg', icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('Every exercise in this workout'), on: sessionNoProg(A), onClick: toggleSessionNoProg },
         // Rarely wanted, so last in the fold, and it asks before anything is lost.
         !editing && { icon: 'trash', danger: true, label: t('Cancel workout'), onClick: discardWorkout },
       ] }] },
@@ -3024,7 +3027,7 @@ function ActiveWorkout() {
     <div className="hdr whdr-bar">
       {editing
         ? <button className="iconbtn" aria-label={t('Close editor')} title={t('Close editor')} onClick={() => exitWorkoutEdit()}><Icon name="xmark" /></button>
-        : <button className="iconbtn" aria-label={t('Minimize')} title={t('Minimize')} onClick={() => nav('/home')}><Icon name="chevronDown" /></button>}
+        : <button className="iconbtn" data-minimize="/home" aria-label={t('Minimize')} title={t('Minimize')} onClick={() => nav('/home')}><Icon name="chevronDown" /></button>}
       <div className="whdr-mid"><div className="whdr-name"><span className="whdr-title">{A.name}</span></div><div className="sub">{(A.backfill || editing) ? fmtDate(A.d, true) : <>{paused && <span className="whdr-paused">{t('Paused')} </span>}<Elapsed start={A.start} pausedAt={A.pausedAt} /></>} · {t('{0} sets', done + '/' + total)}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>{gymShown && (gymSwitchable
         ? <button type="button" className="whdr-gym" onClick={openGymMenu} aria-label={t('Gym: {0}', gymShown)}><Icon name="house" />{gymShown}</button>
         : <span className="whdr-gym"><Icon name="house" />{gymShown}</span>)}</div>
@@ -3067,6 +3070,7 @@ function ActiveWorkout() {
     {dense && <NumberPad />}
     {A.entries.length ? (listMode ? (
       <div className={'workout-list' + (dense ? ' dense' : '')} data-testid="workout-list" ref={el => { listRef.current = el; unitReorder.listRef.current = el }}>
+        <SlideRows of={listRef} rows={unitKeys} />
         {units.map((u, ui) => {
           const multi = u.length > 1
           const unitName = u.map(idx => exerciseNameText(exOr(A.entries[idx].id))).join(' + ')
@@ -3075,7 +3079,7 @@ function ActiveWorkout() {
           // Finished and tapped open again: it says it can fold back, and does on a tap.
           const reopened = collapseOn && !isCur && !isCollapsed && openedHas(u.join('-')) && finished(u)
           return <section key={unitKeys[ui]} className={'wl-unit' + (isCur ? ' cur' : '')} data-exidx={u[0]} data-unit-key={u.join('-')}
-            data-reorder-row data-reorder-key={unitKeys[ui]} style={unitReorder.rowStyle(ui)}>
+            data-slide data-reorder-row data-reorder-key={unitKeys[ui]} style={unitReorder.rowStyle(ui)}>
             {(!dense || reopened || wc.exerciseButtons) && <div className="wl-hd" {...(working ? {} : unitReorder.press(ui))}>
               <span className="row" style={{ gap: 4 }}>
                 {units.length > 1 && !working && <button type="button" className="reorder-grip" aria-label={t('Move {0}', unitName)} title={t('Drag to reorder')} {...unitReorder.handle(ui)}>

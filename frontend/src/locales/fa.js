@@ -6219,5 +6219,15 @@ export default {
   'Duration, weight and records': 'مدت، وزن و رکوردها',
   'Exercises and best sets': 'حرکت‌ها و بهترین ست‌ها',
   'Only in Compact': 'فقط در نمای فشرده',
-  'Only in List and Cards': 'فقط در فهرست و کارت‌ها'
+  'Only in List and Cards': 'فقط در فهرست و کارت‌ها',
+  "Large titles": "عنوان‌های بزرگ",
+  "Pull down to reach the top": "برای دسترسی به بالا، پایین بکشید",
+  "App theme": "پوستهٔ برنامه",
+  "Plain": "ساده",
+  "Graphite": "گرافیت",
+  "Midnight": "نیمه‌شب",
+  "Ocean": "اقیانوس",
+  "Forest": "جنگل",
+  "Plum": "آلو",
+  "Ember": "اخگر",
 }

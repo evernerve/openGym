@@ -6300,5 +6300,15 @@ export default {
   'Duration, weight and records': 'Tid, vikt och rekord',
   'Exercises and best sets': 'Övningar och bästa set',
   'Only in Compact': 'Bara i Kompakt',
-  'Only in List and Cards': 'Bara i Lista och Kort'
+  'Only in List and Cards': 'Bara i Lista och Kort',
+  "Large titles": "Stora rubriker",
+  "Pull down to reach the top": "Dra nedåt för att nå toppen",
+  "App theme": "Apptema",
+  "Plain": "Enkelt",
+  "Graphite": "Grafit",
+  "Midnight": "Midnatt",
+  "Ocean": "Hav",
+  "Forest": "Skog",
+  "Plum": "Plommon",
+  "Ember": "Glöd",
 }

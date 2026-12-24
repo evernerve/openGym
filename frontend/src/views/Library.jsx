@@ -98,11 +98,11 @@ export default function Library() {
   const similar = q.trim() && qLate === q && f.length <= shown
     ? similarExercises(allExercises(S).filter(e => (!bp || e.bp === bp) && (!profile || showAll || exAvailable(S, e))), q, f, f.length ? 12 : 30)
     : []
-  const openMenu = () => menuSheet({ title: t('Exercises'), items: [
-    { icon: 'figureStrength', label: t('By muscle'), onClick: () => nav('/muscles') },
+  const openMenu = () => menuSheet({ custom: 'exercises', title: t('Exercises'), items: [
+    { id: 'muscle', icon: 'figureStrength', label: t('By muscle'), onClick: () => nav('/muscles') },
     // Bodyweight skill chains, easiest to hardest (components/Ladders.jsx).
-    { icon: 'stairs', label: t('Ladders'), onClick: laddersSheet },
-    community && { icon: 'globe', label: t('Community'), onClick: () => nav('/community') },
+    { id: 'ladders', icon: 'stairs', label: t('Ladders'), onClick: laddersSheet },
+    community && { id: 'community', icon: 'globe', label: t('Community'), onClick: () => nav('/community') },
   ].filter(Boolean) })
   const row = e => {
     const best = bestWeightFor(S, e.id)
@@ -123,7 +123,7 @@ export default function Library() {
 
   return <>
     {/* in season, a string of lights or a few bats along the header (components/Seasonal.jsx) */}
-    <div className="hdr lib-hdr"><SeasonDeco spot="header-bats" /><div><h1>{t('Exercises')}</h1></div>
+    <div className="hdr lib-hdr tab-hdr"><SeasonDeco spot="header-bats" /><div><h1>{t('Exercises')}</h1></div>
       <button type="button" className="iconbtn" aria-label={t('More')} aria-haspopup="dialog" data-lib-menu onClick={openMenu}><Icon name="more" /></button>
       <div className="sub lib-count">{ownCount
         ? tn('{1} animated exercises + 1 of your own', '{1} animated exercises + {0} of your own', ownCount, EXDB.length)

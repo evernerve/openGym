@@ -67,6 +67,7 @@ import { getMediaStatus, subscribeMediaStatus, pendingRefCount, localOnlyRefCoun
 import { limitsFrom, fmtMB, MB } from '../lib/media-limits.js'
 import { setRestAccent } from '../lib/rest-alert.js'
 import { CUSTOM, accentKey, adjustedIn, applyAccent, cleanHex, inkOn, isGrey } from '../lib/accent.js'
+import { SKINS, skinOf } from '../lib/skins.ts'
 import { layoutSheet } from '../components/PageLayout.jsx'
 import { checkForUpdate, downloadAndInstall, fetchChecksum, forgetDownloadedUpdate, RELEASES_PAGE } from '../lib/update.js'
 import { APK_VARIANT, VARIANT_NAMES } from '../lib/apk-variant.js'
@@ -1124,6 +1125,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
             onChange={v => update(s => { s.theme = v })}
           />
         </Row>
+        <SkinRow S={S} update={update} />
         <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
           <span className="lrow-i" style={{ '--tint': 'var(--purple)' }}><Icon name="palette" /></span>
           <span className="lrow-m"><span className="lrow-t">{t('Accent color')}</span></span>
@@ -1950,6 +1952,22 @@ function PushCard({ S, update, toast }) {
 // the Library, exercise picker, and flags routine entries that need something outside it
 // (see lib/equipment.js). Purely local/synced state — no server changes needed.
 // What the chosen accent is called: a preset's colour name, or the user's own.
+// The app's own themes (lib/skins.ts), each a small picture of its page, a card and the accent.
+const skinName = id => ({ plain: t('Plain'), graphite: t('Graphite'), midnight: t('Midnight'), ocean: t('Ocean'), forest: t('Forest'), plum: t('Plum'), ember: t('Ember') }[id])
+function SkinRow({ S, update }) {
+  const now = skinOf(S), mode = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  return <div className="lrow" style={{ flexWrap: 'wrap', rowGap: 12, paddingBottom: 14 }}>
+    <span className="lrow-i" style={{ '--tint': 'var(--blue)' }}><Icon name="palette" /></span>
+    <span className="lrow-m"><span className="lrow-t">{t('App theme')}</span></span>
+    <span className="lrow-v">{skinName(now.id)}</span>
+    <div className="skins" role="radiogroup" aria-label={t('App theme')}>
+      {SKINS.map(s => <button key={s.id} type="button" className="skin" role="radio" aria-checked={s === now}
+        onClick={() => update(d => { if (s.id === 'plain') delete d.skin; else d.skin = s.id })}>
+        <i style={{ background: s[mode][0], '--sk-card': s[mode][s.id === 'plain' && mode === 'light' ? 1 : 2] }} aria-hidden="true" />{skinName(s.id)}</button>)}
+    </div>
+  </div>
+}
+
 // The theme showing right now, by name, for the row that opens them.
 function activeSeasonTitle(S) {
   const id = activeSeason(S)

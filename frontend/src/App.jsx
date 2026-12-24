@@ -32,6 +32,9 @@ import { initBackButton } from './lib/back.js'
 import { installEdgeSwipeBack, BACK_PREVIEW_EVENT } from './lib/edge-swipe-back.js'
 import PageSlide from './components/PageSlide.jsx'
 import { pageMotion } from './lib/page-motion.js'
+import { skinOf } from './lib/skins.ts'
+import { closeReach, installReach } from './lib/reach.js'
+import { installWorkoutDrag } from './lib/workout-drag.js'
 import { startWatchSync, bindWatchAppActions, patchSetIn, watchStatus, watchClaimed, onWatchClaim, markDiscarded, notePhoneOpen, ensureWatchSet } from './lib/watch-sync.ts'
 import { buildSessionEntry } from './lib/session-start.js'
 import { EXIDX } from './lib/exercises.ts'
@@ -143,12 +146,13 @@ const resolveTheme = theme => theme === 'light' || theme === 'dark'
   ? theme
   : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
-function applyPrefs(theme, accent) {
+function applyPrefs(theme, accent, skin) {
   const de = document.documentElement
   de.dataset.theme = resolveTheme(theme)
+  if (skin.id === 'plain') delete de.dataset.skin; else de.dataset.skin = skin.id
   applyAccent(de, accent, de.dataset.theme)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = de.dataset.theme === 'light' ? '#f2f2f7' : '#000000'
+  if (meta) meta.content = skin[de.dataset.theme][0]
   if (MOBILE) { setSystemBarsLight(de.dataset.theme === 'light'); setSystemAccent(accent) }
 }
 
@@ -221,7 +225,13 @@ function Shell() {
   // seasonal theme's colours stand in for it while that theme shows, and only when chosen
   // (Settings → Look & Home → Seasonal themes); the saved accent itself is never touched.
   const accent = seasonAccent(S) || accentValue(S)
-  useEffect(() => { applyPrefs(S.theme, accent) }, [S.theme, accent])
+  const skin = skinOf(S)
+  useEffect(() => { applyPrefs(S.theme, accent, skin) }, [S.theme, accent, skin])
+  // Pulling a tab's title down brings the page within the thumb's reach (lib/reach.js), and a drag on a
+  // running workout's header takes it down with the finger (lib/workout-drag.js).
+  useEffect(() => installReach(), [])
+  useEffect(() => installWorkoutDrag(), [])
+  useEffect(() => { closeReach() }, [loc.pathname])
   // Settings → Look & Home → Layout options (lib/look.ts), drawn by index.css.
   useEffect(() => {
     const el = document.documentElement
@@ -251,10 +261,10 @@ function Shell() {
   useEffect(() => {
     if (S.theme !== 'system' || !window.matchMedia) return
     const mql = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => applyPrefs(S.theme, accent)
+    const onChange = () => applyPrefs(S.theme, accent, skin)
     mql.addEventListener('change', onChange)
     return () => mql.removeEventListener('change', onChange)
-  }, [S.theme, accent])
+  }, [S.theme, accent, skin])
   // A profile that never picked a language follows the instance default or the browser (#303) —
   // worked out here, on this device, and never written into the synced state (lib/default-lang.js).
   const config = useStore(s => s.config)
@@ -506,7 +516,7 @@ const previewLoc = pathname => ({ pathname, search: '', hash: '', state: null, k
    only shows. When the swipe lands it becomes the page in place (same element, same state, no
    second mount, no fade): the styles the gesture painted on it go, and App puts the window back
    at that scroll position in the same frame. */
-function Page({ loc, render, under = false, scrollY = 0, motion = 'fade' }) {
+function Page({ loc, render, under = false, scrollY = 0, motion = 'none' }) {
   const ref = useRef(null)
   const wasUnder = useRef(under)
   const arrival = useRef(motion)
@@ -516,7 +526,7 @@ function Page({ loc, render, under = false, scrollY = 0, motion = 'fade' }) {
     const el = ref.current
     if (el) { el.style.transform = ''; el.style.transition = ''; el.style.visibility = '' }
   }, [under])
-  return <div ref={ref} className={'page' + (under ? ' under' : wasUnder.current ? '' : arrival.current === 'push' ? ' vpush' : arrival.current === 'pop' ? ' vpop' : arrival.current === 'up' ? ' vup' : arrival.current === 'none' ? '' : ' vfade')}
+  return <div ref={ref} className={'page' + (under ? ' under' : wasUnder.current ? '' : arrival.current === 'none' ? '' : ' v' + arrival.current)}
     data-path={loc.pathname} data-promoted={promoted ? '' : undefined}
     aria-hidden={under || undefined} inert={under || undefined}>
     <div className="page-in" style={under && scrollY ? { transform: `translateY(${-scrollY}px)` } : undefined}>

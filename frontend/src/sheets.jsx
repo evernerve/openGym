@@ -3,7 +3,7 @@ import { useCircuit } from './store/useCircuit.js'
 import { CircuitResults } from './components/CircuitCard.jsx'
 import { normalizeTempo, repSec } from './lib/tempo.js'
 import { cleanRepHold, REP_HOLD_MAX } from './lib/rep-hold.ts'
-import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react'
 import { useStore } from './store/useStore.js'
 import { exView, exUnitPin, exUnitOf, exUnitTag, withExUnit, profileUnit, viewTarget, storedTarget, storedBar, viewEntry, viewRow, shownWeight } from './lib/ex-unit.js'
 import { useUI } from './store/useUI.js'
@@ -148,6 +148,8 @@ import { isOn } from './lib/modules.js'
 import { checkinMode, withForm, readForm, goLighter, canGoLighter, LIGHTER_KINDS } from './lib/daily-form.js'
 import { sleepHoursOn } from './lib/vitals.js'
 import DailyCheckin from './components/DailyCheckin.jsx'
+import { menuLayoutSheet } from './components/MenuLayoutSheet.jsx'
+import { arrangeSections, isWorkoutMenu, menuRows } from './lib/menu-layout.ts'
 
 const S = () => useStore.getState().S
 const update = (...a) => useStore.getState().update(...a)
@@ -211,6 +213,8 @@ export function askAddDeviceData(extras) {
 // sections: [{ title, items }] instead of `items` splits a longer menu into groups, each with an
 // optional small header; a group whose items are all falsy is left out, header and all.
 // `accent` tints a row's icon, for the one entry a menu leads with.
+// custom: the menu's name (lib/menu-layout.ts). It gets a gear in its corner that opens which rows it
+// shows and in what order; each row then needs an `id`.
 // A title is shown as written: most are sentences ("Convert to lb?", "Set 2"), which a default
 // title-casing turned into "Convert To Lb?". An exercise name passes exerciseNameClass as
 // titleClass, which title-cases the lower-case packs and leaves a cased one alone.
@@ -222,12 +226,16 @@ export function askAddDeviceData(extras) {
 const menuGroups = list => (list || [])
   .map(g => g.more ? g : { title: g.title, items: (g.items || []).filter(Boolean) })
   .filter(g => g.more || g.items.length)
-function MenuSheet({ title, titleClass = '', subtitle, items, sections, close }) {
+function MenuSheet({ title, titleClass = '', subtitle, items, sections, custom, close }) {
+  const st = useStore(x => x.S)
   const [open, setOpen] = useState(false)
   const firstMore = useRef(null)
   useEffect(() => { if (open) firstMore.current?.focus() }, [open])
   const groups = []
-  for (const g of menuGroups(sections || [{ items }])) {
+  const given = sections || [{ items }]
+  // The set and exercise menus come arranged (views/Workout.jsx); any other one is put in the person's order here.
+  const arranged = custom && !isWorkoutMenu(custom) ? arrangeSections(st, custom, given) : given
+  for (const g of menuGroups(arranged)) {
     if (!g.more) { groups.push(g); continue }
     const inner = menuGroups(g.more)
     const all = inner.flatMap(x => x.items)
@@ -238,8 +246,10 @@ function MenuSheet({ title, titleClass = '', subtitle, items, sections, close })
       fold: true, expanded: false, onClick: () => setOpen(true) }] })
   }
   return <>
-    {title && <h3 className={titleClass || undefined} style={{ marginBottom: subtitle ? 2 : 10 }}>{title}</h3>}
-    {subtitle && <div className="muted small" style={{ marginBottom: 10 }}>{subtitle}</div>}
+    {custom ? <div className="menu-hd"><div className="grow"><h3 className={titleClass || undefined}>{title}</h3>{subtitle && <div className="muted small">{subtitle}</div>}</div>
+      <button type="button" className="iconbtn" aria-label={t('Customize')} title={t('Customize')} onClick={() => { close(); menuLayoutSheet(custom, menuRows(given)) }}><Icon name="gear" /></button></div>
+      : <>{title && <h3 className={titleClass || undefined} style={{ marginBottom: subtitle ? 2 : 10 }}>{title}</h3>}
+        {subtitle && <div className="muted small" style={{ marginBottom: 10 }}>{subtitle}</div>}</>}
     {groups.map((g, gi) => <div key={gi} className={'menu-group' + (sections ? ' grouped' : '')}>
       {g.title && <div className="menu-sec">{g.title}</div>}
       <div className="list menu-list">
@@ -3942,27 +3952,28 @@ export function workoutOptionsSheet(w, { close = () => {}, card = false } = {}) 
   // When it happened, keeping it as a routine, getting it out of the app (on paper: the browser's
   // print dialog or the phone's print sheet; .fit for Garmin Connect), and Delete on its own at the end.
   menuSheet({
+    custom: 'past',
     title: w.name || t('Workout'),
     sections: [
       { items: [
-        ...(S().claudeButtons !== false ? [{ icon: 'copy', label: t('Copy for Claude'), onClick: copyForClaude }] : []),
+        ...(S().claudeButtons !== false ? [{ id: 'claude', icon: 'copy', label: t('Copy for Claude'), onClick: copyForClaude }] : []),
         // The workout's own sheet has these two as buttons.
         ...(card ? [
-          { icon: 'pencil', label: t('Edit workout'), disabled: busy, onClick: editWorkout },
-          { icon: 'reset', label: t('Repeat today'), disabled: busy, onClick: () => repeatWorkout(saved(), close) },
+          { id: 'edit', icon: 'pencil', label: t('Edit workout'), disabled: busy, onClick: editWorkout },
+          { id: 'repeat', icon: 'reset', label: t('Repeat today'), disabled: busy, onClick: () => repeatWorkout(saved(), close) },
         ] : []),
-        { icon: 'calendar', label: t('Change date & time'), onClick: () => workoutDateSheet(w, close) },
-        { icon: 'stopwatch', label: t('Change duration'), onClick: () => workoutDurationSheet(w, close) },
-        { icon: 'plus', label: t('Save as routine'), onClick: saveAsRoutine },
+        { id: 'date', icon: 'calendar', label: t('Change date & time'), onClick: () => workoutDateSheet(w, close) },
+        { id: 'duration', icon: 'stopwatch', label: t('Change duration'), onClick: () => workoutDurationSheet(w, close) },
+        { id: 'routine', icon: 'plus', label: t('Save as routine'), onClick: saveAsRoutine },
       ] },
       { title: t('Share'), items: [
-        { icon: 'person', label: t('Share with a friend'), sub: t('As a routine they can do too'), onClick: shareWithFriend },
+        { id: 'friend', icon: 'person', label: t('Share with a friend'), sub: t('As a routine they can do too'), onClick: shareWithFriend },
         // A picture of the workout is a way to share it like the others, not Motivation's
         // (Discord): it stays with the module off, only its streak line goes (ShareWorkout).
-        { icon: 'share', label: t('Share as image'), onClick: shareAsImage },
-        { icon: 'copy', label: t('Copy as text'), onClick: copyAsText },
-        { icon: 'note', label: t('Save as PDF'), onClick: saveAsPdf },
-        { icon: 'download', label: t('Export as .fit file'), onClick: exportFit },
+        { id: 'image', icon: 'share', label: t('Share as image'), onClick: shareAsImage },
+        { id: 'text', icon: 'copy', label: t('Copy as text'), onClick: copyAsText },
+        { id: 'pdf', icon: 'note', label: t('Save as PDF'), onClick: saveAsPdf },
+        { id: 'fit', icon: 'download', label: t('Export as .fit file'), onClick: exportFit },
       ] },
       { items: [
         { icon: 'trash', label: t('Delete workout'), danger: true, onClick: deleteWorkout },
@@ -4010,18 +4021,44 @@ function Calendar({ start, close, help = false }) {
   // A day as 'YYYY-MM-DD' is read at local noon: new Date('2026-09-01') is UTC midnight, which is
   // still August west of UTC, so a tap on the 1st in Stats opened the month before (found by the
   // weekly run in America/Los_Angeles, .github/workflows/audit.yml).
-  const [cur, setCur] = useState(() => { const d = start ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(start) ? start + 'T12:00:00' : start) : new Date(); d.setDate(1); return d })
-  const y = cur.getFullYear(), mo = cur.getMonth()
-  const byDay = {}
-  st.workouts.forEach(w => {
-    const day = workoutDay(w)
-    if (day) (byDay[day] = byDay[day] || []).push(w)
-  })
+  // The months run on under each other, as in Strong: `span` is how many before and after the one it
+  // opened on are drawn, and it grows as either end comes near.
+  const [open] = useState(() => { const d = start ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(start) ? start + 'T12:00:00' : start) : new Date(); return d.getFullYear() * 12 + d.getMonth() })
+  const byDay = useMemo(() => {
+    const out = {}
+    st.workouts.forEach(w => { const day = workoutDay(w); if (day) (out[day] = out[day] || []).push(w) })
+    return out
+  }, [st.workouts])
+  const [firstMonth, lastMonth] = useMemo(() => {
+    const at = iso => Number(iso.slice(0, 4)) * 12 + Number(iso.slice(5, 7)) - 1
+    const now = at(today), days = Object.keys(byDay).sort()
+    return [Math.min(open, now - 12, days.length ? at(days[0]) : now), Math.max(open, now + 12)]
+  }, [byDay, open, today])
+  const [span, setSpan] = useState([Math.max(firstMonth, open - 3), Math.min(lastMonth, open + 2)])
+  const scroller = useRef(null), keep = useRef(null)
+  const months = []
+  for (let m = span[0]; m <= span[1]; m++) months.push(m)
+  const onScroll = () => {
+    const el = scroller.current
+    if (el.scrollTop < 500 && span[0] > firstMonth) {
+      keep.current = el.scrollHeight - el.scrollTop
+      setSpan([Math.max(firstMonth, span[0] - 6), span[1]])
+    } else if (el.scrollHeight - el.scrollTop - el.clientHeight < 500 && span[1] < lastMonth) setSpan([span[0], Math.min(lastMonth, span[1] + 6)])
+  }
+  // It opens on its month, and earlier ones arriving above leave what is on screen where it is.
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (keep.current == null) { const at = el.querySelector(`[data-month="${open}"]`); if (at) el.scrollTop = at.offsetTop - el.offsetTop }
+    else el.scrollTop = el.scrollHeight - keep.current
+  }, [span[0]]) // eslint-disable-line react-hooks/exhaustive-deps
+  const month = m => {
+  const y = Math.floor(m / 12), mo = m % 12
   // Which column the 1st sits in, and therefore how many blanks come before it.
   const ws = weekStartOf(st)
   const startOffset = weekDayOffset(new Date(y, mo, 1).getDay(), ws)
   const daysIn = new Date(y, mo + 1, 0).getDate()
-  const monthWs = st.workouts.filter(w => workoutDay(w)?.startsWith(y + '-' + String(mo + 1).padStart(2, '0')))
+  const ym = y + '-' + String(mo + 1).padStart(2, '0')
+  const monthWs = Object.keys(byDay).filter(d => d.startsWith(ym)).flatMap(d => byDay[d])
   const monthVol = monthWs.reduce((a, w) => a + sessionVolume(w, st), 0)
   const monthMs = monthWs.reduce((a, w) => a + Math.max(0, (w.end || w.start) - w.start), 0)
   const cells = []
@@ -4044,7 +4081,7 @@ function Calendar({ start, close, help = false }) {
     const wkOf = weeks ? weekKey(iso, weekStartOf(st)) : null
     const frozenDay = !!wkOf && weeks.log.get(wkOf)?.s === 'frozen'
     const excusedDay = !!wkOf && weeks.log.get(wkOf)?.s === 'excused'
-    cells.push(<button key={d} className={'cal-d' + (ws ? ' has' : '') + (note ? ' noted' : '') + (missed ? ' missed' : '') + (selDay === iso ? ' sel-day' : '') + (frozenDay ? ' wk-frozen' : '') + (excusedDay ? ' wk-excused' : '') + (iso === today ? ' today' : '')}
+    cells.push(<button key={d} data-day={iso} className={'cal-d' + (ws ? ' has' : '') + (note ? ' noted' : '') + (missed ? ' missed' : '') + (selDay === iso ? ' sel-day' : '') + (frozenDay ? ' wk-frozen' : '') + (excusedDay ? ' wk-excused' : '') + (iso === today ? ' today' : '')}
       title={note ? dayNoteLine(note, t) : undefined} aria-pressed={missed && weeks ? selDay === iso : undefined}
       aria-label={missed ? fmtDate(iso, true) + ': ' + t('Missed plan') : undefined} onClick={() => {
       // With the streak shown, a missed planned day first says what it meant; its line has the way in.
@@ -4058,26 +4095,24 @@ function Calendar({ start, close, help = false }) {
       cells.push(<WeekMark key={'w' + wkOf} wk={wkOf} entry={weeks.log.get(wkOf)} selected={selWk === wkOf} onSelect={setSelWk} />)
     }
   }
+  return <section key={m} className="cal-month" data-month={m}>
+    <div className="cal-mh"><h4>{t(MONTHS_LONG[mo])} {y}</h4>
+      {monthWs.length > 0 && <span>{`${tn('{0} workout', '{0} workouts', monthWs.length)} · ${fmtDur(monthMs)} · ${fmtVol(monthVol, st.unit)}`}</span>}</div>
+    <div className={'cal-grid' + (weeks ? ' with-wk' : '')}>{cells}</div>
+  </section>
+  }
   return <>
     {weeks && <StreakSummary info={weeks.info} help={help} />}
-    <div className="row between" style={{ marginBottom: 2 }}>
-      <button className="iconbtn" onClick={() => setCur(new Date(y, mo - 1, 1))} aria-label={t('Previous month')}><Icon name="chevronLeft" /></button>
-      <h3 style={{ margin: 0 }}>{t(MONTHS_LONG[mo])} {y}</h3>
-      <button className="iconbtn" onClick={() => setCur(new Date(y, mo + 1, 1))} aria-label={t('Next month')}><Icon name="chevronRight" /></button>
-    </div>
-    <div className="small muted" style={{ textAlign: 'center' }}>{monthWs.length ? `${tn('{0} workout', '{0} workouts', monthWs.length)} · ${fmtDur(monthMs)} · ${fmtVol(monthVol, st.unit)}` : t('No workouts this month')}</div>
-    <div className={'cal-grid' + (weeks ? ' with-wk' : '')}>{weekOrder(ws).map(d => <div key={d} className="cal-h">{t(DAYS[d])}</div>)}{weeks && <div className="cal-h" aria-hidden="true" />}{cells}</div>
+    <div className={'cal-grid cal-days' + (weeks ? ' with-wk' : '')}>{weekOrder(weekStartOf(st)).map(d => <div key={d} className="cal-h">{t(DAYS[d])}</div>)}{weeks && <div className="cal-h" aria-hidden="true" />}</div>
+    <div className="cal-scroll" ref={scroller} onScroll={onScroll} tabIndex={0} role="group" aria-label={t('Calendar')}>{months.map(month)}</div>
     <div className="cal-legend">
       <span><i style={{ background: 'var(--acc)' }} />{t('Trained')}</span>
       <span><i style={{ background: 'var(--label-3)' }} />{t('Planned')}</span>
       <span><i style={{ background: 'var(--orange)' }} />{t('Rescheduled')}</span>
       <span><i className="miss" />{t('Missed plan')}</span>
-      {Object.keys(st.dayNotes || {}).some(k => k.startsWith(y + '-' + String(mo + 1).padStart(2, '0')) && dayNoteOf(st, k)) &&
-        <span><i style={{ background: 'var(--indigo)' }} />{t('Day note')}</span>}
-      {[...recDays].some(k => k.startsWith(y + '-' + String(mo + 1).padStart(2, '0'))) &&
-        <span><i style={{ background: 'var(--teal)' }} />{t('Recovery')}</span>}
-      {[...actDays].some(k => k.startsWith(y + '-' + String(mo + 1).padStart(2, '0'))) &&
-        <span><i style={{ background: 'var(--blue)' }} />{t('Sport')}</span>}
+      {Object.keys(st.dayNotes || {}).some(k => dayNoteOf(st, k)) && <span><i style={{ background: 'var(--indigo)' }} />{t('Day note')}</span>}
+      {recDays.size > 0 && <span><i style={{ background: 'var(--teal)' }} />{t('Recovery')}</span>}
+      {actDays.size > 0 && <span><i style={{ background: 'var(--blue)' }} />{t('Sport')}</span>}
     </div>
     {weeks && <><StreakLegend /><WeekNote wk={selWk} day={selDay}
       entry={selDay ? weeks.log.get(weekKey(selDay, weekStartOf(st))) : selWk ? weeks.log.get(selWk) : null}

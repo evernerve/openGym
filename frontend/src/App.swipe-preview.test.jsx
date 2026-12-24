@@ -79,7 +79,7 @@ describe('the page underneath an edge swipe back', () => {
     expect(pages()).toEqual([u])                         // kept, not mounted again
     expect(u.querySelector('.page-in > *')).toBe(marker)  // its content too
     expect(u.classList.contains('under')).toBe(false)
-    expect(u.classList.contains('vfade')).toBe(false)     // no fade-in on a page already shown
+    expect(u.classList.contains('vpop')).toBe(false)     // no slide-in on a page already shown
     expect(u.hasAttribute('inert')).toBe(false)
     expect(u.getAttribute('aria-hidden')).toBeNull()
     expect(u.querySelector('.page-in').style.transform).toBe('')

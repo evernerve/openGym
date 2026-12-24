@@ -6282,5 +6282,15 @@ export default {
   'Duration, weight and records': 'Durada, pes i rècords',
   'Exercises and best sets': 'Exercicis i millors sèries',
   'Only in Compact': 'Només a la vista compacta',
-  'Only in List and Cards': 'Només a Llista i Targetes'
+  'Only in List and Cards': 'Només a Llista i Targetes',
+  "Large titles": "Títols grans",
+  "Pull down to reach the top": "Estira avall per arribar a dalt",
+  "App theme": "Tema de l’aplicació",
+  "Plain": "Senzill",
+  "Graphite": "Grafit",
+  "Midnight": "Mitjanit",
+  "Ocean": "Oceà",
+  "Forest": "Bosc",
+  "Plum": "Pruna",
+  "Ember": "Brasa",
 }

@@ -6250,5 +6250,15 @@ export default {
   'Duration, weight and records': 'Тривалість, вага та рекорди',
   'Exercises and best sets': 'Вправи та найкращі підходи',
   'Only in Compact': 'Лише в компактному вигляді',
-  'Only in List and Cards': 'Лише у списку та картках'
+  'Only in List and Cards': 'Лише у списку та картках',
+  "Large titles": "Великі заголовки",
+  "Pull down to reach the top": "Потягніть вниз, щоб дістати до верху",
+  "App theme": "Тема застосунку",
+  "Plain": "Проста",
+  "Graphite": "Графіт",
+  "Midnight": "Північ",
+  "Ocean": "Океан",
+  "Forest": "Ліс",
+  "Plum": "Слива",
+  "Ember": "Жарини",
 }

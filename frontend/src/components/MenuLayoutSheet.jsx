@@ -1,4 +1,4 @@
-// Which rows the set menu and the exercise's ⋯ menu show, and in what order (lib/menu-layout.ts).
+// Which rows an option menu shows, and in what order (lib/menu-layout.ts).
 // The line is a row of the list like the others: drag it, and what is below it folds under More.
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -23,15 +23,16 @@ const LABELS = {
   }),
 }
 
-export function MenuLayout({ kind, close }) {
+export function MenuLayout({ kind, rows = [], close }) {
   const S = useStore(s => s.S)
   const update = useStore(s => s.update)
-  const order = menuOrder(S, kind), off = menuOff(S, kind), labels = LABELS[kind]()
+  const order = menuOrder(S, kind, rows), off = menuOff(S, kind)
+  const labels = LABELS[kind]?.() || Object.fromEntries(rows.map(x => [x.id, x.label]))
   const move = (from, to) => {
     if (to < 0 || to >= order.length) return
     const next = [...order]
     next.splice(to, 0, ...next.splice(from, 1))
-    update(s => { setMenuLayout(s, kind, { order: next }) })
+    update(s => { setMenuLayout(s, kind, { order: next }, rows) })
   }
   const r = useListReorder(order.length, move)
   return <>
@@ -50,7 +51,7 @@ export function MenuLayout({ kind, close }) {
               <button type="button" className="vh" aria-label={t('Move {0} down', name)} disabled={i === order.length - 1} onClick={() => move(i, i + 1)}><Icon name="chevronDown" /></button>
             </span>
             {line ? <Icon name="chevronDown" /> : <Switch checked={!off.includes(id)} aria-label={name}
-              onChange={v => update(s => { setMenuLayout(s, kind, { off: v ? off.filter(x => x !== id) : [...off, id] }) })} />}
+              onChange={v => update(s => { setMenuLayout(s, kind, { off: v ? off.filter(x => x !== id) : [...off, id] }, rows) })} />}
           </div>
         </div>
       })}
@@ -61,4 +62,4 @@ export function MenuLayout({ kind, close }) {
   </>
 }
 
-export const menuLayoutSheet = kind => useUI.getState().openSheet(close => <MenuLayout kind={kind} close={close} />)
+export const menuLayoutSheet = (kind, rows) => useUI.getState().openSheet(close => <MenuLayout kind={kind} rows={rows} close={close} />)

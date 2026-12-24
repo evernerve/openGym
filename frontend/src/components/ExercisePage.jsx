@@ -92,22 +92,22 @@ function exerciseMenu(ex, close, { nfcOK }) {
   const canMerge = !ex.missing && (own || (() => { const p = mergePreview(st, ex.id, null); return p.workouts + p.routines > 0 })())
   const hasSetup = modeOf({ id: ex.id }) === 'reps' || isBellEx(ex)
   menuSheet({
-    title: exerciseNameFor(ex), titleClass: exerciseNameClass(ex),
+    custom: 'exercise', title: exerciseNameFor(ex), titleClass: exerciseNameClass(ex),
     items: [
-      { icon: 'plusCircle', label: t('Add to my plan'), onClick: () => addToRoutineSheet(ex) },
-      own && { icon: 'pencil', label: t('Edit'), onClick: () => { close(); customExSheet(ex) } },
-      hasSetup && { icon: 'scale', label: t('Weight and equipment'), onClick: () => openSheet(() => <Setup ex={ex} />) },
-      { icon: 'note', label: t('Other names'), onClick: () => openSheet(() => <Names ex={ex} />) },
+      { id: 'add', icon: 'plusCircle', label: t('Add to my plan'), onClick: () => addToRoutineSheet(ex) },
+      own && { id: 'edit', icon: 'pencil', label: t('Edit'), onClick: () => { close(); customExSheet(ex) } },
+      hasSetup && { id: 'setup', icon: 'scale', label: t('Weight and equipment'), onClick: () => openSheet(() => <Setup ex={ex} />) },
+      { id: 'names', icon: 'note', label: t('Other names'), onClick: () => openSheet(() => <Names ex={ex} />) },
       // The same exercise on another machine or at another gym, with a history of its own
       // (lib/exercise-copy.ts): it opens in the edit form, ready for its own name.
-      !ex.missing && { icon: 'copy', label: own ? t('Duplicate') : t('Make a custom copy'), onClick: () => { close(); duplicateExercise(ex) } },
+      !ex.missing && { id: 'copy', icon: 'copy', label: own ? t('Duplicate') : t('Make a custom copy'), onClick: () => { close(); duplicateExercise(ex) } },
       // A sticker on the machine that jumps to this exercise in a workout (components/Nfc.jsx).
-      nfcOK && !ex.missing && { icon: 'nfc', label: t('Write NFC sticker for this exercise'), onClick: () => nfcExerciseSheet(ex) },
+      nfcOK && !ex.missing && { id: 'nfc', icon: 'nfc', label: t('Write NFC sticker for this exercise'), onClick: () => nfcExerciseSheet(ex) },
       // The catalogue is community-edited (catalogue/README.md): a wrong muscle or a clumsy step is
       // one tap from an issue that already names the exercise.
-      !own && !ex.missing && { icon: 'pencil', label: t('Suggest a fix for this exercise'), onClick: () => openExternal(FIX_URL + encodeURIComponent(ex.id + ', ' + ex.n)) },
+      !own && !ex.missing && { id: 'fix', icon: 'pencil', label: t('Suggest a fix for this exercise'), onClick: () => openExternal(FIX_URL + encodeURIComponent(ex.id + ', ' + ex.n)) },
       // What makes this exercise go away comes last. Both ask first.
-      canMerge && { icon: 'merge', label: t('Merge into…'), onClick: () => mergeExerciseFlow(ex, close) },
+      canMerge && { id: 'merge', icon: 'merge', label: t('Merge into…'), onClick: () => mergeExerciseFlow(ex, close) },
       own && { icon: 'trash', label: t('Delete exercise'), danger: true, onClick: () => deleteCustomEx(ex, close) },
     ].filter(Boolean),
   })

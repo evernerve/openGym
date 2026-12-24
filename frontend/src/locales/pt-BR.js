@@ -4602,6 +4602,8 @@ export const PT_BR_OVERRIDES = {
   'Quote of the day': 'Frase do dia',
   'based on openGym by Duarte Santos': 'baseado no openGym, de Duarte Santos',
   'Countdown': 'Contagem regressiva',
+  "Pull down to reach the top": "Puxe para baixo para alcançar o topo",
+  "App theme": "Tema do app",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

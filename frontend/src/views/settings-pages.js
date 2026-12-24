@@ -275,6 +275,8 @@ export const SEARCH = [
   { page: 'equipment', title: 'Active gym', icon: 'house', tint: 'var(--blue)', kw: 'equipment profile home gym switch plates dumbbells bars per gym location', when: c => c.profiles },
   { page: 'equipment', title: 'Add equipment profile', icon: 'plusCircle', tint: 'var(--green)', kw: 'equipment profile home gym hotel' },
   // Look & Home
+  { page: 'layout', title: 'Large titles', icon: 'note', tint: 'var(--blue)', kw: 'title header heading big size padding strong' },
+  { page: 'layout', title: 'Pull down to reach the top', icon: 'arrowDown', tint: 'var(--green)', kw: 'reach one hand handed thumb reachability samsung' },
   { page: 'layout', title: 'Boxes around cards', icon: 'layout', tint: 'var(--blue)', kw: 'boxes borders blend background cards flat' },
   { page: 'layout', title: 'Lines between sections', icon: 'minus', tint: 'var(--grey)', kw: 'lines dividers separators' },
   { page: 'layout', title: 'Corners', icon: 'expand', tint: 'var(--purple)', kw: 'corners rounded radius', opts: ['Square', 'Soft', 'Round'] },
@@ -292,6 +294,7 @@ export const SEARCH = [
   { page: 'layout', title: 'Duration, weight and records', icon: 'clock', tint: 'var(--blue)', kw: 'history card' },
   { page: 'layout', title: 'Exercises and best sets', icon: 'dumbbell', tint: 'var(--teal)', kw: 'history card' },
   { page: 'look', title: 'Theme', icon: 'moon', tint: 'var(--indigo)', kw: 'dark mode light mode theme appearance night', opts: ['Dark', 'Light', 'System'] },
+  { page: 'look', title: 'App theme', icon: 'palette', tint: 'var(--blue)', kw: 'theme skin color colour background graphite midnight ocean forest plum ember', opts: ['Plain', 'Graphite', 'Midnight', 'Ocean', 'Forest', 'Plum', 'Ember'] },
   { page: 'look', title: 'Accent color', icon: 'palette', tint: 'var(--purple)', kw: 'color colour accent tint custom own picker hex rgb', opts: [...Object.values(ACCENT_NAMES), 'Your own color'], tkw: () => t('custom color picker') },
   { page: 'look', title: 'Icons', icon: 'sparkles', tint: 'var(--orange)', kw: 'emoji icons flame medal snowflake pictures' },
   { page: 'look', title: 'Streak flame', icon: 'flame', tint: 'var(--orange)', mod: 'motivation', kw: 'streak flame fire icon emoji custom own symbol colour color' },

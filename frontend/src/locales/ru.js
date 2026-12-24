@@ -6257,5 +6257,15 @@ export default {
   'Duration, weight and records': 'Длительность, вес и рекорды',
   'Exercises and best sets': 'Упражнения и лучшие подходы',
   'Only in Compact': 'Только в компактном виде',
-  'Only in List and Cards': 'Только в списке и карточках'
+  'Only in List and Cards': 'Только в списке и карточках',
+  "Large titles": "Крупные заголовки",
+  "Pull down to reach the top": "Потяните вниз, чтобы достать до верха",
+  "App theme": "Тема приложения",
+  "Plain": "Простая",
+  "Graphite": "Графит",
+  "Midnight": "Полночь",
+  "Ocean": "Океан",
+  "Forest": "Лес",
+  "Plum": "Слива",
+  "Ember": "Угли",
 }

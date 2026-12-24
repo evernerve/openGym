@@ -20,6 +20,8 @@ export default function LayoutOptions({ workoutFirst = false }) {
   const view = ['list', 'compact'].includes(now) ? now : 'cards', dense = view === 'compact'
   const inCompact = dense ? '' : t('Only in Compact'), inBoxes = dense ? t('Only in List and Cards') : ''
   const app = <div key="app" className="look-sec"><AppPreview /><Section footer={t('Without boxes, everything sits on the page itself.')}>
+    {sw('bigTitle', 'note', 'blue', t('Large titles'))}
+    {sw('reach', 'arrowDown', 'green', t('Pull down to reach the top'))}
     {sw('boxes', 'layout', 'blue', t('Boxes around cards'))}
     {sw('lines', 'minus', 'grey', t('Lines between sections'))}
     {pick('corners', 'expand', 'purple', t('Corners'), [['square', t('Square')], ['soft', t('Soft')], ['round', t('Round')]])}

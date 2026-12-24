@@ -6253,5 +6253,15 @@ export default {
   'Duration, weight and records': 'Süre, ağırlık ve rekorlar',
   'Exercises and best sets': 'Egzersizler ve en iyi setler',
   'Only in Compact': 'Yalnızca kompakt görünümde',
-  'Only in List and Cards': 'Yalnızca liste ve kartlarda'
+  'Only in List and Cards': 'Yalnızca liste ve kartlarda',
+  "Large titles": "Büyük başlıklar",
+  "Pull down to reach the top": "Üste ulaşmak için aşağı çek",
+  "App theme": "Uygulama teması",
+  "Plain": "Sade",
+  "Graphite": "Grafit",
+  "Midnight": "Gece yarısı",
+  "Ocean": "Okyanus",
+  "Forest": "Orman",
+  "Plum": "Erik",
+  "Ember": "Kor",
 }

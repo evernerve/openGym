@@ -6246,5 +6246,15 @@ export default {
   'Duration, weight and records': '時長、重量和紀錄',
   'Exercises and best sets': '動作與最佳組',
   'Only in Compact': '僅限緊湊模式',
-  'Only in List and Cards': '僅限清單和卡片'
+  'Only in List and Cards': '僅限清單和卡片',
+  "Large titles": "大標題",
+  "Pull down to reach the top": "下拉以觸及頂部",
+  "App theme": "App 主題",
+  "Plain": "簡約",
+  "Graphite": "石墨",
+  "Midnight": "午夜",
+  "Ocean": "海洋",
+  "Forest": "森林",
+  "Plum": "梅紫",
+  "Ember": "餘燼",
 }

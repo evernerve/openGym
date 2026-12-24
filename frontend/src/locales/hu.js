@@ -6256,5 +6256,15 @@ export default {
   'Duration, weight and records': 'Időtartam, súly és rekordok',
   'Exercises and best sets': 'Gyakorlatok és legjobb sorozatok',
   'Only in Compact': 'Csak a tömör nézetben',
-  'Only in List and Cards': 'Csak lista és kártya nézetben'
+  'Only in List and Cards': 'Csak lista és kártya nézetben',
+  "Large titles": "Nagy címek",
+  "Pull down to reach the top": "Húzd le, hogy elérd a tetejét",
+  "App theme": "Alkalmazás témája",
+  "Plain": "Egyszerű",
+  "Graphite": "Grafit",
+  "Midnight": "Éjfél",
+  "Ocean": "Óceán",
+  "Forest": "Erdő",
+  "Plum": "Szilva",
+  "Ember": "Parázs",
 }

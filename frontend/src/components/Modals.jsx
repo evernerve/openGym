@@ -3,6 +3,7 @@ import { useUI } from '../store/useUI.js'
 import { keyboardOpen } from '../lib/viewport-guard.js'
 import { dismissesOnRelease, scrolledAboveTop } from '../lib/sheet-dismiss.js'
 import { trapTab, canTakeFocusBack } from '../lib/focus-trap.js'
+import { slides } from '../lib/slides.js'
 
 // Putting the page back after a sheet closes takes up to three goes (see the un-pin below): now,
 // next frame, and once the keyboard's dismiss animation is over. Anything else that wants to
@@ -45,6 +46,30 @@ const drainScrollRestore = close => {
   for (const fn of queue) {
     try { fn() } catch (e) { /* one caller must not keep the others waiting */ }
   }
+}
+
+// A closing sheet slides out the way it came in. The store has forgotten it by then, so what slides is a
+// picture of it: a copy of its elements, inert, gone when it is down.
+function slideOut(el) {
+  // The finger has taken it down already (onTouchEnd).
+  if (!el || !slides() || el.style.transform.includes('110%')) return
+  const from = getComputedStyle(el).transform
+  const ghost = document.createElement('div')
+  ghost.className = 'sheet-ghost'
+  ghost.inert = true
+  ghost.setAttribute('aria-hidden', 'true')
+  const back = document.createElement('div'), copy = el.cloneNode(true)
+  back.className = 'mback'
+  copy.removeAttribute('role')
+  ghost.append(back, copy)
+  document.body.append(ghost)
+  copy.scrollTop = el.scrollTop
+  const timing = { duration: 240, easing: 'cubic-bezier(.4,0,.8,.4)', fill: 'forwards' }
+  back.animate([{ opacity: 1 }, { opacity: 0 }], timing)
+  const down = copy.animate([{ transform: from }, { transform: (el.classList.contains('center') ? 'translateX(-50%) ' : '') + 'translateY(100vh)' }], timing)
+  const gone = () => ghost.remove()
+  down.onfinish = gone
+  down.oncancel = gone
 }
 
 // One bottom sheet (or centered dialog) with swipe-to-dismiss.
@@ -152,6 +177,10 @@ function Sheet({ sheet }) {
       if (canTakeFocusBack(opener)) { try { opener.focus({ preventScroll: true }) } catch (e) { /* gone */ } }
     }
   }, [])
+  // A layout effect: its cleanup still finds the sheet in the page.
+  useLayoutEffect(() => () => {
+    if (!useUI.getState().sheets.some(s => s.id === sheet.id)) slideOut(box.current)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const dialog = { role: 'dialog', 'aria-modal': 'true', tabIndex: -1 }
 
   const close = () => closeSheet(sheet.id)

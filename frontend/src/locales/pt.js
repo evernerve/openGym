@@ -6253,5 +6253,15 @@ export default {
   'Duration, weight and records': 'Duração, peso e recordes',
   'Exercises and best sets': 'Exercícios e melhores séries',
   'Only in Compact': 'Só na vista compacta',
-  'Only in List and Cards': 'Só em Lista e Cartões'
+  'Only in List and Cards': 'Só em Lista e Cartões',
+  "Large titles": "Títulos grandes",
+  "Pull down to reach the top": "Puxa para baixo para chegar ao topo",
+  "App theme": "Tema da app",
+  "Plain": "Simples",
+  "Graphite": "Grafite",
+  "Midnight": "Meia-noite",
+  "Ocean": "Oceano",
+  "Forest": "Floresta",
+  "Plum": "Ameixa",
+  "Ember": "Brasa",
 }

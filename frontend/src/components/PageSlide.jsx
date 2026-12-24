@@ -19,7 +19,8 @@ export default class PageSlide extends Component {
     const from = prev.path, to = this.props.path
     if (from === to || (from !== WORKOUT && to !== WORKOUT) || still()) return null
     const page = document.querySelector('#app > .page:not(.under)')
-    if (!page) return null
+    // A workout dragged down by its header is off the screen already (lib/workout-drag.js).
+    if (!page || page.classList.contains('wk-drag')) return null
     const down = from === WORKOUT
     const box = document.createElement('div')
     box.className = 'slide-copy' + (down ? ' down' : '')

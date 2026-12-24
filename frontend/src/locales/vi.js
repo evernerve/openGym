@@ -6219,5 +6219,15 @@ export default {
   'Duration, weight and records': 'Thời lượng, mức tạ và kỷ lục',
   'Exercises and best sets': 'Bài tập và hiệp tốt nhất',
   'Only in Compact': 'Chỉ trong chế độ thu gọn',
-  'Only in List and Cards': 'Chỉ trong Danh sách và Thẻ'
+  'Only in List and Cards': 'Chỉ trong Danh sách và Thẻ',
+  "Large titles": "Tiêu đề lớn",
+  "Pull down to reach the top": "Kéo xuống để với tới phần trên",
+  "App theme": "Chủ đề ứng dụng",
+  "Plain": "Đơn giản",
+  "Graphite": "Than chì",
+  "Midnight": "Nửa đêm",
+  "Ocean": "Đại dương",
+  "Forest": "Rừng",
+  "Plum": "Mận",
+  "Ember": "Than hồng",
 };
