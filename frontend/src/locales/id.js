@@ -6229,4 +6229,5 @@ export default {
   "Forest": "Hutan",
   "Plum": "Prem",
   "Ember": "Bara",
+  "That’s workout number {0}!": "Ini latihan nomor {0}!",
 };

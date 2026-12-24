@@ -6171,4 +6171,5 @@ export default {
   "Forest": "Metsä",
   "Plum": "Luumu",
   "Ember": "Hiillos",
+  "That’s workout number {0}!": "Tämä on treeni numero {0}!",
 }

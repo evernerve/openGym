@@ -148,6 +148,7 @@ import { isOn } from './lib/modules.js'
 import { checkinMode, withForm, readForm, goLighter, canGoLighter, LIGHTER_KINDS } from './lib/daily-form.js'
 import { sleepHoursOn } from './lib/vitals.js'
 import DailyCheckin from './components/DailyCheckin.jsx'
+import FinishParty from './components/FinishParty.jsx'
 import { menuLayoutSheet } from './components/MenuLayoutSheet.jsx'
 import { arrangeSections, isWorkoutMenu, menuRows } from './lib/menu-layout.ts'
 
@@ -4953,14 +4954,16 @@ function UpdateRoutine({ offers }) {
   </div>
 }
 
-function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], close }) {
+// `live`: finished just now, so it is celebrated; not one logged afterwards or ended by itself.
+function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], live, close }) {
   const st = useStore(s => s.S)
   const trained = loadOfWorkouts([w])
   return <div style={{ textAlign: 'center', padding: '8px 0' }}>
     {/* Sticky, so the summary can be left from the top however far it has been scrolled. */}
     <div className="fin-x"><button type="button" className="iconbtn" aria-label={t('Close')} onClick={() => closeThenNav(close, '/home')}><Icon name="xmark" /></button></div>
-    <div style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)', position: 'relative' }}><Icon name="trophy" /><SeasonDeco spot="finish" workout /></div>
+    <div style={{ fontSize: '2.75rem', display: 'flex', justifyContent: 'center', color: 'var(--acc-ink)', position: 'relative' }}><FinishParty live={live} /><SeasonDeco spot="finish" workout /></div>
     <h3 style={{ margin: '8px 0' }}>{t('Workout complete!')}</h3>
+    {live && <div className="muted" data-fin-number style={{ margin: '-4px 0 12px' }}>{t('That’s workout number {0}!', st.workouts.length)}</div>}
     <AutoEndedNote w={w} />
     <div className="tiles fin" style={{ textAlign: 'start' }}>
       <div className="tile"><div className="l">{t('Duration')}</div><div className="v v-sm">{fmtDur(w.end - w.start)}</div></div>
@@ -5109,7 +5112,7 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
   // workout" leaves that routine out.
   const offers = past ? [] : routineOffers(A, S().routines, { fromLast: startsFromLast(st), addedSlot: slotFromEntry }).filter(offersMoreThanAdditions)
   const kept = additions.filter(a => !offers.some(o => o.routineId === a.routineId))
-  ui().openSheet(close => <FinishSummary w={shown} prs={prs} e1prs={e1prs} additions={kept} offers={offers} close={close} />, { kind: 'center', locked: true, wide: true })
+  ui().openSheet(close => <FinishSummary w={shown} prs={prs} e1prs={e1prs} additions={kept} offers={offers} live={!past && !auto} close={close} />, { kind: 'center', locked: true, wide: true })
 }
 
 /**

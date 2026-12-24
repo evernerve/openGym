@@ -6264,4 +6264,5 @@ export default {
   "Forest": "포레스트",
   "Plum": "플럼",
   "Ember": "엠버",
+  "That’s workout number {0}!": "{0}번째 운동입니다!",
 }

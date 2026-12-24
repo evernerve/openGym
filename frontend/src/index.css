@@ -2557,6 +2557,20 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 :root[data-theme="light"] .center{background:#fff}
 /* a dialog with real content in it (the workout summary) takes the width of the phone */
 .center.wide{width:min(94vw,440px);padding:18px}
+/* A finished workout, celebrated (components/FinishParty.jsx). */
+.fin-stars{display:flex;align-items:flex-end;justify-content:center;gap:4px;color:var(--yellow)}
+.fin-stars svg{width:46px;height:46px}
+.fin-stars svg:nth-child(2){width:66px;height:66px;margin-bottom:10px}
+.fin-stars svg:first-child{transform:rotate(-12deg)}
+.fin-stars svg:last-child{transform:rotate(12deg)}
+.fin-stars.go svg{animation:fin-star .55s cubic-bezier(.3,1.5,.5,1) .3s backwards}
+.fin-stars.go svg:nth-child(2){animation-delay:.52s}
+.fin-stars.go svg:last-child{animation-delay:.74s}
+@keyframes fin-star{from{transform:translateY(-30px) rotate(-150deg) scale(0)}}
+.fin-rain{position:fixed;inset:0;z-index:150;overflow:hidden;pointer-events:none}
+.fin-rain>*{position:absolute;top:-24px;width:var(--size);height:var(--size);animation:fin-fall 2.6s cubic-bezier(.3,.2,.7,.9) backwards}
+.fin-rain>i{height:calc(var(--size)*.5);border-radius:2px;background:currentColor}
+@keyframes fin-fall{from{transform:none}to{transform:translate(var(--drift),calc(100vh + 60px)) rotate(var(--turn))}}
 .fin-x{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
 .fin-x .iconbtn{margin:-6px -6px 0 0}
 /* a dialog with a field centres in what the Android 15 keyboard leaves */

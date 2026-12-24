@@ -6264,4 +6264,5 @@ export default {
   "Forest": "森林",
   "Plum": "梅紫",
   "Ember": "余烬",
+  "That’s workout number {0}!": "这是第 {0} 次训练！",
 }

@@ -6260,4 +6260,5 @@ export default {
   "Forest": "Miškas",
   "Plum": "Slyva",
   "Ember": "Žarija",
+  "That’s workout number {0}!": "Tai treniruotė numeris {0}!",
 }

@@ -6230,4 +6230,5 @@ export default {
   "Forest": "جنگل",
   "Plum": "آلو",
   "Ember": "اخگر",
+  "That’s workout number {0}!": "این تمرین شمارهٔ {0} است!",
 }

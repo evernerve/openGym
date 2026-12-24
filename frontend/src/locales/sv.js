@@ -6311,4 +6311,5 @@ export default {
   "Forest": "Skog",
   "Plum": "Plommon",
   "Ember": "Glöd",
+  "That’s workout number {0}!": "Det är träningspass nummer {0}!",
 }

@@ -6275,4 +6275,5 @@ export default {
   "Forest": "ป่า",
   "Plum": "พลัม",
   "Ember": "ถ่านไฟ",
+  "That’s workout number {0}!": "นี่คือการออกกำลังกายครั้งที่ {0}!",
 }

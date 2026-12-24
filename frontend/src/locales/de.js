@@ -6284,4 +6284,5 @@ export default {
   "Forest": "Wald",
   "Plum": "Pflaume",
   "Ember": "Glut",
+  "That’s workout number {0}!": "Das ist Training Nummer {0}!",
 }

@@ -6267,4 +6267,5 @@ export default {
   "Forest": "Erdő",
   "Plum": "Szilva",
   "Ember": "Parázs",
+  "That’s workout number {0}!": "Ez a(z) {0}. edzés!",
 }

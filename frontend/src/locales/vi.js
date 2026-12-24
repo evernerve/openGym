@@ -6230,4 +6230,5 @@ export default {
   "Forest": "Rừng",
   "Plum": "Mận",
   "Ember": "Than hồng",
+  "That’s workout number {0}!": "Đây là buổi tập số {0}!",
 };

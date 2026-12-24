@@ -6343,4 +6343,5 @@ export default {
   "Forest": "অরণ্য",
   "Plum": "আলুবোখারা",
   "Ember": "অঙ্গার",
+  "That’s workout number {0}!": "এটি আপনার {0} নম্বর ওয়ার্কআউট!",
 }
