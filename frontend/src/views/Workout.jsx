@@ -88,6 +88,7 @@ import { canMoveActiveWorkoutUnit, moveActiveWorkoutUnit, canMoveActiveWorkoutEn
 import { lookOf } from '../lib/look.ts'
 import { layoutOptionsSheet } from '../components/LayoutOptions.jsx'
 import { useHold } from '../lib/use-hold.js'
+import { placeUnderSlide } from '../lib/slide-place.js'
 import ReorderExercises from '../components/ReorderExercises.jsx'
 import { useListReorder } from '../lib/use-list-reorder.js'
 import { nextOpenSet, workoutKeyAction } from '../lib/workout-keys.js'
@@ -1640,7 +1641,7 @@ function ActiveWorkout() {
     // (components/Modals.jsx). A scroll asked for in this same commit was undone a few ms later,
     // every time, and the partner's row stayed below the fold. With no sheet closing in the last
     // third of a second, afterScrollRestore runs this at once, as the tick always did.
-    return afterScrollRestore(() => {
+    return afterScrollRestore(() => placeUnderSlide(() => {
       const { entries, cur: at } = shown.current
       const entry = entries[at]
       // Cards centres the actionable set row so a tall first block does not push it off; the list
@@ -1665,7 +1666,7 @@ function ActiveWorkout() {
       } else {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       }
-    })
+    }))
   }, [cur, isSuperset, listMode, A.entries.length])
   // The list opens at the exercise you are on, not at the top of the session (issue #224): you
   // switch to it mid-workout to look at what comes before and after. Only on the way in — once
@@ -1716,7 +1717,7 @@ function ActiveWorkout() {
       ? window.cancelAnimationFrame(frame)
       : window.clearTimeout(frame)
     // scrollToUnit (below) clears the sticky header at whatever height it has right now.
-    const frame = schedule(() => scrollToUnit(listRef.current?.querySelector('.wl-unit.cur')))
+    const frame = schedule(() => placeUnderSlide(() => scrollToUnit(listRef.current?.querySelector('.wl-unit.cur'))))
     return () => cancel(frame)
   }, [workoutView])
 

@@ -3,9 +3,12 @@
 // itself: a copy of its elements, inert, gone when the slide is over. Opening, it lies under the
 // rising workout (index.css .page.vup); leaving, the workout's copy sinks over the screen below.
 import { Component } from 'react'
+import { followSlide } from '../lib/slide-place.js'
 
 const WORKOUT = '/workout'
-const OUT_MS = 300, UP_MS = 380
+// The slide itself says when it is over: a phone busy drawing a long workout starts it late, and a
+// clock of our own took the screen below away in the middle of it. This is only for one that never ran.
+const GIVE_UP_MS = 2000
 
 const still = () => document.documentElement.classList.contains('reduce-motion')
   || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -38,11 +41,12 @@ export default class PageSlide extends Component {
     document.body.append(snap.box)
     snap.box.scrollTop = snap.y
     // A workout opens on the exercise it is at, so it may scroll while it rises.
-    if (!snap.down) { document.body.classList.add('slide-up'); this.follow(); window.addEventListener('scroll', this.follow, { passive: true }) }
-    this.timer = setTimeout(() => this.clear(), snap.down ? OUT_MS : UP_MS)
+    if (!snap.down) { document.body.classList.add('slide-up'); followSlide(); window.addEventListener('scroll', followSlide, { passive: true }) }
+    document.addEventListener('animationend', this.over)
+    this.timer = setTimeout(() => this.clear(), GIVE_UP_MS)
   }
   componentWillUnmount() { this.clear() }
-  follow = () => document.documentElement.style.setProperty('--slide-y', window.scrollY + 'px')
-  clear() { clearTimeout(this.timer); window.removeEventListener('scroll', this.follow); document.documentElement.style.removeProperty('--slide-y'); document.body.classList.remove('slide-up'); this.box?.remove(); this.box = null }
+  over = e => { if (e.animationName === (this.box?.classList.contains('down') ? 'viewdown' : 'viewup')) this.clear() }
+  clear() { clearTimeout(this.timer); document.removeEventListener('animationend', this.over); window.removeEventListener('scroll', followSlide); document.documentElement.style.removeProperty('--slide-y'); document.body.classList.remove('slide-up'); this.box?.remove(); this.box = null }
   render() { return null }
 }
