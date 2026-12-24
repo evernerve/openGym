@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canMoveActiveWorkoutUnit, moveActiveWorkoutUnit, canMoveActiveWorkoutEntry, moveActiveWorkoutEntry, moveActiveWorkoutUnitTo } from './active-workout-order.js'
+import { canMoveActiveWorkoutUnit, moveActiveWorkoutUnit, canMoveActiveWorkoutEntry, moveActiveWorkoutEntry, moveActiveWorkoutUnitTo, orderActiveWorkoutUnits } from './active-workout-order.js'
 import { supersetFlowStep } from './supersetFlow.js'
 import { supersetUnits } from './history.ts'
 import { LANGS, DERIVED_LOCALES } from './i18n-core.ts'
@@ -214,5 +214,22 @@ describe('moveActiveWorkoutUnitTo (hold and drag in the live list)', () => {
     expect(moveActiveWorkoutUnitTo(active, 0, 2)).toBe(null)
     expect(moveActiveWorkoutUnitTo(active, 5, 0)).toBe(null)
     expect(active.entries.map(e => e.id)).toEqual(['a', 'b'])
+  })
+})
+
+describe('the whole order at once (the list a held exercise opens)', () => {
+  const workout = () => ({ cur: 2, entries: [{ id: 'a' }, { id: 'b', sg: 's' }, { id: 'c', sg: 's' }, { id: 'd' }] })
+  it('puts the units in the new order, supersets whole, the current exercise still current', () => {
+    const active = workout()
+    expect(orderActiveWorkoutUnits(active, [2, 0, 1])).toEqual({ indices: [3, 0, 1, 2] })
+    expect(active.entries.map(e => e.id)).toEqual(['d', 'a', 'b', 'c'])
+    expect(active.cur).toBe(3)
+  })
+  it('changes nothing for the same order or one that does not fit', () => {
+    for (const order of [[0, 1, 2], [0, 1], [0, 0, 1], [0, 1, 7], null]) {
+      const active = workout()
+      expect(orderActiveWorkoutUnits(active, order)).toBe(null)
+      expect(active).toEqual(workout())
+    }
   })
 })

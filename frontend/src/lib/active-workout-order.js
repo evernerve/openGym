@@ -101,3 +101,17 @@ export function moveActiveWorkoutUnitTo(active, index, toUnit) {
   if (current) active.cur = active.entries.indexOf(current)
   return { indices }
 }
+
+// The whole order at once, from the list a held exercise opens (components/ReorderExercises.jsx):
+// `order` holds the old unit positions in their new places. Same rules and result as the moves above.
+export function orderActiveWorkoutUnits(active, order) {
+  if (!active || !Array.isArray(active.entries) || !Array.isArray(order)) return null
+  const units = supersetUnits(active.entries)
+  if (order.length !== units.length || new Set(order).size !== units.length || order.some(u => !units[u])) return null
+  if (order.every((u, i) => u === i)) return null
+  const current = active.entries[active.cur]
+  const indices = order.flatMap(u => units[u])
+  active.entries.splice(0, active.entries.length, ...indices.map(i => active.entries[i]))
+  if (current) active.cur = active.entries.indexOf(current)
+  return { indices }
+}

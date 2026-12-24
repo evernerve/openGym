@@ -7,7 +7,7 @@ const ids = (rows: any[]) => rows.map(r => r.id)
 describe('the menus of a workout', () => {
   it('starts with what kind of set it is, and leaves copying to the swipe', () => {
     const { top, more } = arrangeMenu({}, 'set', items)
-    expect(ids(top)).toEqual(['warmup', 'drop', 'fail', 'effort', 'rest'])
+    expect(ids(top)).toEqual(['warmup', 'fail', 'drop', 'effort', 'rest'])
     expect(ids(more)).not.toContain('copy')
     expect(ids(arrangeMenu({}, 'set', items, { keep: ['copy'] }).more)).toContain('copy')
   })

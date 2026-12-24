@@ -5020,7 +5020,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .dense .wl-unit{background:none;border-radius:0;padding:14px 0 8px;box-shadow:none}
 .dense .wl-unit+.wl-unit{border-top:var(--hair) solid var(--sep)}
 .dense .wl-unit .card{background:none;box-shadow:none;border:0;padding:0;margin-top:4px}
-.dense .exhd{color:var(--acc-ink);margin-bottom:0}
+.exhd{color:var(--acc-ink)}
+.dense .exhd{margin-bottom:0}
 .dense .setrow .stp>button,.dense .subrow .stp>button{display:none}
 .dense .setrow .stp.w,.dense .sethead .w-sp{flex:1 1 0}
 .dense .setrow .stp.r,.dense .sethead .r-sp{flex:1 1 0}
@@ -5080,6 +5081,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .numpad{position:fixed;inset-inline:0;bottom:0;z-index:61;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
   padding:10px 10px calc(10px + var(--sab));background:var(--surface-raised);box-shadow:inset 0 var(--hair) 0 var(--raised-line),0 -10px 30px -14px rgba(0,0,0,.55);
   touch-action:manipulation;-webkit-user-select:none;user-select:none}
+/* It floats up from the edge and back down, like the phone's own keyboard in Strong. */
+.numpad{animation:numpad-in .26s cubic-bezier(.22,1,.36,1)}
+.numpad.out{animation:numpad-out .2s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
+@keyframes numpad-in{from{transform:translateY(100%)}}
+@keyframes numpad-out{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.numpad{animation:none}.numpad.out{display:none}}
 .numpad>*{height:50px}
 .numpad button{border:0;border-radius:10px;background:var(--surface-3);color:var(--label);font:inherit;font-size:1.375rem;font-weight:500;
   display:flex;align-items:center;justify-content:center;min-width:0}
@@ -5131,9 +5138,64 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 .whdr.stick:has(~ .workout-list.dense){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .iconbtn.chev.added{color:var(--green)}
 .exname{text-transform:inherit;display:block;max-width:100%;padding:8px 0;margin:-8px 0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:start;white-space:inherit;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+/* The whole line opens the exercise, up to its ⋯. Held, it opens the list to reorder. */
+.exhd .exname{width:100%;padding:12px 0;margin:-12px 0}
+.exhd{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hcard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* Reordering the exercises of a workout, one line each (components/ReorderExercises.jsx). */
+.wk-order{position:fixed;inset:0;z-index:62;background:var(--bg);color:var(--label);overflow-y:auto;overscroll-behavior:contain;
+  padding:0 var(--pad) calc(24px + var(--sab));animation:wk-order-in .16s ease-out;-webkit-user-select:none;user-select:none}
+@keyframes wk-order-in{from{opacity:0}}
+.wk-order-h{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:64px;padding-top:var(--sat);background:var(--bg)}
+.wk-order-h .btn{width:auto;justify-self:start}
+.wk-order-h .btn:last-child{justify-self:end}
+.wk-order-l{transition:margin-top .24s var(--ease)}
+.wk-order-r{display:flex;align-items:center;gap:12px;height:60px;background:var(--bg);touch-action:pan-y}
+.wk-order-r+.wk-order-r{box-shadow:inset 0 var(--hair) 0 var(--sep)}
+.wk-order-r[data-held]{background:var(--surface-raised);border-radius:12px;box-shadow:0 10px 26px -10px rgba(0,0,0,.45)}
+.wk-order-r .thumb{width:40px;height:40px;flex:none}
+.wk-order-n{flex:1;min-width:0;font-weight:600;color:var(--acc-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.wk-order{animation:none}.wk-order-l{transition:none}}
 .exname:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:6px}
 /* One line per row, and the handle also on a phone: nothing else here says a row can be dragged. */
 .menu-lay .lay-top{margin-bottom:0}
 .menu-lay .lay-row{padding-block:10px;padding-inline-start:6px}
-.menu-lay .lay-grip{display:grid}
+.menu-lay .lay-grip,.wk-order .lay-grip{display:grid}
 .lay-row.lay-line{background:var(--surface-2);color:var(--label-2);font-weight:600}
+
+/* ---------- layout options (lib/look.ts), as attributes on <html> ---------- */
+:root[data-corners="square"]{--r-sm:2px;--r:3px;--r-lg:4px;--r-xl:6px;--r-card:4px}
+:root[data-corners="round"]{--r-sm:12px;--r:16px;--r-lg:22px;--r-xl:30px;--r-card:24px}
+/* No boxes: cards and groups lie on the page, a thin line where the box would have ended. Only the
+   pages (#app): a sheet is a surface of its own. Cards with a colour of their own keep it. */
+:root[data-boxes="off"] #app :is(.card,.sect-b,.fold-h,.tile,.kpis,.empty-state,.item):not(.wk-sets,.wr-home,[style*="background"]){background:none;border-radius:0;box-shadow:none}
+:root[data-boxes="off"] #app :is(.card,.fold-h,.empty-state,.item):not(.wk-sets,.wr-home,[style*="background"]){padding-inline:0}
+:root[data-boxes="off"] #app .sect-b>.lrow{padding-inline:4px}
+:root[data-boxes="off"]:not([data-lines="off"]) #app :is(.card,.sect-b,.empty-state):not(.wk-sets,.wr-home){box-shadow:0 var(--hair) 0 var(--sep)}
+:root[data-boxes="off"] #app .swfront{background:var(--bg)}
+/* The List and Cards layouts of a workout, blended like Compact. */
+:root[data-wk-boxes="off"] .workout-list:not(.dense){gap:0}
+:root[data-wk-boxes="off"] .workout-list:not(.dense) .wl-unit{background:none;border-radius:0;box-shadow:none;padding:16px 0 10px}
+:root[data-wk-boxes="off"]:not([data-lines="off"]) .workout-list:not(.dense) .wl-unit+.wl-unit{border-top:var(--hair) solid var(--sep)}
+:root[data-wk-boxes="off"] #app .wk-sets{background:none;border-radius:0;box-shadow:none;padding-inline:0}
+:root[data-wk-boxes="off"] #app :is(.wk-sets,.workout-list) .swfront{background:var(--bg)}
+:root[data-wk-boxes="off"] #app .ss-card{position:relative;background:none;border-radius:0;box-shadow:none;padding-inline:0}
+:root[data-wk-boxes="off"] #app .ss-card::before{content:'';position:absolute;inset-block:0;inset-inline-start:-9px;width:3px;border-radius:2px;background:var(--acc)}
+:root[data-lines="off"] .dense .wl-unit+.wl-unit,:root[data-lines="off"] .pick-list:not(.ex-grid)>.item+.item{border-top:0}
+/* How close things stand. */
+:root[data-space="tight"] #app .card:not(.wk-sets){padding-block:10px;margin-bottom:6px}
+:root[data-space="tight"] #app .sect{margin-bottom:12px}
+:root[data-space="tight"] .setrow{padding-block:2px}
+:root[data-space="tight"] .dense .wl-unit{padding:8px 0 4px}
+:root[data-space="tight"] .pick-list:not(.ex-grid)>.item{padding-block:4px;min-height:52px}
+:root[data-space="roomy"] #app .card:not(.wk-sets){padding-block:22px;margin-bottom:20px}
+:root[data-space="roomy"] #app .sect{margin-bottom:32px}
+:root[data-space="roomy"] .setrow{padding-block:10px}
+:root[data-space="roomy"] .dense .wl-unit{padding:24px 0 16px}
+:root[data-space="roomy"] .pick-list:not(.ex-grid)>.item{padding-block:16px}
+/* Pictures, names and finished sets. */
+:root[data-pics="round"] :is(.thumb,.wthumb){border-radius:50%}
+:root[data-list-pics="off"] .pick-list>.item>.thumb{display:none}
+.wthumb.dense.large,.wthumb.dense.large .thumb{width:60px;height:60px;border-radius:12px}
+:root[data-names="plain"] .exhd{color:var(--label)}
+:root[data-green-sets="off"] .workout-list.dense .done.setrow{background:none}

@@ -14,6 +14,8 @@ import { t } from '../lib/i18n.js'
 import { localiseNumber } from '../lib/number-input.js'
 import Icon from './Icon.jsx'
 
+/** How long it takes to float away (index.css .numpad.out). */
+const PAD_OUT_MS = 200
 const FIELD = '.workout-list.dense .stp .num'
 const isField = el => !!el?.matches?.(FIELD)
 
@@ -42,6 +44,8 @@ export function typeInto(el, text) {
 
 export default function NumberPad() {
   const [el, setEl] = useState(null)
+  // The field it was opened for, while the pad floats away. Its keys are dead by then.
+  const [leaving, setLeaving] = useState(null)
   const pad = useRef(null)
   useEffect(() => {
     // On the window, so it runs after NumberField's own focus handler has selected the number.
@@ -64,15 +68,24 @@ export default function NumberPad() {
     document.body.classList.add('numpad-on')
     const covered = el.getBoundingClientRect().bottom > window.innerHeight - (pad.current?.offsetHeight || 0) - 12
     if (covered) el.scrollIntoView?.({ block: 'center' })
-    return () => document.body.classList.remove('numpad-on')
+    return () => { document.body.classList.remove('numpad-on'); setLeaving(el) }
   }, [el])
-  if (!el) return null
+  useEffect(() => {
+    if (!leaving) return
+    const gone = setTimeout(() => setLeaving(null), PAD_OUT_MS)
+    return () => clearTimeout(gone)
+  }, [leaving])
+  if (!el) return leaving ? <Pad key="pad" el={leaving} leaving /> : null
+  return <Pad key="pad" el={el} pad={pad} />
+}
+
+function Pad({ el, pad, leaving = false }) {
   const steps = [...(el.closest('.stp')?.children || [])].filter(x => x.tagName === 'BUTTON')
   const step = b => { b?.click(); requestAnimationFrame(() => { if (document.activeElement === el) markFresh(el) }) }
   const next = () => { const to = nextField(el); if (to) to.focus({ preventScroll: true }); else el.blur() }
   const digit = d => <button key={d} type="button" onClick={() => typeInto(el, d)}>{d}</button>
   const point = localiseNumber('0.5')[1]
-  return <div className="numpad" ref={pad} role="group" aria-label={el.getAttribute('aria-label') || undefined}
+  return <div className={'numpad' + (leaving ? ' out' : '')} ref={pad} inert={leaving} role="group" aria-label={el.getAttribute('aria-label') || undefined}
     // Keeps the field focused while its keys are pressed.
     onMouseDown={e => e.preventDefault()}>
     {['1', '2', '3'].map(digit)}

@@ -3,6 +3,8 @@
 // While it runs the line is a full bar that empties with the time, and a tap sets the time left.
 // The controls (−15 s, +15 s, pause, Skip) stay on the docked bar at the bottom (RestTimer.jsx).
 import { useUI } from '../store/useUI.js'
+import { useStore } from '../store/useStore.js'
+import { lookOf } from '../lib/look.ts'
 import { t } from '../lib/i18n.js'
 import { adjustRestSheet } from './RestTimer.jsx'
 
@@ -13,8 +15,9 @@ export const restIsAt = (timer, idx, set) => !!timer && timer.forIdx === idx && 
 
 /** `sec`: the rest planned after this set (0 = none, null = no line), `onEdit`: opens the choice of it, `done`: the set is ticked. */
 export default function SetRestBar({ idx, set, sec = null, onEdit, done, name }) {
+  const line = useStore(s => lookOf(s.S).rest)
   const timer = useUI(s => (restIsAt(s.timer, idx, set) && !s.timer.ready && !s.work && !s.countIn ? s.timer : null))
-  if (!timer) return sec == null ? null : <button type="button" className={'setrest-idle' + (done ? ' done' : '') + (sec > 0 ? '' : ' off')} onClick={onEdit}
+  if (!timer) return sec == null || !line ? null : <button type="button" className={'setrest-idle' + (done ? ' done' : '') + (sec > 0 ? '' : ' off')} onClick={onEdit}
     aria-label={[name, t('Rest after this set'), sec > 0 ? clock(sec) : t('No timer')].filter(Boolean).join(', ')}>
     <span>{sec > 0 ? clock(sec) : t('No timer')}</span>
   </button>

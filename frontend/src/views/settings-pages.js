@@ -56,6 +56,8 @@ export const PAGES = {
   gym: { title: 'Gym reminder', icon: 'mapPin', tint: 'var(--green)', parent: 'reminders', kw: 'gym location arrive geofence remind start' },
   'gym-find': { title: 'Add a gym', icon: 'plusCircle', tint: 'var(--green)', parent: 'gym' },
   'gym-edit': { title: 'Your gym', icon: 'mapPin', tint: 'var(--orange)', parent: 'gym' },
+  // How cards, corners, spacing and a workout's parts are drawn (components/LayoutOptions.jsx).
+  layout: { title: 'Layout options', icon: 'layout', tint: 'var(--blue)', parent: 'look', kw: 'layout customize customise boxes borders blend background cards design' },
   // Seasonal themes (lib/seasonal.js), one section per theme.
   themes: { title: 'Seasonal themes', icon: 'pumpkin', tint: 'var(--orange)', parent: 'look', mod: 'seasonal' },
   // The phone's health store, one page per platform (until 1.4.4 a section of Data & backup).
@@ -273,6 +275,22 @@ export const SEARCH = [
   { page: 'equipment', title: 'Active gym', icon: 'house', tint: 'var(--blue)', kw: 'equipment profile home gym switch plates dumbbells bars per gym location', when: c => c.profiles },
   { page: 'equipment', title: 'Add equipment profile', icon: 'plusCircle', tint: 'var(--green)', kw: 'equipment profile home gym hotel' },
   // Look & Home
+  { page: 'layout', title: 'Boxes around cards', icon: 'layout', tint: 'var(--blue)', kw: 'boxes borders blend background cards flat' },
+  { page: 'layout', title: 'Lines between sections', icon: 'minus', tint: 'var(--grey)', kw: 'lines dividers separators' },
+  { page: 'layout', title: 'Corners', icon: 'expand', tint: 'var(--purple)', kw: 'corners rounded radius', opts: ['Square', 'Soft', 'Round'] },
+  { page: 'layout', title: 'Spacing', icon: 'list', tint: 'var(--indigo)', kw: 'spacing density padding', opts: ['Tight', 'Normal', 'Roomy'] },
+  { page: 'layout', title: 'Pictures in exercise lists', icon: 'image', tint: 'var(--teal)', kw: 'pictures images thumbnails' },
+  { page: 'layout', title: 'Round pictures', icon: 'image', tint: 'var(--teal)', kw: 'pictures round circle' },
+  { page: 'layout', title: 'Boxes around exercises', icon: 'layout', tint: 'var(--blue)', kw: 'workout boxes borders list cards' },
+  { page: 'layout', title: 'Picture by the name', icon: 'image', tint: 'var(--teal)', kw: 'picture image icon exercise compact', opts: ['Off', 'Small', 'Large'] },
+  { page: 'layout', title: 'Exercise names in color', icon: 'palette', tint: 'var(--purple)', kw: 'names colour color blue' },
+  { page: 'layout', title: 'Last time', icon: 'history', tint: 'var(--orange)', kw: 'previous column last' },
+  { page: 'layout', title: 'Plates under the sets', icon: 'plate', tint: 'var(--grey)', kw: 'plates loading' },
+  { page: 'layout', title: 'Rest between the sets', icon: 'timer', tint: 'var(--orange)', kw: 'rest line timer' },
+  { page: 'layout', title: 'Green finished sets', icon: 'checkCircle', tint: 'var(--green)', kw: 'done green' },
+  { page: 'layout', title: 'Progress bar', icon: 'gauge', tint: 'var(--blue)', kw: 'progress header' },
+  { page: 'layout', title: 'Duration, weight and records', icon: 'clock', tint: 'var(--blue)', kw: 'history card' },
+  { page: 'layout', title: 'Exercises and best sets', icon: 'dumbbell', tint: 'var(--teal)', kw: 'history card' },
   { page: 'look', title: 'Theme', icon: 'moon', tint: 'var(--indigo)', kw: 'dark mode light mode theme appearance night', opts: ['Dark', 'Light', 'System'] },
   { page: 'look', title: 'Accent color', icon: 'palette', tint: 'var(--purple)', kw: 'color colour accent tint custom own picker hex rgb', opts: [...Object.values(ACCENT_NAMES), 'Your own color'], tkw: () => t('custom color picker') },
   { page: 'look', title: 'Icons', icon: 'sparkles', tint: 'var(--orange)', kw: 'emoji icons flame medal snowflake pictures' },

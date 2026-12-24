@@ -10,7 +10,7 @@ import { Button, Switch } from './ui.jsx'
 
 const LABELS = {
   set: () => ({
-    warmup: t('Make it a warm-up set'), drop: t('Drop set'), fail: t('Taken to failure'), effort: t('How hard it felt'),
+    warmup: t('Warm-up set'), fail: t('Failure'), drop: t('Drop set'), effort: t('How hard it felt'),
     rest: t('Rest after this set'), note: t('Note'), film: t('Film this set'), burst: t('Rest-pause burst'),
     tempo: t('Tempo'), tag: t('Colour tag'), copy: t('Copy this set'),
   }),

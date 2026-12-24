@@ -7,7 +7,7 @@ export type MenuKind = 'set' | 'ex'
 
 const DEFAULTS: Record<MenuKind, { order: string[], off: string[] }> = {
   // Copying is a swipe to the right, so the menu leaves it out until it is switched on.
-  set: { order: ['warmup', 'drop', 'fail', 'effort', 'rest', LINE, 'note', 'film', 'burst', 'tempo', 'tag', 'copy'], off: ['copy'] },
+  set: { order: ['warmup', 'fail', 'drop', 'effort', 'rest', LINE, 'note', 'film', 'burst', 'tempo', 'tag', 'copy'], off: ['copy'] },
   ex: { order: ['note', 'warmup', 'rest', 'swap', 'pairNext', 'settings', LINE, 'history', 'coach', 'keepWarmups', 'plates', 'info', 'youtube', 'routine', 'up', 'down', 'current', 'film', 'noProg'], off: [] },
 }
 

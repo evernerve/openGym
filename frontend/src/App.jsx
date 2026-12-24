@@ -1,3 +1,4 @@
+import { lookAttrs } from './lib/look.ts'
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DEMO } from './lib/demo.js'
 import { useDailyWebdav } from './lib/use-daily-webdav.js'
@@ -219,6 +220,11 @@ function Shell() {
   // (Settings → Look & Home → Seasonal themes); the saved accent itself is never touched.
   const accent = seasonAccent(S) || accentValue(S)
   useEffect(() => { applyPrefs(S.theme, accent) }, [S.theme, accent])
+  // Settings → Look & Home → Layout options (lib/look.ts), drawn by index.css.
+  useEffect(() => {
+    const el = document.documentElement
+    for (const [k, v] of Object.entries(lookAttrs(S))) if (v == null) el.removeAttribute(k); else el.setAttribute(k, v)
+  }, [S.look]) // eslint-disable-line react-hooks/exhaustive-deps
   // Settings → Icons: openGym's own or the emoji (components/Glyph.jsx, index.css .glyph).
   useEffect(() => { document.documentElement.dataset.icons = S.icons === 'emoji' ? 'emoji' : 'opengym' }, [S.icons])
   // Settings → Icons → your own streak flame and freeze: the tints around them come from their

@@ -241,6 +241,30 @@ export function useListReorder(count, onMove) {
     onContextMenu: e => { if (gesture.current || hold.current) e.preventDefault() },
   })
 
+  // A drag that began outside the list, with the finger already down: a held exercise in a workout
+  // opens this list under it (components/ReorderExercises.jsx). The finger's events go to what it
+  // was put on, so they are followed on the window until it is let go.
+  const lift = (i, pointerId, y, onEnd) => {
+    if (gesture.current || !begin(i, pointerId, y, null)) return
+    const move = e => follow(e)
+    const still = e => { if (e.cancelable) e.preventDefault() }
+    const off = commit => e => {
+      if (e.pointerId !== pointerId) return
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('touchmove', still)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', gone)
+      end(commit)
+      swallow.current = 0   // the release's tap is not on this list
+      onEnd?.()
+    }
+    const up = off(true), gone = off(false)
+    window.addEventListener('pointermove', move)
+    window.addEventListener('touchmove', still, { passive: false })
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', gone)
+  }
+
   // The held row follows the pointer, a touch larger; the rows between where it was and where it
   // would land slide one place towards the gap it left.
   const rowStyle = i => {
@@ -254,7 +278,7 @@ export function useListReorder(count, onMove) {
   }
 
   const live = drag && !drag.quiet ? drag : null
-  return { listRef, drag: live, handle, press, rowStyle, held: i => !!live && i === live.from, lifted: () => !!gesture.current }
+  return { listRef, drag: live, handle, press, lift, rowStyle, held: i => !!live && i === live.from, lifted: () => !!gesture.current }
 }
 
 /** `list` with the entry at `from` moved to index `to` (a new array). */

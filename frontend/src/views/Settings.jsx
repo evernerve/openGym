@@ -1,3 +1,4 @@
+import LayoutOptions from '../components/LayoutOptions.jsx'
 import { APP_NAME } from '../lib/app-name.ts'
 import { showsDashboard } from '../lib/trainer-api.js'
 import { recordHintsOn } from '../lib/set-records.js'
@@ -1181,6 +1182,9 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           />
         </Row>
       </Section>
+      <Section>
+        <Row icon="layout" iconTint="var(--blue)" title={t('Layout options')} accessory="chevron" onClick={() => open('layout')} />
+      </Section>
       {/* Halloween and whatever comes after it (lib/seasonal.js), on a page of their own. */}
       {on('seasonal') && <Section>
         <Row icon="pumpkin" iconTint="var(--orange)" title={t('Seasonal themes')} subtitle={t('Little extras for the time of year.')}
@@ -1234,6 +1238,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         </Row>}
       </Section>
     </>,
+
+    layout: () => <LayoutOptions />,
 
     // One section per seasonal theme (lib/seasonal.js). Auto shows it in its weeks; On keeps it
     // all year, Off never. Synced like the rest of Look; once-a-day surprises stay per device.
