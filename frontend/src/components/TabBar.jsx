@@ -7,6 +7,7 @@ import { useConnectionTrouble } from './SyncBanner.jsx'
 import { retapTab } from '../lib/scroll-top.js'
 import { comeBack, tabOf, tabTarget } from '../lib/tab-memory.js'
 import { isOn } from '../lib/modules.js'
+import { dropReleaseTap } from '../lib/use-hold.js'
 
 // Module scope, not TabBar's render body. Declared inside it, `Tab` was a new function on every
 // render, so React saw a different component type each time and threw the button away and built a
@@ -56,28 +57,24 @@ export default function TabBar({ onPick }) {
   }
   // Read by App.jsx: the page comes back scrolled to where it was.
   const back = tab => (on(tab) ? undefined : tabTarget(tab, gone).path)
-  const toWorkout = () => {
-    // The press was held: the picker is open already, and this click is its release.
-    if (hold.current === 'fired') { hold.current = null; return }
-    switchTab('home')
-  }
   // A long press on Workout opens the start picker (#930). Only with no workout running.
   const holdStart = () => {
     if (S.active || !onPick) return
     clearTimeout(hold.current)
     hold.current = setTimeout(() => {
-      hold.current = 'fired'
+      hold.current = null
+      dropReleaseTap()   // the picker is open now, and letting go must not tap what is in it
       try { navigator.vibrate?.(10) } catch { /* no vibration here */ }
       onPick()
     }, START_HOLD_MS)
   }
-  const holdEnd = () => { if (hold.current !== 'fired') { clearTimeout(hold.current); hold.current = null } }
+  const holdEnd = () => { clearTimeout(hold.current); hold.current = null }
 
   return (
     <nav id="tabbar">
       <Tab active={on('profile')} data-to={back('profile')} icon="person" label={t('Profile')} dot={trouble} onClick={() => switchTab('profile')} tour="tab-profile" />
       <Tab active={on('history')} data-to={back('history')} icon="history" label={t('History')} onClick={() => switchTab('history')} tour="tab-history" />
-      <Tab active={on('home')} data-to={back('home')} icon="plus" label={t('Workout')} onClick={toWorkout} tour="tab-workout"
+      <Tab active={on('home')} data-to={back('home')} icon="plus" label={t('Workout')} onClick={() => switchTab('home')} tour="tab-workout"
         onPointerDown={holdStart} onPointerUp={holdEnd} onPointerLeave={holdEnd} onPointerCancel={holdEnd}
         onContextMenu={e => { if (!S.active && onPick) e.preventDefault() }} />
       <Tab active={on('library')} data-to={back('library')} icon="dumbbell" label={t('Exercises')} onClick={() => switchTab('library')} tour="tab-library" />
