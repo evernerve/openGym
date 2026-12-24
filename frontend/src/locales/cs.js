@@ -3428,7 +3428,7 @@ export default {
   'Tap New routine. It stays a draft until you save it.': "Klepni na „Nová sestava“. Dokud ji neuložíš, zůstane jen konceptem.",
   'Tap Schedule to put it on a day.': "Klepni na „Rozvrh“ a přiřaď ji ke dni.",
   'Tap a weekday and choose your new routine. Two on one day works too.': "Klepni na den v týdnu a vyber svou novou sestavu. Klidně můžou být dvě v jeden den.",
-  'Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.': "Klepnutím na cvik kdykoli změníš série, opakování nebo váhu. Šipky mění pořadí, ikona propojení vytvoří supersérii.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Klepnutím na cvik kdykoli změníš série, opakování nebo váhu. Podržením a přetažením změníš pořadí.",
   'Tap back to Settings.': "Vrať se zpět do Nastavení.",
   'Tap back.': "Vrať se zpět.",
   'Tap it.': "Klepni na ně.",

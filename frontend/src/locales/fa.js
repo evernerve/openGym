@@ -3428,7 +3428,7 @@ export default {
   'Tap New routine. It stays a draft until you save it.': 'روی «روتین جدید» بزنید. تا ذخیره‌اش نکنید پیش‌نویس می‌ماند.',
   'Tap Schedule to put it on a day.': 'روی «زمان‌بندی» بزنید تا آن را در یک روز بگذارید.',
   'Tap a weekday and choose your new routine. Two on one day works too.': 'روی یک روز هفته بزنید و روتین جدیدتان را انتخاب کنید. دو روتین در یک روز هم شدنی است.',
-  'Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.': 'هر وقت خواستید روی یک تمرین بزنید تا ست، تکرار یا وزنه را تغییر دهید. فلش‌ها ترتیب را عوض می‌کنند، زنجیر یک سوپرست می‌سازد.',
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "هر وقت خواستید روی یک تمرین بزنید تا ست، تکرار یا وزنه را تغییر دهید. برای تغییر ترتیب، آن را نگه دارید و بکشید.",
   'Tap back to Settings.': 'برگردید به تنظیمات.',
   'Tap back.': 'برگردید.',
   'Tap it.': 'بزنید رویش.',

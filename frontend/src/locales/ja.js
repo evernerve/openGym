@@ -3076,7 +3076,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "「新しいルーティン」をタップしましょう。保存するまでは下書きのままです。",
   "Tap Schedule to put it on a day.": "「スケジュール」をタップして、実施日を決めましょう。",
   "Tap a weekday and choose your new routine. Two on one day works too.": "曜日をタップして、新しいルーティンを選びましょう。同じ日に2つ入れることもできます。",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "種目をタップすれば、いつでもセット数、回数、重量を変更できます。矢印で並べ替え、リンクでスーパーセットにできます。",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "種目をタップすれば、いつでもセット数、回数、重量を変更できます。長押ししてドラッグすると並べ替えられます。",
   "Tap back to Settings.": "タップして「設定」に戻りましょう。",
   "Tap back.": "「戻る」をタップしましょう。",
   "Tap it.": "タップしましょう。",

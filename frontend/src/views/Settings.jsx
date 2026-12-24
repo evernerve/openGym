@@ -16,7 +16,7 @@ import { formulaOf, FORMULA_NAMES } from '../lib/onerm.ts'
 import { copyText } from '../lib/clipboard.js'
 import { useUI } from '../store/useUI.js'
 import { activeGym, gymLabel, switchGym } from '../lib/gym-inventory.ts'
-import { startTour, TUTORIALS, TUTORIAL_COPY, tutorialDone } from '../lib/tour.js'
+import { startTour, TUTORIALS, TUTORIAL_COPY, tourRunning, tutorialDone } from '../lib/tour.js'
 import { ACCENTS, ACCENT_NAMES, todayISO, localTZ, weekStartOf, MONDAY, SUNDAY, SATURDAY, fmtPlate } from '../lib/format.ts'
 import { inventoryFor, ownsPlates } from '../lib/plates.ts'
 import { BAR_TYPES, ownBarDefault } from '../lib/bar.ts'
@@ -540,7 +540,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
   // all do the same); a page opened from a link with nothing behind it goes up to its parent.
   const back = () => {
     const up = PAGES[page]?.parent ? '/settings/' + PAGES[page].parent : '/settings'
-    if (!goBack(nav)) nav(up, { replace: true })
+    // The backup tutorial says this button leads up to Settings, wherever the run was started from.
+    if (tourRunning() || !goBack(nav)) nav(up, { replace: true })
   }
 
   /* ---------------- the pages ---------------- */

@@ -3451,7 +3451,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Yeni rutin'e dokun. Kaydedene kadar taslak olarak kalır.",
   "Tap Schedule to put it on a day.": "Bir güne koymak için Program'a dokun.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Bir hafta gününe dokun ve yeni rutinini seç. Aynı güne iki tane de olur.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Set, tekrar ya da ağırlığı değiştirmek için istediğin zaman bir egzersize dokun. Oklar sırayı değiştirir, bağlantı süperset yapar.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Set, tekrar ya da ağırlığı değiştirmek için istediğin zaman bir egzersize dokun. Sırayı değiştirmek için basılı tutup sürükle.",
   "Tap back to Settings.": "Ayarlar'a geri dön.",
   "Tap back.": "Geri dön.",
   "Tap it.": "Dokun.",

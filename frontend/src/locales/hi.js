@@ -3451,7 +3451,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "\"नया रूटीन\" टैप कीजिए। सहेजने तक यह ड्राफ़्ट रहता है।",
   "Tap Schedule to put it on a day.": "इसे किसी दिन पर रखने के लिए \"शेड्यूल\" टैप कीजिए।",
   "Tap a weekday and choose your new routine. Two on one day works too.": "कोई वार टैप करके अपना नया रूटीन चुनिए। एक दिन में दो भी चलेंगे।",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "सेट, रेप्स या वज़न बदलने के लिए कभी भी व्यायाम पर टैप कीजिए। तीर क्रम बदलते हैं, लिंक सुपरसेट बनाता है।",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "सेट, रेप्स या वज़न बदलने के लिए कभी भी व्यायाम पर टैप कीजिए। क्रम बदलने के लिए उसे दबाए रखकर खींचिए।",
   "Tap back to Settings.": "वापस \"सेटिंग्स\" पर टैप कीजिए।",
   "Tap back.": "वापस टैप कीजिए।",
   "Tap it.": "टैप कीजिए।",

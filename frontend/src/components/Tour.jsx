@@ -65,7 +65,7 @@ const COPY = {
   'p-name': () => [t('Name it'), t('Push Day, Legs, Monday Misery. Tap the name and type your own.')],
   'p-add': () => [t('Add exercises'), t('Tap Add exercise to pick what goes in.')],
   'p-pick': () => [t('Pick your exercises'), t('Tap one to set its sets, reps and weight, or + to take the usual. Close the list when you’re done.')],
-  'p-row': () => [t('Fine-tune it'), t('Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.')],
+  'p-row': () => [t('Fine-tune it'), t('Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.')],
   'p-save': () => [t('Save your plan?'), t('This is your real plan now, if you want it. Save keeps it. Skip and it was never here.')],
   'p-back': () => [t('Saved!'), t('Tap back.')],
   'p-sched': () => [t('When do you train it?'), t('Tap Schedule to put it on a day.')],
@@ -119,6 +119,14 @@ const COPY = {
 // How long a stop waits for its element to appear (a screen still loading its chunk). Tests shorten it.
 let anchorWait = 2000
 export const _setAnchorWait = ms => { anchorWait = ms }
+
+// Brings a stop's element on screen. Something further than a screen away is jumped to: a glide that
+// long outlasts the card's wait, so the card spoke from the middle and then moved.
+const bringIn = (el, reduced) => {
+  const r = el.getBoundingClientRect(), vh = window.innerHeight
+  const far = r.top > vh * 1.5 || r.bottom < -vh * .5
+  el.scrollIntoView?.({ block: 'center', behavior: reduced || far ? 'auto' : 'smooth' })
+}
 
 const reducedMotion = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -397,7 +405,7 @@ function Run({ at, flow = 'tour' }) {
       // Not there after all: an optional stop is passed over, any other one speaks from the middle.
       if (!el && step.anchor && step.optional) { go(dirRef.current); return }
       anchorRef.current = el
-      if (el && !visiblePart(el.getBoundingClientRect(), bandFor(el, viewBand(insets)), 40)) el.scrollIntoView?.({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+      if (el && !visiblePart(el.getBoundingClientRect(), bandFor(el, viewBand(insets)), 40)) bringIn(el, reduced)
       shownAt.current = Date.now()
       setReadyAt(i)
     }
@@ -422,7 +430,7 @@ function Run({ at, flow = 'tour' }) {
       const now = Date.now()
       if (el && !vis && now - lastScroll > 350 && now - lastFix > 700) {
         lastFix = now
-        el.scrollIntoView?.({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+        bringIn(el, reduced)
       }
       const sh = step.free ? document.querySelector('.sheet')?.getBoundingClientRect().top ?? null : null
       const key = [vis?.top, vis?.left, vis?.width, vis?.height, view.vw, view.vh, view.top, view.bottom, sh].map(v => (v == null ? '-' : Math.round(v))).join(',')

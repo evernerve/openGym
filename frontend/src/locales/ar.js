@@ -3505,7 +3505,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "المس روتين جديد. يبقى مسودة حتى تحفظه.",
   "Tap Schedule to put it on a day.": "المس الجدول لتضعه في يوم.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "المس يومًا من الأسبوع واختر روتينك الجديد. اثنان في يوم واحد ممكن أيضًا.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "المس تمرينًا في أي وقت لتغيير المجموعات أو التكرارات أو الوزن. الأسهم تعيد الترتيب، والرابط يصنع سوبر سِت.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "المس تمرينًا في أي وقت لتغيير المجموعات أو التكرارات أو الوزن. اضغط عليه مطولًا واسحبه لتغيير الترتيب.",
   "Tap back to Settings.": "ارجع إلى الإعدادات.",
   "Tap back.": "ارجع.",
   "Tap it.": "المسه.",

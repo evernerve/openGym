@@ -2955,7 +2955,7 @@ export const PT_BR_OVERRIDES = {
   "Tap New routine. It stays a draft until you save it.": "Toque em Nova rotina. Ela fica como rascunho até você salvar.",
   "Tap Schedule to put it on a day.": "Toque em Horário para colocar a rotina num dia.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Toque num dia da semana e escolha sua rotina nova. Duas no mesmo dia também vale.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Toque num exercício quando quiser para mudar séries, repetições ou peso. As setas reordenam, o link vira um superset.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Toque num exercício quando quiser para mudar séries, repetições ou peso. Segure e arraste para reordenar.",
   "Tap back to Settings.": "Volte para Configurações.",
   "Tap back.": "Volte.",
   "Tap it.": "Toque aí.",

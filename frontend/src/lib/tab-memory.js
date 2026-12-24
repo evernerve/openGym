@@ -7,6 +7,7 @@
 // In memory only: the app starts at its roots.
 import { useEffect, useState } from 'react'
 import { pathBefore } from './nav.js'
+import { tourRunning } from './tour.js'
 
 // A screen without a tab of its own lives in the tab it is opened from (Muscles from both).
 const PARENT = {
@@ -34,7 +35,8 @@ export function noteTab({ pathname, state }, navType) {
   returning = false
   if (navType === 'PUSH') restored.delete(idxNow())
   const tab = tabOf(pathname, state)
-  if (!tab || PASSING.includes(pathname.split('/')[1])) { last = null; return }
+  // The tour's own walk is not where you were, and its screens may exist only in its copy.
+  if (tourRunning() || !tab || PASSING.includes(pathname.split('/')[1])) { last = null; return }
   const root = '/' + tab
   const way = last === tab && ways.get(tab) || [{ path: root }]
   last = tab
@@ -47,12 +49,15 @@ export function noteTab({ pathname, state }, navType) {
 
 /** Where a tab opens: { path, state }. `gone(path)`: a page that is switched off by now. */
 export function tabTarget(tab, gone = () => false) {
+  // The tour points at a tab for its main page.
+  if (tourRunning()) return { path: '/' + tab }
   const way = (ways.get(tab) || []).filter(p => !gone(p.path))
   return way.at(-1) || { path: '/' + tab }
 }
 
 /** Said right before the tab bar replaces the page, so the page may take up what it kept (useKept). */
 export function comeBack(tab, target) {
+  if (tourRunning()) return
   restored.add(idxNow())
   returning = true
   last = tab

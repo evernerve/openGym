@@ -3414,7 +3414,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Napauta Uusi ohjelma. Se pysyy luonnoksena, kunnes tallennat sen.",
   "Tap Schedule to put it on a day.": "Napauta Aikataulu lisätäksesi sen päivälle.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Napauta viikonpäivää ja valitse uusi ohjelmasi. Myös kaksi samalle päivälle käy.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Napauta liikettä milloin tahansa muuttaaksesi sarjoja, toistoja tai painoa. Nuolet vaihtavat järjestystä, ketjukuvake luo supersarjan.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Napauta liikettä milloin tahansa muuttaaksesi sarjoja, toistoja tai painoa. Pidä sitä painettuna ja vedä, niin järjestys vaihtuu.",
   "Tap back to Settings.": "Palaa Asetuksiin.",
   "Tap back.": "Palaa takaisin.",
   "Tap it.": "Napauta sitä.",

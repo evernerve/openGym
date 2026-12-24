@@ -3451,7 +3451,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Toca em Nova rotina. Fica como rascunho até a guardares.",
   "Tap Schedule to put it on a day.": "Toca em Horário para a pôr num dia.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Toca num dia da semana e escolhe a tua nova rotina. Duas no mesmo dia também dá.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Toca num exercício quando quiseres para mudar séries, repetições ou peso. As setas reordenam, a ligação faz uma supersérie.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Toca num exercício quando quiseres para mudar séries, repetições ou peso. Mantém premido e arrasta para reordenar.",
   "Tap back to Settings.": "Volta às Definições.",
   "Tap back.": "Volta atrás.",
   "Tap it.": "Toca aí.",

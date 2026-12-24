@@ -3498,7 +3498,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Tryck på Ny rutin. Den är ett utkast tills du sparar den.",
   "Tap Schedule to put it on a day.": "Tryck på Schema för att lägga den på en dag.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Tryck på en veckodag och välj din nya rutin. Två på samma dag funkar också.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Tryck på en övning när som helst för att ändra set, reps eller vikt. Pilarna ändrar ordning, länken gör ett superset.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Tryck på en övning när som helst för att ändra set, reps eller vikt. Håll in den och dra för att ändra ordning.",
   "Tap back to Settings.": "Tryck tillbaka till Inställningar.",
   "Tap back.": "Tryck tillbaka.",
   "Tap it.": "Tryck på den.",

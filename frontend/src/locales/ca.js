@@ -2965,7 +2965,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Toca Rutina nova; es manté com a esborrany fins que la desis.",
   "Tap Schedule to put it on a day.": "Toca Planificació per assignar-la a un dia.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Toca un dia de la setmana i tria la rutina nova; també pots posar-ne dues el mateix dia.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Toca un exercici en qualsevol moment per canviar-ne les sèries, repeticions o pes. Les fletxes reordenen i l'enllaç crea una supersèrie.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Toca un exercici en qualsevol moment per canviar-ne les sèries, repeticions o pes. Mantén-lo premut i arrossega'l per reordenar.",
   "Tap back to Settings.": "Torna a Configuració.",
   "Tap back.": "Toca per tornar enrere.",
   "Tap it.": "Toca-ho.",

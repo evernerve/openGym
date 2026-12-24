@@ -3530,7 +3530,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "\"নতুন রুটিন\" ট্যাপ করুন। সেভ না করা পর্যন্ত এটা খসড়া থাকে।",
   "Tap Schedule to put it on a day.": "একটা দিনে বসাতে \"সূচি\" ট্যাপ করুন।",
   "Tap a weekday and choose your new routine. Two on one day works too.": "সপ্তাহের একটা দিন ট্যাপ করে নতুন রুটিন বেছে নিন। এক দিনে দুটোও চলে।",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "সেট, রেপ বা ওজন বদলাতে যখন খুশি ব্যায়ামে ট্যাপ করুন। তীর দিয়ে ক্রম বদলায়, লিংক দিয়ে সুপারসেট তৈরি হয়।",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "সেট, রেপ বা ওজন বদলাতে যখন খুশি ব্যায়ামে ট্যাপ করুন। ক্রম বদলাতে চেপে ধরে টানুন।",
   "Tap back to Settings.": "ফিরে \"সেটিংস\"-এ ট্যাপ করুন।",
   "Tap back.": "ফিরে যেতে ট্যাপ করুন।",
   "Tap it.": "ট্যাপ করুন।",

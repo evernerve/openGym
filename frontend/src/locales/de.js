@@ -3471,7 +3471,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Tipp auf Neue Routine. Sie bleibt ein Entwurf, bis du sie speicherst.",
   "Tap Schedule to put it on a day.": "Tipp auf Zeitplan, um ihr einen Tag zu geben.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Tipp auf einen Wochentag und wähl deine neue Routine. Zwei an einem Tag gehen auch.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Tipp jederzeit auf eine Übung, um Sätze, Wiederholungen oder Gewicht zu ändern. Die Pfeile sortieren um, das Ketten-Symbol macht einen Supersatz.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Tipp jederzeit auf eine Übung, um Sätze, Wiederholungen oder Gewicht zu ändern. Halt sie gedrückt und zieh sie, um umzusortieren.",
   "Tap back to Settings.": "Geh zurück zu den Einstellungen.",
   "Tap back.": "Geh zurück.",
   "Tap it.": "Tipp drauf.",

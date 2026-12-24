@@ -3448,7 +3448,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Торкніться «Нова програма». Це чернетка, поки ви її не збережете.",
   "Tap Schedule to put it on a day.": "Торкніться «Розклад», щоб поставити її на день.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Торкніться дня тижня й виберіть нову програму. Дві в один день теж можна.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Торкніться вправи будь-коли, щоб змінити підходи, повторення чи вагу. Стрілки змінюють порядок, зв'язка робить суперсет.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Торкніться вправи будь-коли, щоб змінити підходи, повторення чи вагу. Утримуйте й перетягніть її, щоб змінити порядок.",
   "Tap back to Settings.": "Поверніться до «Налаштувань».",
   "Tap back.": "Поверніться назад.",
   "Tap it.": "Торкніться.",

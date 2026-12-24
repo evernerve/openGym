@@ -3413,7 +3413,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "הקשה על שגרה חדשה. היא נשארת טיוטה עד השמירה.",
   "Tap Schedule to put it on a day.": "הקשה על לוח זמנים כדי לשבץ אותה ביום.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "הקשה על יום בשבוע ובחירת השגרה החדשה. אפשר גם שתיים באותו יום.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "הקשה על תרגיל בכל עת משנה סטים, חזרות או משקל. החצים משנים את הסדר, והקישור יוצר סופרסט.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "הקשה על תרגיל בכל עת משנה סטים, חזרות או משקל. לחיצה ארוכה וגרירה משנות את הסדר.",
   "Tap back to Settings.": "הקשה לחזרה להגדרות.",
   "Tap back.": "הקשה על חזרה.",
   "Tap it.": "הקשה עליו.",

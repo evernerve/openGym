@@ -3453,7 +3453,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Paspauskite Nauja programa. Ji išliks juodraštis, kol jos neišsaugosite.",
   "Tap Schedule to put it on a day.": "Paspauskite Tvarkaraštį, kad priskirtumėte dienai.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Paspauskite darbo dieną ir pasirinkite naują programą. Dvi per vieną dieną taip pat tinka.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Bet kada paspauskite pratimą, kad pakeistumėte serijas, pakartojimus ar svorį. Rodyklės pertvarko tvarką, nuoroda sukuria superseriją.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Bet kada paspauskite pratimą, kad pakeistumėte serijas, pakartojimus ar svorį. Palaikykite ir vilkite, kad pakeistumėte tvarką.",
   "Tap back to Settings.": "Paspauskite atgal į Nustatymus.",
   "Tap back.": "Paspauskite atgal.",
   "Tap it.": "Paspauskite jį.",

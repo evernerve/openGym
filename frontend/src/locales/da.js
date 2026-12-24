@@ -3423,7 +3423,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Tryk på Ny rutine. Den er en kladde, indtil du gemmer den.",
   "Tap Schedule to put it on a day.": "Tryk på Skema for at lægge den på en dag.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Tryk på en ugedag og vælg din nye rutine. To på samme dag virker også.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Tryk på en øvelse når som helst for at ændre sæt, gentagelser eller vægt. Pilene ændrer rækkefølgen, linket laver et supersæt.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Tryk på en øvelse når som helst for at ændre sæt, gentagelser eller vægt. Hold den nede og træk for at ændre rækkefølgen.",
   "Tap back to Settings.": "Tryk tilbage til Indstillinger.",
   "Tap back.": "Tryk tilbage.",
   "Tap it.": "Tryk på den.",

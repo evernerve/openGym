@@ -3454,7 +3454,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Koppints az Új rutin gombra. Piszkozat marad, amíg el nem mented.",
   "Tap Schedule to put it on a day.": "Koppints az Ütemezésre, hogy napra tedd.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Koppints egy hétköznapra, és válaszd az új rutinodat. Kettő egy napon is mehet.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Bármikor koppints egy gyakorlatra a sorozatok, ismétlések vagy a súly módosításához. A nyilak átrendeznek, a lánc szuperszettet csinál.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Bármikor koppints egy gyakorlatra a sorozatok, ismétlések vagy a súly módosításához. Tartsd nyomva és húzd az átrendezéshez.",
   "Tap back to Settings.": "Koppints vissza a Beállításokhoz.",
   "Tap back.": "Koppints vissza.",
   "Tap it.": "Koppints rá.",

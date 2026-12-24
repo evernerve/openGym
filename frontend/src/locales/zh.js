@@ -3451,7 +3451,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "点“新训练日”。保存之前它一直是草稿。",
   "Tap Schedule to put it on a day.": "点“日程”，把它排到某一天。",
   "Tap a weekday and choose your new routine. Two on one day works too.": "点一个星期几，选你的新训练日。一天放两个也行。",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "随时点一个动作来改组数、次数或重量。箭头调顺序，链接组成超级组。",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "随时点一个动作来改组数、次数或重量。长按并拖动可调整顺序。",
   "Tap back to Settings.": "点返回到“设置”。",
   "Tap back.": "点返回。",
   "Tap it.": "点它。",

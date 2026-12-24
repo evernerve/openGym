@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import TabBar from './TabBar.jsx'
+import { closeTour, startTour } from '../lib/tour.js'
 import { backPath, forgetTabs, goBack, noteTab } from '../lib/tab-memory.js'
 import { DEF, useStore } from '../store/useStore.js'
 
@@ -122,5 +123,17 @@ describe('a tab remembers its page (lib/tab-memory.js)', () => {
     act(() => useStore.setState(s => ({ S: { ...s.S, modules: { ...(s.S.modules || {}), body: false } } })))
     await tap('Stats')
     expect(at()).toBe('/stats')
+  })
+  it('opens a tab on its main page while the tour runs, which leaves the memory alone', async () => {
+    await tap('Profile')
+    await go('/settings')
+    await tap('Exercises')
+    act(() => startTour())
+    await tap('Profile')
+    expect(at()).toBe('/profile')
+    await tap('Stats')
+    act(() => closeTour())
+    await tap('Profile')
+    expect(at()).toBe('/settings')
   })
 })

@@ -3451,7 +3451,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Touche Nouvelle routine. Elle reste un brouillon jusqu’à ce que tu l’enregistres.",
   "Tap Schedule to put it on a day.": "Touche Planning pour la placer sur un jour.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Touche un jour de la semaine et choisis ta nouvelle routine. Deux le même jour, ça marche aussi.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Touche un exercice quand tu veux pour changer séries, répétitions ou poids. Les flèches réordonnent, le lien crée un superset.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Touche un exercice quand tu veux pour changer séries, répétitions ou poids. Maintiens-le et fais-le glisser pour réordonner.",
   "Tap back to Settings.": "Reviens aux Réglages.",
   "Tap back.": "Reviens en arrière.",
   "Tap it.": "Touche-le.",

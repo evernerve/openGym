@@ -3416,7 +3416,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "Ketuk Rutinitas baru. Rutinitas ini tetap berupa draf sampai kamu menyimpannya.",
   "Tap Schedule to put it on a day.": "Ketuk Jadwal untuk menentukan harinya.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "Ketuk hari dalam seminggu dan pilih rutinitas barumu. Menjalankan dua rutinitas dalam satu hari juga bisa.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "Ketuk latihan kapan saja untuk mengubah set, repetisi, atau beban. Tombol panah mengatur ulang urutan, ikon tautan membuat superset.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Ketuk latihan kapan saja untuk mengubah set, repetisi, atau beban. Tahan lalu seret untuk mengatur ulang urutan.",
   "Tap back to Settings.": "Ketuk kembali ke Pengaturan.",
   "Tap back.": "Ketuk kembali.",
   "Tap it.": "Ketuk.",

@@ -294,7 +294,7 @@ function MusclesCard({ S, planFocus = false }) {
   }
   const periodOpts = [{ value: 7, label: t('Week') }, { value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 0, label: t('All') }]
 
-  return <div className="card muscles-card" id="weekly-volume" data-tour="stats-body" data-muscles>
+  return <div className="card muscles-card" id="weekly-volume" data-muscles>
     <h2>{t('Muscles')}</h2>
     <Segmented className="seg-range" of={t('Muscles')} value={view} onChange={v => { setView(v); setMore(false) }}
       options={[{ value: 'sets', label: t('Sets') }, { value: 'fatigue', label: t('Fatigue') }, { value: 'strength', label: t('Strength') }]} />
@@ -319,8 +319,11 @@ function MusclesCard({ S, planFocus = false }) {
             {rated && <Button size="sm" icon="gauge" aria-pressed={on} className={on ? 'mus-hard on' : 'mus-hard'}
               onClick={() => { setHard(h => !h); setSel(null) }}>{on ? t('Hard') : t('All')}</Button>}
           </div>}
-      <BodyMap className="tappable" load={planned ? plan : done} body={S.body} selected={sel} onMuscle={toggleSel} />
-      <BodyMapLegend />
+      {/* The tour's body map stop: the map alone, the whole card is taller than the screen. */}
+      <div data-tour="stats-body">
+        <BodyMap className="tappable" load={planned ? plan : done} body={S.body} selected={sel} onMuscle={toggleSel} />
+        <BodyMapLegend />
+      </div>
       {empty
         ? <div className="muted small">{planned ? t('No muscle volume planned.') : t('No workouts in this period yet.')}</div>
         : <>

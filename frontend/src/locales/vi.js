@@ -3428,7 +3428,7 @@ export default {
   'Tap New routine. It stays a draft until you save it.': 'Chạm Lịch tập mới. Nó là bản nháp cho đến khi bạn lưu.',
   'Tap Schedule to put it on a day.': 'Chạm Lịch trình để xếp nó vào một ngày.',
   'Tap a weekday and choose your new routine. Two on one day works too.': 'Chạm vào một ngày trong tuần và chọn lịch tập mới. Hai lịch trong một ngày cũng được.',
-  'Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.': 'Chạm vào bài tập bất cứ lúc nào để đổi hiệp, reps hoặc mức tạ. Mũi tên để sắp xếp lại, nút liên kết để tạo superset.',
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "Chạm vào bài tập bất cứ lúc nào để đổi hiệp, reps hoặc mức tạ. Giữ rồi kéo để sắp xếp lại.",
   'Tap back to Settings.': 'Chạm để quay lại Cài đặt.',
   'Tap back.': 'Chạm để quay lại.',
   'Tap it.': 'Chạm vào nó.',

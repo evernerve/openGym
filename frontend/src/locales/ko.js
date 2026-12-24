@@ -3451,7 +3451,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "'새 루틴'을 누르세요. 저장하기 전까진 초안이에요.",
   "Tap Schedule to put it on a day.": "'일정'을 눌러 요일에 넣으세요.",
   "Tap a weekday and choose your new routine. Two on one day works too.": "요일을 누르고 새 루틴을 고르세요. 하루에 두 개도 돼요.",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "언제든 운동을 눌러 세트, 횟수, 무게를 바꾸세요. 화살표는 순서를, 링크는 슈퍼세트를 만들어요.",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "언제든 운동을 눌러 세트, 횟수, 무게를 바꾸세요. 길게 눌러 끌면 순서가 바뀌어요.",
   "Tap back to Settings.": "뒤로 눌러 '설정'으로 가세요.",
   "Tap back.": "뒤로 누르세요.",
   "Tap it.": "눌러 보세요.",

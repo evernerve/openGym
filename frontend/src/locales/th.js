@@ -3462,7 +3462,7 @@ export default {
   "Tap New routine. It stays a draft until you save it.": "แตะ “รูทีนใหม่” มันจะเป็นฉบับร่างจนกว่าคุณจะบันทึก",
   "Tap Schedule to put it on a day.": "แตะ “ตารางเวลา” เพื่อใส่มันลงในวัน",
   "Tap a weekday and choose your new routine. Two on one day works too.": "แตะวันในสัปดาห์แล้วเลือกรูทีนใหม่ วันเดียวสองรูทีนก็ได้",
-  "Tap an exercise any time to change sets, reps or weight. The arrows reorder, the link makes a superset.": "แตะท่าได้ทุกเมื่อเพื่อเปลี่ยนเซ็ต จำนวนครั้ง หรือน้ำหนัก ลูกศรใช้จัดลำดับ ลิงก์ใช้ทำซูเปอร์เซ็ต",
+  "Tap an exercise any time to change sets, reps or weight. Hold it and drag to reorder.": "แตะท่าได้ทุกเมื่อเพื่อเปลี่ยนเซ็ต จำนวนครั้ง หรือน้ำหนัก กดค้างแล้วลากเพื่อจัดลำดับใหม่",
   "Tap back to Settings.": "แตะย้อนกลับไปที่ “ตั้งค่า”",
   "Tap back.": "แตะย้อนกลับ",
   "Tap it.": "แตะเลย",
