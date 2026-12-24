@@ -6222,4 +6222,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Vilkite, kad pakeistumėte tvarką. Kas yra po „Daugiau“, suskleista, o ką išjungiate, iš meniu dingsta.',
   "Countdown": "Atgalinis skaičiavimas",
   "Set done": "Serija atlikta",
+  'W': 'A',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Pažymėk pratimus, kuriuos darai vieną po kito.',
 }

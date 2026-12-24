@@ -6192,4 +6192,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'برای تغییر ترتیب بکشید. هر چه زیر «بیشتر» باشد جمع می‌شود و هر چه خاموش کنید از منو حذف می‌شود.',
   "Countdown": "شمارش معکوس",
   "Set done": "ست تمام شد",
+  'W': 'گ',
+  'D': 'د',
+  'Tick the exercises you do back to back.': 'تمرین‌هایی را که پشت سر هم انجام می‌دهی علامت بزن.',
 }

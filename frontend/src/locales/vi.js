@@ -6192,4 +6192,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Kéo để đổi thứ tự. Những mục dưới “Nhiều” được gập lại, còn mục bạn tắt sẽ biến mất khỏi menu.',
   'Countdown': 'Đếm ngược',
   'Set done': 'Xong hiệp',
+  'W': 'K',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Đánh dấu các bài bạn tập liền nhau.',
 };

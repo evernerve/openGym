@@ -6229,4 +6229,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Húzással módosíthatod a sorrendet. Ami a „Több” alatt van, össze van csukva, amit pedig kikapcsolsz, eltűnik a menüből.',
   "Countdown": "Visszaszámlálás",
   "Set done": "Sorozat kész",
+  'W': 'B',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Pipáld ki azokat a gyakorlatokat, amelyeket egymás után végzel.',
 }

@@ -6255,4 +6255,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Arrossega per canviar l’ordre. El que hi ha sota «Més» queda plegat, i el que desactives desapareix del menú.',
   "Countdown": "Compte enrere",
   "Set done": "Sèrie feta",
+  'W': 'E',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Marca els exercicis que fas seguits.',
 }

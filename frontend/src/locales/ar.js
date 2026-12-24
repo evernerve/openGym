@@ -6281,4 +6281,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'اسحب لتغيير الترتيب. ما تحت «أكثر» يُطوى، وما توقفه يختفي من القائمة.',
   "Countdown": "العد التنازلي",
   "Set done": "اكتملت المجموعة",
+  'W': 'إ',
+  'D': 'ت',
+  'Tick the exercises you do back to back.': 'حدّد التمارين التي تؤديها متتالية.',
 }

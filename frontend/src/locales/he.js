@@ -6133,4 +6133,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'גוררים כדי לשנות את הסדר. מה שמתחת ל„יותר” מקופל, ומה שמכבים נעלם מהתפריט.',
   "Countdown": "ספירה לאחור",
   "Set done": "הסט הושלם",
+  'W': 'ח',
+  'D': 'ד',
+  'Tick the exercises you do back to back.': 'סמן את התרגילים שאתה עושה ברצף.',
 }

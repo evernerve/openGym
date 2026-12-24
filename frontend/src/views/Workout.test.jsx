@@ -3003,7 +3003,7 @@ describe('workout controls: the more menu and the set menu', () => {
     await act(async () => { container.querySelector('button[aria-label="More"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
     expect(mocks.menuSheet).toHaveBeenCalledOnce()
     expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(expect.arrayContaining([
-      'Add note', 'How to do it', 'Add warm-up set', 'Make superset with next', 'Swap exercise', 'Move up', 'Move down', 'Remove exercise',
+      'Add note', 'How to do it', 'Add warm-up set', 'Superset', 'Swap exercise', 'Move up', 'Move down', 'Remove exercise',
     ]))
     expect(item('Move up').disabled).toBe(true)
     expect(item('Move down').disabled).toBe(false)
@@ -3017,6 +3017,19 @@ describe('workout controls: the more menu and the set menu', () => {
 
     await act(async () => { item('Remove exercise').onClick() })
     expect(mocks.confirmSheet).toHaveBeenCalled()
+  })
+
+  it('Compact: letters for the kind of set, drops on a row of their own, a superset without a box around it', async () => {
+    const sets = [{ w: 20, r: 5, done: false, phase: 'warmup' }, { w: 50, r: 5, done: false, failure: true }, { w: 50, r: 5, done: false, type: 'dropset', drops: [{ w: 40, r: 5 }] }]
+    await mount([exercise('0025', [], { sg: 'a', sets }), exercise('0047', [false], { sg: 'a' })], 0, { active: { workoutView: 'compact' } })
+    expect([...container.querySelectorAll('.ss-ex[data-exidx="0"] .setrow .n')].map(b => b.textContent.charAt(0))).toEqual(['W', 'F', '2'])
+    expect(container.querySelector('.setph, .setsep')).toBeNull()
+    expect(container.querySelector('.subrow .dmark').textContent).toBe('D')
+    expect(container.querySelector('.ss-hd').textContent).toBe('Superset')
+    // Undone from the exercise's menu, which says who is in it.
+    const more = container.querySelector('.ss-ex[data-exidx="0"] button[aria-label^="More, "]')
+    await act(async () => { more.dispatchEvent(new dom.Event('click', { bubbles: true })) })
+    expect(item('Superset').sub).toBeTruthy()
   })
 
   it('adds an in-session warm-up at the bar, never under it', async () => {
@@ -3964,7 +3977,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await openMore()
     const groupsOf = sections => sections.map(g => g.more ? ['More', groupsOf(g.more)] : [g.title, g.items.filter(Boolean).map(it => it.label)])
     expect(groupsOf(lastMenu().sections)).toEqual([
-      [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Make superset with next', 'Exercise settings']],
+      [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Superset', 'Exercise settings']],
       ['More', [
         [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Don’t count for progression', 'Customize']],
       ]],

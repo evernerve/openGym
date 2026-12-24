@@ -6273,4 +6273,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Dra för att ändra ordningen. Det som står under ”Mer” är hopfällt, och det du stänger av försvinner ur menyn.',
   "Countdown": "Nedräkning",
   "Set done": "Set klart",
+  'W': 'U',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Bocka i övningarna du gör direkt efter varandra.',
 }

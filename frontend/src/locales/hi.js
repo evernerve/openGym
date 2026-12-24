@@ -6226,4 +6226,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'क्रम बदलने के लिए खींचें। “अधिक” के नीचे की चीज़ें सिमटी रहती हैं, और जो आप बंद करते हैं वह मेन्यू से हट जाता है।',
   "Countdown": "काउंटडाउन",
   "Set done": "सेट पूरा",
+  'W': 'वा',
+  'D': 'ड्',
+  'Tick the exercises you do back to back.': 'जो एक्सरसाइज़ आप लगातार करते हैं, उन पर टिक लगाएँ।',
 }

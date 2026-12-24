@@ -6226,4 +6226,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Fais glisser pour changer l’ordre. Ce qui est sous « Plus » est replié, et ce que tu désactives disparaît du menu.',
   "Countdown": "Compte à rebours",
   "Set done": "Série terminée",
+  'W': 'É',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Coche les exercices que tu fais à la suite.',
 }

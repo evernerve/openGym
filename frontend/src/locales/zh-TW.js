@@ -6219,4 +6219,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': '拖曳可變更順序。「較多」下方的項目會收合，關閉的項目不會出現在選單中。',
   "Countdown": "倒數計時",
   "Set done": "完成一組",
+  'W': '熱',
+  'D': '遞',
+  'Tick the exercises you do back to back.': '勾選連續進行的動作。',
 }

@@ -6223,4 +6223,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Перетягніть, щоб змінити порядок. Усе, що нижче «Більше», згорнуто, а вимкнене зникає з меню.',
   "Countdown": "Зворотний відлік",
   "Set done": "Підхід виконано",
+  'W': 'Р',
+  'D': 'Д',
+  'Tick the exercises you do back to back.': 'Познач вправи, які робиш поспіль.',
 }

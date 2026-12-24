@@ -6226,4 +6226,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': '끌어서 순서를 바꾸세요. “많음” 아래 항목은 접히고, 끈 항목은 메뉴에서 사라집니다.',
   "Countdown": "카운트다운",
   "Set done": "세트 완료",
+  'W': 'W',
+  'D': 'D',
+  'Tick the exercises you do back to back.': '연달아 하는 운동에 체크하세요.',
 }

@@ -6237,4 +6237,7 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'ลากเพื่อเปลี่ยนลำดับ รายการใต้ “มาก” จะถูกพับไว้ และรายการที่ปิดจะหายไปจากเมนู',
   "Countdown": "นับถอยหลัง",
   "Set done": "จบเซ็ต",
+  'W': 'W',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'ติ๊กท่าที่คุณทำต่อเนื่องกัน',
 }
