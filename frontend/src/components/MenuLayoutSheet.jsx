@@ -37,7 +37,7 @@ export function MenuLayout({ kind, close }) {
   return <>
     <h3>{t('Customize')}</h3>
     <div className="muted small" style={{ marginBottom: 10 }}>{t('Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.')}</div>
-    <div className="sect-b lay-list" ref={r.listRef}>
+    <div className="sect-b lay-list menu-lay" ref={r.listRef}>
       {order.map((id, i) => {
         const line = id === LINE, name = line ? t('More') : labels[id]
         return <div key={id} data-reorder-row data-reorder-key={id} style={r.rowStyle(i)} {...r.press(i)}

@@ -5110,6 +5110,10 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 /* Solid behind the pinned header: a blur is worked out again on every frame of a scroll. */
 .whdr.stick:has(~ .workout-list.dense){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .iconbtn.chev.added{color:var(--green)}
-.exname{display:block;max-width:100%;padding:8px 0;margin:-8px 0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:start;white-space:inherit;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.exname{text-transform:inherit;display:block;max-width:100%;padding:8px 0;margin:-8px 0;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:start;white-space:inherit;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .exname:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:6px}
+/* One line per row, and the handle also on a phone: nothing else here says a row can be dragged. */
+.menu-lay .lay-top{margin-bottom:0}
+.menu-lay .lay-row{padding-block:10px;padding-inline-start:6px}
+.menu-lay .lay-grip{display:grid}
 .lay-row.lay-line{background:var(--surface-2);color:var(--label-2);font-weight:600}
