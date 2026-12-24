@@ -6281,4 +6281,6 @@ export default {
   'Green finished sets': 'Sèries acabades en verd',
   'Duration, weight and records': 'Durada, pes i rècords',
   'Exercises and best sets': 'Exercicis i millors sèries',
+  'Only in Compact': 'Només a la vista compacta',
+  'Only in List and Cards': 'Només a Llista i Targetes'
 }

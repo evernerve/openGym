@@ -6245,4 +6245,6 @@ export default {
   'Green finished sets': '完成的組顯示為綠色',
   'Duration, weight and records': '時長、重量和紀錄',
   'Exercises and best sets': '動作與最佳組',
+  'Only in Compact': '僅限緊湊模式',
+  'Only in List and Cards': '僅限清單和卡片'
 }

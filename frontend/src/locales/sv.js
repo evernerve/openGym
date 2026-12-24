@@ -6299,4 +6299,6 @@ export default {
   'Green finished sets': 'Klara set i grönt',
   'Duration, weight and records': 'Tid, vikt och rekord',
   'Exercises and best sets': 'Övningar och bästa set',
+  'Only in Compact': 'Bara i Kompakt',
+  'Only in List and Cards': 'Bara i Lista och Kort'
 }

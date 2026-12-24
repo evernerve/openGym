@@ -78,7 +78,8 @@ afterEach(() => {
 
 const mount = (page = null, find = null, via = null) => act(() => root.render(<Settings page={page} find={find} via={via} />))
 const rowTitled = title => [...host.querySelectorAll('.lrow')].find(r => r.querySelector('.lrow-t')?.textContent === title)
-const titles = () => [...host.querySelectorAll('.lrow .lrow-t')].map(e => e.textContent)
+// The layout previews draw rows of their own, which are no settings.
+const titles = () => [...host.querySelectorAll('.lrow .lrow-t')].filter(e => !e.closest('.look-pv')).map(e => e.textContent)
 // A page that reads something first (the passkeys from the server, the gyms from the phone) until
 // it has: on a busy machine one tick is not always enough.
 const settle = async () => {

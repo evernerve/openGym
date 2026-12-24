@@ -6307,4 +6307,6 @@ export default {
   'Green finished sets': 'المجموعات المنتهية بالأخضر',
   'Duration, weight and records': 'المدة والوزن والأرقام القياسية',
   'Exercises and best sets': 'التمارين وأفضل المجموعات',
+  'Only in Compact': 'في العرض المضغوط فقط',
+  'Only in List and Cards': 'في القائمة والبطاقات فقط'
 }

@@ -4,7 +4,12 @@
    replaces. */
 export function pageMotion(from, to, navType) {
   // The tabs are the top level: Home is '/', not the parent of every other tab.
-  if (!from || from === to || from === '/' || to === '/') return 'fade'
+  if (!from || from === to) return 'fade'
+  // A workout rises over the screen it was opened from, and sinks off the one below, which is
+  // simply there (components/PageSlide.jsx).
+  if (to === '/workout') return 'up'
+  if (from === '/workout') return 'none'
+  if (from === '/' || to === '/') return 'fade'
   const deeper = to.startsWith(from.endsWith('/') ? from : from + '/')
   const upper = from.startsWith(to.endsWith('/') ? to : to + '/')
   if (deeper && navType !== 'POP') return 'push'

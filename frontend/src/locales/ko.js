@@ -6252,4 +6252,6 @@ export default {
   'Green finished sets': '완료한 세트를 초록색으로',
   'Duration, weight and records': '시간, 무게, 기록',
   'Exercises and best sets': '운동과 최고 세트',
+  'Only in Compact': '간략 보기에서만',
+  'Only in List and Cards': '목록과 카드에서만'
 }

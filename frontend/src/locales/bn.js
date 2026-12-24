@@ -6331,4 +6331,6 @@ export default {
   'Green finished sets': 'শেষ করা সেট সবুজ',
   'Duration, weight and records': 'সময়, ওজন ও রেকর্ড',
   'Exercises and best sets': 'ব্যায়াম ও সেরা সেট',
+  'Only in Compact': 'শুধু কমপ্যাক্টে',
+  'Only in List and Cards': 'শুধু তালিকা ও কার্ডে'
 }

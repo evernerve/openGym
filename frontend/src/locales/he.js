@@ -6159,4 +6159,6 @@ export default {
   'Green finished sets': 'סטים שהושלמו בירוק',
   'Duration, weight and records': 'משך, משקל ושיאים',
   'Exercises and best sets': 'תרגילים והסטים הטובים ביותר',
+  'Only in Compact': 'רק בתצוגה הקומפקטית',
+  'Only in List and Cards': 'רק ברשימה ובכרטיסים'
 }

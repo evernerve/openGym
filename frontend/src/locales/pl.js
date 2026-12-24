@@ -6252,4 +6252,6 @@ export default {
   'Green finished sets': 'Ukończone serie na zielono',
   'Duration, weight and records': 'Czas, ciężar i rekordy',
   'Exercises and best sets': 'Ćwiczenia i najlepsze serie',
+  'Only in Compact': 'Tylko w widoku kompaktowym',
+  'Only in List and Cards': 'Tylko w liście i kartach'
 }

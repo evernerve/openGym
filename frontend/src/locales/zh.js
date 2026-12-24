@@ -6252,4 +6252,6 @@ export default {
   'Green finished sets': '完成的组显示为绿色',
   'Duration, weight and records': '时长、重量和纪录',
   'Exercises and best sets': '动作和最佳组',
+  'Only in Compact': '仅限紧凑布局',
+  'Only in List and Cards': '仅限列表和卡片'
 }

@@ -6248,4 +6248,6 @@ export default {
   'Green finished sets': 'Baigtos serijos žaliai',
   'Duration, weight and records': 'Trukmė, svoris ir rekordai',
   'Exercises and best sets': 'Pratimai ir geriausios serijos',
+  'Only in Compact': 'Tik kompaktiškame rodinyje',
+  'Only in List and Cards': 'Tik sąraše ir kortelėse'
 }

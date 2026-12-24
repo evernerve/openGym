@@ -6218,4 +6218,6 @@ export default {
   'Green finished sets': 'Hiệp đã xong màu xanh lá',
   'Duration, weight and records': 'Thời lượng, mức tạ và kỷ lục',
   'Exercises and best sets': 'Bài tập và hiệp tốt nhất',
+  'Only in Compact': 'Chỉ trong chế độ thu gọn',
+  'Only in List and Cards': 'Chỉ trong Danh sách và Thẻ'
 };

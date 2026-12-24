@@ -6252,4 +6252,6 @@ export default {
   'Green finished sets': 'पूरे हुए सेट हरे रंग में',
   'Duration, weight and records': 'अवधि, वज़न और रिकॉर्ड',
   'Exercises and best sets': 'एक्सरसाइज़ और सबसे अच्छे सेट',
+  'Only in Compact': 'सिर्फ़ संक्षिप्त लेआउट में',
+  'Only in List and Cards': 'सिर्फ़ सूची और कार्ड में'
 }

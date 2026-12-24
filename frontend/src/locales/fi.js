@@ -6159,4 +6159,6 @@ export default {
   'Green finished sets': 'Valmiit sarjat vihreällä',
   'Duration, weight and records': 'Kesto, paino ja ennätykset',
   'Exercises and best sets': 'Liikkeet ja parhaat sarjat',
+  'Only in Compact': 'Vain tiiviissä näkymässä',
+  'Only in List and Cards': 'Vain luettelossa ja korteissa'
 }

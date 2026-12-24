@@ -6252,4 +6252,6 @@ export default {
   'Green finished sets': 'Biten setler yeşil',
   'Duration, weight and records': 'Süre, ağırlık ve rekorlar',
   'Exercises and best sets': 'Egzersizler ve en iyi setler',
+  'Only in Compact': 'Yalnızca kompakt görünümde',
+  'Only in List and Cards': 'Yalnızca liste ve kartlarda'
 }

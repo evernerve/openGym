@@ -6218,4 +6218,6 @@ export default {
   'Green finished sets': 'ست‌های تمام‌شده به رنگ سبز',
   'Duration, weight and records': 'مدت، وزن و رکوردها',
   'Exercises and best sets': 'حرکت‌ها و بهترین ست‌ها',
+  'Only in Compact': 'فقط در نمای فشرده',
+  'Only in List and Cards': 'فقط در فهرست و کارت‌ها'
 }

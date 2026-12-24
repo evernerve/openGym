@@ -352,6 +352,18 @@ body.no-tabbar.resting #app{padding-bottom:calc(96px + var(--sab))}
 [dir="rtl"] #app > .page.vpop{animation-name:viewpop-rtl}
 @keyframes viewpush-rtl{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes viewpop-rtl{from{transform:translateX(28%);opacity:.7}to{transform:none;opacity:1}}
+/* A workout rises over the screen it was opened from and sinks off it again (components/PageSlide.jsx).
+   The shadow is the page's ground, wider than its own box; the clip keeps it, and what is scrolled
+   past (--slide-y), off the screen above. */
+#app > .page.vup{animation:viewup .36s cubic-bezier(.22,1,.36,1)}
+@keyframes viewup{
+  from{transform:translateY(100vh);background:var(--bg);box-shadow:0 0 0 200vmax var(--bg);clip-path:inset(calc(var(--slide-y,0px) - var(--sat) - var(--conn) - 8px) -100vmax -200vmax)}
+  to{transform:none;background:var(--bg);box-shadow:0 0 0 200vmax var(--bg);clip-path:inset(calc(var(--slide-y,0px) - var(--sat) - var(--conn) - 8px) -100vmax -200vmax)}
+}
+body.slide-up #app > .page.vup{position:relative;z-index:1}
+.slide-copy{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg);pointer-events:none}
+.slide-copy.down{z-index:60;animation:viewdown .28s cubic-bezier(.4,0,.7,.2) forwards;will-change:transform}
+@keyframes viewdown{to{transform:translateY(100%)}}
 #app:has(> .page.vpush),#app:has(> .page.vpop){overflow-x:clip}
 /* The page an edge swipe back returns to (App.jsx Page `under`, lib/edge-swipe-back.js): laid
    out where #app lays out a page, fixed under the current one, at the scroll position it was
@@ -5168,28 +5180,28 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 :root[data-corners="round"]{--r-sm:12px;--r:16px;--r-lg:22px;--r-xl:30px;--r-card:24px}
 /* No boxes: cards and groups lie on the page, a thin line where the box would have ended. Only the
    pages (#app): a sheet is a surface of its own. Cards with a colour of their own keep it. */
-:root[data-boxes="off"] #app :is(.card,.sect-b,.fold-h,.tile,.kpis,.empty-state,.item):not(.wk-sets,.wr-home,[style*="background"]){background:none;border-radius:0;box-shadow:none}
-:root[data-boxes="off"] #app :is(.card,.fold-h,.empty-state,.item):not(.wk-sets,.wr-home,[style*="background"]){padding-inline:0}
-:root[data-boxes="off"] #app .sect-b>.lrow{padding-inline:4px}
-:root[data-boxes="off"]:not([data-lines="off"]) #app :is(.card,.sect-b,.empty-state):not(.wk-sets,.wr-home){box-shadow:0 var(--hair) 0 var(--sep)}
-:root[data-boxes="off"] #app .swfront{background:var(--bg)}
+:root[data-boxes="off"] :is(#app,.look-pv) :is(.card,.sect-b,.fold-h,.tile,.kpis,.empty-state,.item):not(.wk-sets,.wr-home,[style*="background"]){background:none;border-radius:0;box-shadow:none}
+:root[data-boxes="off"] :is(#app,.look-pv) :is(.card,.fold-h,.empty-state,.item):not(.wk-sets,.wr-home,[style*="background"]){padding-inline:0}
+:root[data-boxes="off"] :is(#app,.look-pv) .sect-b>.lrow{padding-inline:4px}
+:root[data-boxes="off"]:not([data-lines="off"]) :is(#app,.look-pv) :is(.card,.sect-b,.empty-state):not(.wk-sets,.wr-home){box-shadow:0 var(--hair) 0 var(--sep)}
+:root[data-boxes="off"] :is(#app,.look-pv) .swfront{background:var(--bg)}
 /* The List and Cards layouts of a workout, blended like Compact. */
 :root[data-wk-boxes="off"] .workout-list:not(.dense){gap:0}
 :root[data-wk-boxes="off"] .workout-list:not(.dense) .wl-unit{background:none;border-radius:0;box-shadow:none;padding:16px 0 10px}
 :root[data-wk-boxes="off"]:not([data-lines="off"]) .workout-list:not(.dense) .wl-unit+.wl-unit{border-top:var(--hair) solid var(--sep)}
-:root[data-wk-boxes="off"] #app .wk-sets{background:none;border-radius:0;box-shadow:none;padding-inline:0}
-:root[data-wk-boxes="off"] #app :is(.wk-sets,.workout-list) .swfront{background:var(--bg)}
-:root[data-wk-boxes="off"] #app .ss-card{position:relative;background:none;border-radius:0;box-shadow:none;padding-inline:0}
-:root[data-wk-boxes="off"] #app .ss-card::before{content:'';position:absolute;inset-block:0;inset-inline-start:-9px;width:3px;border-radius:2px;background:var(--acc)}
+:root[data-wk-boxes="off"] :is(#app,.look-pv) .wk-sets{background:none;border-radius:0;box-shadow:none;padding-inline:0}
+:root[data-wk-boxes="off"] :is(#app,.look-pv) :is(.wk-sets,.workout-list) .swfront{background:var(--bg)}
+:root[data-wk-boxes="off"] :is(#app,.look-pv) .ss-card{position:relative;background:none;border-radius:0;box-shadow:none;padding-inline:0}
+:root[data-wk-boxes="off"] :is(#app,.look-pv) .ss-card::before{content:'';position:absolute;inset-block:0;inset-inline-start:-9px;width:3px;border-radius:2px;background:var(--acc)}
 :root[data-lines="off"] .dense .wl-unit+.wl-unit,:root[data-lines="off"] .pick-list:not(.ex-grid)>.item+.item{border-top:0}
 /* How close things stand. */
-:root[data-space="tight"] #app .card:not(.wk-sets){padding-block:10px;margin-bottom:6px}
-:root[data-space="tight"] #app .sect{margin-bottom:12px}
+:root[data-space="tight"] :is(#app,.look-pv) .card:not(.wk-sets){padding-block:10px;margin-bottom:6px}
+:root[data-space="tight"] :is(#app,.look-pv) .sect{margin-bottom:12px}
 :root[data-space="tight"] .setrow{padding-block:2px}
 :root[data-space="tight"] .dense .wl-unit{padding:8px 0 4px}
 :root[data-space="tight"] .pick-list:not(.ex-grid)>.item{padding-block:4px;min-height:52px}
-:root[data-space="roomy"] #app .card:not(.wk-sets){padding-block:22px;margin-bottom:20px}
-:root[data-space="roomy"] #app .sect{margin-bottom:32px}
+:root[data-space="roomy"] :is(#app,.look-pv) .card:not(.wk-sets){padding-block:22px;margin-bottom:20px}
+:root[data-space="roomy"] :is(#app,.look-pv) .sect{margin-bottom:32px}
 :root[data-space="roomy"] .setrow{padding-block:10px}
 :root[data-space="roomy"] .dense .wl-unit{padding:24px 0 16px}
 :root[data-space="roomy"] .pick-list:not(.ex-grid)>.item{padding-block:16px}
@@ -5199,3 +5211,14 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 .wthumb.dense.large,.wthumb.dense.large .thumb{width:60px;height:60px;border-radius:12px}
 :root[data-names="plain"] .exhd{color:var(--label)}
 :root[data-green-sets="off"] .workout-list.dense .done.setrow{background:none}
+/* The previews over the options (components/LayoutPreview.jsx): they stay in view while the options
+   below them are changed. */
+.look-sec{margin-bottom:26px}
+.look-pv{position:sticky;top:calc(var(--sat) + var(--conn) + 8px);z-index:5;margin-bottom:12px;border-radius:18px;background:var(--bg);overflow:hidden;
+  box-shadow:0 0 0 1px var(--sep),0 10px 24px -14px rgba(0,0,0,.6)}
+.sheet .look-pv{top:0}
+.look-pv-in{zoom:.72;padding:16px 18px;max-height:400px;overflow:hidden}
+.look-pv .card,.look-pv .sect{margin-bottom:12px}
+.look-pv .wprog{margin-bottom:12px}
+.look-pv .stp .num{display:flex;align-items:center;justify-content:center;align-self:center}
+.look-pv .hcard{content-visibility:visible}

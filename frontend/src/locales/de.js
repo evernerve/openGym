@@ -6272,4 +6272,6 @@ export default {
   'Green finished sets': 'Fertige Sätze in Grün',
   'Duration, weight and records': 'Dauer, Gewicht und Rekorde',
   'Exercises and best sets': 'Übungen und beste Sätze',
+  'Only in Compact': 'Nur in Kompakt',
+  'Only in List and Cards': 'Nur in Liste und Karten'
 }

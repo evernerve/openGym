@@ -6249,4 +6249,6 @@ export default {
   'Green finished sets': 'Завершені підходи зеленим',
   'Duration, weight and records': 'Тривалість, вага та рекорди',
   'Exercises and best sets': 'Вправи та найкращі підходи',
+  'Only in Compact': 'Лише в компактному вигляді',
+  'Only in List and Cards': 'Лише у списку та картках'
 }

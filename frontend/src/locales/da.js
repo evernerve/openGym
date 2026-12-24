@@ -6192,4 +6192,6 @@ export default {
   'Green finished sets': 'Færdige sæt i grønt',
   'Duration, weight and records': 'Varighed, vægt og rekorder',
   'Exercises and best sets': 'Øvelser og bedste sæt',
+  'Only in Compact': 'Kun i Kompakt',
+  'Only in List and Cards': 'Kun i Liste og Kort'
 }

@@ -6263,4 +6263,6 @@ export default {
   'Green finished sets': 'เซตที่เสร็จเป็นสีเขียว',
   'Duration, weight and records': 'เวลา น้ำหนัก และสถิติ',
   'Exercises and best sets': 'ท่าและเซตที่ดีที่สุด',
+  'Only in Compact': 'เฉพาะแบบย่อ',
+  'Only in List and Cards': 'เฉพาะรายการและการ์ด'
 }

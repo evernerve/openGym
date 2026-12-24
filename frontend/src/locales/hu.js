@@ -6255,4 +6255,6 @@ export default {
   'Green finished sets': 'Kész sorozatok zölden',
   'Duration, weight and records': 'Időtartam, súly és rekordok',
   'Exercises and best sets': 'Gyakorlatok és legjobb sorozatok',
+  'Only in Compact': 'Csak a tömör nézetben',
+  'Only in List and Cards': 'Csak lista és kártya nézetben'
 }

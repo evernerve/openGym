@@ -36,3 +36,9 @@ it('a page that slid in keeps no background or shadow once the slide is over', a
     expect(frames, name).not.toMatch(/box-shadow|background/)
   }
 })
+
+it('a workout rises over any screen, and leaves the one below in place', () => {
+  expect(pageMotion('/home', '/workout', 'PUSH')).toBe('up')
+  expect(pageMotion('/workout', '/history', 'POP')).toBe('none')
+  expect(pageMotion(null, '/workout', 'POP')).toBe('fade')
+})

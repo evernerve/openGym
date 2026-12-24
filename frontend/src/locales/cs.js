@@ -6218,4 +6218,6 @@ export default {
   'Green finished sets': 'Dokončené série zeleně',
   'Duration, weight and records': 'Doba, váha a rekordy',
   'Exercises and best sets': 'Cviky a nejlepší série',
+  'Only in Compact': 'Jen v kompaktním zobrazení',
+  'Only in List and Cards': 'Jen v seznamu a kartách'
 }

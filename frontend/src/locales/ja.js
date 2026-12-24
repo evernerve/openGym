@@ -6184,4 +6184,6 @@ export default {
   'Green finished sets': '完了したセットを緑に',
   'Duration, weight and records': '時間、重量、記録',
   'Exercises and best sets': '種目とベストセット',
+  'Only in Compact': 'コンパクト表示のみ',
+  'Only in List and Cards': 'リストとカードのみ'
 }
