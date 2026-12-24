@@ -68,7 +68,9 @@ There is no linter/formatter config and no TypeScript; match the existing style 
 
 GitHub (`github.com/DuarteSantos8/openGym`) is the home of the project; `.github/workflows/mirror.yml`
 pushes `main` and `v*` tags to the GitLab mirror (fast-forward only, never push or merge there).
-Pull requests are gated by `.github/workflows/test.yml`; `ios.yml` compiles the iPhone app on a Mac
+Pull requests are gated by `.github/workflows/test.yml`, which in this fork skips the server parts
+(`api`, `mcp`, `images`, `routines`) there: after changing those, run their suites locally or the
+workflow by hand, which checks everything, as every release does; `ios.yml` compiles the iPhone app on a Mac
 runner. Release packages (APK, Play bundle, App Store IPA) are built and signed on the release
 machine, never in CI (see "Exercise media" below and docs/APP_STORES.md).
 
