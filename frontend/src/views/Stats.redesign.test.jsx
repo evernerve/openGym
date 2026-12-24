@@ -121,7 +121,10 @@ describe('Stats redesign: Muscles', () => {
     expect(host.querySelector('[data-weekly-sets]')).toBeNull()
     expect(host.querySelector('[data-weekly-muscle-volume]')).toBeNull()
     expect(muscles().id).toBe('weekly-volume')
-    expect(muscles().dataset.tour).toBe('stats-body')
+    // The tour points at the map alone: the whole card is taller than a phone's screen.
+    const stop = muscles().querySelector('[data-tour="stats-body"]')
+    expect(stop.querySelector('[data-body-map-legend]')).toBeTruthy()
+    expect(stop.querySelector('[data-muscle-volume]')).toBeNull()
   })
 
   it('draws each main muscle against its range, five rows until Show more, the plan as a tick', () => {
