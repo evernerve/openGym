@@ -3003,7 +3003,7 @@ describe('workout controls: the more menu and the set menu', () => {
     await act(async () => { container.querySelector('button[aria-label="More"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
     expect(mocks.menuSheet).toHaveBeenCalledOnce()
     expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(expect.arrayContaining([
-      'Add note', 'How to do it', 'Add warm-up set', 'Make superset with next', 'Swap exercise', 'Move up', 'Move down', 'Remove exercise',
+      'Add note', 'How to do it', 'Add warm-up sets', 'Superset', 'Swap exercise', 'Move up', 'Move down', 'Remove exercise',
     ]))
     expect(item('Move up').disabled).toBe(true)
     expect(item('Move down').disabled).toBe(false)
@@ -3012,11 +3012,42 @@ describe('workout controls: the more menu and the set menu', () => {
     item('Swap exercise').onClick()
     expect(mocks.swapActiveWorkoutExercise).toHaveBeenCalledWith(0)
 
-    await act(async () => { item('Add warm-up set').onClick() })
+    await act(async () => { item('Add warm-up sets').onClick() })
     expect(mocks.S.active.entries[0].sets.some(s => s.phase === 'warmup' || s.warmup)).toBe(true)
 
     await act(async () => { item('Remove exercise').onClick() })
     expect(mocks.confirmSheet).toHaveBeenCalled()
+  })
+
+  it('the exercise menu adds the whole warm-up block at once, then one row at a time', async () => {
+    const bench = exercise('0025', [false], { target: { mode: 'reps', reps: 5, weight: 100 }, rid: 'A', sets: [{ w: 100, r: 5, done: false }] })
+    await mount([bench], 0, { routines: [{ id: 'A', name: 'Push', ex: [{ id: '0025', sets: 1, mode: 'reps', reps: 5, weight: 100 }] }] })
+    const more = () => act(async () => { container.querySelector('button[aria-label="More"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
+    await more()
+    await act(async () => { item('Add warm-up sets').onClick() })
+    const sets = mocks.S.active.entries[0].sets
+    expect(sets.length).toBeGreaterThan(2)
+    expect(sets.at(-1).w).toBe(100)
+    expect(sets.slice(0, -1).every((s, i) => s.phase === 'warmup' && s.w < sets[i + 1].w)).toBe(true)
+    await rerender()
+    await more()
+    expect(item('Add warm-up set')).toBeTruthy()
+    // and the routine can keep them
+    expect(item('Keep these warm-ups')).toBeTruthy()
+    expect(item('Add warm-up sets')).toBeFalsy()
+  })
+
+  it('Compact: letters for the kind of set, drops on a row of their own, a superset without a box around it', async () => {
+    const sets = [{ w: 20, r: 5, done: false, phase: 'warmup' }, { w: 50, r: 5, done: false, failure: true }, { w: 50, r: 5, done: false, type: 'dropset', drops: [{ w: 40, r: 5 }] }]
+    await mount([exercise('0025', [], { sg: 'a', sets }), exercise('0047', [false], { sg: 'a' })], 0, { active: { workoutView: 'compact' } })
+    expect([...container.querySelectorAll('.ss-ex[data-exidx="0"] .setrow .n')].map(b => b.textContent.charAt(0))).toEqual(['W', 'F', '2'])
+    expect(container.querySelector('.setph, .setsep')).toBeNull()
+    expect(container.querySelector('.subrow .dmark').textContent).toBe('D')
+    expect(container.querySelector('.ss-hd').textContent).toBe('Superset')
+    // Undone from the exercise's menu, which says who is in it.
+    const more = container.querySelector('.ss-ex[data-exidx="0"] button[aria-label^="More, "]')
+    await act(async () => { more.dispatchEvent(new dom.Event('click', { bubbles: true })) })
+    expect(item('Superset').sub).toBeTruthy()
   })
 
   it('adds an in-session warm-up at the bar, never under it', async () => {
@@ -3817,6 +3848,9 @@ describe('Update routine, from the More menu of an exercise', () => {
   const routine = (slot = {}) => ({ id: 'A', name: 'Push', ex: [{ id: 'plain-bench', sets: 1, mode: 'reps', reps: 5, weight: 60, ...slot }] })
   const ownEntry = (extra = {}) => exercise('plain-bench', [false], { rid: 'A', ...extra })
 
+  // Too light for a warm-up block, so the menu adds one row by hand.
+  const light = [{ w: 5, r: 5, done: false }]
+
   it('is not offered while the routine already says what the session does', async () => {
     await mount([ownEntry()], 0, { routines: [routine()] })
     await openMore()
@@ -3824,7 +3858,7 @@ describe('Update routine, from the More menu of an exercise', () => {
   })
 
   it('is offered once a warm-up is added, and saves it into the routine after confirming', async () => {
-    await mount([ownEntry()], 0, { routines: [routine()] })
+    await mount([ownEntry({ sets: light })], 0, { routines: [routine()] })
     await openMore()
     await act(async () => { item('Add warm-up set').onClick() })
     await rerender()
@@ -3864,7 +3898,7 @@ describe('Update routine, from the More menu of an exercise', () => {
   it('leaves the note added for today with the workout, and says so before confirming', async () => {
     // "Add note" in the ⋯ menu is today's note (entry.note, kept with the finished workout and
     // optionally pinned for next time); the routine's own note is the one on Progression settings.
-    await mount([ownEntry({ note: 'Elbows tucked' })], 0, { routines: [routine()] })
+    await mount([ownEntry({ sets: light, note: 'Elbows tucked' })], 0, { routines: [routine()] })
     await openMore()
     expect(item('Update routine')).toBeUndefined()
     await act(async () => { item('Add warm-up set').onClick() })
@@ -3964,7 +3998,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await openMore()
     const groupsOf = sections => sections.map(g => g.more ? ['More', groupsOf(g.more)] : [g.title, g.items.filter(Boolean).map(it => it.label)])
     expect(groupsOf(lastMenu().sections)).toEqual([
-      [undefined, ['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Make superset with next', 'Exercise settings']],
+      [undefined, ['Add note', 'Add warm-up sets', 'Rest timer', 'Swap exercise', 'Superset', 'Exercise settings']],
       ['More', [
         [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Don’t count for progression', 'Customize']],
       ]],
@@ -3979,7 +4013,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     await openMore()
     const today = lastMenu().sections[0].items.filter(Boolean)
     const name = exerciseNameText(EXIDX['0047'])
-    expect(today.map(it => it.label)).toEqual(['Add note', 'Add warm-up set', 'Rest timer', 'Swap exercise', 'Swap to ' + name, 'Exercise settings'])
+    expect(today.map(it => it.label)).toEqual(['Add note', 'Add warm-up sets', 'Rest timer', 'Swap exercise', 'Swap to ' + name, 'Exercise settings'])
     expect(item('Swap to ' + name).sub).toBe('Planned backup, same sets and reps')
     item('Swap to ' + name).onClick()
     expect(mocks.swapActiveWorkoutToBackup).toHaveBeenCalledWith(0, '0047')

@@ -6226,4 +6226,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Sırayı değiştirmek için sürükle. “Çok” altındakiler katlanır, kapattıkların menüden kalkar.',
   "Countdown": "Geri sayım",
   "Set done": "Set tamam",
+  'W': 'I',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Arka arkaya yaptığın egzersizleri işaretle.',
+  'Add warm-up sets': 'Isınma setlerini ekle',
 }

@@ -6305,4 +6305,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'ক্রম বদলাতে টেনে সরান। “বেশি”-এর নিচের সবকিছু ভাঁজ করা থাকে, আর যা বন্ধ করেন তা মেনু থেকে চলে যায়।',
   "Countdown": "কাউন্টডাউন",
   "Set done": "সেট শেষ",
+  'W': 'ও',
+  'D': 'ড',
+  'Tick the exercises you do back to back.': 'যে ব্যায়ামগুলো পরপর করেন সেগুলোতে টিক দিন।',
+  'Add warm-up sets': 'ওয়ার্ম-আপ সেটগুলো যোগ করুন',
 }

@@ -6158,4 +6158,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'ドラッグで並べ替えます。「多い」より下は折りたたまれ、オフにしたものはメニューに出ません。',
   "Countdown": "カウントダウン",
   "Set done": "セット完了",
+  'W': 'W',
+  'D': 'D',
+  'Tick the exercises you do back to back.': '続けて行う種目にチェックを入れてください。',
+  'Add warm-up sets': 'ウォームアップセットをまとめて追加',
 }

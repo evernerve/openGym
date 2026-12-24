@@ -6191,4 +6191,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Seret untuk mengubah urutan. Yang di bawah “Lebih banyak” dilipat, dan yang dimatikan hilang dari menu.',
   "Countdown": "Hitung mundur",
   "Set done": "Set selesai",
+  'W': 'P',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Centang latihan yang kamu lakukan berurutan.',
+  'Add warm-up sets': 'Tambah set-set pemanasan',
 };

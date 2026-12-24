@@ -6246,4 +6246,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Zum Sortieren ziehen. Was unter „Mehr“ steht, ist eingeklappt, und was du ausschaltest, fehlt im Menü.',
   "Countdown": "Countdown",
   "Set done": "Satz fertig",
+  'W': 'A',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Hake die Übungen an, die du direkt nacheinander machst.',
+  'Add warm-up sets': 'Aufwärmsätze hinzufügen',
 }

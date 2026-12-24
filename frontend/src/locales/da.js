@@ -6166,4 +6166,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Træk for at ændre rækkefølgen. Det under “Mere” er foldet sammen, og det, du slår fra, forsvinder fra menuen.',
   "Countdown": "Nedtælling",
   "Set done": "Sæt færdigt",
+  'W': 'O',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Sæt flueben ved de øvelser, du laver lige efter hinanden.',
+  'Add warm-up sets': 'Tilføj opvarmningssæt',
 }

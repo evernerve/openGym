@@ -6226,4 +6226,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': '拖动可更改顺序。“更多”下方的项目会折叠，关闭的项目不再出现在菜单中。',
   "Countdown": "倒计时",
   "Set done": "完成一组",
+  'W': '热',
+  'D': '递',
+  'Tick the exercises you do back to back.': '勾选连续进行的动作。',
+  'Add warm-up sets': '添加全部热身组',
 }

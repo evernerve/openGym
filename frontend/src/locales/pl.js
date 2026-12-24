@@ -6226,4 +6226,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Przeciągnij, aby zmienić kolejność. To, co jest pod „Więcej”, jest zwinięte, a to, co wyłączysz, znika z menu.',
   "Countdown": "Odliczanie",
   "Set done": "Seria zrobiona",
+  'W': 'R',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Zaznacz ćwiczenia, które robisz jedno po drugim.',
+  'Add warm-up sets': 'Dodaj serie rozgrzewkowe',
 }

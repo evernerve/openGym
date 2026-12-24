@@ -6230,4 +6230,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Перетащите, чтобы изменить порядок. Всё, что ниже «Больше», свёрнуто, а выключенное исчезает из меню.',
   "Countdown": "Обратный отсчёт",
   "Set done": "Подход выполнен",
+  'W': 'Р',
+  'D': 'Д',
+  'Tick the exercises you do back to back.': 'Отметь упражнения, которые делаешь подряд.',
+  'Add warm-up sets': 'Добавить разминочные подходы',
 }

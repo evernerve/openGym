@@ -6192,4 +6192,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Pořadí změníš přetažením. Co je pod „Více“, je sbalené, a co vypneš, z nabídky zmizí.',
   'Countdown': 'Odpočet',
   'Set done': 'Série hotová',
+  'W': 'Z',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Zaškrtni cviky, které děláš hned po sobě.',
+  'Add warm-up sets': 'Přidat zahřívací série',
 }

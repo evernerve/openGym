@@ -5037,6 +5037,26 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .workout-list.dense .done.setrow{border-radius:10px;background:var(--surface-2);background:color-mix(in srgb,var(--green) 14%,transparent)}
 .dense .setrow.done>*:not(.n){opacity:1}
 .dense .setrow.done .stp{background:none}
+/* What kind of set it is, in the number's place: W for a warm-up, F for failure, D for a drop. */
+.dense .setrow .n,.dense .setrow-side>.n{font-weight:600}
+.dense .setrow:not(.done) .n.is-w,.dense .setrow-side:not(.done)>.n.is-w{color:var(--orange-ink);background:rgba(255,149,0,0.18);background:color-mix(in srgb,var(--orange) 18%,transparent)}
+.dense .setrow:not(.done) .n.is-f,.dense .setrow-side:not(.done)>.n.is-f{color:var(--red);background:rgba(255,59,48,0.14);background:color-mix(in srgb,var(--red) 14%,transparent)}
+/* A drop or a burst is a row of the table like the set above it, on the same columns. */
+.dense .subrow{gap:8px;padding:2px 0 6px}
+.dense .subrow .dmark{width:24px;height:24px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);font-weight:600;color:var(--purple);background:rgba(175,82,222,0.14);background:color-mix(in srgb,var(--purple) 14%,transparent)}
+.dense .subrow .subn{flex:1.2 1 0;width:auto;min-width:0;text-align:center;font-size:var(--fs-footnote);color:var(--label-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dense .subrow .stp.mini,.dense .subrow .stp.mini+.stp.mini{flex:1 1 0;min-width:0;height:36px}
+.dense .subrow .stp.mini .num{min-height:36px;font-size:var(--fs-body);font-weight:600}
+.dense .subrow>.dim{flex:1 1 0;text-align:center}
+.dense .subrow .iconbtn{width:30px;height:30px;background:none;color:var(--label-2)}
+/* A superset: a bar along its exercises, and nothing around them, so the columns stay in line. */
+.dense .ss-card{position:relative;background:none;box-shadow:none;border-radius:0;padding:0}
+.dense .ss-card::before{content:'';position:absolute;inset-block:0;inset-inline-start:-9px;width:3px;border-radius:2px;background:var(--acc)}
+.dense .ss-hd{margin-bottom:8px}
+.dense .ss-amp{display:none}
+.dense .ss-ex+.ss-ex{margin-top:20px}
+.ss-pick{width:100%;border:0;font:inherit;color:inherit;text-align:start}
+.dense .wk-add{width:100%;margin:6px 0 0;justify-content:center;background:var(--surface-2)}
 /* The rest, between the sets. */
 .setrest,.setrest-idle{position:relative;display:block;width:100%;border:0;padding:0;font:inherit;font-variant-numeric:tabular-nums;text-align:center;cursor:pointer}
 /* Idle: a line with the time in the middle. The button reaches past the line, the row stays low. */

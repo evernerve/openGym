@@ -6133,4 +6133,8 @@ export default {
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Muuta järjestystä vetämällä. Kohdan ”Lisää” alla olevat on piilotettu sen taakse, ja pois kytketyt puuttuvat valikosta.',
   "Countdown": "Lähtölaskenta",
   "Set done": "Sarja tehty",
+  'W': 'L',
+  'D': 'D',
+  'Tick the exercises you do back to back.': 'Merkitse liikkeet, jotka teet peräkkäin.',
+  'Add warm-up sets': 'Lisää lämmittelysarjat',
 }
