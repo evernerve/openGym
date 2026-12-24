@@ -6227,4 +6227,6 @@ export default {
   'Devices at the top': 'Eszközök felül',
   'The watch or server sign beside the workout’s name.': 'Az óra vagy a szerver jele az edzés neve mellett.',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Húzással módosíthatod a sorrendet. Ami a „Több” alatt van, össze van csukva, amit pedig kikapcsolsz, eltűnik a menüből.',
+  "Countdown": "Visszaszámlálás",
+  "Set done": "Sorozat kész",
 }

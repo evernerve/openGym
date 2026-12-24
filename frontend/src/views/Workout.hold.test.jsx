@@ -9,9 +9,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
-import { beep, chime, vibrate, alertBuzz } from '../lib/sound.js'
+import { chime, playMoment, vibrate, alertBuzz } from '../lib/sound.js'
 
-vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep: vi.fn(), chime: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ playMoment: vi.fn(), prepareAudio: vi.fn(), beep: vi.fn(), chime: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})), appBase: () => '/' }))
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -38,13 +38,13 @@ const startHold = () => {
   act(() => go.click())
   expect(useUI.getState().work).not.toBeNull()
 }
-const tickBeeps = () => beep.mock.calls.filter(call => call[1] === 1040)
+const tickBeeps = () => playMoment.mock.calls.filter(call => call[2] === 'done')
 const doneOf = () => useStore.getState().S.active.entries[0].sets.map(s => s.done)
 
 beforeEach(() => {
   vi.useFakeTimers()
   localStorage.clear()
-  vi.mocked(beep).mockClear(); vi.mocked(chime).mockClear(); vi.mocked(vibrate).mockClear(); vi.mocked(alertBuzz).mockClear()
+  vi.mocked(playMoment).mockClear(); vi.mocked(chime).mockClear(); vi.mocked(vibrate).mockClear(); vi.mocked(alertBuzz).mockClear()
   useUI.setState({ sheets: [], toastMsg: '', timer: null, work: null })
   root = null
   container = null

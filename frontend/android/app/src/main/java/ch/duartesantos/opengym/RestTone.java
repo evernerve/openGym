@@ -95,6 +95,24 @@ final class RestTone {
         }
     }
 
+    /**
+     * Whether `kind` names a recorded end-of-rest sound (frontend/src/lib/recordings.ts): the page's
+     * own file sounds/<kind>.wav, which the app carries among its assets.
+     */
+    static boolean isRecording(String kind) {
+        return kind != null && kind.matches("rest-[a-z0-9]+(-[a-z0-9]+)*");
+    }
+
+    /** A recorded sound read from `in`, with the tail; null when it is not a WAV like the page's. */
+    static short[] renderRecording(java.io.InputStream in) throws java.io.IOException {
+        java.io.ByteArrayOutputStream all = new java.io.ByteArrayOutputStream();
+        byte[] buf = new byte[16384];
+        int n;
+        while ((n = in.read(buf)) > 0) all.write(buf, 0, n);
+        short[] s = fromWav(all.toByteArray());
+        return s == null ? null : withTail(s);
+    }
+
     /** The sound named `kind`, with its silent tail; a name it does not know plays the chime. */
     static short[] render(String kind) {
         String k = kind == null ? "chime" : kind;

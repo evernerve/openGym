@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { REST_SOUNDS, REST_SOUND_IDS } from './rest-sounds.js'
 import { TIMBRES } from './sound.js'
+import { recordingsFor } from './recordings.ts'
 
 const java = name => readFileSync(new URL(`../../android/app/src/main/java/ch/duartesantos/opengym/${name}.java`, import.meta.url), 'utf8')
 const tone = java('RestTone')
@@ -61,5 +62,11 @@ describe('RestTone.java plays what the page plays', () => {
     const alert = java('RestAlert')
     expect(alert).toMatch(/intent\.getStringExtra\("tone"\)/)
     expect(alert).toMatch(/RestTone\.render\(tone\)/)
+  })
+
+  it('reads a recorded sound from the page\'s own files, by a name the page can send', () => {
+    expect(java('RestAlert')).toContain('getAssets().open("public/sounds/" + tone + ".wav")')
+    const re = new RegExp('^' + /kind\.matches\("(rest-[^"]+)"\)/.exec(tone)[1] + '$')
+    for (const r of recordingsFor('rest')) expect(r.id).toMatch(re)
   })
 })

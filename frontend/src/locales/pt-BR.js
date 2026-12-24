@@ -4601,6 +4601,7 @@ export const PT_BR_OVERRIDES = {
   'Tip of the day': 'Dica do dia',
   'Quote of the day': 'Frase do dia',
   'based on openGym by Duarte Santos': 'baseado no openGym, de Duarte Santos',
+  'Countdown': 'Contagem regressiva',
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

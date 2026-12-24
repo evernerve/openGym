@@ -6235,4 +6235,6 @@ export default {
   'Devices at the top': 'อุปกรณ์ด้านบน',
   'The watch or server sign beside the workout’s name.': 'สัญลักษณ์นาฬิกาหรือเซิร์ฟเวอร์ข้างชื่อการออกกำลังกาย',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'ลากเพื่อเปลี่ยนลำดับ รายการใต้ “มาก” จะถูกพับไว้ และรายการที่ปิดจะหายไปจากเมนู',
+  "Countdown": "นับถอยหลัง",
+  "Set done": "จบเซ็ต",
 }

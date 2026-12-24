@@ -20,7 +20,8 @@
  * as one settings field, the device that changed it last wins. An older app ignores it.
  */
 import { normalizeMediaRef } from './media-refs.js'
-import { restSoundOf, REST_SOUNDS } from './rest-sounds.js'
+import { restSoundOf, isRestSound } from './rest-sounds.js'
+import { DEFAULT_SOUND } from './recordings.ts'
 
 export const SOUNDS_MAX = 8
 export const NAME_MAX = 40
@@ -61,10 +62,10 @@ export function addSound (s, { name, m }, id = 's' + Date.now().toString(36) + M
   return id
 }
 
-/** Takes a sound out of a store draft; a slot that used it goes back to the chime. */
+/** Takes a sound out of a store draft; a slot that used it goes back to the default. */
 export function removeSound (s, id) {
   s.sounds = (Array.isArray(s.sounds) ? s.sounds : []).filter(e => e?.id !== id)
-  for (const k of Object.values(SLOT_KEY)) if (s[k] === 'u:' + id) s[k] = k === 'restSound' ? 'chime' : undefined
+  for (const k of Object.values(SLOT_KEY)) if (s[k] === 'u:' + id) s[k] = k === 'restSound' ? DEFAULT_SOUND.rest : undefined
   if (s.holdSound === undefined) delete s.holdSound
   // A kind of rest that used it goes back to following the rest's sound.
   if (s.restSoundByKind && typeof s.restSoundByKind === 'object') {
@@ -89,7 +90,7 @@ export function slotChoice (S, slot = 'rest') {
   const raw = S?.[SLOT_KEY[slot] || 'restSound']
   if (typeof raw === 'string' && raw.startsWith('u:') && soundsOf(S).some(e => 'u:' + e.id === raw)) return raw
   if (slot === 'hold' && (raw == null || raw === '')) return slotChoice(S, 'rest')
-  if (slot === 'hold' && Object.hasOwn(REST_SOUNDS, raw)) return raw
+  if (slot === 'hold' && isRestSound(raw)) return raw
   return restSoundOf(S)
 }
 
@@ -113,7 +114,7 @@ export function kindChoice (S, kind) {
   const raw = map && typeof map === 'object' && !Array.isArray(map) ? map[kind] : null
   if (typeof raw !== 'string' || !raw) return null
   if (raw.startsWith('u:')) return soundsOf(S).some(e => 'u:' + e.id === raw) ? raw : null
-  return Object.hasOwn(REST_SOUNDS, raw) ? raw : null
+  return isRestSound(raw) ? raw : null
 }
 
 /** Gives a kind of rest its own sound on a store draft; null takes it back to the rest's. */

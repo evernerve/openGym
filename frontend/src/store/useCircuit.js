@@ -19,7 +19,7 @@ import { supersetMeta } from '../lib/superset-meta.js'
 import { modeOf, supersetUnits } from '../lib/history.ts'
 import { EXIDX } from '../lib/exercises.ts'
 import { exerciseNameText } from '../lib/format.ts'
-import { beep, chime, vibrate, unlock } from '../lib/sound.js'
+import { beep, chime, playMoment, vibrate, unlock } from '../lib/sound.js'
 import { speak, voiceOpts } from '../lib/speech.js'
 import { MOBILE } from '../lib/mobile.js'
 import { armRestAlert, disarmRestAlert } from '../lib/rest-alert.js'
@@ -172,7 +172,7 @@ export const useCircuit = create((set, get) => ({
     const end = stepEndsAt(run) ?? run.capEndsAt
     if (end != null && left != null && left <= 3 && left >= 1 && visible() && lastBeep !== `${end}:${left}`) {
       lastBeep = `${end}:${left}`
-      beep(sound(), 880, 0.12)
+      playMoment(sound(), useStore.getState().S, 'count')
       if (runStep(run)?.sec >= 10 || run.capEndsAt) say(String(left), { queue: false })
     }
     const r = tickRun(run, now)

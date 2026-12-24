@@ -13,6 +13,7 @@ class FakeCtx {
     this.suspends = 0
     this.gains = []
     this.oscs = []
+    this.played = []
     this.waves = 0
     FakeCtx.instances.push(this)
   }
@@ -36,6 +37,12 @@ class FakeCtx {
       stop(at) { o.until = at },
     }
     return o
+  }
+  // A decoded recording is just the bytes it came from; every start and stop is written down.
+  decodeAudioData(bytes) { return Promise.resolve({ duration: 1, bytes }) }
+  createBufferSource() {
+    const src = { buffer: null, stopped: false, connect() {}, start: () => { this.played.push(src) }, stop() { src.stopped = true } }
+    return src
   }
   createPeriodicWave(real, imag) { this.waves++; return { real: [...real], imag: [...imag] } }
 }
@@ -427,15 +434,102 @@ describe('the end-of-rest sounds (Settings → Sound)', () => {
   })
 
   it('reads the profile\'s pick, with the old classic switch and an older app\'s later choice', () => {
-    expect(sound.restSoundOf({})).toBe('chime')
-    expect(sound.restSoundOf(undefined)).toBe('chime')
+    expect(sound.restSoundOf({})).toBe('rest-round-bell')
+    expect(sound.restSoundOf(undefined)).toBe('rest-round-bell')
     expect(sound.restSoundOf({ restSound: 'bell' })).toBe('bell')
-    expect(sound.restSoundOf({ restSound: 'kazoo' })).toBe('chime')
+    expect(sound.restSoundOf({ restSound: 'kazoo' })).toBe('rest-round-bell')
+    expect(sound.restSoundOf({ restSound: 'rest-ship-bell' })).toBe('rest-ship-bell')
+    expect(sound.restSoundOf({ restSound: 'done-clack' })).toBe('rest-round-bell')
+    // picked in Settings before there were recordings: kept
+    expect(sound.restSoundOf({ restSound: 'chime' })).toBe('chime')
     expect(sound.restSoundOf({ classicChime: true })).toBe('classic')
     // an older app switched to Classic after this one picked the bell: classic it is
     expect(sound.restSoundOf({ restSound: 'bell', classicChime: true })).toBe('classic')
     // an older app switched Classic off again: back to the chime, not classic
     expect(sound.restSoundOf({ restSound: 'classic', classicChime: false })).toBe('chime')
+  })
+})
+
+// Recorded sounds (lib/recordings.ts): the file of the one picked, and the old beeps or the chime
+// when it cannot be had in time.
+describe('recorded sounds', () => {
+  const freqs = () => ctx().tones.map(tn => tn.freq)
+  const played = () => ctx().played.map(s => s.buffer.bytes)
+  let get
+  beforeEach(() => {
+    get = vi.fn(async url => ({ ok: true, arrayBuffer: async () => url }))
+    vi.stubGlobal('fetch', get)
+  })
+  afterEach(() => { vi.unstubAllGlobals() })
+
+  it('plays the default for each moment, or the one picked', async () => {
+    await sound.playMoment(true, {}, 'count')
+    await sound.playMoment(true, { doneSound: 'done-clack' }, 'done')
+    await sound.playMoment(true, {}, 'finish')
+    expect(played()).toEqual(['sounds/count-metronome.wav', 'sounds/done-clack.wav', 'sounds/finish-trumpets-crowd.wav'])
+    expect(ctx().tones).toEqual([])
+  })
+
+  it('makes no sound and loads nothing with sounds off', async () => {
+    await sound.playMoment(false, {}, 'done')
+    expect(get).not.toHaveBeenCalled()
+    expect(FakeCtx.instances).toHaveLength(0)
+  })
+
+  it('plays the old beeps when they are picked, without loading a file', async () => {
+    await sound.playMoment(true, { finishSound: 'beep' }, 'finish')
+    expect(freqs()).toEqual([880, 1100, 1320])
+    expect(get).not.toHaveBeenCalled()
+  })
+
+  it('beeps instead when the file is missing, and tries it again the next time', async () => {
+    get.mockResolvedValueOnce({ ok: false, status: 404 })
+    await sound.playMoment(true, {}, 'done')
+    expect(freqs()).toEqual([1040])
+    await sound.playMoment(true, {}, 'done')
+    expect(played()).toEqual(['sounds/done-happy-chime.wav'])
+  })
+
+  it('beeps instead when the file is late, and does not play it after all', async () => {
+    let arrive
+    get.mockReturnValueOnce(new Promise(r => { arrive = r }))
+    const p = sound.playMoment(true, {}, 'count')
+    await vi.advanceTimersByTimeAsync(300)
+    await p
+    expect(freqs()).toEqual([660])
+    arrive({ ok: true, arrayBuffer: async () => 'late' })
+    await vi.advanceTimersByTimeAsync(10)
+    expect(played()).toEqual([])
+  })
+
+  it('has a workout\'s sounds loaded before the first set, each fetched once', async () => {
+    sound.prepareAudio(true, ['count-metronome', 'count-metronome', 'chime', 'beep'])
+    await vi.advanceTimersByTimeAsync(300)
+    expect(get.mock.calls).toEqual([['sounds/count-metronome.wav']])
+    await sound.playMoment(true, {}, 'count')
+    await sound.playMoment(true, {}, 'count')
+    expect(get).toHaveBeenCalledOnce()
+    expect(played()).toHaveLength(2)
+  })
+
+  it('ends a rest with the recording, or with the chime when it cannot be had', async () => {
+    sound.chime(true, 'rest-ship-bell')
+    await vi.advanceTimersByTimeAsync(10)
+    expect(played()).toEqual(['sounds/rest-ship-bell.wav'])
+    expect(freqs()).toEqual([])
+    get.mockRejectedValueOnce(new Error('offline'))
+    sound.chime(true, 'rest-trip-gong')
+    await vi.advanceTimersByTimeAsync(10)
+    expect(freqs()).toEqual([1319, 988, 1319])
+  })
+
+  it('cuts one preview off for the next, and skips one that was tapped past', async () => {
+    await sound.previewRecording('finish-crowd')
+    const passed = sound.previewRecording('finish-tada')
+    await sound.previewRecording('finish-success')
+    await passed
+    expect(played()).toEqual(['sounds/finish-crowd.wav', 'sounds/finish-success.wav'])
+    expect(ctx().played.map(s => s.stopped)).toEqual([true, false])
   })
 })
 

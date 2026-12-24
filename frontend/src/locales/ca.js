@@ -6253,4 +6253,6 @@ export default {
   'Devices at the top': 'Dispositius a dalt',
   'The watch or server sign beside the workout’s name.': 'El símbol del rellotge o del servidor al costat del nom de l’entrenament.',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': 'Arrossega per canviar l’ordre. El que hi ha sota «Més» queda plegat, i el que desactives desapareix del menú.',
+  "Countdown": "Compte enrere",
+  "Set done": "Sèrie feta",
 }

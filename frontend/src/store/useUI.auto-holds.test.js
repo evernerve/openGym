@@ -5,8 +5,8 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest'
 
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({ ok: true })) }))
-const { beep, chime, vibrate } = vi.hoisted(() => ({ beep: vi.fn(), chime: vi.fn(), vibrate: vi.fn() }))
-vi.mock('../lib/sound.js', () => ({ prepareAudio: vi.fn(), beep, chime, vibrate, alertBuzz: vi.fn() }))
+const { beep, playMoment, chime, vibrate } = vi.hoisted(() => ({ beep: vi.fn(), playMoment: vi.fn(), chime: vi.fn(), vibrate: vi.fn() }))
+vi.mock('../lib/sound.js', () => ({ playMoment, prepareAudio: vi.fn(), beep, chime, vibrate, alertBuzz: vi.fn() }))
 
 import { useUI, bindAuto } from './useUI.js'
 import { useStore } from './useStore.js'
@@ -53,7 +53,7 @@ describe('timed holds that run themselves', () => {
     original = { S: useStore.getState().S }
     useUI.setState({ timer: null, work: null, countIn: null, autoSay: '', sheets: [], toastMsg: '' })
     logs.length = 0
-    beep.mockClear(); vibrate.mockClear(); hooks.stop.mockClear(); hooks.focus.mockClear()
+    beep.mockClear(); playMoment.mockClear(); vibrate.mockClear(); hooks.stop.mockClear(); hooks.focus.mockClear()
     unbind = bindAuto(hooks)
   })
   afterEach(() => {
@@ -73,7 +73,7 @@ describe('timed holds that run themselves', () => {
     // No Ready: the count-in is next, and it says 3 with a beep and a buzz.
     expect(useUI.getState().timer).toBeNull()
     expect(useUI.getState().countIn).toMatchObject({ left: 3, owner: { idx: 0, i: 1 } })
-    expect(beep).toHaveBeenLastCalledWith(true, 660, 0.12)
+    expect(playMoment).toHaveBeenLastCalledWith(true, expect.anything(), 'count')
     expect(vibrate).toHaveBeenCalled()
     expect(useUI.getState().autoSay).toBe('3')
     vi.advanceTimersByTime(1000)
@@ -215,7 +215,7 @@ describe('timed holds that run themselves', () => {
     start([hold(30, { done: true }), hold(30), hold(30)])
     const t0 = Date.now()
     useUI.getState().startRest(REST, 0)
-    beep.mockClear()
+    playMoment.mockClear()
     chime.mockClear()
     // Locked: no tick runs; the clock moves on past the rest (60), the count-in (3), the hold (30), and 20 s of the next rest.
     vi.setSystemTime(t0 + (REST + 3 + 30 + 20) * 1000)
@@ -226,7 +226,7 @@ describe('timed holds that run themselves', () => {
     expect(useUI.getState().timer).toMatchObject({ total: REST, endsAt: heldEnd + REST * 1000 })
     expect(useUI.getState().timer.left).toBe(40)
     // Caught up quietly: the numbers were not on screen to be heard.
-    expect(beep).not.toHaveBeenCalledWith(true, 660, 0.12)
+    expect(playMoment).not.toHaveBeenCalled()
     expect(chime).not.toHaveBeenCalled()
     vi.advanceTimersByTime(40_000)
     expect(useUI.getState().countIn).toMatchObject({ owner: { i: 2 } })

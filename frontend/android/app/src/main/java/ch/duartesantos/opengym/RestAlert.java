@@ -809,7 +809,18 @@ public final class RestAlert {
     private static void playSound(Context ctx, String tone) {
         // A sound of the user's own (RestTone.renderUser), or the chime when its file is gone.
         short[] own = RestTone.userHash(tone) != null ? RestTone.renderUser(ctx.getFilesDir(), tone) : null;
+        // A recorded one is the page's own file, or the chime when it cannot be read.
+        if (own == null && RestTone.isRecording(tone)) own = recording(ctx, tone);
         playClip(ctx, own != null ? own : RestTone.render(tone));
+    }
+
+    private static short[] recording(Context ctx, String tone) {
+        try (java.io.InputStream in = ctx.getAssets().open("public/sounds/" + tone + ".wav")) {
+            return RestTone.renderRecording(in);
+        } catch (Exception e) {
+            Log.w("openGym", "rest tone: recording not read", e);
+            return null;
+        }
     }
 
     /**

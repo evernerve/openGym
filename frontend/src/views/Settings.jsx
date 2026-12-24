@@ -26,7 +26,8 @@ import NewExDefaultsSheet, { newExLine } from '../components/NewExDefaultsSheet.
 import WarmupRampSheet, { rampLine } from '../components/WarmupRampSheet.jsx'
 import { languageOptions } from '../components/LanguageChip.jsx'
 import { figureOf } from '../lib/exercises.ts'
-import { unlock, chime, playOnSilentSupported, vibrateSupported, appleTouchDevice } from '../lib/sound.js'
+import { BEEP, momentSound, recordingOf, recordingsFor, setMomentSound } from '../lib/recordings.ts'
+import { unlock, chime, playMoment, previewRecording, playOnSilentSupported, vibrateSupported, appleTouchDevice } from '../lib/sound.js'
 import { REST_SOUND_IDS, restSoundOf } from '../lib/rest-sounds.js'
 import { setSlot, slotChoice, slotSound, toneFor, kindChoice, setKindSound, soundsOf, REST_KINDS } from '../lib/user-sounds.js'
 import OwnSounds from '../components/OwnSounds.jsx'
@@ -875,7 +876,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     alerts: () => {
       const iPhone = appleTouchDevice()
       return <>
-        <Section title={t('When a rest ends')}>
+        <Section title={t('Sounds')}>
           <Row icon="speaker" iconTint="var(--pink)" title={t('Play a sound')}>
             {/* Turning the sound on is a tap: unlock the audio context now so a timer that ends
                 before the next set check can already sound (iOS, #152). */}
@@ -883,10 +884,15 @@ export default function Settings({ page = null, find = null, via = null, entryKe
           </Row>
           {/* The chime that replaced the original three beeps (Discord: "too quiet under music")
               is not an improvement for everyone: louder is a cost with headphones or in a quiet
-              room, and some want a sound that feels like theirs (#306). The chime by default; the
-              sheet plays each one as you tap it (restSoundSheet). */}
-          {S.sound && <Row icon="speaker" iconTint="var(--pink)" title={t('Sound')} value={slotSound(S, 'rest')?.name || t(REST_SOUND_LABEL[restSoundOf(S)])}
-            accessory="chevron" onClick={restSoundSheet} />}
+              room, and some want a sound that feels like theirs (#306). A recording by default
+              (lib/recordings.ts); each sheet plays a sound as you tap it. */}
+          {S.sound && <>
+            <Row icon="timer" iconTint="var(--pink)" title={t('Countdown')} value={momentSoundName(S, 'count')} accessory="chevron" onClick={() => momentSoundSheet('count')} />
+            <Row icon="bell" iconTint="var(--pink)" title={t('End of a rest')} value={slotSound(S, 'rest')?.name || soundName(S, restSoundOf(S))}
+              accessory="chevron" onClick={restSoundSheet} />
+            <Row icon="check" iconTint="var(--pink)" title={t('Set done')} value={momentSoundName(S, 'done')} accessory="chevron" onClick={() => momentSoundSheet('done')} />
+            <Row icon="trophy" iconTint="var(--pink)" title={t('Workout finished')} value={momentSoundName(S, 'finish')} accessory="chevron" onClick={() => momentSoundSheet('finish')} />
+          </>}
           {/* iOS only (WebKit's audio-session API, iOS 17+): with it off the ring/silent switch
               mutes the timer. On, in Safari the phone treats the timer like a music player
               (exclusive, and the music app is not told it may resume), so it is a choice, off by
@@ -1626,7 +1632,7 @@ const DownloadProgress = forwardRef(function DownloadProgress(_, ref) {
   )
 })
 
-// Settings → Sound (#306): every end-of-rest sound, each played as it is picked so you hear it
+// Settings → End of a rest (#306): every end-of-rest sound, each played as it is picked so you hear it
 // before the next rest does. The sheet stays open for the next one; Done closes it. Stored as
 // S.restSound, with S.classicChime kept for an app from before (lib/rest-sounds.js restSoundOf).
 const REST_SOUND_LABEL = { chime: 'Chime (louder)', classic: 'Classic beeps', bell: 'Bell', beep: 'Beep-beep', whistle: 'Whistle', soft: 'Soft' }
@@ -1640,8 +1646,34 @@ const REST_SOUND_HINT = {
 export function pickRestSound(id, slot = 'rest') {
   unlock(true)
   useStore.getState().update(s => { setSlot(s, slot, id) })
-  chime(true, id)
+  hear(id)
 }
+const hear = id => { if (recordingOf(id)) previewRecording(id); else chime(true, id) }
+
+// The countdown, a ticked set and a finished workout (lib/recordings.ts): the recordings for it,
+// and the beeps it always had. The end of a rest has the bigger sheet below.
+const MOMENT_TITLE = { count: 'Countdown', done: 'Set done', finish: 'Workout finished' }
+const momentSoundName = (S, moment) => recordingOf(momentSound(S, moment))?.name || t('Classic beeps')
+export function MomentSoundSheet({ moment, close }) {
+  const S = useStore(s => s.S)
+  const cur = momentSound(S, moment)
+  const pick = id => {
+    unlock(true)
+    useStore.getState().update(s => { setMomentSound(s, moment, id) })
+    if (id === BEEP) playMoment(true, useStore.getState().S, moment); else previewRecording(id)
+  }
+  return <>
+    <h3>{t(MOMENT_TITLE[moment])}</h3>
+    <div className="muted small" style={{ marginBottom: 12 }}>{t('Tap one to hear it.')}</div>
+    <Section>
+      {[...recordingsFor(moment), { id: BEEP, name: t('Classic beeps') }].map(r => <Row key={r.id} icon={r.id === cur ? 'speaker' : 'play'} iconTint="var(--pink)"
+        title={r.name} subtitle={r.credit || null} accessory={r.id === cur ? 'check' : 'none'} onClick={() => pick(r.id)} />)}
+    </Section>
+    <div style={{ height: 14 }} />
+    <Button variant="primary" onClick={close}>{t('Done')}</Button>
+  </>
+}
+const momentSoundSheet = moment => useUI.getState().openSheet(close => <MomentSoundSheet moment={moment} close={close} />)
 // Two slots (v1.4.5): the end of a rest, and the end of a timed hold, which follows the rest until
 // it is given a sound of its own. Each can be a built-in sound or one of your own (components/
 // OwnSounds.jsx, lib/user-sounds.js).
@@ -1650,6 +1682,11 @@ export function RestSoundSheet({ close }) {
   const [slot, setSlotShown] = useState('rest')
   const cur = slotChoice(S, slot)
   const holdOwn = slot === 'hold' && S.holdSound != null && S.holdSound !== ''
+  const row = (id, title, subtitle) => {
+    const on = id === cur && (slot === 'rest' || holdOwn)
+    return <Row key={id} icon={on ? 'speaker' : 'play'} iconTint="var(--pink)" title={title} subtitle={subtitle || null}
+      accessory={on ? 'check' : 'none'} onClick={() => pickRestSound(id, slot)} />
+  }
   return <>
     <h3>{t('Sound')}</h3>
     <div className="muted small" style={{ marginBottom: 12 }}>{t('Tap one to hear it.')}</div>
@@ -1659,10 +1696,11 @@ export function RestSoundSheet({ close }) {
     </div>
     <Section>
       {slot === 'hold' && <Row icon={!holdOwn ? 'speaker' : 'play'} iconTint="var(--pink)" title={t('Same as the rest')}
-        accessory={!holdOwn ? 'check' : 'none'} onClick={() => { useStore.getState().update(s => { delete s.holdSound }); unlock(true); chime(true, toneFor(useStore.getState().S, 'rest')) }} />}
-      {REST_SOUND_IDS.map(id => { const on = id === cur && (slot === 'rest' || holdOwn); return <Row key={id} icon={on ? 'speaker' : 'play'} iconTint="var(--pink)" title={t(REST_SOUND_LABEL[id])}
-        subtitle={REST_SOUND_HINT[id] ? t(REST_SOUND_HINT[id]) : null} accessory={on ? 'check' : 'none'}
-        onClick={() => pickRestSound(id, slot)} /> })}
+        accessory={!holdOwn ? 'check' : 'none'} onClick={() => { useStore.getState().update(s => { delete s.holdSound }); unlock(true); hear(toneFor(useStore.getState().S, 'rest')) }} />}
+      {recordingsFor('rest').map(r => row(r.id, r.name, r.credit))}
+    </Section>
+    <Section title={t('Original')}>
+      {REST_SOUND_IDS.map(id => row(id, t(REST_SOUND_LABEL[id]), REST_SOUND_HINT[id] && t(REST_SOUND_HINT[id])))}
     </Section>
     <OwnSounds slot={slot} />
     {slot === 'rest' && <RestKindSounds S={S} />}
@@ -1683,12 +1721,12 @@ const REST_KIND_COPY = {
 }
 const soundName = (S, id) => {
   if (typeof id === 'string' && id.startsWith('u:')) return soundsOf(S).find(e => 'u:' + e.id === id)?.name || t('Sound')
-  return t(REST_SOUND_LABEL[id] || 'Chime (louder)')
+  return recordingOf(id)?.name || t(REST_SOUND_LABEL[id] || 'Chime (louder)')
 }
 const playChoice = (S, id) => {
   unlock(true)
   const own = typeof id === 'string' && id.startsWith('u:') ? soundsOf(S).find(e => 'u:' + e.id === id) : null
-  chime(true, own ? 'u:' + own.m.hash : id)
+  hear(own ? 'u:' + own.m.hash : id)
 }
 function RestKindSounds({ S }) {
   return <Section title={t('A sound for each kind of rest')}
@@ -1712,7 +1750,8 @@ export function RestKindSheet({ kind, close }) {
     <Section>
       <Row icon={own ? 'play' : 'speaker'} iconTint="var(--pink)" title={t('Same as the rest ({0})', soundName(S, rest))}
         accessory={own ? 'none' : 'check'} onClick={() => set(null)} />
-      {REST_SOUND_IDS.map(id => <Row key={id} icon={own === id ? 'speaker' : 'play'} iconTint="var(--pink)" title={t(REST_SOUND_LABEL[id])}
+      {[...recordingsFor('rest').map(r => r.id), ...REST_SOUND_IDS].map(id => <Row key={id} icon={own === id ? 'speaker' : 'play'} iconTint="var(--pink)" title={soundName(S, id)}
+        subtitle={recordingOf(id)?.credit || null}
         accessory={own === id ? 'check' : 'none'} onClick={() => set(id)} />)}
     </Section>
     {soundsOf(S).length > 0 && <Section title={t('Your own sounds')}>

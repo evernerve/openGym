@@ -6224,4 +6224,6 @@ export default {
   'Devices at the top': '顶部显示设备',
   'The watch or server sign beside the workout’s name.': '训练名称旁的手表或服务器标志。',
   'Drag to change the order. What is below “More” is folded away, and what you switch off is gone from the menu.': '拖动可更改顺序。“更多”下方的项目会折叠，关闭的项目不再出现在菜单中。',
+  "Countdown": "倒计时",
+  "Set done": "完成一组",
 }

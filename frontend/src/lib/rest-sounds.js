@@ -2,6 +2,8 @@
 // through Web Audio, and what android/.../RestTone.java renders, number for number, for a locked
 // phone. Kept apart from lib/sound.js so the store, Settings and the native alarm (lib/rest-alert.js)
 // can read the choice without the audio code. See lib/sound.js chime() for how a sound is played.
+import { DEFAULT_SOUND, isRestRecording } from './recordings.ts'
+
 export const CHIME_PEAK = 0.9
 const CHIME = [[1319, 0.16, 0], [988, 0.16, 0.22], [1319, 0.5, 0.44]]
 const CLASSIC = [[880, 0.15, 0], [880, 0.15, 0.25], [1320, 0.4, 0.5]]
@@ -18,17 +20,21 @@ export const REST_SOUNDS = {
   soft: { notes: [[659, 0.4, 0], [784, 0.4, 0.2], [988, 0.8, 0.4]], peak: 0.3, hold: 0 },
 }
 export const REST_SOUND_IDS = Object.keys(REST_SOUNDS)
+/** Whether a rest can end with `id`: one drawn above, or a recording (lib/recordings.ts). */
+export const isRestSound = id => typeof id === 'string' && (Object.hasOwn(REST_SOUNDS, id) || isRestRecording(id))
 
 /**
  * The end-of-rest sound a profile plays. `S.restSound` names it; `S.classicChime` is how the
  * choice was stored before there were more than two, and an app from before #306 still writes
  * only that. So `classicChime: true` always means the classic beeps (this app clears it for any
  * other pick, so true can only be an older app's later choice), and a stored `restSound` of
- * 'classic' without it means that older app switched back to the chime.
+ * 'classic' without it means that older app switched back to the chime. Nothing picked yet is the
+ * default recording (lib/recordings.ts).
  */
 export function restSoundOf(S) {
   if (S?.classicChime === true) return 'classic'
   const k = S?.restSound
-  return Object.hasOwn(REST_SOUNDS, k) && k !== 'classic' ? k : 'chime'
+  if (k === 'classic') return 'chime'
+  return isRestSound(k) ? k : DEFAULT_SOUND.rest
 }
 

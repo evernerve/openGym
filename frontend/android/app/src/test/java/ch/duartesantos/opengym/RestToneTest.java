@@ -110,4 +110,30 @@ public class RestToneTest {
         assertNull(RestTone.userHash("chime"));
         assertNull(RestTone.renderUser(new java.io.File("/nonexistent"), "u:" + h));
     }
+
+    @Test
+    public void readsEveryRecordedRestSoundThePageShips() throws Exception {
+        java.io.File dir = new java.io.File("../../public/sounds");
+        java.io.File[] files = dir.listFiles((d, name) -> name.startsWith("rest-") && name.endsWith(".wav"));
+        assertNotNull(files);
+        assertTrue(files.length > 0);
+        for (java.io.File f : files) {
+            assertTrue(f.getName(), RestTone.isRecording(f.getName().replace(".wav", "")));
+            try (java.io.InputStream in = new java.io.FileInputStream(f)) {
+                short[] s = RestTone.renderRecording(in);
+                assertNotNull(f.getName(), s);
+                double secs = s.length / (double) RestTone.RATE;
+                assertTrue(f.getName(), peak(s, 0, 0.3) > 0.4 * 32767);
+                assertEquals(f.getName(), 0, peak(s, secs - RestTone.TAIL_SEC + 0.01, secs));
+            }
+        }
+    }
+
+    @Test
+    public void onlyRecordingNamesReachTheAssets() throws Exception {
+        for (String k : new String[] {null, "", "chime", "rest-", "rest-../secret", "rest-a/b", "done-clack"}) {
+            assertFalse(String.valueOf(k), RestTone.isRecording(k));
+        }
+        assertNull(RestTone.renderRecording(new java.io.ByteArrayInputStream(new byte[100])));
+    }
 }
