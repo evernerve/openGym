@@ -8,6 +8,10 @@
 # level `paths:`. That way the workflow always reports, and a change to api/ alone does not
 # spend four minutes building the frontend.
 #
+# Colossus is the Android app only, so a pull request checks just that: frontend, android and
+# catalogue. The server parts (api, mcp, images, routines) wait for a push to main or a run by
+# hand, and a run by hand checks everything. Every release is one (docs/COLOSSUS_UPDATES.md).
+#
 # Every run writes its numbers (tests and coverage per app area, slowest tests, runtime) to the
 # job summary through scripts/ci/test-report.mjs and keeps them as the `test-stats` artifact.
 name: Tests
@@ -47,12 +51,12 @@ jobs:
       pull-requests: read
     outputs:
       frontend: ${{ steps.f.outputs.frontend == 'true' || github.event_name == 'workflow_dispatch' }}
-      api: ${{ steps.f.outputs.api == 'true' || github.event_name == 'workflow_dispatch' }}
-      mcp: ${{ steps.f.outputs.mcp == 'true' || github.event_name == 'workflow_dispatch' }}
-      images: ${{ steps.f.outputs.images == 'true' || github.event_name == 'workflow_dispatch' }}
+      api: ${{ (steps.f.outputs.api == 'true' && github.event_name != 'pull_request') || github.event_name == 'workflow_dispatch' }}
+      mcp: ${{ (steps.f.outputs.mcp == 'true' && github.event_name != 'pull_request') || github.event_name == 'workflow_dispatch' }}
+      images: ${{ (steps.f.outputs.images == 'true' && github.event_name != 'pull_request') || github.event_name == 'workflow_dispatch' }}
       android: ${{ steps.f.outputs.android == 'true' || github.event_name == 'workflow_dispatch' }}
       catalogue: ${{ steps.f.outputs.catalogue == 'true' || github.event_name == 'workflow_dispatch' }}
-      routines: ${{ steps.f.outputs.routines == 'true' || github.event_name == 'workflow_dispatch' }}
+      routines: ${{ (steps.f.outputs.routines == 'true' && github.event_name != 'pull_request') || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
