@@ -5,6 +5,8 @@ import { t } from '../lib/i18n.js'
 import Icon from './Icon.jsx'
 import { useConnectionTrouble } from './SyncBanner.jsx'
 import { retapTab } from '../lib/scroll-top.js'
+import { comeBack, tabOf, tabTarget } from '../lib/tab-memory.js'
+import { isOn } from '../lib/modules.js'
 
 // Module scope, not TabBar's render body. Declared inside it, `Tab` was a new function on every
 // render, so React saw a different component type each time and threw the button away and built a
@@ -21,12 +23,8 @@ function Tab({ active, icon, label, onClick, dot, tour, ...rest }) {
 // How long a press on Workout is held before it opens the picker instead (#930).
 export const START_HOLD_MS = 450
 
-// A screen without a tab of its own lights the tab it is opened from (Muscles from both).
-const PARENT = {
-  plan: 'home', workout: 'home', journal: 'history',
-  measurements: 'stats', 'progress-photos': 'stats', 'structural-balance': 'stats', muscles: 'library', community: 'library',
-  tools: 'profile', settings: 'profile', checkin: 'profile', trainer: 'profile', assistants: 'profile',
-}
+// The pages of a module that can be switched off while its tab still remembers them.
+const MODULE_OF = { '/community': 'community', '/measurements': 'body', '/progress-photos': 'body' }
 
 /** Five tabs: Profile, History, Workout, Exercises, Stats. Workout is /home, where the app opens. */
 export default function TabBar({ onPick }) {
@@ -40,20 +38,28 @@ export default function TabBar({ onPick }) {
   // Settings lives under (#369, #330).
   const trouble = useConnectionTrouble()
   if (!user && !isGuest) return null
-  const cur = loc.pathname.split('/')[1] || 'home'
-  const parent = cur === 'muscles' && loc.state?.from === '/stats' ? 'stats' : PARENT[cur]
-  const on = k => cur === k || parent === k
+  const here = tabOf(loc.pathname, loc.state)
+  const on = k => here === k
+  const gone = path => !!MODULE_OF[path] && !isOn(S, MODULE_OF[path])
 
-  // Root tabs are peers, not another level to unwind with Android Back. The tab you are already
-  // on takes you to the top of its page instead (lib/scroll-top.js).
-  const switchTab = path => {
-    if (loc.pathname !== path || loc.search) nav(path, { replace: true })
-    else retapTab(path)
+  // Root tabs are peers, not another level to unwind with Android Back. A tab opens on the page it
+  // was left on (lib/tab-memory.js). The one you are on goes to its main page, and from there to
+  // the top of it (lib/scroll-top.js).
+  const switchTab = tab => {
+    const root = '/' + tab
+    if (!on(tab)) {
+      const to = tabTarget(tab, gone)
+      comeBack(tab, to)
+      nav(to.path, { replace: true, state: to.state })
+    } else if (loc.pathname !== root || loc.search) nav(root, { replace: true })
+    else retapTab(root)
   }
+  // Read by App.jsx: the page comes back scrolled to where it was.
+  const back = tab => (on(tab) ? undefined : tabTarget(tab, gone).path)
   const toWorkout = () => {
     // The press was held: the picker is open already, and this click is its release.
     if (hold.current === 'fired') { hold.current = null; return }
-    switchTab('/home')
+    switchTab('home')
   }
   // A long press on Workout opens the start picker (#930). Only with no workout running.
   const holdStart = () => {
@@ -69,13 +75,13 @@ export default function TabBar({ onPick }) {
 
   return (
     <nav id="tabbar">
-      <Tab active={on('profile')} icon="person" label={t('Profile')} dot={trouble} onClick={() => switchTab('/profile')} tour="tab-profile" />
-      <Tab active={on('history')} icon="history" label={t('History')} onClick={() => switchTab('/history')} tour="tab-history" />
-      <Tab active={on('home')} icon="plus" label={t('Workout')} onClick={toWorkout} tour="tab-workout"
+      <Tab active={on('profile')} data-to={back('profile')} icon="person" label={t('Profile')} dot={trouble} onClick={() => switchTab('profile')} tour="tab-profile" />
+      <Tab active={on('history')} data-to={back('history')} icon="history" label={t('History')} onClick={() => switchTab('history')} tour="tab-history" />
+      <Tab active={on('home')} data-to={back('home')} icon="plus" label={t('Workout')} onClick={toWorkout} tour="tab-workout"
         onPointerDown={holdStart} onPointerUp={holdEnd} onPointerLeave={holdEnd} onPointerCancel={holdEnd}
         onContextMenu={e => { if (!S.active && onPick) e.preventDefault() }} />
-      <Tab active={on('library')} icon="dumbbell" label={t('Exercises')} onClick={() => switchTab('/library')} tour="tab-library" />
-      <Tab active={on('stats')} icon="chart" label={t('Stats')} onClick={() => switchTab('/stats')} tour="tab-stats" />
+      <Tab active={on('library')} data-to={back('library')} icon="dumbbell" label={t('Exercises')} onClick={() => switchTab('library')} tour="tab-library" />
+      <Tab active={on('stats')} data-to={back('stats')} icon="chart" label={t('Stats')} onClick={() => switchTab('stats')} tour="tab-stats" />
     </nav>
   )
 }

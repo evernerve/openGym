@@ -5,6 +5,7 @@
 // connected assistants with a way to cut them off. Where no assistant could reach this openGym
 // (a phone on its own, connectors off, an address only the home network knows) it says so plainly
 // and points at what works on the phone instead.
+import { backPath, goBack } from '../lib/tab-memory.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
@@ -75,7 +76,7 @@ export default function Assistants() {
 
   return <div className="narrow as-page">
     <div className="hdr">
-      <button className="iconbtn" data-back="/settings" onClick={() => nav(-1)} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
+      <button className="iconbtn" data-back={backPath() || '/settings'} onClick={() => { if (!goBack(nav)) nav('/settings', { replace: true }) }} aria-label={t('Back')}><Icon name="chevronLeft" /></button>
       <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Use your subscription')}</h1></div>
     </div>
     <p className="as-lead">{t('Already paying for Claude, ChatGPT or Gemini? Add openGym to that app as a connector. It reads your training and writes routines, on the plan you already have. No API key, no second bill.')}</p>

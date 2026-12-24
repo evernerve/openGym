@@ -17,6 +17,7 @@ import { effectiveLang } from './lib/default-lang.js'
 import { setPlayOnSilent, setVibrate, setAlarmBuzzer, setNativeBuzzer } from './lib/sound.js'
 import { setKnownBands } from './lib/bands.js'
 import { buzzAsAlarm } from './lib/rest-alert.js'
+import { noteTab } from './lib/tab-memory.js'
 import { setNav, notePath, keyBefore, navToWorkout, nav } from './lib/nav.js'
 import { onGymReminderOpen, readGymConfig, readGymLeft, onGymLeft } from './lib/gym-reminder.js'
 import { startForgotten, keepGoing } from './lib/forgotten-phone.js'
@@ -320,10 +321,11 @@ function Shell() {
   // A tap on the page's own back button lands the same way. Its push used to open the page at the
   // top, so Stats scrolled down, then Structural balance and back, started over, while the swipe,
   // which presses this very button, came back to where it was. Capture phase, so this is known
-  // before the button's own handler navigates.
+  // before the button's own handler navigates. A tab opens where it was left the same way.
   useEffect(() => {
     const onClick = e => {
       const to = e.target.closest?.('#app > .page:not(.under) [data-back]')?.getAttribute('data-back')
+        || e.target.closest?.('#tabbar [data-to]')?.getAttribute('data-to')
       if (to) returning.current = to
     }
     document.addEventListener('click', onClick, true)
@@ -336,6 +338,7 @@ function Shell() {
     const samePath = pathRef.current === loc.pathname
     pathRef.current = loc.pathname
     notePath(loc.pathname, loc.key)
+    noteTab(loc, navType)
     if (returning.current && returning.current === loc.pathname && !first) {
       returning.current = null
       const y = scrollPositions.get(loc.pathname) || 0

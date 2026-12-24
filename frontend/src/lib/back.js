@@ -13,6 +13,8 @@ import { MOBILE } from './mobile.js'
 import { useUI } from '../store/useUI.js'
 import { t } from './i18n.js'
 import { tourBack } from './tour.js'
+import { nav } from './nav.js'
+import { canGoBack, goBack } from './tab-memory.js'
 
 // How long a first back press stays armed as "press again to exit" (the toast shows 2.2s).
 export const EXIT_WINDOW = 2000
@@ -78,11 +80,11 @@ export async function initBackButton() {
       getLocation: () => ({
         pathname: window.location.hash.slice(1).split('?')[0] || '/',
         key: window.history.state?.key ?? window.location.hash,
-        idx: window.history.state?.idx ?? 0,   // react-router's place in its own history
+        idx: canGoBack() ? 1 : 0,   // the router's place in its history, or the tab's own (lib/tab-memory.js)
       }),
       closeSheet: id => useUI.getState().closeSheet(id),
       toast: msg => useUI.getState().toast(msg),
-      goBack: () => window.history.back(),
+      goBack: () => { if (!goBack(nav)) window.history.back() },
       exit: () => App.exitApp(),
     })
     // The app tour takes a back press first: it closes (lib/tour.js).

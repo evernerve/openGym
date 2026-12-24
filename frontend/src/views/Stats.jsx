@@ -1,3 +1,4 @@
+import { useKept } from '../lib/tab-memory.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { scrollToTop } from '../lib/scroll-top.js'
 import { useNavigate } from 'react-router-dom'
@@ -602,7 +603,7 @@ export default function Stats() {
   const logged = logS.workouts || []
   const photoUser = useStore(s => s.user)
   const photoConfig = useStore(s => s.config)
-  const [range, setRange] = useState(90)
+  const [range, setRange] = useKept('stats.range', 90)
   // Plan's "Weekly muscle volume" row lands here (/stats?focus=weekly-volume): the Muscles card
   // opens on Planned and scrolls into view. The router is a HashRouter, so the query sits in the
   // hash; the scroll waits a frame for the page's own scroll-to-top on navigation to happen first.

@@ -27,6 +27,7 @@ import { exerciseFiltersSheet, exerciseSortSheet, sortName } from '../components
 import { isFav, sortYoursFirst, usageOf, yoursAndRest } from '../lib/favourites.js'
 import { SeasonDeco } from '../components/Seasonal.jsx'
 import { libraryOn } from '../lib/shared-api.js'
+import { useKept } from '../lib/tab-memory.js'
 import { isOn } from '../lib/modules.js'
 
 export default function Library() {
@@ -34,13 +35,13 @@ export default function Library() {
   const S = useStore(s => s.S)
   // The server's community library (views/Community.jsx), where it has one.
   const community = useStore(s => libraryOn(s.config, s.user)) && isOn(S, 'community')
-  const [q, setQ] = useState('')
-  const [bp, setBp] = useState('')
+  const [q, setQ] = useKept('library.q', '')
+  const [bp, setBp] = useKept('library.bp', '')
   // Several picks each (Discord): cables or dumbbells, strength or stretching.
-  const [eq, setEq] = useState([])
-  const [cat, setCat] = useState([])
-  const [showAll, setShowAll] = useState(false)   // ignore the active equipment profile for this session
-  const [shown, setShown] = useState(40)
+  const [eq, setEq] = useKept('library.eq', [])
+  const [cat, setCat] = useKept('library.cat', [])
+  const [showAll, setShowAll] = useKept('library.all', false)   // ignore the active equipment profile for this session
+  const [shown, setShown] = useKept('library.shown', 40)
   const [sort, setSort] = useState(readSort)
   const bpStrip = useRef(null)
   const moreRef = useAutoMore(() => setShown(s => s + 40))

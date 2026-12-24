@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import TabBar from './TabBar.jsx'
+import { backPath, forgetTabs, goBack, noteTab } from '../lib/tab-memory.js'
 import { DEF, useStore } from '../store/useStore.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
@@ -69,5 +70,57 @@ describe('root tab history', () => {
     await tap('Workout')
     expect(router.state.location.pathname).toBe('/home')
     expect(router.state.historyAction).toBe('REPLACE')
+  })
+})
+
+describe('a tab remembers its page (lib/tab-memory.js)', () => {
+  // As App.jsx notes them; the browser's own history index stands still here, as it does for replaces.
+  let off
+  beforeEach(() => {
+    forgetTabs()
+    noteTab(router.state.location, 'POP')
+    off = router.subscribe(s => noteTab(s.location, s.historyAction))
+  })
+  afterEach(() => { off(); forgetTabs() })
+  const at = () => router.state.location.pathname
+
+  it('comes back to the settings page it was left on, and a second tap goes to its main page', async () => {
+    await tap('Profile')
+    await go('/settings')
+    await go('/settings/layout')
+    await tap('Exercises')
+    expect(at()).toBe('/library')
+    await tap('Profile')
+    expect(at()).toBe('/settings/layout')
+    await tap('Profile')
+    expect(at()).toBe('/profile')
+    await tap('Exercises')
+    await tap('Profile')
+    expect(at()).toBe('/profile')
+  })
+
+  it('goes back by its own pages, not by those of the tab before', async () => {
+    await tap('Profile')
+    await go('/settings')
+    await go('/settings/layout')
+    await tap('Exercises')
+    await tap('Profile')
+    expect(backPath()).toBe('/settings')
+    await act(async () => { goBack((to, o) => router.navigate(to, o)) })
+    expect(at()).toBe('/settings')
+    expect(backPath()).toBe('/profile')
+  })
+
+  it('never comes back to a running workout, or to a page whose module is off', async () => {
+    await go('/workout')
+    await tap('History')
+    await tap('Workout')
+    expect(at()).toBe('/home')
+    await tap('Stats')
+    await go('/measurements')
+    await tap('History')
+    act(() => useStore.setState(s => ({ S: { ...s.S, modules: { ...(s.S.modules || {}), body: false } } })))
+    await tap('Stats')
+    expect(at()).toBe('/stats')
   })
 })
