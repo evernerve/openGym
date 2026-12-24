@@ -1,7 +1,8 @@
 # Where these sounds come from
 
 All of them are from [Freesound](https://freesound.org). They were changed: trimmed, evened out in
-loudness, and saved as 16-bit mono WAV at 22,050 Hz. Two are mixed from two recordings.
+loudness, and saved as 16-bit mono WAV at 22,050 Hz. Two are mixed from two recordings. The
+`finish-` sounds play 1.5 times as fast as they were recorded, at the same pitch.
 
 - **CC0**: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), free to use without credit.
 - **CC BY 4.0**: [Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), the author has to be

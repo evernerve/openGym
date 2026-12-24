@@ -202,7 +202,7 @@ function playBuffer(buf) {
   return src
 }
 
-/** Plays a recording from Settings, cutting off the one before it: some run for over three seconds. */
+/** Plays a recording from Settings, cutting off the one before it: some run for over two seconds. */
 let previewed = null
 let previewRun = 0
 export async function previewRecording(id) {
