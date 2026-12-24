@@ -86,6 +86,15 @@ vi.mock('leaflet', () => {
 vi.mock('leaflet/dist/leaflet.css', () => ({}))
 
 import GymReminderPage, { GymEditPage, GymFindPage, TYPE_PAUSE_MS } from './GymReminder.jsx'
+import { notePath } from '../lib/nav.js'
+
+// The editor at place 3 of the history, `under` two before it, as App.jsx notes every page.
+const walked = under => {
+  for (const [idx, path] of [[1, under], [2, '/settings/gym-find'], [3, '/settings/gym-edit']]) {
+    window.history.replaceState({ idx }, '')
+    notePath(path)
+  }
+}
 
 let host, root
 const flush = async () => { for (let i = 0; i < 6; i++) await act(async () => { await new Promise(r => setTimeout(r, 0)) }) }
@@ -362,7 +371,7 @@ describe('one gym: confirm or change it', () => {
 
   it('save: the place, the name you typed, the size and the text; back past the search to the list', async () => {
     fromSearch({ name: 'Iron Temple', address: 'Gym St 1', lat: 47.38, lng: 8.54 })
-    window.history.replaceState({ idx: 3 }, '')
+    walked('/settings/gym')
     await render(<GymEditPage />)
     await type(nameField(), 'Basement')
     await click(segs()[2])
@@ -370,6 +379,14 @@ describe('one gym: confirm or change it', () => {
     await click(btn('Save'))
     expect(mocks.saved.at(-1).gyms[0]).toMatchObject({ name: 'Basement', address: 'Gym St 1', lat: 47.38, lng: 8.54, radius: 200, text: 'Legs!' })
     expect(mocks.nav).toHaveBeenCalledWith(-2)
+  })
+
+  it('save after a look at another tab: opens the list, which is no longer what lies behind', async () => {
+    fromSearch({ name: 'Iron Temple', lat: 47.38, lng: 8.54 })
+    walked('/library')
+    await render(<GymEditPage />)
+    await click(btn('Save'))
+    expect(mocks.nav).toHaveBeenCalledWith('/settings/gym', { replace: true })
   })
 
   it('dragging the map moves the gym (the pin stays put) and looks up the new address', async () => {

@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { t } from '../lib/i18n.js'
 import { useUI } from '../store/useUI.js'
+import { pathBefore } from '../lib/nav.js'
 import { useStore } from '../store/useStore.js'
 import { Section, Row, Switch, SearchField, Segmented, Button, SelectRow } from '../components/ui.jsx'
 import { gymsOf, gymLabel } from '../lib/gym-inventory.ts'
@@ -314,9 +315,9 @@ export function GymEditPage() {
   const set = patch => setGym(g => ({ ...g, ...patch }))
   // Back to the list: past the search too when the gym came from it.
   const close = () => {
-    const idx = window.history.state?.idx || 0
-    if (fromFind && idx > 1) nav(-2)
-    else if (!fromFind && idx > 0) nav(-1)
+    // Only where the list is what lies there: after a look at another tab it is not.
+    const steps = fromFind ? 2 : 1
+    if (pathBefore(steps) === '/settings/gym') nav(-steps)
     else nav('/settings/gym', { replace: true })
   }
   // The map came to rest somewhere else: the address the search found no longer says where it is.
