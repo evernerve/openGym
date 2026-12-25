@@ -37,7 +37,7 @@ export function setOfflineBuild(v) {
   subs.forEach(fn => { try { fn() } catch { /* a listener's own trouble */ } })
 }
 
-/** Whether this is Raef's Colossus: offline like the above, except that it can fetch its own update
+/** Whether this is Colossus: offline like the above, except that it can fetch its own update
  *  from GitHub when asked (docs/COLOSSUS_UPDATES.md). So it may not claim to have no internet permission. */
 export const updaterBuild = () => updater
 
