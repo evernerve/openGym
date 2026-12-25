@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks an APK of Raef's Colossus (flavour "personal", app/build.gradle, docs/COLOSSUS_UPDATES.md)
+# Checks an APK of Colossus (flavour "personal", app/build.gradle, docs/COLOSSUS_UPDATES.md)
 # is one the phone can install over the last: the package, the committed test key and, for a
 # release, its version code. Also that it can update itself and brought nothing from Google Play
 # services or Garmin along. Needs ANDROID_HOME.

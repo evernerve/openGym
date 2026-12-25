@@ -86,7 +86,7 @@ android {
     // Its own applicationId and name, so it sits next to the normal app; the page hides everything
     // that needs a network (lib/build-caps.js: sync, the Coach, YouTube, webhooks, WebDAV...).
     // Same code as F-Droid otherwise: no Play services, no ML Kit, no Garmin, 180 px animations.
-    // "personal" is Raef's Colossus: the offline build plus an updater (docs/COLOSSUS_UPDATES.md). Same
+    // "personal" is Colossus: the offline build plus an updater (docs/COLOSSUS_UPDATES.md). Same
     // package as "offline", so it installs over it and keeps the workouts. It has INTERNET, but the
     // page may not use it (PageNetworkPlugin): only the updater does, for this repository's releases.
     flavorDimensions = ["channel"]

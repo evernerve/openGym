@@ -560,11 +560,11 @@ jobs:
       # openGym Offline (flavour "offline"): no INTERNET permission, no network SDK, no Google.
       - name: openGym Offline has no network
         run: scripts/android/check-offline.sh
-      # Raef's Colossus (flavour "personal"): installs over the one on the phone, updates itself.
-      - name: Raef's Colossus
+      # Colossus (flavour "personal"): installs over the one on the phone, updates itself.
+      - name: Colossus
         working-directory: frontend/android
         run: ./gradlew --no-daemon assemblePersonalDebug ${APP_BUILD:+-PcolossusBuild="$APP_BUILD"}
-      - name: Raef's Colossus can update
+      - name: Colossus can update
         run: scripts/android/check-personal.sh frontend/android/app/build/outputs/apk/personal/debug/*.apk ${APP_BUILD:+"$APP_BUILD"}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
@@ -645,7 +645,7 @@ jobs:
             const bad = Object.entries(n).filter(([, v]) => !["success", "skipped"].includes(v.result))
             if (bad.length) { console.log("::error::" + bad.map(([k, v]) => k + ": " + v.result).join(", ")); process.exit(1) }'
 
-  # Raef's Colossus as a public GitHub release (docs/COLOSSUS_UPDATES.md), only when asked for by number.
+  # Colossus as a public GitHub release (docs/COLOSSUS_UPDATES.md), only when asked for by number.
   colossus-release:
     needs: tests-ok
     if: github.event_name == 'workflow_dispatch' && inputs.release != ''
