@@ -134,7 +134,7 @@ describe('Settings — in-app update check', () => {
     expect(mocks.confirmSheet.mock.calls[0][0].title).toBe('Update to 9.9.9?')
   })
 
-  it('Raef\'s Colossus asks GitHub only when tapped, and clears an old download', async () => {
+  it('Colossus asks GitHub only when tapped, and clears an old download', async () => {
     mocks.MOBILE = true
     mocks.android = true
     mocks.channel = 'personal'

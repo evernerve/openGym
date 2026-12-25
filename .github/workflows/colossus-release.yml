@@ -1,4 +1,4 @@
-# Raef's Colossus as a GitHub release, which the app then offers under Settings → About & updates
+# Colossus as a GitHub release, which the app then offers under Settings → About & updates
 # (docs/COLOSSUS_UPDATES.md). Called by the Tests workflow, once everything passed, when that was run
 # by hand with a release number. Tagged colossus-1.4.7-3: openGym's version it is built on, then the
 # release's own number, one higher every time.

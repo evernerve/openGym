@@ -59,7 +59,7 @@ describe('install channel', () => {
     caps.setOfflineBuild(false)
   })
 
-  it('Raef\'s Colossus is openGym Offline that updates itself', async () => {
+  it('Colossus is openGym Offline that updates itself', async () => {
     h.answer = { channel: 'personal' }
     const { getChannel, selfUpdates, nativeScanner, initBuildCaps } = await import('./channel.js')
     const caps = await import('./build-caps.js')

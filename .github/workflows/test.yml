@@ -542,7 +542,7 @@ jobs:
         working-directory: frontend
       # The Wear OS watch app too (wear/, docs/WEAR_OS.md): its JVM tests (the sync protocol, the
       # codec contract with the phone, the redesign's rules) and a release compile.
-      - name: JVM unit tests, sideload APK, play flavour compiles, F-Droid APK, openGym Offline APK, Raef's Colossus, Wear OS
+      - name: JVM unit tests, sideload APK, play flavour compiles, F-Droid APK, openGym Offline APK, Colossus, Wear OS
         working-directory: frontend/android
         run: ./gradlew --no-daemon testSideloadDebugUnitTest assembleSideloadDebug compilePlayDebugJavaWithJavac assembleFdroidRelease assembleOfflineDebug assemblePersonalDebug :wear:testDebugUnitTest :wear:compileReleaseKotlin
       # The build F-Droid makes from this source (unsigned here, as on F-Droid's server): nothing
@@ -552,8 +552,8 @@ jobs:
       # openGym Offline (flavour "offline"): no INTERNET permission, no network SDK, no Google.
       - name: openGym Offline has no network
         run: scripts/android/check-offline.sh
-      # Raef's Colossus (flavour "personal"): installs over the one on the phone, updates itself.
-      - name: Raef's Colossus can update
+      # Colossus (flavour "personal"): installs over the one on the phone, updates itself.
+      - name: Colossus can update
         run: scripts/android/check-personal.sh frontend/android/app/build/outputs/apk/personal/debug/*.apk
       # For trying it on a phone: a debug build (its own package, ch.duartesantos.opengym.offline.test),
       # with the repository's 180 px animations only, kept a week.
@@ -628,7 +628,7 @@ jobs:
             const bad = Object.entries(n).filter(([, v]) => !["success", "skipped"].includes(v.result))
             if (bad.length) { console.log("::error::" + bad.map(([k, v]) => k + ": " + v.result).join(", ")); process.exit(1) }'
 
-  # Raef's Colossus as a public GitHub release (docs/COLOSSUS_UPDATES.md), only when asked for by number.
+  # Colossus as a public GitHub release (docs/COLOSSUS_UPDATES.md), only when asked for by number.
   colossus-release:
     needs: tests-ok
     if: github.event_name == 'workflow_dispatch' && inputs.release != ''
