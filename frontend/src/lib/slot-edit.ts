@@ -19,7 +19,7 @@ export const EDITOR_KEYS: readonly string[] = [
   'warmup', 'warmupRows', 'warmupSets', 'restSec', 'restOff', 'warmupRestSec', 'warmupRestOff',
   'nextRestSec', 'nextRestOff', 'sideRestSec', 'sideRestOff', 'autoHold',
   // the rest of the sheet
-  'note', 'subs', 'subCfg',
+  'note', 'optional', 'subs', 'subCfg',
 ]
 
 type Slot = Record<string, unknown>

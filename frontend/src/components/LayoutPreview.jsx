@@ -27,34 +27,35 @@ const Cell = ({ cls, v, plain }) => <div className={'stp ' + cls + (plain ? ' pl
   {!plain && <button tabIndex={-1}><Icon name="plus" /></button>}
 </div>
 
-function Exercise({ id, look, dense, sets }) {
-  const ex = exOr(id), pic = dense ? look.pic !== 'off' : true
+function Exercise({ id, look, dense, pic, plain, sets }) {
+  const ex = exOr(id), still = pic === 'small' || pic === 'large'
   return <section className="wl-unit">
     <div className="row between exhd" style={{ marginBottom: 8 }}>
-      {pic && <span className={'wthumb' + (dense ? ' dense' : '') + (dense && look.pic === 'large' ? ' large' : '')}><Thumb ex={ex} /></span>}
+      {still && <span className={'wthumb' + (dense ? ' dense' : '') + (pic === 'large' ? ' large' : '')}><Thumb ex={ex} /></span>}
       <div className={exerciseNameClass(ex)} style={{ flex: 1, minWidth: 0, fontSize: 'var(--fs-body)', fontWeight: 600 }}>{exerciseNameFor(ex)}</div>
       <span className="iconbtn"><Icon name="more" /></span>
     </div>
+    {look.last && !plain && <div className="refline small dim">{t('Last time') + ': ' + sets.map(s => s.last).join(', ')}</div>}
     <div className="card wk-sets" style={{ marginTop: dense ? 0 : 12, marginBottom: 0 }}>
       {sets.map((s, i) => <div key={i}>
         <div className={'setrow' + (s.done ? ' done' : '')}>
           <span className="n">{i + 1}</span>
-          {dense && look.last && <span className="lastv">{s.last}</span>}
-          <Cell cls="w" v={s.w} plain={dense} /><Cell cls="r" v={s.r} plain={dense} />
+          {plain && look.last && <span className="lastv">{s.last}</span>}
+          <Cell cls="w" v={s.w} plain={plain} /><Cell cls="r" v={s.r} plain={plain} />
           <span className={'chk' + (s.done ? ' on' : '')}>{s.done && <Icon name="check" />}</span>
         </div>
         {look.plates && i === 0 && <div className="plateline"><Icon name="plate" /><span>{t('{0} per side', s.plates)}</span></div>}
-        {dense && look.rest && <div className="setrest-idle"><span>2:00</span></div>}
+        {look.rest && <div className="setrest-idle"><span>2:00</span></div>}
       </div>)}
     </div>
   </section>
 }
 
-export const WorkoutPreview = ({ look, dense }) => <Frame>
+export const WorkoutPreview = ({ look, dense, pic, plain }) => <Frame>
   {look.bar && <div className="wprog"><i style={{ width: '33%' }} /></div>}
   <div className={'workout-list' + (dense ? ' dense' : '')}>
-    <Exercise id={BENCH} look={look} dense={dense} sets={[{ w: 60, r: 8, last: '57.5 × 8', done: true, plates: '20' }, { w: 60, r: 8, last: '57.5 × 7' }]} />
-    <Exercise id={INCLINE} look={look} dense={dense} sets={[{ w: 40, r: 10, last: '40 × 9', plates: '10' }]} />
+    <Exercise id={BENCH} look={look} dense={dense} pic={pic} plain={plain} sets={[{ w: 60, r: 8, last: '57.5 × 8', done: true, plates: '20' }, { w: 60, r: 8, last: '57.5 × 7' }]} />
+    <Exercise id={INCLINE} look={look} dense={dense} pic={pic} plain={plain} sets={[{ w: 40, r: 10, last: '40 × 9', plates: '10' }]} />
   </div>
 </Frame>
 

@@ -4,6 +4,7 @@ import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { t } from '../lib/i18n.js'
 import { lookOf, setLook } from '../lib/look.ts'
+import { workoutControls } from '../lib/workout-controls.js'
 import { AppPreview, HistoryPreview, WorkoutPreview } from './LayoutPreview.jsx'
 import { Button, Row, Section, Segmented, Switch } from './ui.jsx'
 
@@ -12,13 +13,21 @@ export default function LayoutOptions({ workoutFirst = false }) {
   const update = useStore(s => s.update)
   const look = lookOf(S)
   const set = k => v => update(s => { setLook(s, k, v) })
-  const sw = (k, icon, tint, title, off) => <Row icon={icon} iconTint={'var(--' + tint + ')'} title={title} subtitle={off || undefined} className={off ? 'dis' : ''}><Switch disabled={!!off} checked={look[k]} onChange={set(k)} /></Row>
-  const pick = (k, icon, tint, title, options, off) => <Row icon={icon} iconTint={'var(--' + tint + ')'} title={title} subtitle={off || undefined} className={off ? 'dis' : ''}>
+  const sw = (k, icon, tint, title) => <Row icon={icon} iconTint={'var(--' + tint + ')'} title={title}><Switch checked={look[k]} onChange={set(k)} /></Row>
+  const pick = (k, icon, tint, title, options) => <Row icon={icon} iconTint={'var(--' + tint + ')'} title={title}>
     <Segmented className="seg-inline" value={look[k]} onChange={set(k)} options={options.map(([value, label]) => ({ value, label }))} /></Row>
   // The layout the preview shows is the one in use: the switch above it changes both.
   const now = S.active?.workoutView || S.workoutView
   const view = ['list', 'compact'].includes(now) ? now : 'cards', dense = view === 'compact'
-  const inCompact = dense ? '' : t('Only in Compact'), inBoxes = dense ? t('Only in List and Cards') : ''
+  // Cards and List can play the whole animation over an exercise, which Compact cannot; the two still
+  // sizes are the same in all three (lib/look.ts `pic`, with gifSize saying still or animation).
+  const pic = dense || S.gifSize === 'mini' ? look.pic : S.gifSize === 'off' ? 'off' : 'full'
+  const setPic = v => update(s => {
+    if (dense) { setLook(s, 'pic', v); return }
+    s.gifSize = v === 'full' || v === 'off' ? v : 'mini'
+    // "Off" here hides the stills of Cards and List only; Compact keeps the one it has.
+    setLook(s, 'pic', v === 'small' || v === 'large' ? v : look.pic)
+  })
   const app = <div key="app" className="look-sec"><AppPreview /><Section footer={t('Without boxes, everything sits on the page itself.')}>
     {sw('bigTitle', 'note', 'blue', t('Large titles'))}
     {sw('reach', 'arrowDown', 'green', t('Pull down to reach the top'))}
@@ -35,14 +44,19 @@ export default function LayoutOptions({ workoutFirst = false }) {
       <Segmented value={view} onChange={v => update(s => { s.workoutView = v; if (s.active) delete s.active.workoutView })}
         options={[{ value: 'cards', label: t('Cards') }, { value: 'list', label: t('List') }, { value: 'compact', label: t('Compact') }]} />
     </div>
-    <WorkoutPreview look={look} dense={dense} /><Section>
-    {sw('wkBoxes', 'layout', 'blue', t('Boxes around exercises'), inBoxes)}
-    {pick('pic', 'image', 'teal', t('Picture by the name'), [['off', t('Off')], ['small', t('Small')], ['large', t('Large')]], inCompact)}
+    <WorkoutPreview look={look} dense={dense} pic={pic} plain={dense || !workoutControls(S).steppers} /><Section>
+    {sw('wkBoxes', 'layout', 'blue', t('Boxes around exercises'))}
+    <Row icon="image" iconTint="var(--teal)" title={t('Picture by the name')}>
+      <Segmented className="seg-inline" value={!dense && pic === 'off' && S.gifSize === 'mini' ? 'small' : pic} onChange={setPic}
+        options={[['off', t('Off')], ['small', t('Small')], ['large', t('Large')], ...(dense ? [] : [['full', t('Full')]])].map(([value, label]) => ({ value, label }))} /></Row>
     {sw('nameColor', 'palette', 'purple', t('Exercise names in color'))}
-    {sw('last', 'history', 'orange', t('Last time'), inCompact)}
+    {/* Compact never has them; without them Cards and List have the Last time column, too. */}
+    {!dense && <Row icon="plusCircle" iconTint="var(--green)" title={t('Weight and reps buttons')}>
+      <Switch checked={workoutControls(S).steppers} onChange={v => update(s => { s.wc = { ...workoutControls(s), steppers: v } })} /></Row>}
+    {sw('last', 'history', 'orange', t('Last time'))}
     {sw('plates', 'plate', 'grey', t('Plates under the sets'))}
-    {sw('rest', 'timer', 'orange', t('Rest between the sets'), inCompact)}
-    {sw('greenSets', 'checkCircle', 'green', t('Green finished sets'), inCompact)}
+    {sw('rest', 'timer', 'orange', t('Rest between the sets'))}
+    {sw('greenSets', 'checkCircle', 'green', t('Green finished sets'))}
     {sw('bar', 'gauge', 'blue', t('Progress bar'))}
   </Section></div>
   return <>

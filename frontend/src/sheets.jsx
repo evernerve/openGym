@@ -124,7 +124,7 @@ import { joinSessionNoProg } from './lib/session-noprog.js'
 import { buildCombinedEntries, deriveSessionName } from './lib/session-merge.js'
 import { dayPicks, setDayPick } from './lib/day-pick.ts'
 import { leadEntries } from './lib/leftovers.js'
-import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, sessionHistory } from './lib/backfill.js'
+import { workoutsOn, backfillStart, backfillEnd, completeBackfill, historyAsOf, insertChronological, sessionHistory } from './lib/backfill.js'
 import { moveWorkout, sameWorkout, startTimeOf, durationMinOf, setWorkoutDuration, rebuildPrHistory, MAX_DURATION_MIN, endsInFuture } from './lib/workout-date.ts'
 import { editCompletedSession, editLeftEmpty, editedRecord, editChangesNothing } from './lib/session-edit.js'
 import { stampWorkout } from './lib/sync-merge.ts'
@@ -148,6 +148,8 @@ import { isOn } from './lib/modules.js'
 import { checkinMode, withForm, readForm, goLighter, canGoLighter, LIGHTER_KINDS } from './lib/daily-form.js'
 import { sleepHoursOn } from './lib/vitals.js'
 import DailyCheckin from './components/DailyCheckin.jsx'
+import { setEndOf } from './lib/session-times.ts'
+import { isOptional } from './lib/optional.ts'
 import FinishParty from './components/FinishParty.jsx'
 import { menuLayoutSheet } from './components/MenuLayoutSheet.jsx'
 import { arrangeSections, isWorkoutMenu, menuRows } from './lib/menu-layout.ts'
@@ -2710,7 +2712,8 @@ function ExConfig({ ex, existing, onSave, onDelete, onReplace, close, routine, i
     // sets/reps/weight fields are one flat target and have no room for that on their own.
     // Mode-independent, so it is spread in below rather than folded into `flags`.
     const note = (c.note || '').trim().slice(0, 500)
-    const withNote = note ? { note } : {}
+    // Only if there is time for it (lib/optional.ts): written only when marked, like the note.
+    const withNote = { ...(note ? { note } : {}), ...(c.optional === true ? { optional: true } : {}) }
     // Only written when there are any, so a plan that never asked for warm-ups keeps the exact
     // shape it had — and reads back as 0 either way (buildSets).
     // The slot's own warm-up choice (lib/warmup-ramp.js): Auto, a block of its own or none, written
@@ -3246,6 +3249,8 @@ function ExConfig({ ex, existing, onSave, onDelete, onReplace, close, routine, i
     {pyramid
       ? <div className="small dim" style={{ marginBottom: 18 }}>{t('Weight is up to you: pyramid sets are not progressed automatically.')}</div>
       : <ProgressionFields ex={ex} mode={mode} c={c} setC={setC} routine={routine} unit={st.unit} perSide={perSide} bw={bw} fallback={profileRule(st)} freestyle={routine ? false : freestyle} />}
+    <div className="list" style={{ marginBottom: 18 }}><Row icon="flag" iconTint="var(--teal)" title={t('Optional exercise')} subtitle={t('Marked in the workout, for when there is time')}>
+      <Switch checked={c.optional === true} onChange={v => setC(x => ({ ...x, optional: v || undefined }))} /></Row></div>
     <textarea className="input" rows={3} maxLength={500} style={{ marginBottom: 18 }}
       placeholder={t('Note (optional): loading cues, "bar only, then +1 plate/side each set", anything worth remembering')}
       value={c.note || ''} onChange={e => setC(x => ({ ...x, note: e.target.value }))} />
@@ -4997,14 +5002,19 @@ function FinishSummary({ w, prs, e1prs = [], additions = [], offers = [], live, 
     <div style={{ textAlign: 'start' }}><WorkoutMediaSection w={w} hint /></div>
   </div>
 }
+// The sets still unchecked. An optional exercise left out is not finishing early (lib/optional.ts).
+function openSets(A) {
+  const must = A.entries.filter(e => !isOptional(e))
+  return Math.max(0, setUnitsTotal(must) - setsDoneActive({ ...A, entries: must }))
+}
 export function finishWorkout() {
   if (S().active?.editingWorkoutId) { saveWorkoutEdits(); return }
   const A = S().active
   if (!A) return
   const done = setsDoneActive(A)
-  const total = setUnitsTotal(A.entries)
+  const open = openSets(A)
   if (!done) { confirmSheet({ title: t('Nothing logged yet'), message: t('You haven’t checked off any sets. Finish the workout anyway?'), confirmText: t('Finish anyway'), onConfirm: doFinishWorkout }); return }
-  if (done < total) { confirmSheet({ title: t('Finish early?'), message: tn('{0} set still unchecked. Finish the workout now?', '{0} sets still unchecked. Finish the workout now?', total - done), confirmText: t('Finish workout'), onConfirm: doFinishWorkout }); return }
+  if (open > 0) { confirmSheet({ title: t('Finish early?'), message: tn('{0} set still unchecked. Finish the workout now?', '{0} sets still unchecked. Finish the workout now?', open), confirmText: t('Finish workout'), onConfirm: doFinishWorkout }); return }
   doFinishWorkout()
 }
 // The workout screen's Finish pill (v1.3.11): one sheet with both ways out, Finish and save or
@@ -5015,12 +5025,11 @@ export function finishWorkoutSheet({ onDiscard } = {}) {
   if (S().active?.editingWorkoutId) { saveWorkoutEdits(); return }
   const A = S().active
   if (!A) return
-  const done = setsDoneActive(A)
-  const total = setUnitsTotal(A.entries)
+  const done = setsDoneActive(A), open = openSets(A)
   menuSheet({
-    title: !done ? t('Nothing logged yet') : done < total ? t('Finish early?') : t('Finish workout?'),
+    title: !done ? t('Nothing logged yet') : open > 0 ? t('Finish early?') : t('Finish workout?'),
     subtitle: !done ? t('You haven’t checked off any sets. Finish the workout anyway?')
-      : done < total ? tn('{0} set still unchecked. Finish the workout now?', '{0} sets still unchecked. Finish the workout now?', total - done) : null,
+      : open > 0 ? tn('{0} set still unchecked. Finish the workout now?', '{0} sets still unchecked. Finish the workout now?', open) : null,
     sections: [
       { items: [{ icon: 'flag', accent: true, label: t('Finish and save'), onClick: doFinishWorkout }] },
       { items: [onDiscard && { icon: 'trash', danger: true, label: t('Discard workout'), onClick: onDiscard }] },
@@ -5044,14 +5053,18 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
   // it outdoes loses its own. It used to report none at all while the editor's Save awarded them
   // (QA 1.3.9). The confirmed weights are left alone either way.
   // The decision itself is lib/finish-workout.js sessionPrs, shared with the live trophy.
-  const { prs, e1prs } = past ? { prs: [], e1prs: [] } : sessionPrs(st, A.entries)
+  // One moved to before other workouts (lib/session-times.ts) is held against what came before it, too.
+  const last = (st.workouts || []).at(-1)
+  const moved = !past && !!last && (A.d < last.d || (A.d === last.d && A.start < (last.start || 0)))
+  const { prs, e1prs } = past ? { prs: [], e1prs: [] } : sessionPrs(moved ? historyAsOf(st, { d: A.d, start: A.start }) : st, A.entries)
+  const endSet = past ? 0 : setEndOf(A)
   const autoEnd = !past && auto && Number(endAt) > 0 ? Math.max(Number(A.start) || 0, Math.min(Date.now(), Number(endAt))) : null
   // Finish tapped on a watch at `endAt` and heard of later (no `auto`): the workout ended as if
   // Finish had been tapped here at that moment, never before its last set.
   const lastTick = Math.max(0, ...(A.entries || []).flatMap(e => e.sets || []).map(x => (x && x.done && Number.isFinite(x.at) ? x.at : 0)))
   const tappedAt = !past && !auto && Number(endAt) > 0 ? Math.max(Number(A.start) || 0, lastTick, Math.min(Date.now(), Number(endAt))) : null
-  const w = buildCompletedWorkout(A, {
-    end: past ? backfillEnd(A) : autoEnd || (tappedAt ? sessionEnd(A, tappedAt) : sessionEnd(A)),
+  const w = buildCompletedWorkout(endSet ? { ...A, pausedAt: undefined } : A, {
+    end: past ? backfillEnd(A) : endSet || autoEnd || (tappedAt ? sessionEnd(A, tappedAt) : sessionEnd(A)),
     prs,
     snapshotFor: e => isCustomEx(EXIDX[e.id]) ? exerciseMuscleSnapshot(EXIDX[e.id]) : null,
     brandFor: id => (isGymSplit(st, id) ? brandAt(st, id, A.gym?.id) : ''),
@@ -5084,7 +5097,7 @@ function doFinishWorkout({ end: endAt, auto, kcal } = {}) {
         const mx = bestWeightForEntry(e)
         if (mx > 0 && beatsWeight(e.id, mx, (s.exWeights[e.id] || {}).w || 0)) s.exWeights[e.id] = { w: mx, d: w.d }
       })
-      s.workouts.push(w)
+      if (moved) s.workouts = insertChronological(s.workouts, w); else s.workouts.push(w)
     }
     // The run/walk ladder moves up now that the session is saved (lib/circuit.js).
     applyProgramAdvances(s.routines, A.circuits)

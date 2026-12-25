@@ -131,7 +131,8 @@ export function decideForgotten({ A, now = Date.now(), prefs = FORGOTTEN_DEFAULT
   leftAt = 0, askedAt = 0, snoozeAt = 0, activeAt = 0, resting = false, restSec = DEFAULT_REST_SEC } = {}) {
   if (!A || A.editingWorkoutId || A.backfill) return { state: 'none' }
   // Paused on purpose (lib/workout-pause.js): not forgotten.
-  if (num(A.pausedAt)) return { state: 'active' }
+  // Its end was set by hand (lib/session-times.ts): the end is known, only Finish is missing.
+  if (num(A.pausedAt) || num(A.endSet)) return { state: 'active' }
   if (resting) return { state: 'active' }
   const since = idleSince(A, { activeAt, snoozeAt })
   const grace = (GRACE_CHOICES.includes(prefs?.graceMin) ? prefs.graceMin : FORGOTTEN_DEFAULTS.graceMin) * MIN

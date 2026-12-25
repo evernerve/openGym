@@ -191,6 +191,7 @@ function cleanEx(e, unit) {
   // timer in charge. parsePlan and mergePlan carry it through by spread.
   if (e.restSec > 0) o.restSec = e.restSec
   else if (e.restOff === true) o.restOff = true   // "No timer" for this exercise
+  if (e.optional === true) o.optional = true
   // The break into the next exercise is separate from the rest between sets.
   Object.assign(o, cleanNextRest(e))
   if (e.warmupRestSec > 0) o.warmupRestSec = e.warmupRestSec   // the ramp's own rest travels with the work rest

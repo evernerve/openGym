@@ -5,17 +5,17 @@ export const LOOK_DEFAULT = Object.freeze({
   bigTitle: true,     // each tab's title on a line of its own under its buttons, as in Strong
   reach: true,        // pulling a tab down at its top brings it to the thumb (lib/reach.js)
   boxes: true,        // Home, Stats, Profile, Settings: cards as boxes, or blended with the page
-  wkBoxes: false,     // the same for the List and Cards layouts of a workout (Compact never has any)
+  wkBoxes: false,     // the same for the exercises of a workout
   lines: true,        // a thin line where a box would have ended
   corners: 'soft',    // square | soft | round
   space: 'normal',    // tight | normal | roomy
   roundPics: false,
   listPics: true,     // the pictures in the exercise lists
-  pic: 'small',       // Compact: off | small | large
+  pic: 'small',       // the still by an exercise's name: off | small | large (Cards and List can also play it whole, S.gifSize)
   nameColor: true,
-  last: true,         // Compact: the Last time column
+  last: true,         // last time's numbers: a column, or a line over the sets beside − and +
   plates: true,
-  rest: true,         // Compact: the line with the rest between two sets
+  rest: true,         // the line with the rest between two sets
   bar: true,          // the progress bar in the workout's header
   greenSets: true,
   histStats: true,

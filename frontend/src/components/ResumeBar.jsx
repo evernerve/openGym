@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { t } from '../lib/i18n.js'
-import Icon from './Icon.jsx'
 import Elapsed from './Elapsed.jsx'
 
 export default function ResumeBar() {
@@ -27,8 +26,8 @@ export default function ResumeBar() {
   const move = e => { if (from.current != null && from.current - e.clientY > 16) { from.current = null; nav('/workout') } }
   const end = () => { from.current = null }
   return <button type="button" className="resume-bar" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClick={() => nav('/workout')} aria-label={active.name ? word + ', ' + active.name : word}>
-    <Icon name="chevronUp" />
+    <i className="resume-grip" aria-hidden="true" />
     <span className="grow">{active.name || t('Workout')}</span>
-    <span className="resume-t">{clock ? <Elapsed start={active.start} pausedAt={active.pausedAt} /> : word}</span>
+    <span className="resume-t">{clock ? <Elapsed start={active.start} pausedAt={active.endSet || active.pausedAt} /> : word}</span>
   </button>
 }

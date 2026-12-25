@@ -4604,6 +4604,10 @@ export const PT_BR_OVERRIDES = {
   'Countdown': 'Contagem regressiva',
   "Pull down to reach the top": "Puxe para baixo para alcançar o topo",
   "App theme": "Tema do app",
+  "End time": "Hora de término",
+  "Marked in the workout, for when there is time": "Marcado no treino, para quando houver tempo",
+  "Still running": "Ainda em andamento",
+  "You can keep logging sets. Finish saves the workout with this end.": "Você pode continuar registrando séries. Finalizar salva o treino com esta hora de término.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

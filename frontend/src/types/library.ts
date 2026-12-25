@@ -225,6 +225,8 @@ export interface FinishActive extends Workout {
   entries: FinishEntry[]
   /** Renamed by the lifter: the name no longer follows the routines. */
   customName?: unknown
+  /** When it ended, set by hand while it ran (lib/session-times.ts). */
+  endSet?: number
   circuits?: unknown
   gym?: { id?: unknown; name?: unknown } | null
   pauses?: unknown

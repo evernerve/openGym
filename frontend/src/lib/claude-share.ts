@@ -8,6 +8,7 @@
 //                               when all of it fits → { routine, target } or { problems }
 //
 // The text and the problems are for Claude, so they are English on purpose and never go through t().
+import { isOptional } from './optional.ts'
 import { modeOf, isPerSide } from './history.ts'
 import { exOr } from './exercises.ts'
 import { isFailureSet, isWarmupRow } from './workout-model.ts'
@@ -75,13 +76,14 @@ export function textForClaude(S: State, w: Workout): string {
       const planned = e.planned || e.target
       return `${nameOf(e.id)} [${e.id}]: ${setsText(e) || 'skipped'}`
         + (planned && (planned.sets || planned.reps) ? ` | plan ${slotText(planned, e.id)}` : '')
+        + (isOptional(e) ? ' | optional' : '')
         + ((w.prs || []).includes(e.id) ? ' | record' : '')
         + (oneLine(e.note) ? ` | note: ${oneLine(e.note)}` : '')
     }),
   ].join('\n')
 }
 
-export interface ClaudePlan { template?: string; new?: string; unit?: string; note?: string; date?: string; exercises: { id: string; rest?: number; sets: string[] }[] }
+export interface ClaudePlan { template?: string; new?: string; unit?: string; note?: string; date?: string; exercises: { id: string; rest?: number; optional?: boolean; sets: string[] }[] }
 
 const isMap = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 
@@ -156,8 +158,9 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
   const exercises = list.slice(0, 40).map((e: unknown, i) => {
     const at = `exercises[${i}]`
     if (!isMap(e) || typeof e.id !== 'string' || !e.id.trim()) { bad(at, 'needs an "id"'); return null }
-    for (const k of Object.keys(e)) if (!['id', 'rest', 'sets'].includes(k)) bad(`${at}.${oneLine(k, 40)}`, 'is not a field of this block')
+    for (const k of Object.keys(e)) if (!['id', 'rest', 'optional', 'sets'].includes(k)) bad(`${at}.${oneLine(k, 40)}`, 'is not a field of this block')
     if (e.rest != null && !(Number.isInteger(e.rest) && Number(e.rest) >= 0 && Number(e.rest) <= 900)) bad(`${at}.rest`, 'must be 0 to 900 seconds')
+    if (e.optional != null && typeof e.optional !== 'boolean') bad(`${at}.optional`, 'must be true or false')
     const sets = Array.isArray(e.sets) ? e.sets : []
     if (!sets.length || sets.length > 20) bad(`${at}.sets`, 'needs 1 to 20 sets')
     const rows = sets.slice(0, 20).flatMap((s: unknown, k) => {
@@ -167,7 +170,7 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
     })
     if (rows.length && rows.every(r => r.warmup)) bad(`${at}.sets`, 'has only warm-ups')
     seen.set(e.id, (seen.get(e.id) || 0) + 1)
-    return { id: e.id.trim(), sets: rows, nth: seen.get(e.id)! }
+    return { id: e.id.trim(), sets: rows, nth: seen.get(e.id)!, optional: e.optional as boolean | undefined }
   }).filter(x => x != null)
   if (problems.length) return { problems }
 
@@ -220,6 +223,13 @@ export function applyClaudePlan(S: State, plan: ClaudePlan, now: number = Date.n
     const holds = planned.problems.some(x => x.problem.includes(' is not in ')) ? [{ field: 'template', problem: `"${oneLine(routine.name, 60)}" holds: ${(routine.ex || []).map(c => `${nameOf(c.id)} [${c.id}]`).join(', ')}` }] : []
     return { problems: [...planned.problems, ...holds] }
   }
+  // Optional or a must, where the block says so: the template's own mark (lib/optional.ts).
+  exercises.forEach((e, i) => {
+    if (e.optional == null) return
+    const slot = making ? routine.ex![i] : (routine.ex || []).filter(c => c.id === e.id)[e.nth - 1]
+    if (slot && e.optional) slot.optional = true
+    else if (slot) delete slot.optional
+  })
   Object.assign(S, draft)
   return { routine, target: planned.target, created: making }
 }

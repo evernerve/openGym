@@ -12,7 +12,7 @@ export interface MenuRow { id: string, label: string, fold: boolean }
 const DEFAULTS: Record<string, { order: string[], off: string[] }> = {
   // Copying is a swipe to the right, so the menu leaves it out until it is switched on.
   set: { order: ['warmup', 'fail', 'drop', 'effort', 'rest', LINE, 'note', 'film', 'burst', 'tempo', 'tag', 'copy'], off: ['copy'] },
-  ex: { order: ['note', 'warmup', 'rest', 'swap', 'pairNext', 'settings', LINE, 'history', 'coach', 'keepWarmups', 'plates', 'info', 'youtube', 'routine', 'up', 'down', 'current', 'film', 'noProg'], off: [] },
+  ex: { order: ['note', 'warmup', 'rest', 'swap', 'pairNext', 'settings', LINE, 'history', 'coach', 'keepWarmups', 'plates', 'info', 'youtube', 'routine', 'up', 'down', 'current', 'film', 'optional', 'noProg'], off: [] },
 }
 
 const list = (v: any): string[] | null => (Array.isArray(v) ? v.filter((x: any) => typeof x === 'string') : null)

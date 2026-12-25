@@ -8,6 +8,8 @@ import SetRestBar from '../components/SetRestBar.jsx'
 import { restAfterLine } from '../lib/rest-line.ts'
 import { arrangeMenu } from '../lib/menu-layout.ts'
 import SlideRows from '../components/SlideRows.jsx'
+import { sessionTimesSheet } from '../components/SessionTimesSheet.jsx'
+import { isOptional, setOptional } from '../lib/optional.ts'
 import NumberPad from '../components/NumberPad.jsx'
 import { lastSetsFor } from '../lib/last-set.ts'
 import { useNavigate } from 'react-router-dom'
@@ -368,7 +370,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   // Held, the exercise's line opens the list to reorder them all (components/ReorderExercises.jsx).
   const hold = useHold(onHoldName, '.iconbtn', { drag: true })
   const look = lookOf(S)
-  const thumb = (dense ? look.pic !== 'off' : S.gifSize === 'mini') && hasWorkoutMedia(ex)
+  const thumb = (dense ? look.pic !== 'off' : S.gifSize === 'mini') && hasWorkoutMedia(ex)   // LayoutOptions sets both
   const mode = modeOf({ ...(entry.target || {}), id: entry.id })
   const cardio = mode === 'cardio'
   const timed = mode === 'time'
@@ -579,7 +581,9 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
   const steppers = wc.steppers || dense
   const plain = dense || !wc.steppers
   const padProps = dec => (dense ? { inputMode: 'none', 'data-dec': dec ? '1' : undefined } : {})
-  const lastSets = dense && look.last && !cardio ? lastSetsFor(entry, last) : null
+  // In Cards and List the column is there when the − and + are not: beside them it has no room, and
+  // last time stays the line over the sets (refLine).
+  const lastSets = plain && look.last && !cardio ? lastSetsFor(entry, last) : null
   const lastCell = (i, side) => {
     if (!lastSets) return null
     const c = side ? lastSets[i]?.[side] : lastSets[i]
@@ -711,6 +715,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       current: onSetCurrent && { icon: 'check', label: t('Set current'), onClick: onSetCurrent },
       // Your own form video of the set about to be done (lib/set-videos.js filmTarget).
       film: filmAt >= 0 && { icon: 'camera', label: t('Film a set'), sub: setTitle(entry.sets[filmAt], filmAt), onClick: () => filmSet(filmAt) },
+      optional: !editing && { icon: 'flag', label: t('Optional exercise'), sub: t('In the template too, for when there is time'), on: isOptional(entry), onClick: () => update(s => setOptional(s, entryIdx, !isOptional(entry))) },
       noProg: onNoProg && { icon: 'chartLineSlash', label: t('Don’t count for progression'), sub: t('This exercise, this session only'), on: entry.noProg === true, onClick: () => onNoProg(entry.noProg !== true) },
     }
     const { top, more } = arrangeMenu(S, 'ex', items)
@@ -1053,6 +1058,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
       <div style={{ flex: 1, minWidth: 0, fontSize: (compact || dense) ? 'var(--fs-body)' : 'var(--fs-title3)', fontWeight: 600, letterSpacing: '-.02em', lineHeight: 1.2 }} className={exerciseNameClass(ex)}>
         {/* The name opens the exercise's page over the workout: how to do it, history, charts, records. */}
         <button type="button" className="exname" aria-haspopup="dialog" onClick={() => exerciseDetailSheet(ex)}>{exerciseNameFor(ex)}</button></div>
+      {isOptional(entry) && <span className="tag nocap opt-tag">{t('Optional')}</span>}
       <div className="row" style={{ gap: 2, flex: 'none' }}>
         {entry.note && <button className="iconbtn" aria-label={inEx(t('Note'))} title={t('Note')} style={{ color: 'var(--acc-ink)' }}
           onClick={() => exerciseNoteSheet(entryIdx)}><Icon name="note" /></button>}
@@ -1105,7 +1111,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     {/* Rows set for this one workout by a coach or planner (#972, lib/session-targets.js). */}
     {entry.sessionTarget && <div className="exnote" style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}><Icon name="calendar" style={{ fontSize: 'var(--fs-footnote)', flex: 'none', transform: 'translateY(1px)' }} />
       <span>{entry.sessionTarget.by ? t('Today’s rows come from {0}. Your routine stays as it is.', entry.sessionTarget.by) : t('Today’s rows were planned for this day. Your routine stays as it is.')}</span></div>}
-    {refLine}
+    {look.last && !lastSets && refLine}
     {guidance && onProgressionSettings && <button type="button" className={'progline' + (plan.kind === 'deload' ? ' warn' : '')}
       aria-label={inEx(t('Open exercise settings'))} onClick={onProgressionSettings}>
       <Icon name={plan.kind === 'up' ? 'arrowUp' : plan.kind === 'deload' || plan.prog?.deload ? 'arrowDown' : plan.kind === 'programme' ? 'calendar' : 'lightbulb'} />
@@ -1214,7 +1220,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
           </>}
           {/* A hold's two sides rest as one set, so the line is under the second; a pause to switch
               sides still runs under the first. */}
-          {dense && !editing && <SetRestBar idx={entryIdx} set={i} done={!!s.done} name={setSay(s, i)} onEdit={() => openSetRest(i)}
+          {!editing && !S.active.backfill && <SetRestBar idx={entryIdx} set={i} done={!!s.done} name={inEx(setSay(s, i))} onEdit={() => openSetRest(i)}
             sec={pairHead ? null : restAfterLine(S.active.entries, entryIdx, i, S)} />}
         </div>
       })}
@@ -2226,9 +2232,10 @@ function ActiveWorkout() {
           onClick: workoutSettingsSheet },
       ] },
       { items: [
-        canPause(A) && { id: 'pause', icon: paused ? 'play' : 'pause', label: paused ? t('Resume workout') : t('Pause workout'),
+        canPause(A) && !A.endSet && { id: 'pause', icon: paused ? 'play' : 'pause', label: paused ? t('Resume workout') : t('Pause workout'),
           sub: paused ? undefined : t('The clock and the rest wait for you'), onClick: togglePause },
         A.backfill && A.entries.length > 0 && { id: 'markAll', icon: 'checkCircle', label: t('Mark all sets done'), onClick: markAllDone },
+        !editing && { id: 'times', icon: 'clock', label: t('Date and times'), sub: fmtDate(A.d, true), onClick: sessionTimesSheet },
         { id: 'add', icon: 'plusCircle', label: t('Add exercise'), onClick: addExercise },
         units.length > 1 && !working && { id: 'order', icon: 'grip', label: t('Reorder exercises'), onClick: () => openOrder(null) },
         { id: 'note', icon: 'note', label: A.note ? t('Edit session note') : t('Add session note'), onClick: sessionNoteSheet },
@@ -3028,7 +3035,7 @@ function ActiveWorkout() {
       {editing
         ? <button className="iconbtn" aria-label={t('Close editor')} title={t('Close editor')} onClick={() => exitWorkoutEdit()}><Icon name="xmark" /></button>
         : <button className="iconbtn" data-minimize="/home" aria-label={t('Minimize')} title={t('Minimize')} onClick={() => nav('/home')}><Icon name="chevronDown" /></button>}
-      <div className="whdr-mid"><div className="whdr-name"><span className="whdr-title">{A.name}</span></div><div className="sub">{(A.backfill || editing) ? fmtDate(A.d, true) : <>{paused && <span className="whdr-paused">{t('Paused')} </span>}<Elapsed start={A.start} pausedAt={A.pausedAt} /></>} · {t('{0} sets', done + '/' + total)}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>{gymShown && (gymSwitchable
+      <div className="whdr-mid"><div className="whdr-name"><span className="whdr-title">{A.name}</span></div><div className="sub">{editing ? fmtDate(A.d, true) : <button type="button" className="whdr-time" title={t('Date and times')} onClick={sessionTimesSheet}>{A.backfill || A.d !== todayISO() ? fmtDate(A.d, true) : null}{!A.backfill && <>{A.d !== todayISO() && ' · '}{paused && <span className="whdr-paused">{t('Paused')} </span>}<Elapsed start={A.start} pausedAt={A.endSet || A.pausedAt} /></>}</button>} · {t('{0} sets', done + '/' + total)}{!(A.backfill || editing) && isOn(S, 'health') && <LiveHeartRate />}</div>{gymShown && (gymSwitchable
         ? <button type="button" className="whdr-gym" onClick={openGymMenu} aria-label={t('Gym: {0}', gymShown)}><Icon name="house" />{gymShown}</button>
         : <span className="whdr-gym"><Icon name="house" />{gymShown}</span>)}</div>
       {!chipRow && sessionMap}

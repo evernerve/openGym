@@ -65,6 +65,7 @@ One JSON object anywhere in the answer:
 | `exercises[].id` | an exercise of that template. An id is safest; a name must be the app's own, or with `new` one it can find |
 | `exercises[].sets` | `60x8`, `bwx10`, `30s`, `10x30s`; a trailing `w` is a warm-up. 1 to 20, warm-ups first |
 | `exercises[].rest` | seconds after each set, 0 to 900, optional |
+| `exercises[].optional` | `true` marks the exercise as optional in the template, `false` as a must; left out, it stays as it is |
 | `note` | why, shown before saving. Optional |
 | `date` | `YYYY-MM-DD`, only for a workout meant for one day |
 

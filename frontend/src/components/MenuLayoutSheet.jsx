@@ -19,7 +19,7 @@ const LABELS = {
     pairNext: t('Superset'), settings: t('Exercise settings'), history: t('History'), coach: t('Ask the Coach'),
     keepWarmups: t('Keep these warm-ups'), plates: t('Plate loading'), info: t('How to do it'), youtube: t('Watch on YouTube'),
     routine: t('Update routine'), up: t('Move up'), down: t('Move down'),
-    current: t('Set current'), film: t('Film a set'), noProg: t('Don’t count for progression'),
+    current: t('Set current'), film: t('Film a set'), optional: t('Optional exercise'), noProg: t('Don’t count for progression'),
   }),
 }
 

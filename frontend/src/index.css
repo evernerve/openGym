@@ -831,16 +831,17 @@ h4.sec{
 /* A workout you stepped away from (components/ResumeBar.jsx): a bar on top of the tabs. Whatever
    floats over the tabs adds --resume-h, so nothing covers anything. */
 :root{--resume-h:0px}
-body.has-resume{--resume-h:48px}
+body.has-resume{--resume-h:68px}
 body.no-tabbar{--resume-h:0px}
 .resume-bar{
-  position:fixed;inset-inline:0;bottom:calc(58px + var(--sab));z-index:49;height:48px;
+  position:fixed;inset-inline:0;bottom:calc(58px + var(--sab));z-index:49;height:68px;
   display:flex;align-items:center;gap:10px;padding:0 var(--pad);text-align:start;
   background:var(--bg-el);border-top:var(--hair) solid var(--sep-op);color:var(--label);
 }
-.resume-bar .icn{flex:none;color:var(--acc-ink)}
-.resume-bar .grow{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.resume-bar .resume-t{flex:none;color:var(--acc-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.resume-bar{flex-direction:column;justify-content:center;gap:1px;padding-top:10px;text-align:center}
+.resume-bar .resume-grip{position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--label-3);opacity:.6}
+.resume-bar .grow{flex:none;max-width:100%;font-size:var(--fs-headline,1.0625rem);font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resume-bar .resume-t{flex:none;color:var(--acc-ink);font-size:var(--fs-subhead);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
 .home-start{display:flex;gap:8px;margin-top:12px}
 .home-start .btn{flex:1;min-width:0}
 .home-start .home-paste{flex:none;width:52px;padding-inline:0}
@@ -5111,15 +5112,18 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .dense .setrow .stp.r,.dense .sethead .r-sp{flex:1 1 0}
 .dense .setrow .stp.w,.dense .setrow .stp.r{height:36px}
 .dense .setrow .stp .num{min-height:36px;font-weight:600}
-.dense .lastv,.dense .lastv-sp{flex:1.2 1 0;min-width:0;text-align:center}
-.dense .lastv{background:none;border:0;padding:0 2px;height:44px;font:inherit;font-size:var(--fs-subhead);color:var(--label-2);
+.lastv,.lastv-sp{flex:1.2 1 0;min-width:0;text-align:center}
+.lastv{background:none;border:0;padding:0 2px;height:44px;font:inherit;font-size:var(--fs-subhead);color:var(--label-2);
   font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:44px}
-.dense .lastv:disabled{opacity:1}
-.dense button.lastv:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:8px}
+.lastv:disabled{opacity:1}
+button.lastv:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:8px}
 .dense .swfront{background:var(--bg)}
 /* Green means one thing: a completed set. The whole row takes a tint of it. */
-.dense .setrow .chk.on,.dense .setrow.done .n,.dense .setrow-side.done>.n{background:var(--green);color:var(--on-green)}
-.workout-list.dense .done.setrow{border-radius:10px;background:var(--surface-2);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.dense .setrow .chk.on,.dense .setrow.done .n,.dense .setrow-side.done>.n,
+:root:not([data-green-sets]) .wk-sets :is(.setrow .chk.on,.setrow.done .n,.setrow-side.done>.n){background:var(--green);color:var(--on-green)}
+:root:not([data-green-sets]) .wk-sets .setrow.done>*:not(.n){opacity:1}
+:root:not([data-green-sets]) .wk-sets .setrow.done .stp{background:none}
+:root:not([data-green-sets]) .wk-sets .done.setrow{border-radius:10px;background:var(--surface-2);background:color-mix(in srgb,var(--green) 14%,transparent)}
 .dense .setrow.done>*:not(.n){opacity:1}
 .dense .setrow.done .stp{background:none}
 /* What kind of set it is, in the number's place: W for a warm-up, F for failure, D for a drop. */
@@ -5145,10 +5149,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* The rest, between the sets. */
 .setrest,.setrest-idle{position:relative;display:block;width:100%;border:0;padding:0;font:inherit;font-variant-numeric:tabular-nums;text-align:center;cursor:pointer}
 /* Idle: a line with the time in the middle. The button reaches past the line, the row stays low. */
-.setrest-idle{height:24px;margin:0;background:none;color:var(--acc-ink);font-size:var(--fs-footnote)}
-.setrest-idle::before{content:'';position:absolute;inset-inline:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--acc);opacity:.16}
-.setrest-idle::after{content:'';position:absolute;inset:-6px 0}
-.setrest-idle span{position:relative;z-index:1;padding:0 10px;background:var(--bg)}
+.setrest-idle{display:flex;align-items:center;gap:10px;height:24px;margin:0;background:none;color:var(--acc-ink);font-size:var(--fs-footnote)}
+.setrest-idle::before,.setrest-idle::after{content:'';flex:1;height:3px;border-radius:2px;background:var(--acc);opacity:.16}
+.setrest-idle span::after{content:'';position:absolute;inset:-6px 0}
 .setrest-idle.done span,.setrest-idle.off span{color:var(--label-2)}
 /* Running: the whole width, emptying toward the start of the line. */
 .setrest{height:36px;margin:4px 0;border-radius:8px;overflow:hidden;background:var(--surface-2);color:var(--label);font-size:var(--fs-body);font-weight:600;animation:setrest-in .22s ease-out}
@@ -5270,19 +5273,27 @@ body.numpad-on #app{padding-bottom:calc(270px + var(--sab))}
 :root[data-space="tight"] :is(#app,.look-pv) .card:not(.wk-sets){padding-block:10px;margin-bottom:6px}
 :root[data-space="tight"] :is(#app,.look-pv) .sect{margin-bottom:12px}
 :root[data-space="tight"] .setrow{padding-block:2px}
-:root[data-space="tight"] .dense .wl-unit{padding:8px 0 4px}
+:root[data-space="tight"] .workout-list .wl-unit{padding-block:8px 4px}
 :root[data-space="tight"] .pick-list:not(.ex-grid)>.item{padding-block:4px;min-height:52px}
 :root[data-space="roomy"] :is(#app,.look-pv) .card:not(.wk-sets){padding-block:22px;margin-bottom:20px}
 :root[data-space="roomy"] :is(#app,.look-pv) .sect{margin-bottom:32px}
 :root[data-space="roomy"] .setrow{padding-block:10px}
-:root[data-space="roomy"] .dense .wl-unit{padding:24px 0 16px}
+:root[data-space="roomy"] .workout-list .wl-unit{padding-block:24px 16px}
+/* Boxes around the exercises of the Compact table, too. */
+:root:not([data-wk-boxes]) .workout-list.dense{gap:12px}
+:root:not([data-wk-boxes]) .workout-list.dense .wl-unit{border:0;border-radius:var(--r-lg);padding-inline:12px;background:var(--surface)}
+:root:not([data-wk-boxes]) .workout-list.dense .swfront{background:var(--surface)}
 :root[data-space="roomy"] .pick-list:not(.ex-grid)>.item{padding-block:16px}
 /* Pictures, names and finished sets. */
 :root[data-pics="round"] :is(.thumb,.wthumb){border-radius:50%}
 :root[data-list-pics="off"] .pick-list>.item>.thumb{display:none}
-.wthumb.dense.large,.wthumb.dense.large .thumb{width:60px;height:60px;border-radius:12px}
+.wthumb.large,.wthumb.large .thumb,.wthumb.dense.large,.wthumb.dense.large .thumb{width:60px;height:60px;border-radius:12px}
 :root[data-names="plain"] .exhd{color:var(--label)}
-:root[data-green-sets="off"] .workout-list.dense .done.setrow{background:none}
+/* An exercise that can be left out (lib/optional.ts). */
+.opt-tag{flex:none;margin-inline:6px 2px;color:var(--teal);background:rgba(64,200,224,.16);background:color-mix(in srgb,var(--teal) 16%,transparent)}
+.whdr-time{all:unset;cursor:pointer;position:relative}
+.whdr-time::before{content:'';position:absolute;inset:-8px -6px}
+.whdr-time:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:6px}
 /* The previews over the options (components/LayoutPreview.jsx): they stay in view while the options
    below them are changed. */
 .look-sec{margin-bottom:26px}

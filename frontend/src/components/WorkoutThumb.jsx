@@ -17,7 +17,7 @@ export const hasWorkoutMedia = ex => !!ex && (isCustomEx(ex) ? !!(mediaOf(ex) ||
 export default function WorkoutThumb({ ex, onExpand, dense = false, large = false, sayAs }) {
   const label = dense ? t('How to do it') : t('Expand')
   // The list views show one per exercise, so the name says whose it is (P4).
-  return <button type="button" className={'wthumb' + (dense ? ' dense' : '') + (dense && large ? ' large' : '')} aria-label={nameIn(sayAs || exerciseNameText(ex), label)} title={label} onClick={onExpand}>
+  return <button type="button" className={'wthumb' + (dense ? ' dense' : '') + (large ? ' large' : '')} aria-label={nameIn(sayAs || exerciseNameText(ex), label)} title={label} onClick={onExpand}>
     <Thumb ex={ex} />
     {!dense && <span className="wthumb-x" aria-hidden="true"><Icon name="expand" /></span>}
   </button>

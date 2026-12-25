@@ -2612,12 +2612,12 @@ describe('workout view header menu', () => {
     const menu = await openMenu()
     // v1.4.4: four rows on show, the once-in-a-while ones in one More fold.
     expect(menu.sections.map(g => g.more ? 'more' : g.items.filter(Boolean).map(it => it.label))).toEqual([
-      ['Workout settings'], ['Pause workout', 'Add exercise', 'Add session note', 'Layout'], 'more',
+      ['Workout settings'], ['Pause workout', 'Date and times', 'Add exercise', 'Add session note', 'Layout'], 'more',
     ])
     expect(menuItemsOf({ sections: menu.sections[2].more }).map(it => it.label)).toEqual(['Add routine', 'Rename workout', 'Mark all sets done', 'Devices', 'Don’t count for progression', 'Cancel workout'])
     // Cancel is behind the fold, not in the open menu where it got hit by mistake (#751), and asks first.
     expect(menuItemsOf(menu).map(it => it.label)).toEqual([
-      'Workout settings', 'Pause workout', 'Add exercise', 'Add session note', 'Layout', 'Add routine', 'Rename workout', 'Mark all sets done', 'Devices', 'Don’t count for progression', 'Cancel workout',
+      'Workout settings', 'Pause workout', 'Date and times', 'Add exercise', 'Add session note', 'Layout', 'Add routine', 'Rename workout', 'Mark all sets done', 'Devices', 'Don’t count for progression', 'Cancel workout',
     ])
     expect(menuItemsOf(menu).filter(it => it.danger).map(it => it.label)).toEqual(['Cancel workout'])
     expect(menuItemsOf({ sections: menu.sections.slice(0, 2) }).some(it => it.danger)).toBe(false)
@@ -4000,7 +4000,7 @@ describe('the workout screen chrome (v1.3.11)', () => {
     expect(groupsOf(lastMenu().sections)).toEqual([
       [undefined, ['Add note', 'Add warm-up sets', 'Rest timer', 'Swap exercise', 'Superset', 'Exercise settings']],
       ['More', [
-        [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Don’t count for progression']],
+        [undefined, ['History', 'Plate loading', 'How to do it', 'Move up', 'Move down', 'Film a set', 'Optional exercise', 'Don’t count for progression']],
       ]],
       [undefined, ['Remove exercise']],
     ])
