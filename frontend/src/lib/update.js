@@ -82,7 +82,7 @@ export function colossusUpdate(tag, installed = __APP_VERSION__) {
 export const releaseNotes = body => String(body || '').split(/\r?\n/).map(l => /^\s*[-*]\s+(.+)$/.exec(l)?.[1].replace(/[*`]/g, '').trim()).filter(Boolean).slice(0, 8)
 
 async function fetchLatest() {
-  // Raef's Colossus keeps its page off the network (PageNetworkPlugin): it asks natively.
+  // Colossus keeps its page off the network (PageNetworkPlugin): it asks natively.
   const personal = updaterBuild()
   const res = await (personal ? nativeFetch : fetch)(LATEST_URL, { headers: { Accept: 'application/vnd.github+json' } })
   // 404: the repository has no published release yet

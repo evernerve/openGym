@@ -286,7 +286,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       setFdroid(channel === 'fdroid' || channel === 'offline')
       if (ok) gymReminderBuilt().then(setGymReminder)
       // Nothing newer: an update APK still in the cache is the one already installed.
-      // Raef's Colossus talks to GitHub only when asked to, by a tap; what an update left behind goes.
+      // Colossus talks to GitHub only when asked to, by a tap; what an update left behind goes.
       if (channel === 'personal') { if (page === 'about') forgetDownloadedUpdate() }
       else if (own && page === 'about') checkForUpdate().then(info => { setUpdateInfo(info); if (!info?.hasUpdate) forgetDownloadedUpdate() }).catch(() => {})
     })

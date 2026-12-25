@@ -1,6 +1,6 @@
 package ch.duartesantos.opengym;
 
-/** Raef's Colossus installs its own updates; its page stays off the network. */
+/** Colossus installs its own updates; its page stays off the network. */
 final class FlavorPlugins {
     private FlavorPlugins() {}
 
