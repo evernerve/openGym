@@ -6,7 +6,7 @@
 //   'offline'  openGym Offline: the F-Droid build without the INTERNET permission, its own package
 //              next to the normal app. Nobody updates it from inside; lib/build-caps.js hides
 //              everything that would need a network
-//   'personal' Raef's Colossus: 'offline' in everything, but it installs its own updates from
+//   'personal' Colossus: 'offline' in everything, but it installs its own updates from
 //              this repository's releases (docs/COLOSSUS_UPDATES.md)
 //   'appstore' the iPhone app, updated by the App Store
 //   'web'      the browser, updated with its server
@@ -47,7 +47,7 @@ export async function gymReminderBuilt() {
   return (await channelInfo()).gymReminder
 }
 
-// The in-app updater is for the APKs installed by hand: the sideloaded one and Raef's.
+// The in-app updater is for the APKs installed by hand: the sideloaded one and Colossus.
 export async function selfUpdates() {
   const c = await getChannel()
   return c === 'sideload' || c === 'personal'

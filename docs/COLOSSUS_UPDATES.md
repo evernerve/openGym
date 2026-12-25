@@ -19,7 +19,7 @@ Only the `personal` build has the updater. It is openGym Offline in everything e
 
 ## Making a release
 
-Raef chose public releases on 2026-12-23. Each carries NOTICE.md and LICENSE: the exercise animations
+Public releases were chosen on 2026-12-23. Each carries NOTICE.md and LICENSE: the exercise animations
 are licensed, not free.
 
 Run the **Tests** workflow by hand on the branch, with the next number and what changed as `- ` lines:
