@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- 1600x860 -->
+<meta charset="utf-8"><title>What leaves the phone</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<style>.group{position:absolute;border-radius:36px;background:color-mix(in srgb,var(--fill) 13%,transparent)}</style>
+<body class="diagram">
+<h1>Your log stays on your phone</h1>
+<p class="lead">The app’s page cannot reach the network. What leaves, leaves because you tapped.</p>
+<div class="group" style="left:80px;top:250px;width:980px;height:530px"></div>
+<p class="note a" style="left:114px;top:274px;font-size:21px">Your phone</p>
+<div class="node main" style="left:114px;top:420px;width:300px;height:150px"><b>Colossus</b><span>Every screen, every rule, every chart</span></div>
+<div class="node" style="left:114px;top:646px;width:300px;height:100px"><b>Training log</b><span>Backups in Documents</span></div>
+<div class="node" style="left:640px;top:300px;width:330px;height:120px"><b>Copy for Claude</b><span>One workout, as short text</span></div>
+<div class="node" style="left:640px;top:626px;width:330px;height:120px"><b>Updater</b><span>Checks the file’s SHA-256</span></div>
+<div class="node" style="left:1250px;top:300px;width:270px;height:120px"><b>Claude</b><span>In a chat you open</span></div>
+<div class="node" style="left:1250px;top:460px;width:270px;height:120px;opacity:.55"><b>Internet</b><span>Not reachable</span></div>
+<div class="node" style="left:1250px;top:626px;width:270px;height:120px"><b>GitHub</b><span>New versions</span></div>
+<p class="note" style="left:434px;top:322px">you copy</p>
+<p class="note" style="left:452px;top:548px">you tap Check</p>
+<p class="note" style="left:1082px;top:322px">you paste it</p>
+<p class="note" style="left:1082px;top:648px">no training data</p>
+<p class="note" style="left:640px;top:484px">page loads blocked</p>
+<p class="note" style="left:282px;top:596px">every set</p>
+<script type="module">
+import { wire } from '../lib/wires.js';
+wire([[264, 570], [264, 640]]);
+wire([[414, 460], [530, 460], [530, 360], [632, 360]], { c: 'a' });
+wire([[414, 530], [596, 530], [596, 686], [632, 686]], { c: 'a' });
+wire([[970, 360], [1242, 360]], { c: 'a' });
+wire([[970, 686], [1242, 686]], { c: 'a' });
+wire([[414, 495], [610, 495]], { arrow: false });
+const svg = document.querySelector('.wires'); svg.insertAdjacentHTML('beforeend', '<path class="wire" d="M604 485l20 20M624 485l-20 20"/>');
+</script>

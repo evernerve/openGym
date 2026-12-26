@@ -1,0 +1,19 @@
+{
+  "name": "colossus-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "app": "cd ../../frontend && VITE_DEMO=1 npm run build",
+    "record": "node tools/record.mjs",
+    "barbell": "3d/all.sh",
+    "look": "N=40 node tools/film.mjs --sheet out/look.jpg",
+    "film": "node tools/film.mjs out/film.mp4",
+    "stills": "node tools/stills.mjs",
+    "diagrams": "node tools/diagrams.mjs",
+    "publish": "node tools/publish.mjs",
+    "check": "node tools/check.mjs ../../docs/media ../../README.md"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

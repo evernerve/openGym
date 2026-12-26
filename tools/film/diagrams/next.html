@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 1600x880 -->
+<meta charset="utf-8"><title>How the next weight is chosen</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<style>.node b.big2{font-size:58px;font-weight:740;letter-spacing:-.045em;line-height:1;display:block}</style>
+<body class="diagram">
+<h1>Hit every rep, add weight</h1>
+<p class="lead">Linear progression, the default rule. It is worked out from your history each time, so a corrected set corrects the plan.</p>
+<div class="node" style="left:80px;top:430px;width:330px;height:190px"><b class="big2">77.5 kg</b><span style="margin-top:16px">4 sets of 8, barbell bench press</span></div>
+<div class="node main" style="left:570px;top:430px;width:330px;height:190px"><b>Every set at 8 reps?</b><span>A set you did not tick counts as missed</span></div>
+<div class="node" style="left:1190px;top:250px;width:330px;height:150px"><b class="big2" style="color:var(--b)">80 kg</b><span style="margin-top:14px">One step up</span></div>
+<div class="node" style="left:1190px;top:450px;width:330px;height:150px"><b class="big2">77.5 kg</b><span style="margin-top:14px">Same again</span></div>
+<div class="node" style="left:1190px;top:650px;width:330px;height:150px"><b class="big2" style="color:var(--a)">70 kg</b><span style="margin-top:14px">About 10 % lighter</span></div>
+<p class="note" style="left:434px;top:484px">you finish</p>
+<p class="note b" style="left:966px;top:288px">yes</p>
+<p class="note" style="left:966px;top:488px">missed once or twice</p>
+<p class="note a" style="left:966px;top:688px">third miss in a row</p>
+<p class="note" style="left:80px;top:760px">Step for this lift: 2.5 kg.<br>Rule: frontend/src/lib/progression.ts, from openGym</p>
+<script type="module">
+import { wire } from '../lib/wires.js';
+wire([[410, 525], [562, 525]]);
+wire([[900, 525], [1182, 525]]);
+wire([[900, 480], [940, 480], [940, 325], [1182, 325]], { c: 'b' });
+wire([[900, 570], [940, 570], [940, 725], [1182, 725]], { c: 'a' });
+</script>

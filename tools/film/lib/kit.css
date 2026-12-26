@@ -1,0 +1,54 @@
+@font-face { font-family: Inter; font-weight: 100 900; font-style: normal; src: url(fonts/InterVariable.woff2) format('woff2'); }
+/* Shared look. Each project changes only --a and --b, and kit.js sets those from project.js.
+   data-theme on <html>: light, dark, or blueprint for technical drawings. */
+:root {
+  --bg: #F6F5F1; --card: #FFFFFF; --ink: #101814; --soft: #555C56; --faint: #A3A69E; --line: #D9D7CF;
+  --shadow: 0 1px 2px #10181410, 0 18px 40px -18px #10181438;
+  --stage: #0A0E0C;
+}
+[data-theme=dark] {
+  --bg: #0D1310; --card: #18211C; --ink: #F4F3EE; --soft: #A9B1AB; --faint: #66706A; --line: #2B3630;
+  --shadow: 0 1px 0 #ffffff10 inset, 0 18px 40px -18px #000;
+}
+[data-theme=blueprint] { --bg: #12355B; --card: #12355B; --ink: #F2F7FF; --soft: #BCD2EA; --faint: #6F93BA; --line: #2D557F; --shadow: none; }
+
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; font-family: Inter, sans-serif; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; color: var(--ink); overflow: hidden; }
+
+/* Film and stills */
+#stage, .layer { position: absolute; inset: 0; overflow: hidden; }
+.at { position: absolute; left: 50%; top: 50%; }
+.big { position: absolute; font-weight: 740; letter-spacing: -.045em; line-height: .98; white-space: nowrap; }
+.small { position: absolute; letter-spacing: -.02em; line-height: 1.35; }
+.mark svg { display: block; width: 100%; height: 100%; }
+.photo { position: absolute; left: 50%; top: 50%; border-radius: 44px; object-fit: cover; box-shadow: 0 50px 90px -30px #0009; }
+.phone { position: absolute; left: 50%; top: 50%; width: 838px; height: 1756px; margin: -878px 0 0 -419px; border-radius: 146px;
+  background: linear-gradient(100deg, #8d949e, #2b2f36 5%, #101216 12%, #101216 88%, #2b2f36 95%, #a4abb5); padding: 26px; box-shadow: 0 0 0 2px #ffffff26, inset 0 0 0 5px #ffffff14; }
+.phone::before { content: ''; position: absolute; z-index: -1; inset: 60px -230px -330px; background: radial-gradient(closest-side, #000a, #0006 45%, #0002 75%, #0000); }
+.screen { position: relative; width: 786px; height: 1704px; border-radius: 122px; overflow: hidden; background: #000; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.island { position: absolute; left: 50%; top: 24px; width: 246px; height: 70px; margin-left: -123px; border-radius: 40px; background: #000; }
+.home { position: absolute; left: 50%; bottom: 16px; width: 270px; height: 10px; margin-left: -135px; border-radius: 9px; background: currentColor; }
+.touch { position: absolute; width: 104px; height: 104px; margin: -52px; border-radius: 50%; background: #ffffff30; border: 5px solid #ffffffd0; box-shadow: 0 6px 24px #0004; }
+.back { position: absolute; inset: 0; border-radius: 146px; display: grid; place-items: center; transform: scaleX(-1); background: linear-gradient(130deg, #2d3431, #101412 60%); box-shadow: inset 0 0 0 5px #ffffff1c; }
+.back .mark { width: 220px; height: 220px; }
+.flying { position: absolute; border-radius: 56px; object-fit: cover; }
+
+/* Diagrams: 1600 px wide, 80 px margins */
+.diagram { width: 1600px; background: var(--bg); }
+.diagram h1 { position: absolute; left: 80px; top: 72px; font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.045em; white-space: nowrap; }
+.lead { position: absolute; left: 80px; top: 152px; font-size: 25px; line-height: 1.35; color: var(--soft); letter-spacing: -.012em; }
+.node { position: absolute; background: var(--card); border-radius: 24px; padding: 24px 28px; box-shadow: var(--shadow); }
+.node b { font-size: 23px; letter-spacing: -.02em; font-weight: 650; display: block; }
+.node span { font-size: 18px; line-height: 1.4; color: var(--soft); display: block; margin-top: 5px; }
+/* The one box that matters. --fill is the bright colour in both themes; needs dark text on it. */
+.node.main { background: var(--fill); } .node.main b, .node.main span { color: #101814; }
+.note { position: absolute; font-size: 18px; line-height: 1.35; color: var(--soft); white-space: nowrap; }
+.note.a { color: var(--a); font-weight: 600; } .note.b { color: var(--b); font-weight: 600; }
+.wires { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.wire.a { stroke: var(--a); } .wire.b { stroke: var(--b); } .wire.faint { stroke: var(--faint); stroke-dasharray: 2 9; }
+
+.status { position: absolute; left: 72px; right: 54px; top: 42px; height: 34px; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 32px; font-weight: 650; letter-spacing: -.02em; }
+.shot { position: absolute; }
+.chip { position: absolute; left: 50%; top: 50%; border-radius: 34px; background: #17191d; box-shadow: 0 0 0 1.5px #ffffff1f, 0 60px 110px -30px #000; color: #F4F3EE; }

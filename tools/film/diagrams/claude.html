@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- 1600x960 -->
+<meta charset="utf-8"><title>One workout out, the next one back</title>
+<link rel="stylesheet" href="../lib/kit.css">
+<style>@font-face{font-family:Mono;src:url(../lib/fonts/JetBrainsMono.woff2)}.code{font:500 19px/1.6 Mono,monospace;letter-spacing:-.02em;color:var(--ink);margin-top:12px;white-space:pre}</style>
+<body class="diagram">
+<h1>One workout out, the next one back</h1>
+<p class="lead">No server, no key. You carry the text to a chat, and the app checks the answer before it starts.</p>
+<div class="node" style="left:80px;top:260px;width:660px;height:210px"><b>Copied from History</b><div class="code">Colossus workout: Push Day, 2026-11-09, 63 min
+barbell bench press [0025]:
+  75x8, 75x8, 75x8, 75x8 | record</div></div>
+<div class="node" style="left:1090px;top:260px;width:430px;height:210px"><b>Claude</b><span>Compares it with the plan and writes the next workout</span></div>
+<div class="node" style="left:860px;top:640px;width:660px;height:210px"><b>push-day.colossus</b><div class="code">{"gymplan":1, "template":"Push Day",
+ "unit":"kg", "exercises":[{"id":"0025",
+  "sets":["40x5w","77.5x8","77.5x8", …]}]}</div></div>
+<div class="node main" style="left:470px;top:640px;width:270px;height:210px"><b>Check</b><span>Unknown exercise, unit or set? Then nothing is saved.</span></div>
+<div class="node" style="left:80px;top:640px;width:270px;height:210px"><b>Workout starts</b><span>Your template and history stay as they were</span></div>
+<p class="note" style="left:842px;top:330px">you paste it</p>
+<p class="note" style="left:1326px;top:540px">you open the file</p>
+<p class="note b" style="left:382px;top:710px">all fits</p>
+<p class="note" style="left:626px;top:540px">does not fit: reasons to copy back</p>
+<p class="note" style="left:80px;top:900px">Sample workout. Format and rules: docs/CLAUDE_SHARE.md</p>
+<script type="module">
+import { wire } from '../lib/wires.js';
+wire([[740, 365], [1082, 365]]);
+wire([[1305, 470], [1305, 632]]);
+wire([[860, 745], [748, 745]]);
+wire([[470, 745], [358, 745]], { c: 'b' });
+wire([[605, 640], [605, 520], [1200, 520], [1200, 478]]);
+</script>
